@@ -1,0 +1,566 @@
+// 2740 (P370 e P378): o poder, a passiva e o feitico de cada um dos seis, uma vez, quando a pessoa esta na equipe. UVSEIS = 1 a 6, na ficha (2660). A 6 e a Bodil: o SPECIFIC 236 e so dela, e o Desafio da Tribo a reconhece por ele. Quem aplica e a pessoa: o roteiro do mundo nao tem corpo, e o ApplySpellRES dele nao faz nada (partida de 31/12)
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS1P",Myself))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS1P",Myself))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS1P",Myself))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS1P",Myself))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS1P",Myself))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS1P",Myself))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS2P",Myself))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS2P",Myself))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS2P",Myself))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS2P",Myself))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS2P",Myself))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS2P",Myself))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",3))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS3P",Myself))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",3))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS3P",Myself))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",3))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS3P",Myself))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",3))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS3P",Myself))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",3))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS3P",Myself))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",3))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS3P",Myself))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS4P",Myself))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS4P",Myself))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS4P",Myself))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS4P",Myself))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS4P",Myself))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS4P",Myself))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",5))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS5P",Myself))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",5))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS5P",Myself))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",5))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS5P",Myself))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",5))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS5P",Myself))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",5))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS5P",Myself))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",5))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS5P",Myself))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS6P",Myself))
+    ActionOverride(Player1,ChangeSpecifics(Myself,236))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS6P",Myself))
+    ActionOverride(Player2,ChangeSpecifics(Myself,236))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS6P",Myself))
+    ActionOverride(Player3,ChangeSpecifics(Myself,236))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS6P",Myself))
+    ActionOverride(Player4,ChangeSpecifics(Myself,236))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS6P",Myself))
+    ActionOverride(Player5,ChangeSpecifics(Myself,236))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",0))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS6P",Myself))
+    ActionOverride(Player6,ChangeSpecifics(Myself,236))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",1))
+    Continue()
+END
+
+// o feitico do Rafael, da Elowen e da Astrid, quando a pessoa chega ao nivel 3. UVPODER: 1 = passiva entregue, 2 = feitico tambem
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player1,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS1G",Myself))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player2,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS1G",Myself))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player3,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS1G",Myself))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player4,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS1G",Myself))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player5,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS1G",Myself))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",1))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player6,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS1G",Myself))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player1,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS2G",Myself))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player2,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS2G",Myself))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player3,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS2G",Myself))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player4,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS2G",Myself))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player5,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS2G",Myself))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",2))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player6,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS2G",Myself))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player1,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player1,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ApplySpellRES("UVS4G",Myself))
+    ActionOverride(Player1,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player2,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player2,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ApplySpellRES("UVS4G",Myself))
+    ActionOverride(Player2,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player3,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player3,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ApplySpellRES("UVS4G",Myself))
+    ActionOverride(Player3,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player4,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player4,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ApplySpellRES("UVS4G",Myself))
+    ActionOverride(Player4,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player5,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player5,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ApplySpellRES("UVS4G",Myself))
+    ActionOverride(Player5,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",4))
+  TriggerOverride(Player6,Global("UVPODER","LOCALS",1))
+  TriggerOverride(Player6,LevelGT(Myself,2))
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ApplySpellRES("UVS4G",Myself))
+    ActionOverride(Player6,SetGlobal("UVPODER","LOCALS",2))
+    Continue()
+END
+

@@ -5,6 +5,7 @@ O corpo toma a pose de arquivos que ele ja tem: varinha = tiro com arco (SA, o b
 (CA, as maos juntas no peito). O lugar da mao se mede em cada corpo: um ponto (direita, frente, altura) achado nas direcoes em que o braco se destaca do corpo, e dele saem as 16.
 Escreve em SAIDA: UVUSnnnn.bam (um por icone, 16 ciclos = 16 direcoes; o do pergaminho tem mais um, FLUTUA: aberto para quem olha a tela), UVVAZIO.bam (nada: toma o lugar da sombra do corpo antigo quando se desenha o objeto), uvusar.txt (item, desenho, gesto) e uvmaos.bin (por corpo: nome em 8 letras e 3 gestos x 16 direcoes x (x, y)).
 Uso: python3 usadas.py montar JOGO SAIDA
+     python3 usadas.py faltam JOGO SAIDA          so o que nasceu depois do 2380: as figuras novas e a uvusar.txt inteira, com as linhas delas (componente 2748)
      python3 usadas.py conferir JOGO              saida 0 = todo item que se usa e todo corpo que tem as poses estao nas listas, com o desenho igual ao que sai do icone de agora
      python3 usadas.py comparar JOGO              saida 0 = todo objeto tem o tom do icone dele (LONGE)
      python3 usadas.py folha JOGO SAIDA.png [--corpo CHMB1] [--itens POTN08,SCRL09,WAND02]
@@ -206,17 +207,57 @@ def tudo(jogo):
     return out, [c for c, l in r if not l]
 
 
-def igual(n, tem, certo):
-    """a lista dos itens vale em qualquer ordem: o item que nasce depois do 2380 entra junto do original (o UVLIBER, do 2510)"""
-    return sorted(tem.splitlines()) == sorted(certo.splitlines()) if n == USAR else tem == certo
+def que_faltam(its, lista, desenhar):
+    """({arquivo: bytes}, [linhas novas]) so do que nao esta na uvusar.txt de agora; o icone que ja tem figura a reaproveita, e a figura nova segue a numeracao"""
+    tem = {x[0]: x[1:] for x in map(str.split, lista.splitlines()) if x}
+    num = max([int(f[4:]) for f, _ in tem.values() if f != "-"], default=-1) + 1
+    nomes, out, linhas = {(ic, ty, q): tem[n][0] for n, ic, ty, q in its if ic and n in tem and tem[n][0] != "-"}, {}, []
+    for n, ic, ty, q in its:
+        if n in tem:
+            continue
+        if ic and (ic, ty, q) not in nomes:
+            nomes[ic, ty, q] = f = f"UVUS{num:04d}"
+            num += 1
+            out[f + ".BAM"] = desenhar(ic, ty, q)
+        linhas.append(f"{n} {nomes[ic, ty, q] if ic else '-'} {q}")
+    return out, linhas
+
+
+def faltam(jogo):
+    """o que o 2745 criou depois do 2380 (componente 2748); os corpos ja estao medidos"""
+    f = g.Fonte(jogo)
+    lista = next(p for p in (Path(jogo) / "override").iterdir() if p.name.lower() == USAR).read_text()
+    out, linhas = que_faltam(itens(f), lista, lambda ic, ty, q: objeto(f.j.pega(ic, g.BAM), ty, q))
+    return {**out, USAR: ("\n".join(sorted(lista.split("\n")[:-1] + linhas)) + "\n").encode()}, linhas
+
+
+FIGURA = re.compile(r"UVUS\d{4}\.BAM")
 
 
 def conferir(jogo):
     """[o que falta ou mudou]"""
     certo, _ = tudo(jogo)
-    ov = {p.name.upper(): p for p in (Path(jogo) / "override").iterdir()}
-    ruim = [f"{n}: {'falta' if n.upper() not in ov else 'diferente'}" for n, b in certo.items() if n.upper() not in ov or not igual(n, ov[n.upper()].read_bytes(), b)]
-    return ruim + [f"{n}: sobra" for n in ov if re.fullmatch(r"UVUS\d{4}\.BAM", n) and n not in certo]
+    ov = {p.name.upper(): p.read_bytes for p in (Path(jogo) / "override").iterdir()}
+    return faltas(certo, ov)
+
+
+def faltas(certo, ov):
+    """a figura vale pelo desenho que o item mostra: o numero dela anda quando um item sai do jogo (2770), e nao e defeito"""
+    ler = lambda b: {x[0]: x[1:] for x in map(str.split, b.decode().splitlines()) if x}  # noqa: E731
+    ruim = [f"{n}: {'falta' if n.upper() not in ov else 'diferente'}" for n, b in certo.items() if n != USAR and not FIGURA.fullmatch(n) and (n.upper() not in ov or ov[n.upper()]() != b)]
+    if USAR.upper() not in ov:
+        return ruim + [f"{USAR}: falta"]
+    tem, deve = ler(ov[USAR.upper()]()), ler(certo[USAR])
+    for item, (fig, gesto) in deve.items():
+        f, q = tem.get(item, ("", ""))
+        if not f:
+            ruim.append(f"{item}: falta em {USAR}")
+        elif q != gesto or (f == "-") != (fig == "-"):
+            ruim.append(f"{item}: diferente em {USAR}")
+        elif fig != "-" and (f + ".BAM" not in ov or ov[f + ".BAM"]() != certo[fig + ".BAM"]):
+            ruim.append(f"{item}: {f}.BAM falta ou e outro desenho")
+    usadas = {f"{x[0]}.BAM" for x in tem.values()}
+    return ruim + [f"{n}: sobra em {USAR}" for n in sorted(tem.keys() - deve.keys())] + [f"{n}: sobra" for n in sorted(ov) if FIGURA.fullmatch(n) and n not in usadas and n not in certo.keys() - {f"{x[0]}.BAM" for x in deve.values()}]
 
 
 def folha(jogo, saida, corpo, nomes):
@@ -250,7 +291,7 @@ def folha(jogo, saida, corpo, nomes):
 
 def main(a=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("o_que", choices=("montar", "conferir", "comparar", "folha"))
+    ap.add_argument("o_que", choices=("montar", "faltam", "conferir", "comparar", "folha"))
     ap.add_argument("jogo")
     ap.add_argument("saida", type=Path, nargs="?")
     ap.add_argument("--corpo", default="CHMB1")
@@ -269,6 +310,13 @@ def main(a=None):
         return 1 if ruim else 0
     if a.o_que == "folha":
         folha(a.jogo, a.saida, a.corpo, a.itens)
+        return 0
+    if a.o_que == "faltam":
+        out, linhas = faltam(a.jogo)
+        a.saida.mkdir(parents=True, exist_ok=True)
+        for n, b in out.items():
+            (a.saida / n).write_bytes(b)
+        print(f"{len(linhas)} item(ns) que faltavam na mao, {len(out) - 1} figura(s) nova(s)", *linhas, sep="; ")
         return 0
     out, sem = tudo(a.jogo)
     a.saida.mkdir(parents=True, exist_ok=True)

@@ -1,3 +1,4 @@
+import re
 """P304: quem domina quem, a leitura dos efeitos e o conserto com o WeiDU de verdade numa copia das magias do jogo."""
 import pytest
 
@@ -50,3 +51,9 @@ def test_moral_e_labirinto_do_minotauro_tem_regra():
     olhos = {}
     jr.aplicar(olhos, {}, [(23, 3, 0, "", 0), (101, 0, 213, "", 0), (101, 0, 109, "", 0)])
     assert olhos == {"moral": 3, "imune a labirinto": 1, "imune a paralisia": 1}
+
+
+def test_nenhuma_raca_nova_some_na_leitura():
+    """o ogro mago acaba em "leal = true }" e os outros em "} }": a pixie, logo depois dele, era engolida"""
+    lua = "x = {\n  { corpo = 14, nome = 1, min = {1},\n    leal = true },\n  { corpo = 15, nome = 2, classes = { [1] = true } },\n  { corpo = 16, nome = 3, classes = { [1] = true } },\n}"
+    assert [re.search(r"nome = (\d)", b)[1] for b in j.blocos(lua)] == ["1", "2", "3"]

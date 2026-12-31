@@ -76,7 +76,7 @@ def ficha(base, par):
 
 
 def xp(x, classe, nivel):
-    return g.limiar(x, classe, nivel) + 1
+    return pc.a_dar(g.limiar(x, classe, nivel) + 1)
 
 
 def fases(x, grupo):
@@ -152,6 +152,7 @@ def main(argv=None):
     ap.add_argument("--listar", action="store_true")
     o = ap.parse_args(argv)
     x = a.Auditoria(o.copia)
+    pc.PCT_XP = pc.pct_xp(pc.Leitor(o.copia.resolve()).ler("uvhumano", "spl"))
     todos = pares(x)
     grupos = [todos[i:i + 5] for i in range(0, len(todos), 5)]
     if o.listar:

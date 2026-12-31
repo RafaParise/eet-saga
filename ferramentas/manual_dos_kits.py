@@ -68,6 +68,12 @@ def main(argv=None):
             tabelas.get(t, {}).setdefault("GA_" + velha, ns)
             if p.troca[1] is None:  # saiu de vez: o numero e o nivel agora sao os da fonte da ficha (P341), e quem os cobra e o classes_do_livro.py
                 ps = [x for x in ps if (x["tabela"], x["poder"]) != (t, "AP_" + velha)]
+    from enxuga import trocados
+    for velho, novo in trocados(a.jogo).items():  # 2750: a tabela passou a dar o que ficou
+        for t in tabelas.values():
+            for p in ("AP_", "GA_"):
+                if p + novo.upper() in t:
+                    t.setdefault(p + velho.upper(), t[p + novo.upper()])
     r = conferir(ps, tabelas, lambda n: bool(l.ler(n, "spl")))
     ruins = [x for x in r if x[2]]
     if a.md:

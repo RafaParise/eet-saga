@@ -21,6 +21,8 @@ Regras de escrita: achar o item pelo NOME (as cópias `uvj*` mudam de número a 
 | Botas do Galho Seco | "Entangle" em inglês | "Emaranhar" | A proibição a druida (319) e a patrulheiro (marca) está no texto do IWD2: fica |
 | Anel do Inverno | 35% de frio | 60% | No IWD2 ele é 7/- e o de Resistência ao Gelo 3/-: 4 pontos a mais, 5% cada, sobre os 40% |
 | Devastadora +6 (`halb11`) | 3d6 de veneno | 2d6 | 2d6 é o maior dano extra fixo de arma no SRD 3.5 (Holy, Bane); passava de 1,5 quando os arcos desceram |
+| Devastadora +6 (`halb11`) | decapita em 10% dos golpes | 5% | SRD 3.5, *Vorpal*: só no 20 natural, 5% (a confirmação do crítico não foi descontada). De 1,52 para 1,33 vez a régua (conta do núcleo, 31/12) |
+| Armadura do Antílope (`plat16`, `palplat`) | perdia em tudo para a de Shuruppak (`plat22`) | mais imunidade ao medo e ao pânico | O texto do item ("infundindo-a com sua coragem e nobreza"); tamanho: SRD 3.5, *Aura of Courage*. Juntar as duas é decisão nossa (P341) |
 | Chapéu, coroa, diadema, capuz e lenço (10 nomes) | protegem de golpe crítico, sem dizer | não protegem | O texto nunca prometeu, e só elmo protege; é a marca que as pedras Ioun já têm |
 | Seis elmos (Espelhado, Patriota, Gritaria, Mãos Negras, Visão de Dragão, Bocarra) | protegem de golpe crítico, sem dizer | o texto diz | São elmos |
 | Pedra Ioun Rosa Empoeirada (`helm19`) | CA +1 | CA +1 e salvamentos +1 (33 a 37) | DMG da 2ª edição, pedras Ioun: "+1 protection". |

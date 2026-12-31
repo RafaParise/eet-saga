@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import enxuga  # noqa: E402
 import triar_criaturas as t  # noqa: E402
 
 ITM, IDS, DA2 = 0x3ED, 0x3F0, 0x3F4
@@ -370,15 +371,20 @@ def conferir_contas(s):
 def planejar(s):
     """({arquivo: conteudo}, {criatura: relatorio})"""
     novos, arquivos, rel = {}, {}, {}
+    juntas = {n.upper(): q.upper() for n, q in enxuga.trocados(s.jogo, "enxuga_itens", 2770).items()}  # a arma repetida saiu: vale a igual que ficou no lugar dela
 
     def eet(r):
-        return s.item("eet", r)
+        return s.item("eet", juntas.get(r, r))
+
+    def escolhe(u):
+        c = escolher(u, lambda r: s.item("iwd", r), eet, novos)
+        return juntas.get(c, c)
 
     def g(b):
         return golpe(b) if b else None
     for m, o, mod, hoje in s.criaturas():
         b, trocas, outra = numeros(o, mod, hoje, s.tab, m)
-        b, mais, fica = armas(o, mod, b, lambda r: t.item(r, s.do_iwd), lambda u: escolher(u, lambda r: s.item("iwd", r), eet, novos),
+        b, mais, fica = armas(o, mod, b, lambda r: t.item(r, s.do_iwd), escolhe,
                               lambda r: g(eet(r)), lambda r: g(s.item("iwd", r)))
         if trocas or mais or outra or fica:
             rel[m] = {"trocas": trocas + mais, "outra mao": outra, "armas mantidas": fica}

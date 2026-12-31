@@ -538,6 +538,15 @@ Ainda sem lugar nas seções acima.
 - Componente 2690: A biografia de cada personagem da equipe pronta, entregue ao começar a partida
 - Componente 2700: Olhos acesos dos seis personagens da equipe pronta, no corpo em jogo e no boneco da mochila
 - Componente 2710: Legado de Bhaal: a salvaguarda certa também na Caelar inimiga e no Sarevok do palácio ducal
+- Componente 2720: O título de cada personagem na ficha: os seis da equipe pronta e os companheiros
+- Componente 2730: Um toque próprio para dez companheiros: Aerie, Alora, Coran, Garrick, Glint, Khalid, Montaron, Shar-Teel, Skie e Xzar
+- Componente 2740: Os seis da equipe pronta: um poder, uma passiva e um feitiço só de cada um, tirados da biografia
+- Componente 2745: Tremor de Terra, Matador Fantasmal e Neblina Mental, refeitos pelos livros
+- Componente 2748: O brilho do elemento ao conjurar também no Tremor de Terra, no Matador Fantasmal e na Neblina Mental
+- Componente 2750: Um feitiço só de cada: as cópias iguais saem, e quem as usava passa a usar o que ficou
+- Componente 2760: Cada boneco com um número só e os svirfneblins escuros com o desenho que faltava
+- Componente 2770: Um item só de cada: as cópias iguais saem, e efeito que não fazia nada é tirado ou consertado
+- Componente 2780: Efeito que nunca agia sai dos feitiços e das criaturas, e o que tinha conserto é consertado
 
 # Por dentro do projeto
 
@@ -552,9 +561,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 397 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 223 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 232 componentes, um a um |
 
-Em números: 886 programas em Python e 3671 testes automáticos.
+Em números: 909 programas em Python e 3820 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -29,7 +29,7 @@ MUDA = {
     "z0boot09": ({}, 'magia "Emaranhar"'), "helm19": ({(0, 0): 1} | {(k, 0): 1 for k in range(33, 38)}, "- Jogadas de Salvamento: +1"), "z5clck17": ({(275, 0): 20, (59, 0): 20}, "Mover-se em Silêncio: +20"),
     "z5boot14": ({(275, 0): 30, (59, 0): 30}, "Mover-se em Silêncio: +30"), "hamm09": ({(44, 1): 21}, "- Força: 21"), "sper12": ({}, "de 1D6 em cada uma das 2 rodadas seguintes"),
     "ulbow5a": ({(1, 1): 2}, "2 ataques por rodada"), "sbowebu": ({(1, 1): 2}, "2 ataques por rodada"), "z0bowc02": ({(1, 1): 2}, "Dano: +1 (projétil)"), "z0ring88": ({(28, 0): 60}, "Resistência: +60% de"),
-    "halb11": ({}, "2d6 pontos de dano de veneno"),
+    "halb11": ({}, "2d6 pontos de dano de veneno"), "plat16": ({(101, 24): 0, (101, 23): 0, (101, 106): 0, (296, 24): 0}, "- Imunidade ao medo e ao pânico"),
     "z1shldsg": ({(0, 0): 4, (0, 2): -1, (0, 4): -1}, "+4 (+3 contra projéteis e perfuração)"), "shld22": ({(0, 0): 5, (190, 0): 2}, "- Fator de Velocidade da Arma: +2"),
     "leat25": ({(k, 0): 5 for k in range(86, 90)}, "- Resistência a corte, esmagamento, perfuração e projétil: +5%"), "helm21": ({(36, 0): 3}, "- Salvamento contra Sopro: +3"),
     "helm04": ({(k, 0): 20 for k in range(28, 31)}, "eletricidade, fogo e frio: +20%"), "uhxbw3b": ({(1, 1): 2}, "PACA0: +2"),
@@ -65,6 +65,13 @@ def golpes(d):
         yield struct.unpack_from("<h", d, k + 0x1A)[0], efeitos(d, i, q)
 
 
+def decapita(d):
+    """[(efeito, chance alta, chance baixa)] do aviso, do brilho e da morte no golpe"""
+    a, e = struct.unpack_from("<I", d, 0x64)[0], struct.unpack_from("<I", d, 0x6A)[0]
+    q, i = struct.unpack_from("<HH", d, a + 0x1E)
+    return sorted((op, d[k + 18], d[k + 19]) for k in range(e + 48 * i, e + 48 * (i + q), 48) if (op := struct.unpack_from("<H", d, k)[0]) in (13, 139, 141))
+
+
 def copias(l):
     """cada item da tabela e as copias dele pelo nome: {arquivo: item da tabela}"""
     de = {nome(l.ler(b, "itm")): b for b in MUDA}
@@ -92,6 +99,8 @@ def erros_do_item(d, b, texto):
         out.append(f"o dano por rodada nao e 1d6+5, 1d6, 1d6: {dano}")
     if b == "halb11" and [(x[1], x[5]) for x in dano] != [(0, (2, 6))]:
         out.append(f"o veneno nao e 2d6: {dano}")
+    if b == "halb11" and ((c := decapita(d)) != [(13, 4, 0), (139, 4, 0), (141, 4, 0)] or "- 5% de chance de decapitar" not in texto):
+        out.append(f"decapitar nao e 5% nos tres efeitos e no texto: {c}")
     if b in PANO and not d[0x1B] & 2:
         out.append("ainda protege de golpe critico")
     if b == "z0bowc02" and [x for x, _ in golpes(d)] != [1]:

@@ -2,6 +2,7 @@ import json
 import struct
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import criaturas_originais as c
@@ -122,6 +123,17 @@ def test_armas_que_ficam_dizem_o_motivo():
     assert motivo("FORTE", "IGUAL", "IGUAL") == "mesmos numeros"
     assert motivo("", "FRACA", "FRACA") == "arma a mais que o mod deu"
     assert motivo("FORTE", "FRACA", "POCAO") == "outra mao trocou depois do mod"
+
+
+def test_arma_que_o_2770_juntou_vale_pela_que_ficou(monkeypatch):
+    ficha = lambda r: cre(itens=(r,), mao={9: 0})  # noqa: E731
+    itens = {("iwd", "WELEM"): itm((2, 8)), ("eet", "FICOU"): itm((2, 8)), ("eet", "FRACA"): itm((1, 4)), ("eet", "S1-8"): itm()}
+    s = SimpleNamespace(jogo=None, tab=Tab, do_iwd={"WELEM"}, item=lambda k, r: itens.get((k, r)), criaturas=lambda: [("LOBO", ficha("WELEM"), ficha("FRACA"), ficha("FICOU"))])
+    monkeypatch.setattr(c.t, "item", lambda r, _: r)
+    monkeypatch.setattr(c.enxuga, "trocados", lambda *_: {"welem": "ficou"})
+    assert c.planejar(s) == ({}, {})
+    monkeypatch.setattr(c.enxuga, "trocados", lambda *_: {})
+    assert "WELEM.ITM" in c.planejar(s)[0]
 
 
 def test_escolher_arma():

@@ -2,6 +2,7 @@
 """brilho_das_magias.py - P343, componente 2320: em cada magia com brilho de escola, o elemento dela por cima ao conjurar (docs/ANIMACOES-DAS-MAGIAS.md).
 
 montar JOGO PASTA   gera os desenhos (.bam), os projeteis (.pro) e brilho.tph com as magias que o jogo tem AGORA; nao mexe no jogo
+montar JOGO PASTA --faltam   so as magias que ainda nao tem o brilho por cima (as do 2745, que nascem depois do 2320; componente 2748)
 conferir JOGO       cada magia: o brilho da escola no lugar, um so efeito 140 na conjuracao, o par certo, a duracao igual a da escola, habilidades com os indices inteiros
 """
 import collections
@@ -32,14 +33,16 @@ def projetil(d, nome):
     return bytes(d)
 
 
-def tph(tab):
+def tph(tab, pasta="brilho"):
     """poucas acoes: o WeiDU le a override inteira a cada uma, e um ADD_PROJECTILE por par levava dez minutos (29/12)"""
     pares = sorted(set(tab.values()))
+    if not pares:
+        return "// gerado por ferramentas/brilho_das_magias.py montar: nenhuma magia sem o brilho\n"
     lista = lambda xs: "\n  ".join(xs)  # noqa: E731
     return f"""// gerado por ferramentas/brilho_das_magias.py montar: nao editar
 INCLUDE ~univo_eet/lib/brilho_da_magia.tph~
 COPY
-  {lista(f"~univo_eet/brilho/{p}.{x}~ ~override~" for p in pares for x in ("bam", "pro"))}
+  {lista(f"~univo_eet/{pasta}/{p}.{x}~ ~override~" for p in pares for x in ("bam", "pro"))}
 ACTION_DEFINE_ARRAY uv_pares BEGIN
   {lista(pares)}
 END
@@ -53,7 +56,12 @@ COPY_EXISTING
 """
 
 
-def montar(jogo, pasta):
+def sem_brilho(l, tab):
+    """as magias da tabela sem nenhum efeito 140 na conjuracao"""
+    return {n: p for n, p in tab.items() if problemas(l.ler(n, "spl"), p, {})[0].startswith("0 brilhos")}
+
+
+def montar(jogo, pasta, faltam=False):
     from multiprocessing import Pool
     l, pasta = Leitor(jogo), Path(pasta)
     tab = tabela(l)
@@ -61,6 +69,10 @@ def montar(jogo, pasta):
         print("nenhuma magia com brilho de escola")
         return 1
     pasta.mkdir(parents=True, exist_ok=True)
+    if faltam and not (tab := sem_brilho(l, tab)):
+        (pasta / "brilho.tph").write_text(tph(tab), encoding="utf-8")
+        print("nenhuma magia sem o brilho")
+        return 0
     pares = sorted(set(tab.values()))
     brilhos = {e: b.abrir(l.ler(b.ESCOLAS[e], "bam")) for e in {p[4:6] for p in pares}}
     with Pool(min(len(pares), max(1, (b.os.cpu_count() or 2) // 2))) as p:
@@ -68,7 +80,7 @@ def montar(jogo, pasta):
     for x in pares:
         (pasta / f"{x}.pro").write_bytes(projetil(l.ler(b.ESCOLAS[x[4:6]], "pro"), x))
         (pasta / f"{x}.png").unlink()  # a folha e so para olhar
-    (pasta / "brilho.tph").write_text(tph(tab), encoding="utf-8")
+    (pasta / "brilho.tph").write_text(tph(tab, pasta.name), encoding="utf-8")
     print(len(tab), "magias,", len(pares), "desenhos")
     return 0
 
@@ -119,8 +131,8 @@ def conferir(jogo, antes=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[1] == "montar":
-        sys.exit(montar(Path(sys.argv[2]), sys.argv[3]))
+    if sys.argv[1:2] == ["montar"] and (len(sys.argv) == 4 or len(sys.argv) == 5 and sys.argv[4] == "--faltam"):
+        sys.exit(montar(Path(sys.argv[2]), sys.argv[3], len(sys.argv) == 5))
     if len(sys.argv) == 3 and sys.argv[1] == "conferir":
         sys.exit(conferir(Path(sys.argv[2])))
     sys.exit(__doc__)

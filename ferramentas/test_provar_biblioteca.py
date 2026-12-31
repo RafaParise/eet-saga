@@ -22,6 +22,13 @@ def test_comparar():
     assert b.comparar("\n".join(CERTO.splitlines()[1:]), {1: 2, 2: 1})[0] == 1
 
 
+def test_a_forma_cura_de_10_a_60_por_cento_do_que_se_perdeu():
+    cinco = CERTO.replace("cura-propria 9 24 0", "cura-propria 9 5 0")
+    assert b.comparar(cinco, {1: 2, 2: 1}, 45)[0] == 0  # 10% de 45, para cima
+    assert b.comparar(cinco, {1: 2, 2: 1})[0] == 1
+    assert b.comparar(cinco.replace(" 5 0 DRUIDA", " 28 0 DRUIDA"), {1: 2, 2: 1}, 45)[0] == 1
+
+
 def test_decoradas():
     ficha = bytearray(0x2D4 + 17 * 16)
     ficha[0x2A8:0x2AC], ficha[0x2B0:0x2B4] = (0x2D4).to_bytes(4, "little"), len(ficha).to_bytes(4, "little")

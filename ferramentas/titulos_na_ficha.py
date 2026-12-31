@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""titulos_na_ficha.py - P385 a P388: gera a tabela que mostra o titulo de cada um na placa da ficha, sem mexer em classe, kit nem poder. PROTOTIPO: so entra no tp2 depois de o Rafael ler os nomes.
+"""titulos_na_ficha.py - P385 a P388: gera a tabela que mostra o titulo de cada um na placa da ficha, sem mexer em classe, kit nem poder. Componente 2720, aprovado pelo Rafael em 31/12/2026.
 
 A tela reconhece a pessoa pelo NUMERO da biografia dela (characters[id].biography), nunca pelo nome: um protagonista chamado Xan nao ganha o titulo do Xan. Companheiro com a historia
 em duas numeracoes (Baldur's Gate e a do 2) entra com as duas. Os seis usam o numero que o 2690 cria ao instalar; nos saves velhos, a abertura do texto. A lista ao lado da placa segue com a classe e os niveis.
@@ -95,8 +95,9 @@ def main(argv=None):
         return int(bool(ruim) or len(niveis) < len(todos))
     novo = texto(tabela, d["seis"])
     if "--conferir" not in a:
-        LUA.write_text(novo, encoding="utf-8")
-        print(LUA, novo.count("] = "), "numeros")
+        saida = Path(a[a.index("--saida") + 1]) if "--saida" in a else LUA
+        saida.write_text(novo, encoding="utf-8")
+        print(saida, novo.count("] = "), "numeros")
         return 0
     ruim = []
     posto = next((x.read_text(encoding="utf-8") for x in (Path(a[0]) / "override").iterdir() if x.name.lower() == "m_uvtitu.lua"), "")

@@ -125,7 +125,7 @@ COPY_EXISTING ~ui.menu~ ~override~
 INCLUDE ~univo_aparencia/sem_blocos.tph~
 ACTION_FOR_EACH uv_b IN baldur baldur25 bdbaldur BEGIN
   COPY_EXISTING ~%uv_b%.bcs~ ~override~
-    LPF uv_sem_blocos STR_VAR marca = ~UVRSOL\|UVOGM[2-5]~ END
+    LPF uv_sem_blocos STR_VAR marca = ~UVRSOL\|UVOGM[2-5]\|UVRPN[0-9]\|UVRPORC~ END
   BUT_ONLY
   EXTEND_TOP ~%uv_b%.bcs~ ~univo_aparencia/dados/raca/roteiro.baf~
 END

@@ -1,0 +1,29 @@
+// modelos_unidos.tph - P393, componente 2760 (parise-linux, 31/12/2026): boneco repetido vira um so, o que faltava terminar fica pronto e o que nunca teve desenho sai da lista.
+// O .ini do numero velho FICA: uma gravacao antiga com ele abre igual. O motor trata 0x5000 e 0x6000 pela mesma classe (CGameAnimationType::SetAnimationType) e a prova em partida e o provar_modelos.py.
+// As opcoes "classico do BG1" da criacao ficam como estao: a tela reconhece a opcao pelo numero, e dois com o mesmo confundiriam as racas. Motivos: docs/modelos-motivos.json
+// Rodar duas vezes da no mesmo. Confere: modelos_unidos.py conferir JOGO sai 0
+
+// 0x50xx a 0x53xx (os _LOW) no mesmo corpo de 0x60xx a 0x63xx; o Elminster azul no Elminster
+COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+    READ_LONG 0x28 uv_corpo
+    PATCH_IF (uv_corpo BAND 0xfcec) = 0x5000 AND uv_corpo < 0x5400 AND uv_corpo > 0x4fff BEGIN WRITE_LONG 0x28 (uv_corpo + 0x1000) END
+    PATCH_IF uv_corpo = 0x6407 BEGIN WRITE_LONG 0x28 0x6401 END
+  END
+BUT_ONLY
+
+// os dois svirfneblin escuros: 52 desenhos do Icewind Dale original, que a uniao dos jogos nao trouxe
+ACTION_BASH_FOR ~univo_eet/modelos~ ~^msv[34].+\.bam$~ BEGIN
+  COPY ~%BASH_FOR_FILESPEC%~ ~override~
+END
+
+// fora da lista: os repetidos e os que a produtora so anunciou. Os do MDK2 so saem quando as tres criaturas deles tiverem saido (P392 e P394)
+COPY_EXISTING ~animate.ids~ ~override~
+  REPLACE_TEXTUALLY ~^0x[0-9A-Fa-f]+[ %TAB%]+[A-Z_]+_LOW[ %TAB%]*[%WNL%]+~ ~~
+  REPLACE_TEXTUALLY ~^0x[0-9A-Fa-f]+[ %TAB%]+\(ELMINSTER_BLUE\|ELLESIME_WHITE\|GIANT_FIRE_2\|SOLAR_FALLEN\|DEVA_ASTRAL\|DEVA_ASTRAL_FALLEN\|DEVA_MOVANIC\|DEVA_MOVANIC_FALLEN\|INVISIBLE_LARGE\|DONOT_USE2\)[ %TAB%]*[%WNL%]+~ ~~
+BUT_ONLY
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~mdk2max.cre~ AND NOT FILE_EXISTS_IN_GAME ~mdk2kurt.cre~ AND NOT FILE_EXISTS_IN_GAME ~mdk2doc.cre~ BEGIN
+  COPY_EXISTING ~animate.ids~ ~override~
+    REPLACE_TEXTUALLY ~^0x[0-9A-Fa-f]+[ %TAB%]+MDK2_[A-Z]+[ %TAB%]*[%WNL%]+~ ~~
+  BUT_ONLY
+END

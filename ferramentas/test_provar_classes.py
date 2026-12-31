@@ -56,3 +56,11 @@ class Testes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_o_humano_recebe_so_o_que_falta_para_o_nivel_ver(monkeypatch):
+    """provar_progressao e provar_duplas_todas: dando o numero da tabela, os 110% passavam do nivel esperado"""
+    m = sys.modules["provar_classes"]
+    for pct in (100, 110):
+        monkeypatch.setattr(m, "PCT_XP", pct)
+        assert all(q <= m.a_dar(q) * pct // 100 <= q + 1 for q in (0, 1, 2001, 225_001, 3_000_001, 8_000_001))

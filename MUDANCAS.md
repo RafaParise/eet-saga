@@ -4,25 +4,86 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- A prova da biblioteca le a opção posta
+- Leva 19: bateria conta titulos, toques, magias do 2745, modelos e poderes dos seis; titulos com os números da própria copia; provas dos 110% do humano; compilar sem disputar o arquivo
+- 2420: a Devastadora +6 decapita em 5% dos golpes e a Armadura do Antílope da imunidade ao medo (P341, com fonte)
+- Junta enxuga na leva 19
+- Junta poderes-seis na leva 19
+- Merge branch 'modelos' into leva19
+- Junta racas-tabela na leva 19 (vale a tabela dela)
+- 2748: os pergaminhos do 2745 aparecem na mão (usadas.py faltam); a forma do druida se mede pelo que ele perdeu; efeitos-certos e efeitos-enxutos contam na saida da bateria
 - 3 leituras para a leva 19
-- Leva 18f: a flecha se mede pelo elmo de fabrica também no gerador, escudo do halfling clássico, cogumelo com desenho no chão; reguas e motivos da leva 18
+- Leva 18f: a flecha se mede pelo elmo de fabrica também no gerador, escudo do halfling classico, cogumelo com desenho no chão; reguas e motivos da leva 18
 - Homem-lagarto e mulher-lagarto com roupa própria na figura do inventário: 14 pares acima de 70% viram 0
 - P191: homem-lagarto e minotauro na tabela de características, com fonte
+- Merge branch 'trab-tel-regua110' into enxuga
+- P390: entrega do notebook recebida (tabela de 2.414 pacotes, segunda leitura em 0)
 - Provas de classes: o humano ganha 110% da experiência (2460) e so contam os reforcos do 1280; o UVDDAP saiu pelo 2190
+- P389: a copia que ninguém da sai da faxina em vez de mudar de nome (o UVLIMPA levava o ataque a mais de todo ladrão)
 - Leva 18d: duas reguas velhas consertadas (a loba da aparencia nos itens de transformação; o texto da sub-raca padrao que o 2460 amplia)
+- P392: o Tremor de Terra poupa quem o lança (324 com a linha 43 da splprot, antes da queda e do dano)
+- Merge branch 'trab-tel-resgatadas' into enxuga
+- P392: a criatura que passa na salvaguarda passava por 236 (byte sem sinal); agora 0 na ficha e +20 por efeito
+- P391: componente 2780 (efeito que nunca age sai de feitico, ficha e .eff) e 2748 (brilho das magias do 2745); conferidores de gestos e dificuldade acompanham o que o enxugamento tirou
+- P391: efeitos_certos.py, efeito sem função em feitico, ficha e .eff
+- P392: provar_magias_resgatadas.py, a partida das três magias do 2745 (tremor, matador, neblina, nuvem), com 17 testes; falta rodar no jogo
+- 2750/2770: arma juntada vale pela que ficou, lista do que aparece na mão sem o item que saiu, PNULL sem sombra, sequenciador sem uso sai
+- P392: componente 2745 (gerar_magias_resgatadas.py): Tremor de Terra, Matador Fantasmal e Neblina Mental pelos livros, com teste; falta a partida
 - P395: guia_monstros.py, feito no notebook e conferido no PC (1978 tipos, 0 em tudo); falta a partida e a versão final
+- P389/P394: decisão velha do par D/P sai da lista; proteção dobrada com outra grafia; Armadura de Dragão Prateado diz 15%; o conferidor não cobra o que ninguém usa no .bif
+- P389: 2750 não tira o par D/P do sequenciador nem a peça de copia que fica; quem fica tem nome e icone; nome próprio não junta
+- P393: animação sem nome so se encerra pelo número ou sem uso (a chave SEM NOME escondia qualquer uma); lista medida depois do 2760
+- P394: componente 2770 (enxuga_itens.py): um item so de cada e efeito sem função tirado ou consertado; desfazer do 2750 provado igual byte a byte
+- P389: número solto no roteiro não e feitico; as peças sem nome decididas
+- P389: componente 2750 (enxuga.py): quem usava a copia passa a usar o que ficou; a biblioteca nossa conta como uso
+- Traz a main (FALAS e PEDIDOS)
+- P392: motivo do spin702 so com o que foi medido
+- P392: os 204 soltos com nome decididos
+- 2760: a deva astral sai da lista; o MASL e o desenho antigo da monadica (halo preto em partida)
+- Junta trab-titulos (2720 e 2730) com o 2760: ordem 2710 2720 2730 2760 1690
+- P393: componente 2760 (corpos _LOW no normal, deva astral e svirfneblin escuros), conferente, teste e prova em partida
+- P389, P392, P394: nomes_nos_saves.py le o que os saves citam
+- Merge branch 'itens' into enxuga
+- P389: os 148 grupos que faltavam decididos (284 a juntar, 265 ficam com motivo)
 - P393: regra dos bonecos repetidos aceita, componente 2760
+- P394: itens_repetidos.py compara 100% dos .itm pelos efeitos, com quem usa e a decisão proposta
+- 2740: Espírito que Cura, Elo do Guardião e Canção de Ilivarra so no nível 3; 38 de 38 em partida
+- 2730 (P385 a P388): toques provados em partida; a prova usa armas que não quebram (a adaga comum quebrou e a espada de duas mãos, +5 contra ogro, escondeu o toque)
 - Terminais: cada aba com o seu arquivo de comando; P396 e P397 registrados
+- Merge branch 'enxuga' into itens
 - Terminais: ver e controlar as frentes do PC, do notebook e do celular numa janela
 - FALAS: a fala 89b3a459
 - P389 com ferramenta e tabela; estimativa da versão 1 e 2
+- P389: tabela de decisão dos feitiços repetidos (47 grupos a juntar, familias com motivo)
+- P389: feiticos_repetidos.py compara 100% dos .spl pela cadeia inteira; os recrutas deixam de gerar 817 cópias
+- 2730 (P385 a P388): o Montaron fica com 25 pontos de ladrão por nível, escolha do Rafael; o texto do kit não promete mais 15, e a prova confere pontos e Envenenar arma em cada nível
+- 2740: 32 de 32 em partida; a prova soma o bônus de Constituição antes de julgar a vida
+- 2730: prova da Aerie sem depender da sorte na salvaguarda; Shar-Teel certa em 98 golpes, guerreiros incluidos
 - FALAS: a fala 449f21ef
+- 2740: 31 de 32 em partida, passagens em 0; o golpe final serve também para a Bodil ilesa
+- 2730 (P385 a P388): prova dos toques em partida le o save certo, sem a espada que esconde o toque; provar_titulos --resto para os outros companheiros (provas na fila)
+- Junta o racas-tabela da EET (vale o juiz e a tabela dela); daqui fica so o couro do kobold na prova da criação
+- P191: a pixie era engolida na leitura e ninguém a julgava; 40 racas, 452 traços, todos com fonte, 0 dominada
+- Juiz_racas: a pixie era engolida pelo bloco do ogro mago e ficava fora sem aviso; tabela com pixie, homem-lagarto, minotauro e os nove poderes, valores pelo livro; a prova da criação conhece o couro do kobold
+- Prova dos seis: equipe na estrada (o Rafael ficava preso atrás dos outros), o alvo de cada golpe lido do Atacando, golpe final que passa de três quartos da vida
 - Tabela da 18d com 488 passivas e 0 a olhar
+- 2740: medida dos 18 no documento; prova das passagens entre jogos
+- 2740: o 232 da Bodil num feitico so dele (cortava os botões dela); a prova da a vez ao Rafael, marca o que chegou e compara com a Elowen; medida da equipe com e sem os 18
+- 2730 (P385 a P388): os dez toques dos companheiros, instalados e conferidos na copia (37 fichas); Montaron com kit próprio, so o Assassino do jogo; provas em partida na fila
 - Componente 2740 dos poderes dos seis em prova
+- 2740: a passiva barra a si mesma por último (partida: as seis passivas pegaram, os botões não)
+- 2730 (P385 a P388): conta de equilíbrio dos toques; nove dentro de 5%, Montaron so com o kit original (113% a 124% de hoje; inteiro, com o 2190, passaria o guerreiro puro)
+- 2740: quem aplica a passiva e a pessoa, não o roteiro do mundo (partida: nenhum dos seis recebia nada); prova com comparação que não depende de sorteio
+- P370 e P378: componente 2740, os 18 poderes dos seis aprovados: area do Olho na Palma, exceção da Bodil no Desafio, todo sono mágico, a planta inteira, entrega pelo roteiro, conferidor e prova em partida
+- 2720 (P385 a P388): o título de cada um na placa da ficha entra no tp2, aprovado pelo Rafael; 24 placas certas em 4 partidas
+- Merge branch 'main' into poderes-seis
+- Junta a main (bloco 219) nos nove poderes das racas; o juiz conhece o vigor do orc e o couro do kobold entra na ficha
 - Tabela de características com fonte
+- P374: o texto da criação cita o livro do poder novo
 - Racas_livro: efeito nas fichas sem o ADD_CRE_EFFECT (1 s por efeito), so os uv de 6 letras no teste de encanto, e a prova da Sugestão
 - Provar_final: racas-tracos entra na conta
-- P191 e P304: Humano com 110% da experiência, defesa contra gigantes pela raça, companheiros com os tracos da sub-raca, kobold com couro, textos certos e a tabela de todas as características com fonte
+- P191 e P304: Humano com 110% da experiência, defesa contra gigantes pela raça, companheiros com os traços da sub-raca, kobold com couro, textos certos e a tabela de todas as características com fonte
+- P374: os nove poderes novos das racas, provados em partida
 - Splprot: o gerador das classes recusa numerar com a aparencia por baixo e o conferente reprova tabela inchada; leva 18d
 - P191: elfos do sol, da lua, do bosque, avariel e meio-drow com o número do livro
 - P191: a Sugestão das classes testa elfo e meio-elfo, e o número contra gigantes dos dois anões diz o que o motor faz
@@ -47,8 +108,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 2200: o nome do componente diz que a troca de alinhamento nasce ligada
 - Titulos na ficha: valem nos saves antigos (abertura do texto e primeiro nome); 44 companheiros conferidos do nível 1 ao 50; 24 placas em partida
 - P384: a biblioteca guarda a biografia importada no fim da aparencia e le o .bio também no Black Pits; ficha de teste com número de lugar, como a exportada
+- P370 e P378: componente dos 18 poderes dos seis, em miniatura; desligado até o Rafael ler
 - Titulos: faltam ver 34 companheiros na tela, não 38
 - P385 a P388: prototipo do título na placa da ficha, pelo número da biografia, visto em partida (fora do tp2)
+- P374: as 12 racas novas no padrao das classes: história nos Reinos, fonte e conta de cada característica, linha do Baldur's Gate 3; o texto da criação sai das fichas
 - Prova da equipe mista: os exportados ficam no fim da lista, rolada
 - P370: nenhuma passiva proposta repete o que a ficha ou a classe ja da
 - P370 e P378: proposta dos 18 poderes dos seis, com frase da biografia, fonte e conta
@@ -65,7 +128,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P385 a P388: proposta de titulos dos seis e dos 47 recrutáveis, cada um com o trecho da biografia do jogo; conferente
 - P384: prova da biografia ao mudar de area, carregar e passar entre os jogos; sem a biblioteca reprova
 - P384: componente 2690, a biografia de cada um dos seis entregue pelo instalador (o bloco sumira do jogo em 28/12); conferente e prova da equipe criada clicando
-- 2660: provado dos Fossos Negros ao Baldur's Gate, 41 de 41 no lugar; texto @1661 porque o 2680 usa o @1660
+- 2660: provado dos Fossos Negros ao Baldur's Gate, 41 de 41 no lugar; texto @1661 porquê o 2680 usa o @1660
 - Merge branch 'main' into trab-objetos
 - Liga o 2680 (corpos restantes, P377); teste das perícias não supõe mais lista vazia de bibliotecas
 - Junta trab-tel-corpos: componente 2680, o mesmo desenho nas 168 fichas que faltavam (P377)
@@ -114,7 +177,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P377: componente 2650, as fichas com corpo _IWD passam ao gêmeo do Baldur's Gate
 - Junta trab-tel-aparencia
 - Junta trab-tel-icone
-- 2190: a Ação Livre que o Encantador da mostra o ícone no retrato
+- 2190: a Ação Livre que o Encantador da mostra o icone no retrato
 - P377: lista por programa da mesma criatura com corpos diferentes (so leitura)
 - Junta trab-tel-evasao: a Evasão so fala uma vez, e nenhum nome de topo se repete nas ferramentas
 - 2190: a Evasão não se anuncia mais a cada nível
@@ -129,8 +192,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P318: a prova da subida compara os poderes com o nível da ficha, não com o 1
 - Música: a prova espera o jogo desengasgar antes da 1a música (o bp4 tocou 1 giro em vez de 11) e não da por certa a que tocou de menos no depois
 - P341: Anão Defensor pelo Pathfinder: postura com 2 de armadura em todo nível, resistência física 3% no 12, 9% no 14 e 15% no 17 (antes 4 e 5% a cada 5 níveis); a prova em partida sobe o anão ao 17
-- P318: a prova da criacao cobra o -1 de armadura do Grande, como a provar_racas_novas
-- P318: na criacao do patrulheiro o inimigo racial vem depois das perícias; o roteiro clicava antes e parava no alinhamento
+- P318: a prova da criação cobra o -1 de armadura do Grande, como a provar_racas_novas
+- P318: na criação do patrulheiro o inimigo racial vem depois das perícias; o roteiro clicava antes e parava no alinhamento
 - Música: a prova da tempo ao final e um passo por música (o final abre 1 a 2 s depois de pedir a do dia); 18 testes
 - P336: Proteção contra os Elementos vale so a maior com a Barreira e as outras (2290), texto da poção z0potn72; conferidor em 0, partida na fila
 - Prova final conta os cinco conferidores da leva 18 (itens-inflados, algoz, itens-iwd2-texto, grafia, bandos-equilibrados)
@@ -175,8 +238,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P367: o contato de cada um com o deus patrono, os atributos explicados e o que não fazia sentido
 - P366: quem captura e Baeloth; o djinni so na Fortaleza da Vela; cada captura com o seu motivo
 - P360 a P365: as seis biografias reescritas, com fontes, nomes e um motivo para o encontro; conferidor de 265 fatos
-- P303: guerra em 0 no notebook (história e tudo); o quinto save rápido vai por cima do primeiro, uso no segundo do save conta, e som de feitiço dissipado sai com ele
-- Refazer_aparencia: o univo_modelos e montado de novo, porque o pacote velho tirava os corpos novos da janela
+- P303: guerra em 0 no notebook (história e tudo); o quinto save rápido vai por cima do primeiro, uso no segundo do save conta, e som de feitico dissipado sai com ele
+- Refazer_aparencia: o univo_modelos e montado de novo, porquê o pacote velho tirava os corpos novos da janela
 - Corpo_fica: números dos 26 modelos das racas novas; os 250 de antes não mudaram
 - P360 a P363: biografias da equipe revisadas, fatos oficiais, nomes e referencias dos Reinos
 - Equipe_de_itens: num ramo, os programas do ramo valem sobre os da pasta principal
@@ -192,7 +255,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Univo P303: a prova da guerra não pula para sempre (224 pulos, 0 garras no PC) e conta quem agiu e caiu antes de gravar
 - Docs: a página da tabela 48 do DMG
 - P341: componente 2610, Faixas de Foco (5%) e Amuleto de Barreiras (20%) com o número da fonte; a conta do que se alcança respeita a marca de não cair
-- Gerar_racas: a confusão da pixie aceita a magia com efeito de quem conjura, e feitiço nosso copiado por outro mod da casa pode ser regravado
+- Gerar_racas: a confusão da pixie aceita a magia com efeito de quem conjura, e feitico nosso copiado por outro mod da casa pode ser regravado
 - Gerar_aparencias: a mesma regra de dono dos corpos (nossos), num lugar so
 - Univo P313: provar_estilos.py, os seis jeitos de lutar em partida contra a conta (níveis 1 e 10: 53 de 53; o 20 na fila)
 - Provar_bandos: com mais de uma pessoa toda segunda troca de area se perdia; agora vai um por um e o registro diz a area de verdade
@@ -211,10 +274,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P358 pronto: 54,7 GB livres; _saga-futura apagada com o sim do Rafael
 - Perde so no preço das lojas, que o 2550 conserta)
 - Junta racas-junta (P318: pixie, homem-lagarto e minotauro) para a leva 17
-- 2290 parte 13 (P154/P336/P341): Fúria Virtuosa da ao sacerdote da equipe o +2 de dano do livro, e o texto diz de quem e; para todos ela virava obrigatoria
+- 2290 parte 13 (P154/P336/P341): Fúria Virtuosa da ao sacerdote da equipe o +2 de dano do livro, e o texto diz de quem e; para todos ela virava obrigatória
 - FALAS: a fala do pedido P358
 - PEDIDOS: liberar espaço no disco, com o que saiu e o que espera o Rafael
-- P341: equipe_de_magias.py, as magias do jogo na conta da equipe de seis (26 testes); nenhuma obrigatoria sobre a leva 15
+- P341: equipe_de_magias.py, as magias do jogo na conta da equipe de seis (26 testes); nenhuma obrigatória sobre a leva 15
 - Junta a main nos ramos das racas (fada e fada-retratos); o minotauro paga o tamanho e a prova em partida conhece o 2540
 - Merge branch 'fada' into racas-junta
 - P355: mais 135 fichas de animal com a página do livro (311 de 411), e tesouro de toca separado do que o bicho leva no corpo
@@ -252,7 +315,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Equipe_de_racas.py (P341): a raça na equipe de seis; na leva 13 o ogro e obrigatório no nível 1
 - P339: o Trono vende em três lojas; o Zefiro, em Amkethran, fica com armas e armaduras, e o hgkar01 e a Floresta do Norte (o código o dava como Amkethran)
 - Quedas da _prova-poderes fechadas, P317 provado em copia
-- P318: retratos das racas novas na lista da criacao (componente 4), falta desenhar e olhar
+- P318: retratos das racas novas na lista da criação (componente 4), falta desenhar e olhar
 - P339: nota do pedido com os números certos
 - P339: o que o Cespenar forja fica a venda (menos os dois acima da régua), gemeos viram um so, e o conferidor acusa nome repetido na própria lista
 - Refazer_aparencia: tira os quatro componentes numa chamada so do WeiDU (cada chamada remontava 144)
@@ -266,12 +329,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Foto_jogo espera o BALDUR.SAV
 - P352 a P355, P333: gestos dos oficios provados em partida nos três corpos, e o furto volta a contar na virtude
 - Leituras da leva 14: sete itens novos no 2420, anel e Carsomyr de rascunho fora da loja, pergaminho de Liberdade com a figura na mão, conferidores que não sabiam do 2430 e do 2500
-- P318: pixie, homem-lagarto e minotauro na criacao: dados, poderes, ataque natural, mantos e provas (falta instalar e jogar)
+- P318: pixie, homem-lagarto e minotauro na criação: dados, poderes, ataque natural, mantos e provas (falta instalar e jogar)
 - Merge branch 'main' into fada
 - P318: a antena da pixie nasce fora do cabelo; teste verde
 - P318: figura do inventário da pixie, do lagarto e do minotauro; tabelas e números 0xD2 a 0xD7
 - Docs/SO-UMA-CLASSE.md
-- P339: saem 17 itens repetidos, entram 9 unicos que so estavam em bolsa; o conferidor barra os dois casos
+- P339: saem 17 itens repetidos, entram 9 únicos que so estavam em bolsa; o conferidor barra os dois casos
 - Merge branch 'trab-tel-provas'
 - P318: asas da pixie finas e presas nas costas; pescoco do lagarto e do minotauro sem vão
 - 2190: Canto de guerra do escaldo com os números do 3.5, e Ataque furtivo da 5a edição nos cinco ladrões (P341, P320, P324)
@@ -279,7 +342,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Equipe_de_seis.py (P341): quem e obrigatório ou morto na equipe de 6 mais forte, em quatro cenarios
 - 2510: Pergaminho de Liberdade para qualquer classe (P320, P341); 2520: a fala que da registro no diario sai primeiro (P306)
 - Convidados: item dado ao setimo ou oitavo não sai em dobro, e o familiar recem-chamado não toma a vaga (parise-linux, 0417 e 0421)
-- P339: provar_compra --resto aceita loja com um único so ou nenhum (BG1 novo); a trava dos unicos so onde ha dois
+- P339: provar_compra --resto aceita loja com um único so ou nenhum (BG1 novo); a trava dos únicos so onde ha dois
 - Fala triada; auditoria final atualizada pelo programa
 - P301 e P305 em copia
 - Merge branch 'trab-venda'
@@ -303,11 +366,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Pedidos: estados acertados com o que ja foi provado em copia (P182, P183, P295 a P297, P352 a P355)
 - Bateria final le o conferidor das ações
 - P352: arrombar, entregar e apanhar; toda ação do executável classificada por programa (acoes_e_movimentos.py)
-- Gestos: funções divididas com virtude, desarme e perícias encadeiam no primeiro tique; feitiço instantaneo acha o gesto (o sopro do discípulo); teste de disputa
+- Gestos: funções divididas com virtude, desarme e perícias encadeiam no primeiro tique; feitico instantaneo acha o gesto (o sopro do discípulo); teste de disputa
 - P352: abrir porta e esconder-se; P356: arma guardada com o quadro certo em varinha, poção e gestos (o motor devolvia o tamanho do ciclo em um byte)
-- P339: 2430 sem os 22 que ja tem loja e sem as 6 formas de outro item; 16 unicos do tesouro sorteado so depois de onde se acham
+- P339: 2430 sem os 22 que ja tem loja e sem as 6 formas de outro item; 16 únicos do tesouro sorteado so depois de onde se acham
 - Leva 13 montando; oficios com movimento escritos
-- P352 a P355: movimento de soprar, furtar gente e bicho, desarmar, abrir fechadura, procurar armadilha, achar ilusão, baú, cantar, expulsar e dancar (so desenho; partida em curso)
+- P352 a P355: movimento de soprar, furtar gente e bicho, desarmar, abrir fechadura, procurar armadilha, achar ilusão, bau, cantar, expulsar e dancar (so desenho; partida em curso)
 - P353: lista dos sopros; 2440: item drow vira po com o setimo e o oitavo (parise-linux)
 - Leva 12: o 2400 não avisa mais pela magia so dos liches do SCS (DW#QALAC); conferidor das classes ignora maiúscula no nome do recurso
 - 2430 escrito (P339); P346 conferido
@@ -347,7 +410,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Arquivo de prova so entra na copia com ela trancada; pergaminho e três arremessos certos em partida nos dois corpos; plano dos gestos de conjurar
 - Proposta P336: Clarividência feita e provada em partida
 - 2290 parte 12: Clarividência mostra ao vivo um lugar ja explorado, 1 rodada por nível, so para a equipe; quatro textos diziam no corpo um raio maior que o do projétil
-- Componente 2375: arma jogada não some da mão e tem três movimentos; pergaminho aberto embaixo do brilho; objeto na mão com o tom do ícone (mediana 7,6 para 2,0)
+- Componente 2375: arma jogada não some da mão e tem três movimentos; pergaminho aberto embaixo do brilho; objeto na mão com o tom do icone (mediana 7,6 para 2,0)
 - Magias que valem: as três sem página no livro (Drenagem de Larloch, Devorador de Almas, Causar Ferimentos Leves em Massa) decididas pelo manual do jogo de origem
 - Gestos: varinha e sombra certas em partida; a prova do pergaminho cortava o uso antes dos 20 tiques; hipótese da azagaia refutada
 - Medidor das magias soma pulso, efeito por segundo, carga, arma criada e misseis juntos (9 de 9 com a partida); 55 a decidir viram 2, com a decisão de cada uma; Rebento de Nuvens fere (cinco lancamentos)
@@ -357,9 +420,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Fala de 29/12 triada
 - Componente 2380 (gestos no corpo), pergaminho flutuante do P357 escrito, leva 10c fechada em 0
 - 2290 parte 10: Aliado da Natureza VII chama 2 a 5 animais, VIII um elemental maior ou 2 a 3 comuns, IX um ancião; nenhuma ganha das outras em tudo
-- P185 e P186: varinha, poção e pergaminho na mão de quem usa, com o desenho do ícone; visto em partida no humano, nas direções que a prova pegou
+- P185 e P186: varinha, poção e pergaminho na mão de quem usa, com o desenho do icone; visto em partida no humano, nas direcoes que a prova pegou
 - Desenho do P185 e do P186 pelo que o motor permite
-- P356: escudo vai as costas enquanto conjura; prova de feitiço com cada arma, golpeado, carregado e morto no meio; elfa e humano com a espada junto das costas em partida
+- P356: escudo vai as costas enquanto conjura; prova de feitico com cada arma, golpeado, carregado e morto no meio; elfa e humano com a espada junto das costas em partida
 - P125: arma guardada nos corpos antigos do BG1 e distância das costas medida em cada corpo; vistos em partida humano e anão antigos, humano, elfa, ogro e kobold
 - P125: segunda arma fica atrás do corpo quando esta do outro lado; escudo, duas armas, arco e besta vistos em partida
 - 2290 parte 9: elementais do Ar e da Água e Djinn da equipe com o redemoinho, o engolfar e as resistências do livro; os do inimigo não mudam; 19 de 19 em partida
@@ -377,9 +440,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Prova do brilho com magia decorada: o elemento nunca passa do brilho da escola
 - Brilho do elemento acompanha quem conjura depressa
 - Pedra e raízes aparecem por cima do brilho; prova de um par com dez magias
-- Escultura de Feitiço alcança o subfeitico (146 e 326), menu so com o que ela muda, trava das bestas +3, escudo do Balor (2360) e conferidor que aceita desenho; 20 de 20 em partida
+- Escultura de Feitico alcança o subfeitico (146 e 326), menu so com o que ela muda, trava das bestas +3, escudo do Balor (2360) e conferidor que aceita desenho; 20 de 20 em partida
 - Proposta das magias: Detectar Invisibilidade e Detectar o Mal feitas
-- 2290: Detectar Invisibilidade e Detectar o Mal duram e dizem o que veem; de pergaminho a parte de fogo e frio dura o mesmo que o ícone (146 no lugar do 326); 339 de 339 em partida
+- 2290: Detectar Invisibilidade e Detectar o Mal duram e dizem o que veem; de pergaminho a parte de fogo e frio dura o mesmo que o icone (146 no lugar do 326); 339 de 339 em partida
 - 2340: nuvens e teias com as peças do Icewind Dale no nosso raio (99 projéteis); quatro com imunidade por número mudam no lugar
 - Provar_desenhos.py: cada desenho e projétil novo em foto, antes em cima e depois embaixo
 - 2340: projéteis com a figura do Icewind Dale (57 pares), menos os citados por imunidade, os que se repetem no chão e os de outro tamanho
@@ -438,7 +501,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 2260: provador em partida dos três poderes, com contraprova (reprova na copia sem o conserto)
 - P334 e P335: patrulheiro e Ilmater pagam o preço do livro, com compensacao (decisão do Rafael)
 - Leva 6d rodando
-- 2230: a aura da salamandra (iwin996), que o 2260 consertou, ganha nome e ícone; sem isso a leva 6c parou
+- 2230: a aura da salamandra (iwin996), que o 2260 consertou, ganha nome e icone; sem isso a leva 6c parou
 - 2260 novo; leva 6c rodando
 - O conferidor do 2190 trata o 318 e o 324 como um
 - 2260: três poderes que não faziam nada (aura da salamandra, flecha de fogo do Olho da Águia, Integridade do Corpo dos monges do Vale), antes do 2230, que descreve o que o poder faz; leitura poderes-vazios
@@ -450,16 +513,16 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 2230 acerta também os 22 botões sem desenho
 - 2220: com Nalia ou Cernd na equipe, os 25.000 dos ovos saem na despedida deles (caia de 99.500 para 74.500)
 - Especialização e Ataque Poderoso: o botão usa SPCL907B e SPCL906B, que existem (falta entrar no jogo)
-- 2230 (P316): 555 poderes com nome, texto e ícone; 2250: barreira muda pela lista do jogo; Golpe Estonteante guarda o .eff
+- 2230 (P316): 555 poderes com nome, texto e icone; 2250: barreira muda pela lista do jogo; Golpe Estonteante guarda o .eff
 - P182: lista das azuis fechada, 339 atos; atos_morais aceita veredito fora da busca por palavra
-- P182: 863 respostas azuis lidas; atos que pesam de 213 para 336, com as gemeas de mesmo texto e a chantagem de três arquivos contada uma vez
+- P182: 863 respostas azuis lidas; atos que pesam de 213 para 336, com as gêmeas de mesmo texto e a chantagem de três arquivos contada uma vez
 - Prova da conta de virtude: 8 de 8 em partida, com o furto
 - Conferidores de poderes e faixas: o 318 e o 324 são a mesma barreira (2250)
-- 2250 e 2190: feitiço sem nome barra com o 318, não com o 324 (a queda da aura: o motor procurava a arma de quem não e criatura); 2240 e 2250 na ordem e na bateria
+- 2250 e 2190: feitico sem nome barra com o 318, não com o 324 (a queda da aura: o motor procurava a arma de quem não e criatura); 2240 e 2250 na ordem e na bateria
 - Prova em partida do 2200, 2210 e 2220 (7 de 8 certos; falta o furto) e a das cores do P183
 - 2240 (P183) entra na próxima reinstalacao
 - P183: componente 2240, cor nas respostas (bom verde, neutro azul, mau vermelho) tirada da própria ação da conta de virtude
-- 2190: feitiço sem nome derrubava o jogo na aura (76), Frenesi perdia seis efeitos, aura do totêmico se apagava, Quebra-feitico conta o nível de verdade no Legado de Bhaal, níveis 41 a 50; sete conferidores leem as fichas
+- 2190: feitico sem nome derrubava o jogo na aura (76), Frenesi perdia seis efeitos, aura do totêmico se apagava, Quebra-feitico conta o nível de verdade no Legado de Bhaal, níveis 41 a 50; sete conferidores leem as fichas
 - Lançador: a marca das bibliotecas vale em maiúscula (virtude.so e pericias.so ficavam de fora, caladas); prova em partida do 2200, 2210 e 2220
 - Leva montada até o 2200; biblioteca, recrutas e as 60 classes provadas em partida
 - 2200, 2210 e 2220 no instalador, virtude.so no lançador, tabela do que fica preso ao alinhamento
@@ -473,11 +536,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Ganhos por lado conta a recompensa de roteiro
 - P322: prova da biblioteca, lista da duração da Escultura; compra conta a pilha
 - P331 e P333: atos_morais.py, juizo_dos_atos.py e ganhos_por_lado.py; a régua proposta com fonte
-- P322: os ultimos 19 poderes das fichas (biblioteca sabe quem lançou cada efeito); retratos da base no depois_da_leva
+- P322: os últimos 19 poderes das fichas (biblioteca sabe quem lançou cada efeito); retratos da base no depois_da_leva
 - Leva3c: retratos repostos pela ficha instalada; mão mede o malho pela haste; cor herda o motivo de fabrica da mãe; poderes com fonte de Mask e motivo das lâminas; texto das Lâminas de Energia
-- P322: o feitiço de resposta (232) mira em quem bateu, não em quem lança
+- P322: o feitico de resposta (232) mira em quem bateu, não em quem lança
 - Leva: a bastarda de duas mãos golpeia como a espada de duas mãos (48/32/20); conferidores conhecem a irmã
-- P322: desvairado pela tabela que o motor le; proteção contra o próprio feitiço sempre no fim; prova ignora a marca da aura
+- P322: desvairado pela tabela que o motor le; proteção contra o próprio feitico sempre no fim; prova ignora a marca da aura
 - Prova de quem entra na equipe ja no nível (P319)
 - 2190: a conferência separa o efeito posto nas magias do jogo; os testes passam de novo
 - P319, P322: oitava fornada do 2190 (flechas encantadas, garras, dissipar o mal, curandeiro abençoado)
@@ -487,7 +550,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P319, P322: setima fornada do 2190 (dissipar ilusão, servos mortos, golpe que enfraquece, canção do escaldo, campeão sagrado, quasit, lâmina de Helm); teste copia o que o gerador le
 - P332: a entrada do Trono com herói mau e reputação 1 também em 0
 - Provar_busca: a pessoa visita cada armadilha (o motor so busca a 224 pontos)
-- P319: quem entra na equipe ja no nível recebe os poderes dos níveis passados (um feitiço e cinco blocos no roteiro da campanha); teste le os bytes das 60 classes em 4 níveis
+- P319: quem entra na equipe ja no nível recebe os poderes dos níveis passados (um feitico e cinco blocos no roteiro da campanha); teste le os bytes das 60 classes em 4 níveis
 - Prova do esconder-se com inimigo olhando (P319)
 - P319: assassino do 13 e patrulheiro do 17 se escondem com inimigo olhando (pericias.so, pela tabela uvavista.txt do 2190); falta partida
 - P319, P322: sexta fornada do 2190 (fúria que não cai, golpe de mestre, predileto, rajada, misericordias e outros)
@@ -504,14 +567,14 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Provar_busca: ninguém morre na sala; juiz da furtividade entende quem foi e voltou
 - P319, P322: 160 poderes no 2190 (golpes, auras, furias, postura, paladinos, bardos, ladrões, monges)
 - Provar_classes_do_livro: cada classe e kit sobe em jogo com os poderes das fichas
-- P319, P322: componente 2190, 81 poderes das fichas viram feitiço, tabela e texto (falta a partida)
+- P319, P322: componente 2190, 81 poderes das fichas viram feitico, tabela e texto (falta a partida)
 - Fichas: desvantagem do Alma do Sol pelo jogo original (P327)
 - Fichas: 4 ladrões e 3 monges (45 de 60)
 - Componentes 2170 (fim de jogo no Vale) e 2180 (Yoshimo ao mau); prova da busca e juiz da furtividade
 - P302: a copia so vale com alguém da equipe a vista (o jogo recusava gravar) e bloco de cena fica de fora (rodaria duas vezes)
 - Save_vilao.py: o save das provas com herói mau e reputação 1 (P332)
 - PORTAS-DO-MAU: preço de loja por reputação e os 38 roteiros que olham o herói (P331, P332)
-- Fim_de_jogo_no_vale.tph: no Icewind Dale o herói morto encerra a partida e a gravacao por intervalo funciona (queda 20261229-015558-124088); prova 7 de 7
+- Fim_de_jogo_no_vale.tph: no Icewind Dale o herói morto encerra a partida e a gravação por intervalo funciona (queda 20261229-015558-124088); prova 7 de 7
 - Fichas: 3 patrulheiros, 8 paladinos e 4 bardos (38 de 60); C18 a C20
 - 13 s em vez de 56
 - P327: componente 2160, evasão contra Golpe Sagrado e Doença Profana e cinco descrições completas
@@ -571,7 +634,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P276: Constituição contra veneno fica como no original, com o motivo; 3 regras por medir
 - P312, P308: provas do malho em partida (dado de cada arma, corpos e compra na loja)
 - P276: experiência dividida do guerreiro/mago e carga acima do limite, medidas em partida; 4 regras por medir
-- P312: componente 2080, martelo de duas mãos com boneco, ícone e lojas; P311 provado em partida
+- P312: componente 2080, martelo de duas mãos com boneco, icone e lojas; P311 provado em partida
 - P276: o multiplicador das costas não multiplica a Força (medido em partida); 6 regras por medir
 - P180: som do golpe novo não é diferença da recarga; Labirinto se cobra em paz (`soltar`)
 - P308: 2070 também conserta 35 alabardas de um tipo so e a velocidade da bastarda
@@ -730,7 +793,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 1930 cobre também os gemeos Isair e Madae; chefes_morte_subita le a vida pelo nome em outro roteiro (76 chefes); prova com oito casos
 - P285: veredito que faltava (Mordida-gelada)
 - P285: prazos em dias lidos dos roteiros (62 com perda), missões exclusivas sem os falsos de sequência e o veredito de cada candidata
-- Montagem: tira antes so o que esta por cima da pintura e da bolsa (poupa ~26 min); queda das 02h14 era da prova do baú
+- Montagem: tira antes so o que esta por cima da pintura e da bolsa (poupa ~26 min); queda das 02h14 era da prova do bau
 - 1930: Poquelin e Irenicus mortos de uma vez chamam a cena (falta a partida); mapas_inteiros.py na auditoria; Sunscorch e Umar Hills conferidos
 - 1920 na ordem de instalação, com teste; partida da mina inundada (controle: preso no capítulo 4); chefes mortos de uma vez sem cena: Poquelin e Irenicus
 - Docs: a UVT0 parada não é feitiço, trocada de lugar a equipe inteira anda (P180)
@@ -740,7 +803,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P275: desarme sem ladrão provado em partida nos cinco jogos; armadilha revelada de fabrica no conferente
 - Livro: a linha de folga não resolveu a letra menor; desfeita antes do congelamento copiar o mod
 - 1920: a mina inundada com o Davaeorn vivo não trava mais o capítulo 4; letra do livro; montagem sem a grafia do motor
-- Congelamento: congelar.sh; desarme mira o baú pela caixa dele; prova do desarme sem sobra da area anterior; motivos do 1840 e do 1860
+- Congelamento: congelar.sh; desarme mira o bau pela caixa dele; prova do desarme sem sobra da area anterior; motivos do 1840 e do 1860
 - P275: prova do desarme no Baldur's Gate 1 e lugar mais calmo no Icewind Dale 1
 - Chefes_presos.py: todo inimigo com vida minima cujo gatilho pode não valer (P169); acusa o Irenicus sem o 1550 e absolve com ele
 - 1910: 4a leva dos consertos sem versão (P178); falas do Luth, diario e consequencia aprovadas pelo Rafael (P288, P290 a P294)
@@ -773,9 +836,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Provar_cena_chegada --so: anota a conta da interface que valia em cada chegada (P50)
 - Bloco 91: 1780 e 1790 na fila; desenho do desarme sem ladrão (P275)
 - 1790 no mod (interface nos Vales); fim da comedia nas viagens; fala da Marali; titulos dos diarios (P19, P50, P82, P286)
-- Baú do Luth aprovado: falas, consequencia e requisitos (P282, P287)
+- Bau do Luth aprovado: falas, consequencia e requisitos (P282, P287)
 - Histórico das falas em dia
-- Livro a risca na volta dos Vales; P289 (itens do Norte nas lojas); proposta do baú do Luth
+- Livro a risca na volta dos Vales; P289 (itens do Norte nas lojas); proposta do bau do Luth
 - Saque do Vale: o que e regra do livro e o que e licença nossa; pergunta com o Rafael
 - Provar_volta_mapa: a própria area não e destino; provar_cena_chegada olha a barra por 20 s (P284, P50)
 - Defeito aberto: a interface some sozinha na volta do Icewind Dale 1; não congelar
@@ -814,17 +877,17 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P227: resgate da Dynaheir com 8 passa em 0 (Minsc de 7o, ela de 8a)
 - Univo P180: a gente da prova fica na area as 24 horas
 - Copia de ficha dos bandos não conta como fonte de item; remendo das bandidas agora no gerador
-- Maga e clériga dos bandidos certas; conferencias conhecem o 1650; bloco 88
+- Maga e cleriga dos bandidos certas; conferencias conhecem o 1650; bloco 88
 - Bandos em 0 na candidata: o defeito era do conferidor
 - Univo P232: foto_diario abre o último save da passagem, e não o do começo
 - Univo P232: história que o jogo reescreve como missão não conta como perda; as quatro passagens com o diario cheio em 0
 - Univo P232: na prova do fim do Icewind Dale a equipe ja conhece Hrothgar, que reabria uma missão depois da vitória
 - P275 = A; pedidos P276 a P280; 1690 aceita as duas redacoes da morte; bloco 87
 - Univo P232: foto_diario.py compara a tela do diario com o save e fotografa as abas (ainda sem partida)
-- Univo P233: livro deixado no baú do palácio conta como perdido; a prova aceitava baú onde não se volta
+- Univo P233: livro deixado no bau do palácio conta como perdido; a prova aceitava bau onde não se volta
 - Fala do P275 no histórico
 - Bloco 86: candidata do 1700 montando, P275 (armadilhas sem ladrão) com proposta pelos livros
-- 1660 (bandos), 1700 (familiar entre os jogos) e 1710 (baú do Dragonspear) no mod, com portões e testes
+- 1660 (bandos), 1700 (familiar entre os jogos) e 1710 (bau do Dragonspear) no mod, com portões e testes
 - Univo P153: programa e documento dos feitiços iguais em dia, saida 0 na candidata
 - Univo P153: feitiços iguais por efeito, lista sobre a candidata de 26/12, saida 0
 - Univo P270: limite de evocados medido em jogo, 5 comuns e 1 celestial, saida 0
@@ -844,7 +907,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Univo P240: prova do descanso com criaturas neutras e hora anotada (noite sem sono e sem prova); 61 de 61 bandos na conta
 - Convidado sobe para a vaga: nome repetido no menu apagava a função da biblioteca; teste contra repetição
 - ENCONTROS-FORMULA: grupos vistos em jogo, 49 de 49 na conta
-- Univo P180: controle de duas noites sem feitiço (duas-sem)
+- Univo P180: controle de duas noites sem feitico (duas-sem)
 - Convidado: sobe para a vaga e não fica mais em dobro no save; provas da captura e do resgate; P251 a P257 (familiar ja evocado)
 - Convidado: o 9o entra no lugar de quem sai; subida so no jogo normal; captura trata os convidados; 1690 (preso conta como caído)
 - Univo P240: grupo so vale com RD no começo do nome; prova do descanso pelo botão (a ação de roteiro nunca sorteia)
@@ -855,7 +918,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P241 a P244 vão para a versão 2, por decisão do Rafael
 - Fala da aprovacao ligada a P241 a P244
 - P241 a P244: plano de corpo, identidade e afinidade aprovado pelo Rafael; ordem do trabalho
-- Pedido novo: corpo, identidade e afinidade na criacao; plano so com leitura, esperando o Rafael
+- Pedido novo: corpo, identidade e afinidade na criação; plano so com leitura, esperando o Rafael
 - P239 e P240: prova em jogo dos bandos, um por ponto, tamanho da conta e magia lançada
 - P227/P228: 7o e 8o da equipe entram pela tela do jogo e ganham retrato com item, mochila e barra (1650, provado em copia); 1640 na candidata; reguas do 1610
 - P233: prova em jogo dos sete diarios, entrega, botão e anotação certa em cada um
@@ -988,9 +1051,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P223: os poderes de filho de Bhaal ficam até o fim da saga (componente 1320, conferência e prova); trolls do Icewind Dale viram o 1310
 - P166: prova de recrutas manda a ordem a quem ela serve, recarrega so com a janela fechada e segue o item crítico até o protagonista
 - P169: trolls e revenants do Icewind Dale 1 caem no golpe que os mataria (issue 29)
-- P222: as seis fotos da equipe dele como gabarito; componente 1300 (nome da bolsa); transcritor das palavras de feitiço; guia na prova final
+- P222: as seis fotos da equipe dele como gabarito; componente 1300 (nome da bolsa); transcritor das palavras de feitico; guia na prova final
 - P169: prova dos trolls le o inconsciente nos efeitos da ficha e a Imoen entra ja saudada
-- Conferencias: boneco ampliado, pintura por cima do menu e texto do P19 não são defeito; pedidos P219 a P221 (legenda das palavras de feitiço)
+- Conferencias: boneco ampliado, pintura por cima do menu e texto do P19 não são defeito; pedidos P219 a P221 (legenda das palavras de feitico)
 - P217 e P218: dois pacotes de palavras de feitiço (versão 2)
 - Queda das 21h57 com dono
 - Falta o número do componente
@@ -1018,17 +1081,17 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P19 reaberto: detector de ingles frase a frase, 210 textos traduzidos (falta instalar); P171: a prova insiste até o save nascer; P195 a P198 registrados
 - P122: figura do inventário cabe nos 128x160 do motor e alabarda cresce na mão; foto_jogo percebe o jogo que caiu
 - P171: resultado da rodada de ajuste
-- P191 a P194 registrados: passivas das racas, luz e escuridão, tracos no modelo
+- P191 a P194 registrados: passivas das racas, luz e escuridão, traços no modelo
 - P166: provas da fila de equipe cheia e do sorteio com ritmo ajustavel
 - P172 e P173: componentes 1230 e 1240 com conferidor e teste; P171: prova volta ao mundo pela Lua; aval dos talentos; P182 a P190 registrados
-- P179 a P181 registrados; causa dos feitiços inúteis na dificuldade máxima; prova do save do começo; roteiro da montagem
+- P179 a P181 registrados; causa dos feitiços inuteis na dificuldade máxima; prova do save do começo; roteiro da montagem
 - P122: bonecos gigantes, prova em jogo e motivos da cobertura; P169: leitor dos gatilhos de chefe
 - P174 a P178: primeira colheita de bugs conhecidos, medida na versão final; guarda sem equipe tirada
 - P171: causa do save do começo e componente 1210; guarda sem equipe no roteiro; P81 e P164 prontos; P172 e P173 registrados
 - Decisões do Rafael: itens gigantes liberados, regras B, recrutáveis e rostos repetidos na versão 2
 - Rupert pinta quem esta no retrato (PartySlot), filete da dica inteiro, P167 pronto e trabalho dividido
 - 1180 e 1190 (P109), aviso do diario em pedra (P100), P159 provado; Rupert volta a copia por defeito de vaga
-- Depois da troca feito; espada da missão da Voz, opções e criacao provadas na final
+- Depois da troca feito; espada da missão da Voz, opções e criação provadas na final
 - Druida com as cinco magias do IWD1 (1170), Concha Divina (1175), provas novas no portão e 16 pedidos provados na versão final
 - Versão final trocada; Terremoto provado (P162); pedidos de estresse P163 a P170
 - Troca simulada em 0, espera o Rafael
@@ -1083,7 +1146,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 - Domínio: a prova clica no quinto poder
 - Respostas do Rafael nos pedidos e na versão 2
-- P95/P96: prova dos 15 kits do IWD2 na criacao e do domínio em jogo; gênero e raça certos no motor da criacao; P99: gerador local de retratos
+- P95/P96: prova dos 15 kits do IWD2 na criação e do domínio em jogo; gênero e raça certos no motor da criação; P99: gerador local de retratos
 - P96: magias de domínio do IWD2 no componente 980; poder de kit novo aceito nas comparações; destino do mapa medido de novo
 - Provas clicam pelo nome do botão, nas duas interfaces; P97: os seis iguais em jogo; P78: causa das vozes mudas
 - P78: Jini fora por decisão do Rafael
@@ -1098,11 +1161,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Prova dos corpos olhada; motivo do CDDETECT acertado
 - Racas novas com corpo de armadura completa; flecha na corda; tinta e ícones do original; lobos do BG1; guia de missões le a ação certa; portões novos da final
 - Ressuscitar não troca mais o corpo escolhido (componente 3 do univo_aparencia); mira das provas pelo ui.menu; armas de monstro do IWD seguras; P99 na copia
-- Itens do IWD com os números do original (181), 14 textos, som que faltava; criacao das racas 13 de 13; roteiro e troca da final
+- Itens do IWD com os números do original (181), 14 textos, som que faltava; criação das racas 13 de 13; roteiro e troca da final
 - P148: auditoria única por pedido; P95: kits da saga em 0; provas de corpos e racas reprovam com erro de Lua; equipe de racas novas para a passagem
-- Criacao das racas novas em qualquer classe e sexo com conferência do save; P93: tabela das 309 magias do IWD2; sim dele para a final registrado
-- Bloco 13: racas novas provadas na criacao e em jogo; rodada.json nas provas
-- Nove racas do Complete Book of Humanoids na criacao de personagem (componente 2 do univo_aparencia), números do livro, testes e provas
+- Criação das racas novas em qualquer classe e sexo com conferência do save; P93: tabela das 309 magias do IWD2; sim dele para a final registrado
+- Bloco 13: racas novas provadas na criação e em jogo; rodada.json nas provas
+- Nove racas do Complete Book of Humanoids na criação de personagem (componente 2 do univo_aparencia), números do livro, testes e provas
 - Corpos das nove racas novas provados em jogo na copia, nos dois sexos; focinho do kobold, gnoll e bugbear; 0 par repetido nos modelos novos
 - Bloco 12: corpos das racas provados em jogo; seis racas no meio
 - P145: 31 transformacoes ida e volta em 0; P144: lobisomem femea a partir do original
@@ -1115,7 +1178,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P145: prova das transformacoes do jogador; surtos com repintura pela janela
 - Itens: lista do que o texto diz e o arquivo não faz; surtos sem resistência
 - P140: classe dupla para patrulheiro não fecha mais a tela (componente 640); prova de 15 duplas; P146: prova dos surtos
-- P138: raio, tempo e alcance dos textos de feitiço; P140: prova de todas as classes duplas
+- P138: raio, tempo e alcance dos textos de feitico; P140: prova de todas as classes duplas
 - P139, P141: progressao de todas as classes por tabela e em jogo; P138: auditor dos feitiços e dos números nos textos
 - Janela do Rupert na copia (P128, P131, P132); pedidos P138 a P148 da revisão geral
 - Medidas de 24/12 que estavam so em rascunho: itens vestidos, Rupert e corpos de monstro
@@ -1128,8 +1191,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P135: copia dos pedidos e do histórico em outro disco a cada commit
 - P133 e P134: racas novas com corpo de personagem e itens na escala delas; medido que os corpos de monstro não mostram equipamento
 - P131 e P132: Rupert pinta na hora ou vende a tinta com previa; P128 corrigido
-- P130 e regra geral: todos os itens com ícone e boneco próprios; os casos citados são exemplos
-- Pedidos P127 a P129: itens pintaveis, janela do Rupert com preço, ícone e bonecos iguais
+- P130 e regra geral: todos os itens com icone e boneco próprios; os casos citados são exemplos
+- Pedidos P127 a P129: itens pintaveis, janela do Rupert com preço, icone e bonecos iguais
 - Corrige a contagem de códigos de escudo
 - Pedidos P123 a P126: bonecos de armaduras, elmos, escudos, bolsas e arma guardada; medido o que ha hoje
 - P119 e P120: corpo e armas com nome próprio aceitos pelo motor, provado na copia; pedidos P121 e P122
@@ -1138,7 +1201,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Univo_aparencia: fontes do mod no repositório
 - P98 e P101 a P103: troca de modelo e sete cores provadas na copia; mod univo_aparencia com 175 modelos; pedidos P107 a P114
 - Pedidos P101 a P106: aparencias por raça, cores, bonecos antigos e novos, pacotes de modelos, animações
-- P83 e P97: criacao de personagem do IWD2 na copia, provada clicando; equipe do Rafael no topo dos prontos; prova rápida
+- P83 e P97: criação de personagem do IWD2 na copia, provada clicando; equipe do Rafael no topo dos prontos; prova rápida
 - P83: todas as opções do IWD2 na copia, provadas mudando, gravando e reabrindo
 - P83: loja do IWD2 (sete telas) na copia, provada clicando; conferência de lojas pedidas que não existem
 - P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capítulo com desenho próprio, na copia; console consertado
@@ -1158,7 +1221,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P76 e P77: todos os componentes instalados ou não, e a lista de personagens para escolher; P10 e P75 prontos
 - P49: sim ou não com motivo para cada mod de personagem da lista
 - P75: todos os testes do jogo num comando e de madrugada
-- P10: vozes do IWD2 na versão final; prova de som pela gravacao do jogo
+- P10: vozes do IWD2 na versão final; prova de som pela gravação do jogo
 - P10: IWD2 baixado; vozes comparadas pelo som (30 iguais, 12 novas); transcritor local das legendas
 - P10: Heroic aberto para baixar o IWD2 do GOG
 - P10: GOG aberto em janela própria para ele logar
@@ -1190,8 +1253,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Ultimas falas do IWD1 em português; ingles medido por fala alcancavel
 - Defeitos do original: varredura de referencias quebradas com motivos, musicas mudas e caixote vazio (860)
 - Recrutáveis completos (850), magias por classe conferidas (P37), conferencias novas na bateria
-- Guia de missões no diario (820), unicos sem repetição na saga (830), provas de viagem e guia
-- Viagem ao Vale do Vento Gelado: tradução (104 textos), feitiço acidental (810), prova de ida e volta; compra provada em 5 lojas
+- Guia de missões no diario (820), únicos sem repetição na saga (830), provas de viagem e guia
+- Viagem ao Vale do Vento Gelado: tradução (104 textos), feitico acidental (810), prova de ida e volta; compra provada em 5 lojas
 - Matriz mod x jogo, universo único (790) e pontas soltas do IWD2 (800); prova de compra; emboscada não e falha do mapa
 - Instalador: foto nova quando o passo ganha componente; convite na bateria; 780 na versão final
 
@@ -1254,7 +1317,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Biografia da equipe entregue pelo script de mundo (o motor apaga o campo 74 na criação); leitor da lista de mods; pedidos P48 e P49
 - Pedidos P46 e P47
 - Lista de pedidos do Rafael: 45 itens com critério de pronto
-- Equipe: cor da sub-raca antes da do Rupert e .bio junto; pedidos do Black Pits e do feitiço
+- Equipe: cor da sub-raca antes da do Rupert e .bio junto; pedidos do Black Pits e do feitico
 - Mapa-mundi com todos os jogos provado numa copia; pedido do arsenal do Black Pits registrado
 - Piloto da EET-iwd ligado
 - Sim do Rafael: provas apagadas, vozes-jogador liberado, piloto da EET-iwd autorizado

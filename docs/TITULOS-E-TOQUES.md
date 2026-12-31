@@ -23,7 +23,7 @@ O toque dos seis são os poderes do P370 e o feitiço do P378.
 
 | Quem | Hoje | Título | Outra opção | Toque | De onde vem | Fonte |
 |---|---|---|---|---|---|---|
-| Montaron | guerreiro e ladrão | **Assassino** |  | Guerreiro e Assassino: o kit Assassino do jogo na metade de ladrão, com os 15 pontos por nível dele no lugar dos 25 | pedido do Rafael; o Artisan's Kitpack já fez o mesmo em 2019. Sem "Zhentarim", pelo mesmo segredo do Xzar. Único que muda de verdade. Precisa de conta antes: o Assassino ganha +1 para acertar e no dano, e veneno. | fala 210171; [Assassin](https://regalgoblins.com/2erules/CTH/DD05808.htm) |
+| Montaron | guerreiro e ladrão | **Assassino** |  | Guerreiro e Assassino: +1 para acertar e no dano, e Envenenar Arma 1 vez por dia (mais usos com o nível de ladrão). Segue com os 25 pontos por nível de guerreiro e ladrão: o motor ignora os 15 do kit na multiclasse, e o Rafael escolheu ficar assim em 31/12/2026 | pedido do Rafael; o Artisan's Kitpack já fez o mesmo em 2019. Sem "Zhentarim", pelo mesmo segredo do Xzar. Único que muda de verdade. Precisa de conta antes: o Assassino ganha +1 para acertar e no dano, e veneno. | fala 210171; [Assassin](https://regalgoblins.com/2erules/CTH/DD05808.htm) |
 
 ## Título e um toque novo
 
@@ -102,7 +102,7 @@ O Sarevok do jogo já traz o essencial sem mod: a história dele o chama de "Ara
 ## Para quem for pôr no jogo
 
 - **O título na ficha já funciona, em cópia (31/12):** 18 placas em três partidas, fotos olhadas. A placa do alto mostra o título; a lista ao lado segue com a classe e os níveis. Nenhum kit gasto. A tela reconhece a pessoa pelo número da biografia, nunca pelo nome: um protagonista chamado "Xan" ficou com a classe dele.
-  - Peças: `mods/univo_eet/lib/titulos.tph` e `titulos.lua` (gerada por `titulos_na_ficha.py JOGO`), 4 testes, `titulos_na_ficha.py JOGO --conferir` e `provar_titulos.py COPIA DESTINO`. **Fora do tp2 até ele ler os nomes.** Lugar: depois do 2690, que cria o número da biografia dos seis.
+  - Peças: `mods/univo_eet/lib/titulos.tph` e `titulos.lua` (gerada por `titulos_na_ficha.py JOGO`), 4 testes, `titulos_na_ficha.py JOGO --conferir` e `provar_titulos.py COPIA DESTINO`. **Componente 2720, aprovado por ele em 31/12; 24 placas certas em 4 partidas pelo instalador de verdade.** Lugar: depois do 2690, que cria o número da biografia dos seis.
   - Subida de nível: 44 de 44 companheiros, 1.100 fichas, do nível 1 ao 50, com o número certo (`titulos_na_ficha.py JOGO --saves PASTA`, nos saves da `recrutaveis-nivel`). Passagens: o número não muda dos Fossos ao Baldur's Gate nem na ida e volta aos dois Icewind Dale (Kivan e os seis, lido nos saves).
   - Saves antigos dele: ali a biografia dos seis foi escrita na tela e tem número do próprio save. A placa reconhece pela abertura do texto mais o primeiro nome. Sem o nome, os saves em que o Rafael ficou com a biografia da Bodil (P384) mostrariam o título dela; com ele, mostram a classe.
   - Limites: quem mudar a abertura da própria biografia volta a ver a classe; a tela de classe dupla continua com a classe; a dica do inventário foi trocada e não foi olhada.

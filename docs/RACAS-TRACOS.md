@@ -23,8 +23,9 @@ Gerado por `ferramentas/racas_tracos.py`; a tabela mora em `docs/racas-tracos.js
 - **scag**: Sword Coast Adventurer's Guide, Ghostwise: +1 Sabedoria e fala silenciosa
 - **cbgh**: Complete Book of Gnomes and Halflings, Svirfneblin: 20% mais 5% por nível acima do 3º, +3 nas salvaguardas, Cegueira, Borrão e Alterar-se
 - **po**: Player's Option: Skills & Powers e docs/RACAS-JOGAVEIS.md
-- **sp**: Player's Option: Skills & Powers, ataque natural da raça (2ehero.app/races); docs/racas-jogaveis.json
-- **motm**: Monsters of the Multiverse (5ª ed.), página da raça (dnd-5e.fandom.com)
+- **motm**: Monsters of the Multiverse (5ª ed.), página da raça (dnd-5e.fandom.com): bugbear p. 8, hobgoblin p. 23, kobold p. 25, homem-lagarto p. 26, com a conta em docs/fichas-racas.json
+- **bg3p**: Baldur's Gate 3 (bg3.wiki: Half-Orc, Goblin, Gnoll), o poder próprio da raça, com a conta em docs/fichas-racas.json
+- **sp**: Player's Option: Skills & Powers, ataque natural da raça (2ehero.app/races), com a conta em docs/fichas-racas.json
 
 ## Humano
 
@@ -442,6 +443,7 @@ Do livro, e não cabe: +3 em todas as salvaguardas (2ª ed.) (vale o do IWD2, +2
 | faixa de Carisma | 3 a 12 | cboh |
 | visão no escuro | +1 | cboh |
 | sob o sol | -1 | cboh |
+| poder UVRPORC | +1 | bg3p |
 
 ## Goblin
 
@@ -462,6 +464,7 @@ Do livro, e não cabe: +3 em todas as salvaguardas (2ª ed.) (vale o do IWD2, +2
 | faixa de Carisma | 3 a 12 | cboh |
 | visão no escuro | +1 | cboh |
 | sob o sol | -1 | cboh |
+| poder UVRPGOB | +3 | bg3p |
 
 ## Hobgoblin
 
@@ -480,6 +483,7 @@ Do livro, e não cabe: +3 em todas as salvaguardas (2ª ed.) (vale o do IWD2, +2
 | faixa de Sabedoria | 3 a 18 | cboh |
 | faixa de Carisma | 3 a 14 | cboh |
 | visão no escuro | +1 | cboh |
+| poder UVRPHOB | +1 | motm |
 
 ## Kobold
 
@@ -501,6 +505,7 @@ Do livro, e não cabe: +3 em todas as salvaguardas (2ª ed.) (vale o do IWD2, +2
 | visão no escuro | +1 | cboh |
 | sob o sol | -1 | cboh |
 | armadura | +1 | srd |
+| poder UVRPKOB | +1 | motm |
 
 ## Gnoll
 
@@ -523,6 +528,7 @@ Do livro, e não cabe: +3 em todas as salvaguardas (2ª ed.) (vale o do IWD2, +2
 | vida no nível 1 | +2 | cboh |
 | acerto pelo tamanho | -1 | srd |
 | armadura | -1 | srd |
+| poder UVRPGNO | +1 | bg3p |
 
 ## Bugbear
 
@@ -546,6 +552,7 @@ Do livro, e não cabe: +3 em todas as salvaguardas (2ª ed.) (vale o do IWD2, +2
 | visão no escuro | +1 | cboh |
 | acerto pelo tamanho | -1 | srd |
 | armadura | -1 | srd |
+| poder UVRPBUG | +3 | motm |
 
 Do livro, e não cabe: -3 na surpresa dos inimigos (o motor não tem surpresa; cboh).
 
@@ -628,6 +635,35 @@ Do livro, e não cabe: -3 na surpresa dos inimigos (o motor não tem surpresa; c
 
 Do livro, e não cabe: voo e metamorfose em bípede (o motor não tem; cboh).
 
+## Pixie
+
+| Característica | Valor | Fonte |
+|---|---|---|
+| experiência | +50 | cboh |
+| ladrão: furtar bolsos | +20 | cbohbase |
+| ladrão: achar armadilhas | +5 | cbohbase |
+| ladrão: mover-se em silêncio | +15 | cbohbase |
+| ladrão: esconder-se | +15 | cbohbase |
+| CA natural | +5 | cboh |
+| poder UVPCON | +1 | cboh |
+| poder UVPDIS | +1 | cboh |
+| poder UVPINV | +1 | cboh |
+| poder UVPTEN | +1 | cboh |
+| Força | -1 | cboh |
+| Destreza | +1 | cboh |
+| Constituição | -1 | cboh |
+| Carisma | +1 | cboh |
+| faixa de Força | 3 a 14 | cboh |
+| faixa de Destreza | 8 a 19 | cboh |
+| faixa de Constituição | 7 a 16 | cboh |
+| faixa de Inteligência | 6 a 18 | cboh |
+| faixa de Sabedoria | 3 a 16 | cboh |
+| faixa de Carisma | 3 a 18 | cboh |
+
+Do livro, e não cabe: voo (o motor não tem voo; cboh).
+
+Do livro, e não cabe: invisível por natureza (ficaria acima das outras (lei do equilíbrio): aqui é uma vez por dia; cboh).
+
 ## Homem-lagarto
 
 | Característica | Valor | Fonte |
@@ -639,6 +675,7 @@ Do livro, e não cabe: voo e metamorfose em bípede (o motor não tem; cboh).
 | ladrão: esconder-se | +10 | cbohbase |
 | CA natural | +5 | cboh |
 | poder UVLGARS | +1 | sp |
+| poder UVRPLAG | +1 | motm |
 | faixa de Força | 8 a 18 | cboh |
 | faixa de Destreza | 3 a 18 | cboh |
 | faixa de Constituição | 6 a 18 | cboh |

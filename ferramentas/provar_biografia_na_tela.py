@@ -19,6 +19,7 @@ import biografia  # noqa: E402
 import biografias_do_save as b  # noqa: E402
 import equipe_padrao as q  # noqa: E402
 import foto_jogo as f  # noqa: E402
+from prova_rapida import jogar  # noqa: E402
 from provar_equipe import LUGAR  # noqa: E402
 
 CAMPANHAS = {"bg1": 4, "bp1": 6, "iwd1": 6}  # quantos Escape para passar a abertura
@@ -94,7 +95,7 @@ def main(argv=None):
     if not a.so_comparar:
         env = {k: v for k, v in os.environ.items() if k != "UVABRIU_SO"} | ({} if a.sem else {"UVABRIU_SO": f"{os.environ.get('UVABRIU_SO', '')} {biografia.compilar()}".strip()})
         with ThreadPoolExecutor(3) as fila:
-            list(fila.map(lambda k: subprocess.run([sys.executable, f.__file__, str(a.copia), str(a.destino / k), *passos(k, a.misto), *(["--perfil", str(perfil)] if a.misto else []), "--console", "C:Eval('SaveGame(1)')"], env=env, stdout=subprocess.DEVNULL, timeout=560), quais))
+            list(fila.map(lambda k: jogar([sys.executable, f.__file__, str(a.copia), str(a.destino / k), *passos(k, a.misto), *(["--perfil", str(perfil)] if a.misto else []), "--console", "C:Eval('SaveGame(1)')"], env=env, prazo=560), quais))
     falas = q.ler_tlk(a.copia / "lang/pt_BR/dialog.tlk")[1]
     tlk = lambda r: falas[r][1].decode("utf-8", "replace") if 0 <= r < len(falas) else ""  # noqa: E731
     fim = 0

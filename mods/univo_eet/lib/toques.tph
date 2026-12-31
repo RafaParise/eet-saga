@@ -1,0 +1,178 @@
+// toques.tph - P385 a P388 (31/12/2026), componente 2730. Aprovado pelo Rafael em 31/12 ('eu li cada letra e aprovo tudo'): um toque proprio para dez companheiros (docs/titulos/titulos.json, campo "toque").
+// Conta de equilibrio: ferramentas/toques_conta.py. Confere: ferramentas/toques_na_ficha.py JOGO. So muda a ficha de quem ainda nao entrou na equipe; save com a pessoa ja na equipe fica como esta.
+DEFINE_PATCH_FUNCTION uv_toque INT_VAR opcode = 0 parameter1 = 0 parameter2 = 0 special = 0 BEGIN // efeito permanente na ficha; o ADD_CRE_EFFECT do WeiDU leva 1 s por efeito nestas fichas
+  READ_LONG 0x2c4 uv_eo
+  READ_LONG 0x2c8 uv_en
+  SET uv_fim = uv_eo + uv_en * 264
+  INSERT_BYTES uv_fim 264
+  PATCH_FOR_EACH uv_o IN 0x2a0 0x2a8 0x2b0 0x2b8 0x2bc BEGIN
+    READ_LONG uv_o uv_v
+    PATCH_IF uv_v >= uv_fim BEGIN WRITE_LONG uv_o (uv_v + 264) END
+  END
+  WRITE_LONG 0x2c8 (uv_en + 1)
+  WRITE_LONG (uv_fim + 0x08) opcode
+  WRITE_LONG (uv_fim + 0x0c) 2
+  WRITE_LONG (uv_fim + 0x14) parameter1
+  WRITE_LONG (uv_fim + 0x18) parameter2
+  WRITE_LONG (uv_fim + 0x1c) 9
+  WRITE_SHORT (uv_fim + 0x24) 100
+  WRITE_LONG (uv_fim + 0x40) special
+  WRITE_LONG (uv_fim + 0x80) (0 - 1)
+  WRITE_LONG (uv_fim + 0x84) (0 - 1)
+  WRITE_LONG (uv_fim + 0x9c) (0 - 1)
+  WRITE_LONG (uv_fim + 0xc4) 1
+END
+
+// uma linha nova numa tabela, igual a de outra pessoa da mesma tabela, com outro nome
+DEFINE_ACTION_FUNCTION uv_linha_igual STR_VAR tabela = ~~ modelo = ~~ nova = ~~ BEGIN
+  OUTER_SPRINT uv_linha ~~
+  COPY_EXISTING - ~%tabela%.2da~ ~override~
+    COUNT_2DA_COLS uv_colunas
+    READ_2DA_ENTRIES_NOW uv_t uv_colunas
+    FOR (i = 0; i < uv_t; ++i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_t i 0 uv_x
+      PATCH_IF ~%uv_x%~ STRING_EQUAL_CASE ~%modelo%~ BEGIN
+        SPRINT uv_linha ~%nova%~
+        FOR (j = 1; j < uv_colunas; ++j) BEGIN
+          READ_2DA_ENTRY_FORMER uv_t i j uv_x
+          SPRINT uv_linha ~%uv_linha% %uv_x%~
+        END
+      END
+    END
+  ACTION_IF ~%uv_linha%~ STR_EQ ~~ BEGIN FAIL ~toques: %tabela%.2da sem a linha %modelo%~ END
+  APPEND ~%tabela%.2da~ ~%uv_linha%~
+END
+
+// 1. o Montaron, Guerreiro e Assassino. Kit proprio, que nao se escolhe na criacao: o +1 para acertar e no dano, o Envenenar arma do Assassino do jogo, com os 25 pontos por nivel (o motor ignora os 15 do kit na multiclasse; o Rafael escolheu ficar com os 25 em 31/12/2026), as pericias, os espacos de arma e os
+//    poderes de alto nivel do guerreiro e ladrao que ele e. Com o kit ASSASIN ele levaria tambem os poderes do 2190 (ataque furtivo ate 10d6 no golpe de um guerreiro) e passaria o guerreiro puro, e ficaria com uma estrela por arma.
+COPY_EXISTING ~clabth02.2da~ ~override/clabuvmo.2da~ // so as linhas do jogo: as dos nossos componentes comecam com UV
+  REPLACE_TEXTUALLY ~^UV[^%WNL%]*[%WNL%]*~ ~~
+ACTION_FOR_EACH uv_tab IN abclasrq abclsmod alignmnt clasweap clsrcreq clswpbon dualclas hpclass luabbr numwslot thiefskl BEGIN
+  LAF uv_linha_igual STR_VAR tabela = EVAL ~%uv_tab%~ modelo = ~FIGHTER_THIEF~ nova = ~UVMONT~ END
+END
+ACTION_FOR_EACH uv_tab IN backstab crippstr sneakatt BEGIN
+  LAF uv_linha_igual STR_VAR tabela = EVAL ~%uv_tab%~ modelo = ~ASSASIN~ nova = ~UVMONT~ END
+END
+OUTER_SPRINT uv_coluna ~$ $ UVMONT~
+OUTER_SET uv_pericias = 0
+COPY_EXISTING - ~weapprof.2da~ ~override~
+  COUNT_2DA_COLS uv_colunas
+  READ_2DA_ENTRIES_NOW uv_t uv_colunas
+  // o cabecalho tem uma casa a menos que as linhas: a coluna do FIGHTER_THIEF nelas e a casa dele no cabecalho mais 1
+  SET uv_qual = 0 - 1
+  SET uv_n = 0
+  SPRINT uv_cabeca ~~
+  REPLACE_EVALUATE ~^\([ %TAB%]*ID[ %TAB%]+NAME_REF[^%WNL%]*\)~ BEGIN SPRINT uv_cabeca ~%MATCH1%~ END ~%MATCH1%~
+  INNER_PATCH ~%uv_cabeca% ~ BEGIN
+    REPLACE_EVALUATE ~\([^ %TAB%]+\)[ %TAB%]+~ BEGIN PATCH_IF ~%MATCH1%~ STRING_EQUAL_CASE ~FIGHTER_THIEF~ BEGIN SET uv_qual = uv_n END SET uv_n = uv_n + 1 END ~%MATCH1% ~
+  END
+  PATCH_IF uv_qual < 0 OR uv_n != uv_colunas - 1 BEGIN PATCH_FAIL ~toques: weapprof.2da com outro cabecalho (%uv_n% nomes, %uv_colunas% colunas)~ END
+  SET uv_pericias = uv_n
+  FOR (i = 0; i < uv_t; ++i) BEGIN
+    READ_2DA_ENTRY_FORMER uv_t i (uv_qual + 1) uv_x
+    SPRINT uv_coluna ~%uv_coluna% %uv_x%~
+  END
+APPEND_COL ~weapprof.2da~ ~%uv_coluna%~
+OUTER_SET uv_kit = 0 - 1
+COPY_EXISTING - ~kitlist.2da~ ~override~
+  COUNT_2DA_COLS uv_colunas
+  READ_2DA_ENTRIES_NOW uv_t uv_colunas
+  FOR (i = 0; i < uv_t; ++i) BEGIN
+    READ_2DA_ENTRY_FORMER uv_t i 0 uv_x
+    PATCH_IF uv_x >= uv_kit BEGIN SET uv_kit = uv_x + 1 END
+    READ_2DA_ENTRY_FORMER uv_t i 1 uv_x
+    PATCH_IF ~%uv_x%~ STRING_EQUAL_CASE ~ASSASIN~ BEGIN
+      READ_2DA_ENTRY_FORMER uv_t i 2 uv_baixo
+      READ_2DA_ENTRY_FORMER uv_t i 3 uv_misto
+    END
+  END
+OUTER_SET uv_numero = 0x4000 + uv_kit
+ACTION_IF uv_kit < 1 OR uv_kit > 255 BEGIN FAIL ~toques: numero de kit %uv_kit%~ END
+OUTER_SET uv_alto = uv_kit / 16
+OUTER_SET uv_resto = uv_kit - uv_alto * 16
+OUTER_PATCH ~0123456789ABCDEF~ BEGIN READ_ASCII uv_alto uv_h1 (1) READ_ASCII uv_resto uv_h2 (1) END // o motor le o numero do kit em hexadecimal
+OUTER_SET uv_texto = RESOLVE_STR_REF(@1681)
+APPEND ~kitlist.2da~ ~%uv_kit% UVMONT %uv_baixo% %uv_misto% %uv_texto% CLABUVMO %uv_pericias% 0x00004000 4 0x000040%uv_h1%%uv_h2%~
+APPEND ~kit.ids~ ~0x40%uv_h1%%uv_h2% UVMONT~
+
+// 2. o poder da Aerie: por 3 rodadas, as marcas que o proprio jogo olha antes de a Teia (132) e o Emaranhar (133) prenderem alguem
+COPY_EXISTING ~uvpasso.spl~ ~override/uvtaer.spl~
+  SAY 0x08 @1682
+  SAY 0x50 @1683
+  WRITE_ASCII 0x3a ~SPPR403C~ #8
+  READ_LONG 0x64 uv_ab
+  READ_LONG 0x6a uv_fx
+  READ_SHORT (uv_ab + 0x1e) uv_q
+  PATCH_IF SHORT_AT 0x68 != 1 OR uv_q != 2 BEGIN PATCH_FAIL ~toques: uvpasso.spl mudou de forma~ END
+  WRITE_ASCII (uv_ab + 0x04) ~SPPR403B~ #8
+  FOR (i = 0; i < 2; ++i) BEGIN
+    SET uv_o = uv_fx + i * 0x30
+    WRITE_SHORT uv_o 328
+    WRITE_BYTE (uv_o + 2) 1
+    WRITE_LONG (uv_o + 4) 0
+    WRITE_LONG (uv_o + 8) (132 + i)
+    WRITE_SHORT (uv_o + 0x0c) 0
+    WRITE_LONG (uv_o + 0x0e) 18
+    WRITE_SHORT (uv_o + 0x12) 100
+    WRITE_ASCII (uv_o + 0x14) ~~ #8
+    WRITE_LONG (uv_o + 0x2c) 1
+  END
+
+// 3. as fichas. A pessoa se conhece pelo nome de roteiro (0x280), nunca pelo nome do arquivo: ha corpo, copia de cena e outra pessoa com nome de arquivo parecido (a xzar.cre e o Lyros)
+COPY_EXISTING_REGEXP GLOB ~^\(aerie\|alora\|coran\|garric\|glint\|khalid\|montar\|sharte\|skie\|xzar\|e3[0-9]\)[0-9_]*\.cre$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+    READ_ASCII 0x280 uv_quem (32) NULL
+    TO_LOWER uv_quem
+    PATCH_IF BYTE_AT 0x33 = 1 BEGIN
+      PATCH_MATCH ~%uv_quem%~ WITH
+        ~aerie~ BEGIN
+          ADD_KNOWN_SPELL ~UVTAER~ #0 ~innate~
+          ADD_MEMORIZED_SPELL ~UVTAER~ #0 ~innate~
+        END
+        ~alora~ BEGIN
+          LPF uv_toque INT_VAR opcode = 90 parameter1 = 10 END // abrir fechaduras
+          LPF uv_toque INT_VAR opcode = 284 parameter1 = (0 - 1) END // acerto corpo a corpo
+        END
+        ~coran~ BEGIN
+          LPF uv_toque INT_VAR opcode = 59 parameter1 = 10 END // mover em silencio
+          LPF uv_toque INT_VAR opcode = 275 parameter1 = 10 END // esconder-se
+          LPF uv_toque INT_VAR opcode = 6 parameter1 = (0 - 1) END // Carisma
+        END
+        ~garrick~ BEGIN
+          LPF uv_toque INT_VAR opcode = 33 parameter1 = 1 END // salvaguarda contra morte
+          LPF uv_toque INT_VAR opcode = 37 parameter1 = (0 - 1) END // salvaguarda contra feitico
+        END
+        ~glint~ BEGIN
+          LPF uv_toque INT_VAR opcode = 91 parameter1 = 10 END // achar armadilhas
+          LPF uv_toque INT_VAR opcode = 59 parameter1 = (0 - 10) END
+        END
+        ~khalid~ BEGIN
+          LPF uv_toque INT_VAR opcode = 0 parameter1 = 1 END // classe de armadura
+          LPF uv_toque INT_VAR opcode = 278 parameter1 = (0 - 1) END // acerto
+        END
+        ~montaron~ BEGIN
+          PATCH_IF BYTE_AT 0x273 != 9 OR BYTE_AT 0x234 != 1 OR BYTE_AT 0x235 != 1 BEGIN PATCH_FAIL ~toques: %SOURCE_FILE% nao e guerreiro e ladrao de nivel 1~ END
+          WRITE_SHORT 0x244 0 // as duas metades do numero do kit vem trocadas na ficha
+          WRITE_SHORT 0x246 uv_numero
+          LPF uv_toque INT_VAR opcode = 278 parameter1 = 1 END // o que a tabela da no nivel 1, que ele ja tem
+          LPF uv_toque INT_VAR opcode = 73 parameter1 = 1 END
+          ADD_KNOWN_SPELL ~SPCL423~ #0 ~innate~
+          ADD_MEMORIZED_SPELL ~SPCL423~ #0 ~innate~
+        END
+        ~sharteel~ BEGIN
+          LPF uv_toque INT_VAR opcode = 179 parameter1 = 1 parameter2 = 7 special = 1 END // dano contra homens (gender.ids)
+          LPF uv_toque INT_VAR opcode = 179 parameter1 = 2 parameter2 = 7 special = (0 - 1) END // e contra mulheres
+        END
+        ~skie~ BEGIN
+          LPF uv_toque INT_VAR opcode = 59 parameter1 = 10 END
+          LPF uv_toque INT_VAR opcode = 91 parameter1 = (0 - 10) END
+        END
+        ~xzar~ BEGIN
+          LPF uv_toque INT_VAR opcode = 37 parameter1 = 1 END
+          LPF uv_toque INT_VAR opcode = 33 parameter1 = (0 - 1) END
+        END
+        DEFAULT
+      END
+    END
+  END
+BUT_ONLY

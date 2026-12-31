@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import enxuga  # noqa: E402
 import linhas_fixas  # noqa: E402
 import classes_do_livro as cl  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
@@ -462,7 +463,8 @@ def conferir(jogo):
                     continue
                 if not desviada(es):
                     falhas.append(f"{n}.{t} habilidade {i}: nao chama a sombra")
-    if feitos != sum(v["decisao"].startswith("adaptar") for v in d.values()):
+    tirados = enxuga.sairam(jogo)  # a magia que o 2750 tirou do jogo nao tem mais o que adaptar
+    if feitos != sum(v["decisao"].startswith("adaptar") and q.rsplit(".", 1)[0].lower() not in tirados for q, v in d.items()):
         falhas.append("ha decisao de adaptar sem arquivo com teto no jogo")
     fora, contadas = set(recrutaveis(k)), 0
     for n in k.nomes("cre"):

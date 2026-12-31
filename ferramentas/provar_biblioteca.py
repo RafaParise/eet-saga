@@ -11,6 +11,7 @@ Saida 0 = certo; 1 = regra em quem nao tem, ou faltando em quem tem; 2 = sem pro
 import argparse
 import collections
 import os
+import re
 import shutil
 import struct
 import sys
@@ -68,7 +69,8 @@ def magias(l):
     m = c.montar(l)
 
     def opcao(res, codigo):
-        return next(n for n, (b, _) in m.spl.items() if n.startswith("uvmg") and any(struct.unpack_from("<H", e)[0] == 328 and struct.unpack_from("<i", e, 8)[0] == codigo and e[20:28].split(b"\0")[0] == res for e in c.so_efeitos(b)))
+        # o arquivo POSTO: a letra da opcao anda quando nasce feitico depois do 2190 (31/12: o 2745 fez o uvmg03n virar uvmg03o na conta)
+        return next(n for n in sorted(l.nomes("spl")) if n.startswith("uvmg") and (b := l.ler(n, "spl")) and any(struct.unpack_from("<H", e)[0] == 328 and struct.unpack_from("<i", e, 8)[0] == codigo and e[20:28].split(b"\0")[0] == res for e in c.so_efeitos(b)))
     lunar = next(n for n, (b, _) in m.spl.items() if n.startswith("uvss") and any(struct.unpack_from("<I", e, 44)[0] == 0x55560101 for e in c.so_efeitos(b)))
     return {"dado": opcao(b"SPWI112", 222), "tempo": opcao(b"SPWI114", 223), "caca": m.titulos["RANGER", "Mestre caçador"], "fera": m.titulos["SHAPESHIFTER", "Lobisomem"], "lunar": lunar}
 
@@ -88,8 +90,8 @@ def fases(nomes, feitico):
             (4000, todos('ForceSpellRES("SPWI309",Myself)')), (3500, E("SaveGame(2)")), (2500, "uvLog('meio')"), (500, "uvLog('fim')")]
 
 
-def comparar(texto, gastas):
-    """o registro da biblioteca e {save: magias prontas do metamorfo} -> (saida, linhas)"""
+def comparar(texto, gastas, perda=60):
+    """o registro da biblioteca, {save: magias prontas do metamorfo} e a vida que o druida perdeu -> (saida, linhas)"""
     vistas, valores, s, linhas = collections.defaultdict(set), collections.defaultdict(list), 0, []
     for x in texto.splitlines():
         w = x.split(None, 4)
@@ -110,7 +112,7 @@ def comparar(texto, gastas):
         s = s if certo else 1
         linhas.append(f"{'certo ' if certo else 'ERRADO'} {nome}: {sorted(vistas[nome])}, esperado {sorted(quer)}  {[(r, valores[nome, r][:3]) for r in sorted(vistas[nome])]}")
     contas = {("CLERIGO", "cura"): lambda a, b: a >= 3, ("CONJURADOR", "chama"): lambda a, b: b - a in (30, 450), ("GUERREIRO", "coragem"): lambda a, b: a == 3, ("MAGO", "esculpe-dado"): lambda a, b: a == 3 and b == 4,
-              ("METAMORFO", "lunar"): lambda a, b: b == 1, ("DRUIDA", "forma"): lambda a, b: 6 <= a <= 60}
+              ("METAMORFO", "lunar"): lambda a, b: b == 1, ("DRUIDA", "forma"): lambda a, b: a in {(perda * d + 9) // 10 for d in range(1, 7)}}
     for q, conta in contas.items():
         if valores[q] and not all(conta(*x) for x in valores[q]):
             s, _ = 1, linhas.append(f"ERRADO {q[0]}: {q[1]} com valores {valores[q]}")
@@ -160,13 +162,17 @@ def main(argv=None):
                 f.unlink(missing_ok=True)
         for g, linhas in res.items():
             print(*(f"{g}: {x}" for x in linhas if x.startswith(("ERRO", "nao"))), sep="\n", end="")
-    gastas = {}
+    gastas, vida = {}, 0
     for k in (1, 2):
         save = next(iter((a.destino / "dois/s0").glob(f"00000000{k}-*")), None)
         ficha = next((z[1] for z in v.criados(v.gam_de(save).read_bytes()) if z[1][0x280:0x284].lower() == b"uvt4"), None) if save else None
         if ficha:
             gastas[k] = prontas(ficha)
-    s, linhas = comparar(log.read_text(errors="replace") if log.is_file() else "", gastas)
+        if druida := next((z[1] for z in v.criados(v.gam_de(save).read_bytes()) if z[1][0x280:0x284].lower() == b"uvt3"), None) if save else None:
+            vida = struct.unpack_from("<H", druida, 0x26)[0] - struct.unpack_from("<H", druida, 0x24)[0]  # a que falta depois da cura
+    texto = log.read_text(errors="replace") if log.is_file() else ""
+    # os 60 de dano viram 45 na dificuldade da prova (31/12): a conta e em cima do que ele perdeu de fato
+    s, linhas = comparar(texto, gastas, vida + sum(int(x.split()[2]) for x in texto.splitlines() if re.fullmatch(r"cura-propria \S+ \d+ 0 DRUIDA\s*", x)))
     print(*linhas, sep="\n")
     return s
 

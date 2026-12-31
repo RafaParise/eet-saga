@@ -134,9 +134,9 @@ def test_ataque_natural_saca_recolhe_e_nao_acumula():
         assert [e[0] for e in efeitos(x[f"{cod}S.spl"])] == [172, 111, 171] and nomes(x[f"{cod}S.spl"]) == [cod + "S", cod + "S", cod + "R"]
         assert [e[0] for e in efeitos(x[f"{cod}R.spl"])] == [172, 112, 171] and nomes(x[f"{cod}R.spl"]) == [cod + "R", cod + "S", cod + "S"]
         i = x[f"{cod}S.itm"]
-        assert struct.unpack_from("<HH", i, 0x72 + 0x16) == (faces, dados_) and struct.unpack_from("<H2xii", i, 0x72 + 56) == (1, ataques, 1) and len(i) == 0x72 + 56 + 48
+        assert struct.unpack_from("<HH", i, 0x72 + 0x16) == (faces, dados_) and struct.unpack_from("<H2xii", i, 0x72 + 56) == (1, ataques, 1) and len(i) == 0x72 + 56 + 48 * (2 if nome == "minotauro" else 1)
         assert all(struct.unpack_from("<H", x[n], 0x1C)[0] == 4 and struct.unpack_from("<I", x[n], 0x34)[0] == 1 for n in x if n.endswith("spl"))  # a regra do botao (P317)
-        assert len(cod) == 6 and r.natos(nome) == [cod + "S"]
+        assert len(cod) == 6 and r.natos(nome) == sorted([cod + "S", *r.pr.ao_nascer(nome)])
 
 
 def test_pixie_confunde_uma_pessoa_pelo_toque_e_dissipa_como_mago_de_oitavo():
@@ -180,3 +180,15 @@ def test_so_o_que_um_mod_nosso_leva_pronto_pode_ser_regravado(tmp_path):
         (tmp_path / q).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / q).touch()
     assert g.da_casa(tmp_path, "spl") == {"UVOINV", "UVOSON"}
+
+
+def test_a_criacao_cita_o_livro_do_poder_novo():
+    fim = {n: r.descricao(n, RACAS[n]).split("Fonte: ")[1] for n in ("ogro", "orc", "minotauro")}
+    assert fim == {"ogro": "The Complete Book of Humanoids.", "orc": "The Complete Book of Humanoids e Baldur's Gate 3.",
+                   "minotauro": "The Complete Book of Humanoids, Player's Option: Skills & Powers e Monsters of the Multiverse."}
+
+
+def test_o_2460_reconhece_o_couro_do_kobold_e_nao_o_repete():
+    tph = (MOD.parent / "univo_eet/lib/racas_livro.tph").read_text(encoding="utf-8")
+    para = tph.split("de = ~- Classes: ~ para = ~")[1].split("~")[0]
+    assert "Couro escamoso" in para and para in r.descricao("kobold", RACAS["kobold"])

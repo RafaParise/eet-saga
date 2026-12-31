@@ -1,0 +1,1035 @@
+{
+ "familias": [
+  {
+   "padrao": "^uvp\\d{4}$",
+   "motivo": "o nome é o registro da ficha: perícia (2 algarismos) e graduação (2 algarismos), lido pela tela"
+  },
+  {
+   "padrao": "^uvq",
+   "motivo": "o nome é o registro do talento, lido pela tela; cada talento tira só o seu"
+  },
+  {
+   "padrao": "^uv[a-z]{2}\\d",
+   "sem_nome": true,
+   "barra_a_si": true,
+   "motivo": "peça interna de um poder de classe, que barra a si mesma para não dobrar: com um nome só para duas classes, a multiclasse perderia um dos dois"
+  },
+  {
+   "padrao": "^(dws[pwc]|spwi|sppr|spcl|dw#mlgho|dw#mlsia|dw#0d59)",
+   "so_com": "^(dws[pwc]|dw#0d)",
+   "motivo": "a versão dws* ou dw#0d* é a mesma magia sem a luz, para o inimigo que já entra no combate com ela lançada (o nome na tela diz \"lançado anteriormente\")"
+  },
+  {
+   "padrao": "^uv(lv00|mg0|rn15c)",
+   "junta": true,
+   "motivo": "o gerador já não repete (classes_do_livro.py, ramo enxuga); some na próxima montagem",
+   "so_com": "^uvlv00"
+  },
+  {
+   "padrao": "^uvds01[a-j]$",
+   "motivo": "é a escolha da cor do dragão: cada nome guarda uma cor, e duas cores têm o mesmo elemento"
+  },
+  {
+   "padrao": "^uvss05",
+   "motivo": "é o menu de magias por círculo: o nome guarda qual das escolhas foi feita"
+  },
+  {
+   "padrao": "^uvrn(0[3456]|10)",
+   "junta": true,
+   "motivo": "as cinco escolhas de inimigo favorito usam a mesma peça para a mesma criatura; a escolha fica no poder de fora, que continua um por vaga"
+  },
+  {
+   "padrao": "^uv(f2g|f3g|flg|svr)\\d$",
+   "motivo": "o mesmo poder lança todas de uma vez para somar, e cada uma barra a si mesma: com um nome só, somaria uma vez em vez de todas"
+  }
+ ],
+ "grupos": {
+  "uvba05dd,uvxa01a": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "uvba05eu,uvxa01b": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "uvba05e7,uvty07": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "uvdm01,uvst01": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "bdddoorx,bdtelwe": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "dw#clone,dw#nyopp": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "iwin195,uvcj03,uvmo03": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "iwin195,ohnddoor,uvcj03,uvmo03,uvsh02": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "iwwi526,spwi402": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "sppr504,sppr550": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "spin101,uvcl01": "cada um tem nome próprio de livro ou de classe, que aparece na tela e no diário de combate; só a regra coincide",
+  "spin122,spin123,spin124,spin151,spin868,spwi490,spwi491": "o botão de voltar à forma natural é tirado pelo nome, um para cada transformação; com um nome só, desfazer uma tiraria o botão da outra",
+  "spin150,spwi489": "o botão de voltar à forma natural é tirado pelo nome, um para cada transformação; com um nome só, desfazer uma tiraria o botão da outra",
+  "spin661,spin662": "o spin661 é chamado pelo próprio jogo, sem nome na tela; o spin662 mostra o nome Dissipar Magia na conversa que o lança",
+  "sr_emoon,uvs_mlua": "só o ícone do retrato muda, e ele diz de qual sub-raça vem a luz (o roteiro lança um ou outro pelo número da sub-raça)",
+  "dw#p730a,dw#w403a,dw#w418a,dw#w519a": "cada aura barra e tira a si mesma: são quatro magias diferentes de proteção, e com um nome só uma tiraria a outra",
+  "dw#p730b,dw#w403b,dw#w418b,dw#w519b": "a peça que desfaz a aura cita a aura dela",
+  "spinhums,spinhumw": "peças sem nome da volta à forma humana, que o jogador não vê e que a SPINHUMR chama uma depois da outra; só ficaram iguais porque o 2780 tirou de cada uma a proteção que nunca agia (mirava *PINHUMS e *PINHUMW, que não existem), depois do enxugamento"
+ },
+ "juntar": [
+  [
+   "agog10",
+   "iwshp10"
+  ],
+  [
+   "agog25",
+   "iwshp25"
+  ],
+  [
+   "agog45",
+   "drawy25"
+  ],
+  [
+   "agog50",
+   "iwshp50"
+  ],
+  [
+   "agog75",
+   "iwshp75"
+  ],
+  [
+   "agog90",
+   "drawy50"
+  ],
+  [
+   "bdmorlis",
+   "bddausto"
+  ],
+  [
+   "cdiplcd",
+   "ohpilm2"
+  ],
+  [
+   "ismad45",
+   "drawy70"
+  ],
+  [
+   "spin695",
+   "dw#airbu",
+   "dw#imsta"
+  ],
+  [
+   "sppr727",
+   "dw#devae"
+  ],
+  [
+   "sppr726",
+   "dw#devag"
+  ],
+  [
+   "dw#ms2",
+   "dw#dt11"
+  ],
+  [
+   "dw#ms0",
+   "dw#dt3"
+  ],
+  [
+   "dw#ms0b",
+   "dw#dt3b"
+  ],
+  [
+   "dw#dt6",
+   "dw#dt9"
+  ],
+  [
+   "dw#dt7",
+   "dw#sq38"
+  ],
+  [
+   "dw#dt7b",
+   "dw#sq38b"
+  ],
+  [
+   "dw#fiehp",
+   "dw#gnihp"
+  ],
+  [
+   "sppr703",
+   "dw#gatep"
+  ],
+  [
+   "dw#sumfi",
+   "dw#sumf2",
+   "dw#sumf3"
+  ],
+  [
+   "dw#tg25",
+   "dw#tg24"
+  ],
+  [
+   "dw#tg25b",
+   "dw#tg24b"
+  ],
+  [
+   "sppr301",
+   "dwap301",
+   "dwsp301"
+  ],
+  [
+   "sppr402",
+   "dwap402",
+   "dwsp402"
+  ],
+  [
+   "sppr410",
+   "dwap410",
+   "dwsp410"
+  ],
+  [
+   "sppr429",
+   "dwap429",
+   "dwsp429"
+  ],
+  [
+   "sppr501",
+   "dwap501",
+   "dwsp501"
+  ],
+  [
+   "sppr601",
+   "dwap601",
+   "dwsp601"
+  ],
+  [
+   "sppr604",
+   "dwap604",
+   "dwsp604"
+  ],
+  [
+   "sppr605",
+   "dwap605",
+   "dwsp605"
+  ],
+  [
+   "sppr702",
+   "dwap702",
+   "dwsp702"
+  ],
+  [
+   "sppr738",
+   "dwap738",
+   "dwsp738"
+  ],
+  [
+   "spwi501",
+   "dwaw501"
+  ],
+  [
+   "spwi601",
+   "dwaw601"
+  ],
+  [
+   "spwi620",
+   "dwaw620"
+  ],
+  [
+   "spwi621",
+   "dwaw621"
+  ],
+  [
+   "spwi622",
+   "dwaw622"
+  ],
+  [
+   "iwin163",
+   "idin163"
+  ],
+  [
+   "idin187",
+   "idin188"
+  ],
+  [
+   "iwpr415",
+   "idpr415"
+  ],
+  [
+   "iwpr714",
+   "idpr714"
+  ],
+  [
+   "srsvmim",
+   "ohbwi212"
+  ],
+  [
+   "spin590",
+   "spin760"
+  ],
+  [
+   "spin588",
+   "spin860"
+  ],
+  [
+   "spin589",
+   "spin858"
+  ],
+  [
+   "uvab01a",
+   "uvcj01a",
+   "uvdv05a",
+   "uven01a",
+   "uvil01a",
+   "uviv01a",
+   "uvmg02a",
+   "uvnc01a",
+   "uvtr01a",
+   "uvwm01a"
+  ],
+  [
+   "uvab01b",
+   "uvcj01b",
+   "uvdv05b",
+   "uven01b",
+   "uvil01b",
+   "uviv01b",
+   "uvmg02b",
+   "uvnc01b",
+   "uvtr01b",
+   "uvwm01b"
+  ],
+  [
+   "uvab01c",
+   "uvcj01c",
+   "uvdv05c",
+   "uven01c",
+   "uvil01c",
+   "uviv01c",
+   "uvmg02c",
+   "uvnc01c",
+   "uvtr01c",
+   "uvwm01c"
+  ],
+  [
+   "uvba05a3",
+   "uvty06a"
+  ],
+  [
+   "uvba05aa",
+   "uvty05a"
+  ],
+  [
+   "uvba05aw",
+   "uvba05ce"
+  ],
+  [
+   "uvba05bk",
+   "uvba05dc"
+  ],
+  [
+   "uvba05be",
+   "uvdr03b",
+   "uvdr03d"
+  ],
+  [
+   "uvba05bl",
+   "uvty06b"
+  ],
+  [
+   "uvba05bm",
+   "uvdr03a",
+   "uvdr03c"
+  ],
+  [
+   "uvba05c5",
+   "uvty08a"
+  ],
+  [
+   "uvba05ct",
+   "uvdr03e"
+  ],
+  [
+   "uvba05e1",
+   "uvty08b"
+  ],
+  [
+   "uvba05x",
+   "uvty05b"
+  ],
+  [
+   "uvba06a8",
+   "uvba06ae"
+  ],
+  [
+   "uvpa05",
+   "uvbg06",
+   "uvca04",
+   "uvin05",
+   "uvph05",
+   "uvpi06",
+   "uvpm07",
+   "uvuh06"
+  ],
+  [
+   "uvpa05a",
+   "uvbg06a",
+   "uvca04a",
+   "uvin05a",
+   "uvph05a",
+   "uvpi06a",
+   "uvpm07a",
+   "uvuh06a"
+  ],
+  [
+   "uvpa05c",
+   "uvbg06c",
+   "uvca04c",
+   "uvin05c",
+   "uvph05c",
+   "uvpi06c",
+   "uvpm07c",
+   "uvuh06c"
+  ],
+  [
+   "uvpa05e",
+   "uvbg06e",
+   "uvca04e",
+   "uvin05e",
+   "uvph05e",
+   "uvpi06e",
+   "uvpm07e",
+   "uvuh06e"
+  ],
+  [
+   "uvrn15",
+   "uvbm10",
+   "uvfe11",
+   "uvst13"
+  ],
+  [
+   "uvrn15a",
+   "uvbm10a",
+   "uvfe11a",
+   "uvst13a"
+  ],
+  [
+   "uvbn01",
+   "uvse01",
+   "uvta01",
+   "uvte01",
+   "uvty01"
+  ],
+  [
+   "uvbn02",
+   "uvte03"
+  ],
+  [
+   "uvcl03a",
+   "uvds03a"
+  ],
+  [
+   "uvcl06a",
+   "uvdr06a"
+  ],
+  [
+   "uvcl06b",
+   "uvdr06b"
+  ],
+  [
+   "uvcl06c",
+   "uvdr06c"
+  ],
+  [
+   "uvd002",
+   "uvd003",
+   "uvd028"
+  ],
+  [
+   "uvd005",
+   "uvd006",
+   "uvd007",
+   "uvd008",
+   "uvd009",
+   "uvd010",
+   "uvd011",
+   "uvd012"
+  ],
+  [
+   "uvd024",
+   "uvd030"
+  ],
+  [
+   "uvd051",
+   "uvd057"
+  ],
+  [
+   "uvd064",
+   "uvd065"
+  ],
+  [
+   "uvd070",
+   "uvd072",
+   "uvd074"
+  ],
+  [
+   "uvds13a",
+   "uvds13k"
+  ],
+  [
+   "uvds13b",
+   "uvds13l"
+  ],
+  [
+   "uvds13m",
+   "uvds13u"
+  ],
+  [
+   "uvds13n",
+   "uvds13v"
+  ],
+  [
+   "uvfe07e",
+   "uvrn11e"
+  ],
+  [
+   "uvfe07f",
+   "uvrn11f"
+  ],
+  [
+   "uvfe07g",
+   "uvrn11g"
+  ],
+  [
+   "uvfe07h",
+   "uvrn11h"
+  ],
+  [
+   "uvim04",
+   "uvpi01"
+  ],
+  [
+   "uvje05",
+   "uvma02",
+   "uvog01",
+   "uvse02"
+  ],
+  [
+   "uvlbat",
+   "uvlaat"
+  ],
+  [
+   "uvmo02",
+   "uvoo03"
+  ],
+  [
+   "uvmo06c",
+   "uvoo01"
+  ],
+  [
+   "uvte02b",
+   "uvty02b"
+  ],
+  [
+   "uvth08a",
+   "uvth08b"
+  ],
+  [
+   "bdbow06",
+   "bdshamb"
+  ],
+  [
+   "bdcaela1",
+   "ohbprog"
+  ],
+  [
+   "bdgasfor",
+   "uvogas"
+  ],
+  [
+   "bdhalb02",
+   "bdsw1h21"
+  ],
+  [
+   "bdtgaze",
+   "ohbtgaze"
+  ],
+  [
+   "spwi946",
+   "bgwi947"
+  ],
+  [
+   "blun27fb",
+   "uvmenc22"
+  ],
+  [
+   "cdidrps",
+   "spcl924"
+  ],
+  [
+   "ohwi924",
+   "dw#barwf"
+  ],
+  [
+   "dw#de2",
+   "dw#de14"
+  ],
+  [
+   "dw#de3",
+   "dw#de15"
+  ],
+  [
+   "dw#de4",
+   "dw#de16"
+  ],
+  [
+   "dw#de5",
+   "dw#de17"
+  ],
+  [
+   "dw#de6",
+   "dw#de18"
+  ],
+  [
+   "dw#de7",
+   "dw#de19"
+  ],
+  [
+   "dw#de8",
+   "dw#de20"
+  ],
+  [
+   "dw#de9",
+   "dw#de21"
+  ],
+  [
+   "spwi995",
+   "dw#mfesc"
+  ],
+  [
+   "spwi607",
+   "dw#misld"
+  ],
+  [
+   "dw#vmmis",
+   "dw#vmhid"
+  ],
+  [
+   "sppr602",
+   "dwap602"
+  ],
+  [
+   "spcl812",
+   "spcl151"
+  ],
+  [
+   "spcl154",
+   "spdwd01"
+  ],
+  [
+   "spcl322",
+   "spcl234"
+  ],
+  [
+   "spcl237d",
+   "sppr952d"
+  ],
+  [
+   "spcl421",
+   "spcl541"
+  ],
+  [
+   "spcl811",
+   "uvmo06a",
+   "uvmo06b"
+  ],
+  [
+   "spcl925",
+   "spcl926",
+   "spcl927"
+  ],
+  [
+   "spdm101",
+   "srblind"
+  ],
+  [
+   "spin106",
+   "spdm108"
+  ],
+  [
+   "spin554",
+   "spin759"
+  ],
+  [
+   "spin555",
+   "spin762"
+  ],
+  [
+   "spin556",
+   "spin763"
+  ],
+  [
+   "spin557",
+   "spin761"
+  ],
+  [
+   "spin591",
+   "spin764"
+  ],
+  [
+   "spin660",
+   "spin671"
+  ],
+  [
+   "spwi112",
+   "spin685"
+  ],
+  [
+   "spin720",
+   "spin721",
+   "spin726"
+  ],
+  [
+   "spwi053",
+   "spin865"
+  ],
+  [
+   "sppr504a",
+   "sppr550a"
+  ],
+  [
+   "spwi015",
+   "spwi018"
+  ],
+  [
+   "spwi299",
+   "spwm188"
+  ],
+  [
+   "spwi415",
+   "spwm183"
+  ],
+  [
+   "spwi984",
+   "spwi981"
+  ]
+ ],
+ "soltos": {
+  "#bard7a": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "1tarss": "sai: cópia sem uso de Escudo de Fogo (Azul); em uso ficam spcryod, spwi403, uvmenc33",
+  "balshld": "sai: cópia sem uso de Escudo de Fogo (Vermelho); em uso ficam spwi418, uvmenc04, uvmg06q",
+  "balth01b": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "bdblowup": "sai: cópia sem uso de Bola de Fogo; em uso ficam bddausto, bdkorlas, bdmorlis",
+  "bdbow4a": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdgassa2": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdgassa3": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdhaste": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdmist": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdneera1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdnowhr": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdpetprm": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdremov1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdrunrun": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdvoidbu": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdvoidha": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdwight": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdxpmtch": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bdzap": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bgwi935": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bgwi936": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bgwi937": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "bh3b1": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "bh3b2": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "bh3b3": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "bh3b4": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "bh3b5": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "bhaal1a": "sai: cópia sem uso de Cura em Massa; em uso ficam sppr514",
+  "bhaal1b": "sai: cópia sem uso de Regeneração; em uso ficam sppr711, uvpm04ia, uvpm05ia",
+  "bhaal2b": "sai: poder de Bhaal que nenhum roteiro, tabela ou conversa entrega; o enredo não o cita",
+  "bhaal3a": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "bhaal3b": "fica no arquivo comprado: cópia sem uso de Mão do Assassinato; em uso ficam balth05 (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "bhaal4a": "sai: cópia sem uso de Ressurreição; em uso ficam idrm516, idrm517, sppr712",
+  "bhaal4aa": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "bhaal4b": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "cattac1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "cddetevl": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "cdidrbr": "sai: cópia sem uso de Mudança de Forma: Urso Negro; em uso ficam spcl613, spin111, spwi498",
+  "cdiwdtr1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "cdnef1": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "ch3drain": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "ch3flash": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "ch3weak": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "chaltrol": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "daggshit": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dgfaith": "sai: cópia sem uso de Armadura de Fé; em uso ficam sppr111, uvba05f, uvba05x",
+  "dgright": "sai: cópia sem uso de Magia Virtuosa; em uso ficam sppr513",
+  "dw#bear": "sai: cópia sem uso de Mudança de Forma: Urso Negro; em uso ficam spcl613, spin111, spwi498",
+  "dw#befod": "sai: cópia sem uso de Raio de Morte; em uso ficam dw#besud, idin175, spin180",
+  "dw#behim": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dw#cacof": "sai: cópia sem uso de Cacodemônio; em uso ficam spwi707, spwm154, spwm155",
+  "dw#cc1": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc10": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc13b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc14b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc18b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc2": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc21b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc22b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc30": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc30b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc31": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc32": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc33": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc6b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc7b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#cc8b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#ctrlu": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "dw#de12": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dw#de13": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dw#debeh": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dw#destu": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "dw#devae": "sai: cópia sem uso de Invocar Deva Caído; em uso ficam spcl935, sppr727",
+  "dw#devag": "sai: cópia sem uso de Invocar Deva; em uso ficam spcl923, sppr726",
+  "dw#dt11b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#dt12": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#dt13": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#dt14": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#dt15": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#dt3b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#gatem": "sai: cópia sem uso de Portão; em uso ficam spin548, sppr703, spwi905",
+  "dw#gatep": "sai: cópia sem uso de Portão; em uso ficam spin548, sppr703, spwi905",
+  "dw#mlfsb": "sai: cópia sem uso de Escudo de Fogo (Azul); em uso ficam spcryod, spwi403, uvmenc33",
+  "dw#mlfsr": "sai: cópia sem uso de Escudo de Fogo (Vermelho); em uso ficam spwi418, uvmenc04, uvmg06q",
+  "dw#mlpws": "sai: cópia sem uso de Palavra de Poder, Atordoar; em uso ficam spwi715, spwi959, uvd061",
+  "dw#mlsia": "sai: cópia sem uso de Imunidade: Abjuração; em uso ficam dw#0d590, spwi590",
+  "dw#ms12b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq21": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq3": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq30b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq37b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq38": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq38b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq39": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq39b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq40": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq40b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#sq6": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg1": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg14": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg18b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg19b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg20b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg24": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg24b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg26b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg27": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg27b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg28": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg28b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg29": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg29b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg30": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg30b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg31": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg31b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg32b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg33b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg36b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg38b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg43": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg46": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg47": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg48": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg48b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg50": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg50b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#tg51": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "dw#vamim": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dw#w519a": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dw#w519b": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dwfpsirf": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dwsc721": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsc741": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp101": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp108": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp110": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp322": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp327": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp402": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp406": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp412": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp501": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsp698": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsw206": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsw310": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsw518": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsw519": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsw590": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsw592": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "dwsw702": "sai: versão \"lançado anteriormente\" do SCS que nenhum inimigo desta instalação usa; a magia de verdade continua",
+  "fjbarda": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "fjbardb": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "flind1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ghast1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "gorwom1": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "ibodhi3": "sai: o texto é o da Graxa e ninguém o lança; os poderes da Bodhi em uso são ibodhi1, 2, 4, 5, 6 e 7",
+  "ibodhi8": "sai: ninguém o lança e não tem texto; os poderes da Bodhi em uso são ibodhi1, 2, 4, 5, 6 e 7",
+  "idcallih": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "idfstrik": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "idimblta": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "idin167": "sai: cópia sem uso de Teleportar; em uso ficam idin167a, spin660, spin671",
+  "idin984": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "idin993": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "idinvis2": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "iditm06": "sai: cópia sem uso de Lança de Ruptura; em uso ficam iwwi319, spwi327, uviv05l",
+  "idsethp1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "idsthp25": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "idsunsch": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ilmendu": "sai: cópia sem uso de Favor de Ilmater; em uso ficam uvbo02, uvim04, uvpi01",
+  "ismad100": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "iwshp100": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "iwsunrx": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "iwwi117": "sai: cópia sem uso de Toque Macabro; em uso ficam spwi117, uvmg03x",
+  "k#test": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "lcarmor": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "lcarmorc": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "lcarmorf": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "lcarmorm": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "lcarmort": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "lcrobe": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "lcuarmrd": "sai: peça sem nome de verdade (o texto diz NO TEXT) que nada chama",
+  "marw201": "sai: cópia sem uso de Agilidade Mental de Daer'Ragh; em uso ficam spwi249, uvmg04h",
+  "marw301": "fica no arquivo comprado: cópia sem uso de Agilidade Física de Daer'Ragh; em uso ficam spwi349, uvmg05l (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "marw401": "fica no arquivo comprado: cópia sem uso de Purificação da Alma de Daer'Ragh; em uso ficam spwi449, uvmg062 (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "melspl01": "sai: manto da Melissan sem uso; ela luta com outros poderes",
+  "melspl03": "sai: escudo da Melissan sem uso; ela luta com outros poderes",
+  "ohbane2": "sai: cópia sem uso de Capa de Medo; em uso ficam spin203, sppr416, uvba05dn",
+  "ohbane3": "sai: cópia sem uso de Dominação Mental; em uso ficam sppr405, uvba05dt, uvba05ep",
+  "ohbron1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ohdetevl": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ohdsw03f": "sai: cópia sem uso de Bola de Fogo; em uso ficam bddausto, bdkorlas, bdmorlis",
+  "ohgasfrm": "fica no arquivo comprado: cópia sem uso de Forma Gasosa; em uso ficam bdgasfor, dvgasfrm, ohbegasf (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "ohhgform": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "ohmask1": "sai: poder antigo do kit do jogo, trocado pelo da nossa classe reescrita; nenhuma tabela o entrega mais",
+  "ohmask2": "sai: cópia sem uso de Imagem Refletida; em uso ficam spwi120, uvmg03r, uvw120",
+  "ohmask3": "sai: cópia sem uso de Invisibilidade; em uso ficam dw#silin, dw#vmhid, dw#vmmis",
+  "ohmask4": "sai: cópia sem uso de Invisibilidade, Raio de 3 m; em uso ficam spwi307, uvmg05t, uvw307",
+  "ohmask5": "sai: cópia sem uso de Invisibilidade Melhorada; em uso ficam dw#illin, ohbwi405, spdr401",
+  "ohmask6": "sai: cópia sem uso de Porta das Sombras; em uso ficam spwi505, uvmenc25, uvmg07w",
+  "ohogma2": "sai: cópia sem uso de Palavra Secreta; em uso ficam spwi419, uvpm04b1, uvpm05b1",
+  "ohoord1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ohoord2": "sai: cópia sem uso de Achar Armadilhas; em uso ficam sppr205, sppr205d, uvba05a2",
+  "ohphlm1": "sai: poder antigo do kit do jogo, trocado pelo da nossa classe reescrita; nenhuma tabela o entrega mais",
+  "ohphlm12": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ohphlm3": "sai: poder antigo do kit do jogo, trocado pelo da nossa classe reescrita; nenhuma tabela o entrega mais",
+  "ohphlm4": "sai: poder antigo do kit do jogo, trocado pelo da nossa classe reescrita; nenhuma tabela o entrega mais",
+  "ohphlm42": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ohpilm1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ohpilm2": "sai: cópia sem uso de Curar Doença; em uso ficam cdiplcd, sppr317, uvba05bx",
+  "ohpilm3": "sai: cópia sem uso de Força do Campeão; em uso ficam sppr507, uvpm04g0, uvpm05g0",
+  "ohpilm4": "sai: cópia sem uso de Concha Divina; em uso ficam iwpr609",
+  "ohpmys1": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ohpmys2": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "ohpmys3": "sai: cópia sem uso de Projétil Mágico; em uso ficam 1stafm0, 1stafm0b, 1stafm0c",
+  "ohpmys4": "sai: cópia sem uso de Pó Brilhante; em uso ficam spwi224, uvmg040, uvpm04ap",
+  "ohpmys5": "sai: cópia sem uso de Remover Magia; em uso ficam ohbwi302, spin147, spwi302",
+  "ohpmys7": "sai: cópia sem uso de Diminuir Resistência; em uso ficam spin948, spwi514, uvmg07m",
+  "ohselu1": "sai: cópia sem uso de Centelhas Lunares; em uso ficam iwpr226",
+  "ohselu2": "sai: cópia sem uso de Lâmina da Lua; em uso ficam iwpr318, sppr322, uvba05cd",
+  "ohselu3": "sai: cópia sem uso de Parede de Luz Lunar; em uso ficam iwpr423, sppr427, uvba05d4",
+  "portswad": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "resetchr": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spblun29": "sai: cópia sem uso de Cadeia de Raios; em uso ficam igwi615, spdr601, spwi615",
+  "spbp0001": "sai: cópia sem uso de Pedra para Carne; em uso ficam bdstatue, spwi625, uvmenc29",
+  "spbp001a": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl123": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl132": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl233": "sai: cópia sem uso de Proteção contra o Mal, Raio de 3 m; em uso ficam sppr408, uvba05e7, uvba05eb",
+  "spcl411f": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl417": "fica no arquivo comprado: mora no .bif do jogo, não se apaga; ninguém chega nele",
+  "spcl422": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl442": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl521d": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "spcl631": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl641": "sai: cópia sem uso de Encantar Pessoa ou Mamífero; em uso ficam sppr204, uvba05a9, uvba05al",
+  "spcl643": "sai: cópia sem uso de Mudança de Forma: Lobisomem; em uso ficam uvss01",
+  "spcl644": "sai: cópia sem uso de Mudança de Forma: Lobisomem Maior; em uso ficam uvss02",
+  "spcl6xx": "sai: cópia sem uso de Invocar Animal Espiritual; em uso ficam spcl621, uvtd02",
+  "spcl741d": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "spcl801": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl921a": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl931": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl932": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl933": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spcl934": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spctmd01": "sai: cópia sem uso de Bola de Fogo; em uso ficam bddausto, bdkorlas, bdmorlis",
+  "spdd02": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spdd05": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "spdd06": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "spdd07": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "spdm103": "sai: cópia sem uso de Toque do Carniçal; em uso ficam spwi218, uvmg045",
+  "spdm107": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin001": "fica no arquivo comprado: mora no .bif do jogo, não se apaga; ninguém chega nele",
+  "spin106b": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin125": "sai: cópia sem uso de Mudança de Forma: Aranha; em uso ficam spwi495",
+  "spin126": "sai: cópia sem uso de Mudança de Forma: Filhote de Serpe; em uso ficam spcl633",
+  "spin127": "sai: cópia sem uso de Mudança de Forma: Salamandra de Fo; em uso ficam spcl634",
+  "spin529": "sai: cópia sem uso de Terminar Transformação no Matador; em uso ficam spin667, spin718, spin718a",
+  "spin530": "sai: o texto é o da Maldição Maior e o efeito é outro; ninguém o lança",
+  "spin553": "sai: cópia sem uso de Encantar Pessoa; em uso ficam bdhamadc, bgwi930, idin168",
+  "spin576": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin584": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin596v": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin637": "sai: carta que não está no baralho (a conversa domt lança as outras)",
+  "spin702": "sai: o texto é o do Golpe de Fogo, só tem os dois efeitos que o SCS põe em toda magia; ninguém o lança",
+  "spin713": "sai: cópia sem uso de Pó de Gelo; em uso ficam uvmenc44",
+  "spin714": "sai: cópia sem uso de Raio; em uso ficam cdstaf12, ohbwi308, spcl722",
+  "spin723": "sai: o texto é o da Tempestade de Gelo e o efeito mata dragões; ninguém o lança",
+  "spin759": "fica no arquivo comprado: cópia sem uso de Aumento de Carisma; em uso ficam spin554 (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "spin762": "fica no arquivo comprado: cópia sem uso de Aumento de Sabedoria; em uso ficam spin555 (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "spin763": "fica no arquivo comprado: cópia sem uso de Aumento de Inteligência; em uso ficam spin556 (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "spin764": "fica no arquivo comprado: cópia sem uso de Aumento de Força; em uso ficam spin591 (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "spin778": "sai: cópia sem uso de Zona de Magia Desvairada; em uso ficam ncut01",
+  "spin832v": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin837": "sai: cópia sem uso de Desejo; em uso ficam 1tarsp, dw#wisg1, dw#wisg2",
+  "spin840": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin841": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin842": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin843": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin872": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin881": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin887": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin896": "sai: sobra da Repulsão, sem texto; ninguém o lança",
+  "spin901": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin921": "fica no arquivo comprado: cópia sem uso de Canção da Morte; em uso ficam spin680 (mora no .bif do jogo, não se apaga; ninguém chega nele)",
+  "spin924": "fica no arquivo comprado: mora no .bif do jogo, não se apaga; ninguém chega nele",
+  "spin944": "sai: cópia sem uso de Palavra de Poder, Atordoar; em uso ficam spwi715, spwi959, uvd061",
+  "spin947": "fica no arquivo comprado: a Neblina Mental de livro é a do 2745 (gerar_magias_resgatadas.py)",
+  "spin952": "fica no arquivo comprado: o Matador Fantasmal de livro é o do 2745 (gerar_magias_resgatadas.py)",
+  "spin953": "sai: cópia sem uso de Aprisionamento; em uso ficam ohbdemi3, spin580, spwi910",
+  "spin954": "sai: cópia sem uso de Teleportar; em uso ficam idin167a, spin660, spin671",
+  "spin960": "fica no arquivo comprado: mora no .bif do jogo, não se apaga; ninguém chega nele",
+  "spin995": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spin997b": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "spsd03": "fica no arquivo comprado: mora no .bif do jogo, não se apaga; ninguém chega nele",
+  "spwm101": "sai: cópia sem uso de Repulsão; em uso ficam spwm101d",
+  "spwm140": "sai: cópia sem uso de Frutas Boas; em uso ficam sppr207, spwm136, spwm141",
+  "spwm143": "sai: cópia sem uso de Campo de Teletransporte; em uso ficam spwi421, uvpm04bj, uvpm05bj",
+  "spwm152": "sai: cópia sem uso de Transmutar Outro; em uso ficam spin538, spin918, spwi415",
+  "sw1h21": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "sw2h01b": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "sw2h10dm": "sai: cópia sem uso de Dissipar Magia; em uso ficam effdm1, effdm2, iwin199",
+  "tasloiil": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "u!kgen": "sai: nenhum item, ficha ou conversa o entrega",
+  "uvd027": "sai: cópia sem uso de Remover Magia; em uso ficam ohbwi302, spin147, spwi302",
+  "uvd042": "sai: cópia sem uso de Palavra de Poder, Atordoar; em uso ficam spwi715, spwi959, uvd061",
+  "uvd042a": "sai: cópia sem uso de Palavra de Poder, Atordoar; em uso ficam spwi715, spwi959, uvd061",
+  "uvd042b": "sai: cópia sem uso de Palavra de Poder, Atordoar; em uso ficam spwi715, spwi959, uvd061",
+  "uvd042c": "sai: cópia sem uso de Palavra de Poder, Atordoar; em uso ficam spwi715, spwi959, uvd061",
+  "uvd073": "sai: cópia sem uso de Dissipar Magia; em uso ficam effdm1, effdm2, iwin199",
+  "uvdden": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "uvddpa": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "uvlago": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "uvmofi": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "uvmoin": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "uvmovi": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "werewyv": "fica no arquivo comprado: peça sem nome que o próprio jogo não usa",
+  "wvdeath": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "wvhith": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "xvartil": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
+  "dw#ms2b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso"
+ },
+ "a_criar": {
+  "tremor de 1º círculo": "o Terremoto spogre01 está no 1º círculo de mago só para o ogro lançar; o do jogador vira o Tremor de Terra da 5ª edição (Elemental Evil Player's Companion, pág. 155: 10 pés em volta, Destreza ou 1d6 e caído), P392"
+ },
+ "nome_proprio": {
+  "dw#imsta": "Fogo Estelar: o registro da luta mostra o nome do golpe, e quem o usa (elemimix, golbur01) não bate asas",
+  "dw#airbu": "Tempestade de Vento: o registro da luta mostra o nome do golpe, e o elemental não tem asas",
+  "dw#mfesc": "Viagem Planar: quem foge para outro plano não lança Porta Dimensional no registro da luta"
+ }
+}

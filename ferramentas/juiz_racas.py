@@ -60,7 +60,7 @@ def aplicar(olhos, ajuste, efeitos):
             mais("moral", p1)
         elif op == 104:
             olhos["experiência"] = p1
-        elif op == 171:
+        elif op == 171 or op == 326 and res == "UVRPORC":  # o vigor do orc vem por um feitico que o roteiro devolve no descanso (P374)
             mais(f"poder {res}", 1)
         elif op == 178:
             mais(f"acerto contra tipo {p1}", esp)
@@ -99,6 +99,11 @@ def julgar(racas, fora=()):
 def cru(olhos, ajuste, minimo, maximo):
     """os tracos sem as 96 notas roladas: ajuste e faixa de cada atributo, numa linha cada"""
     return {k: v for k, v in olhos.items() if not k.startswith("classe ")} | {n: v for n, v in zip(ATR, ajuste) if v} | {f"faixa de {n}": f"{a} a {b}" for n, a, b in zip(ATR, minimo, maximo)}
+
+
+def blocos(lua):
+    """um pedaco de texto por raca nova; cada um vai ate o comeco do seguinte (31/12: procurar o fim engolia a pixie com o ogro mago, e ninguem a julgava)"""
+    return re.split(r"(?=\{ corpo = )", lua)[1:]
 
 
 def ler_jogo(jogo, tracos=None):
@@ -147,7 +152,7 @@ def ler_jogo(jogo, tracos=None):
             notas(o, minimo, maximo, aj, False)
             saida[f"{nome}: {leitor.txt(int(rotulo)).strip()}"] = (nome, o)
     novas = leitor.ler("m_uvracd", "lua") or next(p for p in (jogo / "override").iterdir() if p.name.lower() == "m_uvracd.lua").read_bytes()
-    for bloco in re.findall(r"\{ corpo = .*?\} \}|\{ corpo = .*?leal = true \}", novas.decode("utf-8", "replace"), re.S):
+    for bloco in blocos(novas.decode("utf-8", "replace")):
         num = lambda c: [int(x) for x in re.search(rf"{c} = \{{([^}}]*)\}}", bloco)[1].split(",")]
         nome = leitor.txt(int(re.search(r"nome = (\d+)", bloco)[1])).strip()
         t, o, aj = leitor.txt(int(re.search(r"desc = (\d+)", bloco)[1])), {"experiência": 100}, num("ajuste")
@@ -158,7 +163,7 @@ def ler_jogo(jogo, tracos=None):
                 aplicar(o, aj, aud.efeitos(leitor.ler(m[1].lower(), "spl")))
         if "a céu aberto durante o dia" in t:
             o["sob o sol"] = -1
-        if (m := re.search(r"Poderes: (.*)", t)):
+        if (m := re.search(r"Poderes(?: de oni)?: (?:usa )?(.*)", t)):
             o |= {f"poder {x.strip()}": 1 for x in re.split(r"[;,] (?=[A-Z])", m[1])}
         if "leal = true" in bloco:
             o["tendência livre"] = -1

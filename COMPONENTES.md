@@ -239,3 +239,12 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2690 | A biografia de cada personagem da equipe pronta, entregue ao começar a partida |
 | 2700 | Olhos acesos dos seis personagens da equipe pronta, no corpo em jogo e no boneco da mochila |
 | 2710 | Legado de Bhaal: a salvaguarda certa também na Caelar inimiga e no Sarevok do palácio ducal |
+| 2720 | O título de cada personagem na ficha: os seis da equipe pronta e os companheiros |
+| 2730 | Um toque próprio para dez companheiros: Aerie, Alora, Coran, Garrick, Glint, Khalid, Montaron, Shar-Teel, Skie e Xzar |
+| 2740 | Os seis da equipe pronta: um poder, uma passiva e um feitiço só de cada um, tirados da biografia |
+| 2745 | Tremor de Terra, Matador Fantasmal e Neblina Mental, refeitos pelos livros |
+| 2748 | O brilho do elemento ao conjurar também no Tremor de Terra, no Matador Fantasmal e na Neblina Mental |
+| 2750 | Um feitiço só de cada: as cópias iguais saem, e quem as usava passa a usar o que ficou |
+| 2760 | Cada boneco com um número só e os svirfneblins escuros com o desenho que faltava |
+| 2770 | Um item só de cada: as cópias iguais saem, e efeito que não fazia nada é tirado ou consertado |
+| 2780 | Efeito que nunca agia sai dos feitiços e das criaturas, e o que tinha conserto é consertado |

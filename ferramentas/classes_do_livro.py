@@ -483,9 +483,7 @@ def recrutas(m, l):
     b, ef, tab = RECRUTAS, pl.ef, tabelas(l)
 
     def feitico(efs):
-        n = m.livre(b)
-        m.spl[n] = (cabeca([(1, b"".join(y for e in efs for y in m.efeito(e, n, (), (), b)))]), b)
-        return n
+        return m.sub(efs, b)  # o mesmo conteudo da o mesmo nome (P389, 31/12: 806 dos uvlv eram copias, uma por nivel e por classe)
     pede = lambda v, q, r: ef(326, v if v < 1 << 31 else v - (1 << 32), q, 0, r)  # noqa: E731
     todos = [ef(324, 217, "SPLSTATE=n", 0, "*"), ef(328, 0, 217, esp=1)]
     for kit, linhas in m.linhas.items():

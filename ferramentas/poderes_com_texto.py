@@ -105,7 +105,9 @@ def esperado(jogo, textos):
 def conferir(jogo):
     from lojas_itens import Leitor
     l, feito = Leitor(jogo), Path(jogo) / "univo_eet/poderes/textos.json"
-    ruim = diferencas(esperado(jogo, json.loads(feito.read_text(encoding="utf-8"))), lambda n: l.ler(n, "spl"), l.txt) if feito.exists() else [f"falta {feito}: o 2230 nao entrou"]
+    from enxuga import trocados
+    textos = {n: x for n, x in json.loads(feito.read_text(encoding="utf-8")).items() if n not in trocados(jogo)} if feito.exists() else {}  # o que saiu no 2750 responde pelo que ficou
+    ruim = diferencas(esperado(jogo, textos), lambda n: l.ler(n, "spl"), l.txt) if feito.exists() else [f"falta {feito}: o 2230 nao entrou"]
     agora, erros = levantar(jogo)
     ruim += erros + [f"{n}.spl: poder de {', '.join(x['quem'])} ainda sem {', '.join(x['muda'])}" for n, x in agora.items() if x.get("muda")]
     print(*ruim[:60], sep="\n", end="\n" if ruim else "")

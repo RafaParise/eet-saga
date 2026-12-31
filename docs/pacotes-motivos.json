@@ -1,0 +1,208 @@
+{
+ "familias": [
+  {
+   "padrao": "^uvp\\d{4}$",
+   "motivo": "o nome é o registro da ficha: perícia (2 algarismos) e graduação (2 algarismos), lido pela tela (mesma decisão do P389)"
+  },
+  {
+   "padrao": "^uvq",
+   "motivo": "o nome é o registro do talento, lido pela tela; cada talento tira só o seu (mesma decisão do P389)"
+  },
+  {
+   "padrao": "^uvpm\\d\\d",
+   "junta": "a escolha tem três vagas (04, 05 e 06) e cada arquivo também tira o menu da vaga dele: para juntar, a vaga chama uma porta, que tira o menu e aplica o pacote único",
+   "motivo": ""
+  },
+  {
+   "padrao": "^uvn\\d",
+   "motivo": "o nome é o ajuste de atributo escolhido na criação, montado pela tela por pedaços (atributo e valor)"
+  },
+  {
+   "padrao": "^spwish\\d\\d$",
+   "motivo": "o motor monta este nome: o efeito 311 (Desejo) sorteia de SPWISH01 a SPWISH25 (IESDP)"
+  },
+  {
+   "padrao": "^uv[a-z]{2}\\d",
+   "barra_a_si": true,
+   "so_numero": true,
+   "motivo": "traço de número de uma classe, que tira a si mesmo para não dobrar: com um nome só para duas classes, a multiclasse perderia um dos dois (mesma decisão do P389)"
+  }
+ ],
+ "grupos": {},
+ "inteiros": [
+  {
+   "ext": "itm",
+   "tipos": null,
+   "motivo": "o item é a espécie (morto-vivo, golem, fantasma). A criatura tem poucas vagas de vestir, e um item por traço não caberia nela"
+  },
+  {
+   "tipos": [
+    "imunidade a medo",
+    "moral"
+   ],
+   "motivo": "um traço só: o motor solta o medo pela moral, e a imunidade precisa das duas partes"
+  },
+  {
+   "tipos": [
+    "livre movimento",
+    "imunidade a ficar preso",
+    "proteção contra magia"
+   ],
+   "motivo": "um traço só, a Ação Livre: o efeito 163 sozinho não barra cada prisão"
+  },
+  {
+   "tipos": [
+    "fogo",
+    "frio",
+    "eletricidade",
+    "ácido"
+   ],
+   "motivo": "um traço só, o dos quatro elementos"
+  },
+  {
+   "tipos": [
+    "canção",
+    "poder novo",
+    "proteção contra magia"
+   ],
+   "motivo": "um traço só: a canção do bardo e o botão que a escolhe"
+  }
+ ],
+ "mistos": [
+  {
+   "padrao": "^uvq",
+   "decisao": "fica junto",
+   "motivo": "é um talento só, escolhido inteiro na tela, e o nome é o registro dele"
+  },
+  {
+   "padrao": "^(dw#behim|dw#licim|dw#vamim|idimblta|idinvs12|mislead|ohbinvul|ohnmode1|projimag|simulacr|spbp001a?|finbalor)$",
+   "decisao": "fica junto",
+   "motivo": "engrenagem de cena ou de cópia ilusória: entra e sai inteira, pelo mesmo nome"
+  }
+ ],
+ "estouro": [
+  {
+   "fichas": [
+    "hgwra02",
+    "hgwra03",
+    "ohhshfi1",
+    "ohhshfi2",
+    "sdshadfi",
+    "sewsha01",
+    "sewsha02",
+    "shadfi01",
+    "shadfi02",
+    "uvy035"
+   ],
+   "campo": "eletricidade",
+   "lugar": 91,
+   "esta": -128,
+   "original": "o mesmo -128 (128 no byte) no BG2; a shadfi02 também no BG1; a uvy035 é cópia nossa (componente 2570)",
+   "certo": 100,
+   "fonte": "Monstrous Manual, \"Shadow Fiend\": \"Regardless of lighting, the shadow fiend is immune to damage from fire, cold, and electricity\" (https://www.completecompendium.com/appendix/shadfien/)"
+  },
+  {
+   "fichas": [
+    "00sshm",
+    "41sshm",
+    "41remhzq"
+   ],
+   "campo": "fogo",
+   "lugar": 89,
+   "esta": -106,
+   "original": "Icewind Dale 2: 30",
+   "certo": 100,
+   "fonte": "o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa"
+  },
+  {
+   "fichas": [
+    "41doomgd"
+   ],
+   "campo": "magia",
+   "lugar": 93,
+   "esta": -106,
+   "original": "Icewind Dale 2: 50",
+   "certo": 100,
+   "fonte": "o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa. FALTA FONTE da conversão da resistência à magia da 3ª edição para %"
+  },
+  {
+   "fichas": [
+    "60jaiger"
+   ],
+   "campo": "magia",
+   "lugar": 93,
+   "esta": -106,
+   "original": "Icewind Dale 2: 30",
+   "certo": 100,
+   "fonte": "o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa. FALTA FONTE da conversão da resistência à magia da 3ª edição para %"
+  },
+  {
+   "fichas": [
+    "41sfir16"
+   ],
+   "campo": "fogo mágico",
+   "lugar": 94,
+   "esta": -128,
+   "original": "Icewind Dale 2: 128",
+   "certo": 100,
+   "fonte": "o original já passa da faixa, e o fogo comum dela é 100"
+  },
+  {
+   "fichas": [
+    "41spozm2",
+    "41spozmb"
+   ],
+   "campo": "frio mágico",
+   "lugar": 95,
+   "esta": -128,
+   "original": "Icewind Dale 2: 128",
+   "certo": 100,
+   "fonte": "o original já passa da faixa; o frio comum delas na saga é 99 e 100"
+  },
+  {
+   "fichas": [
+    "60kairn"
+   ],
+   "campo": "esmagamento",
+   "lugar": 97,
+   "esta": -106,
+   "original": "Icewind Dale 2: 30",
+   "certo": 100,
+   "fonte": "o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa"
+  },
+  {
+   "fichas": [
+    "60kairn"
+   ],
+   "campo": "perfuração",
+   "lugar": 98,
+   "esta": -106,
+   "original": "Icewind Dale 2: 30",
+   "certo": 100,
+   "fonte": "o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa"
+  },
+  {
+   "fichas": [
+    "60kairn"
+   ],
+   "campo": "projétil",
+   "lugar": 99,
+   "esta": -106,
+   "original": "Icewind Dale 2: 0",
+   "certo": 0,
+   "fonte": "o componente 2390 baixou o projétil até a perfuração, que já estava estourada; com a perfuração em 100, a regra dele deixa o 0 do original"
+  },
+  {
+   "fichas": [
+    "60jaiger"
+   ],
+   "campo": "projétil",
+   "lugar": 99,
+   "esta": -106,
+   "original": "Icewind Dale 2: 30",
+   "certo": 50,
+   "fonte": "150 estourado; pela regra do componente 2390 o projétil não passa da perfuração, que é 50"
+  }
+ ],
+ "texto_de_outro": "^(uvpm\\d\\d|ohmisc90$)"
+}

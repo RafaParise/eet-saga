@@ -226,7 +226,7 @@ def fases(x, grupo):
     out = [(1000, "uvLog('comeca')")]
     for q in range(len(NIVEIS)):
         for vaga, caso in enumerate(grupo):
-            out.append((300, r.eval_(f'AddXPObject("{v.MARCA}{vaga}",{xp_da(x, caso, q) - (xp_da(x, caso, q - 1) if q else 0)})')))
+            out.append((300, r.eval_(f'AddXPObject("{v.MARCA}{vaga}",{pc.a_dar(xp_da(x, caso, q)) - (pc.a_dar(xp_da(x, caso, q - 1)) if q else 0)})')))
         out.append((500, "uvLog('xp')"))
         for vaga, caso in enumerate(grupo):
             out += [(600, f"uvVai({vaga + 1})"), (800, f"uvLog('sobe {vaga} ' .. tostring(characterScreen:IsLevelUpButtonClickable())) characterScreen:OnLevelUpButtonClick()"),
@@ -246,6 +246,7 @@ def main(argv=None):
     ap.add_argument("--listar", action="store_true")
     o = ap.parse_args(argv)
     x = a.Auditoria(o.copia)
+    pc.PCT_XP = pc.pct_xp(pc.Leitor(o.copia.resolve()).ler("uvhumano", "spl"))
     todos = casos(x)
     grupos = [todos[i:i + 5] for i in range(0, len(todos), 5)]
     if o.listar:

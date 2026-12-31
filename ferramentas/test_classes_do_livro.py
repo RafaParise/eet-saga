@@ -204,6 +204,16 @@ def test_quem_entra_no_nivel_recebe_o_que_a_tabela_daria():
 
 
 @PRECISA
+def test_recrutas_sem_feitico_repetido():
+    """P389: o mesmo conteudo e um arquivo so (eram 1.152, dos quais 817 copias)"""
+    m, vistos = c.montar(Leitor(COPIA)), {}
+    for n, (b, base) in m.spl.items():
+        if base == c.RECRUTAS:
+            vistos.setdefault(b.replace(n.upper().encode().ljust(8, b"\0"), b"@" * 8), []).append(n)
+    assert len(vistos) > 200 and not [v for v in vistos.values() if len(v) > 1]
+
+
+@PRECISA
 def test_esculturas_oferecem_o_que_tem_o_que_mudar():
     """29/12: a lista da duracao lia o byte da resistencia no lugar do modo de tempo, e o Escudo ficava de fora"""
     m = c.montar(Leitor(COPIA))

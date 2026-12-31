@@ -88,3 +88,10 @@ def test_instala_e_duas_vezes_da_no_mesmo(tmp_path):
 def test_na_ordem_da_montagem():
     o = re.search(r'ORDEM="([^"]+)"', (Path(__file__).with_name("instalar_na_prova.sh")).read_text(encoding="utf-8"))[1].split()
     assert max(o.index(x) for x in ("975", "2190", "2290", "2230", "2250")) < o.index("2320") < o.index("1690")  # depois de tudo que cria ou copia magia
+
+
+def test_so_as_que_faltam(monkeypatch):
+    monkeypatch.setattr(g, "problemas", lambda d, p, _: [d])
+    l = type("L", (), {"ler": lambda s, n, e: {"a": "0 brilhos por cima", "b": "projetil 3 e None"}[n]})()
+    assert g.sem_brilho(l, {"a": "p", "b": "p"}) == {"a": "p"}
+    assert "COPY" not in g.tph({}) and "~univo_eet/outra/p.bam~" in g.tph({"a": "p"}, "outra")

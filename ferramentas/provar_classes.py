@@ -109,6 +109,11 @@ def pct_xp(uvhumano):
     return next((p1 for op, p1, p2 in (struct.unpack_from("<H2xii", uvhumano, i) for i in range(e, len(uvhumano) - 47, 48)) if (op, p2) == (104, 2)), 100)
 
 
+def a_dar(falta):
+    """quanto somar para o nivel ver `falta` de experiencia a mais: o humano sobe com PCT_XP por cento do que a ficha guarda"""
+    return -(-falta * 100 // PCT_XP)
+
+
 def ganho(xp, p):
     """o que somar na parada p para o total chegar a xp[p]. A 1a vai inteira, que o bonus pode ainda nao ter entrado: sobra ate 10% dela, longe do nivel seguinte"""
     return xp[0] if not p else -(-(xp[p] - xp[p - 1]) * 100 // PCT_XP)

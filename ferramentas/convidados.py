@@ -4,6 +4,7 @@
 Uso: python3 ferramentas/convidados.py compilar [DESTINO.so]     (padrao ~/.cache/eet-convidados/convidados.so; so recompila se o .c mudou)
      python3 ferramentas/convidados.py serve PASTA_DO_JOGO       saida 0 = o executavel e o que ela conhece; 1 = outro (ela fica parada e o jogo roda normal)
 """
+import os
 import re
 import shutil
 import subprocess
@@ -37,7 +38,7 @@ def compilar(destino=SO, fonte=FONTE):
     if not gcc:
         return destino if destino.is_file() else None
     destino.parent.mkdir(parents=True, exist_ok=True)
-    novo = destino.with_suffix(".novo")
+    novo = destino.with_suffix(f".{os.getpid()}.novo")  # um por processo: dois compilando ao mesmo tempo dividiam o mesmo arquivo, e o segundo caia (31/12)
     subprocess.run([gcc, "-O2", "-fPIC", "-shared", "-Wall", "-Wextra", "-Werror", "-o", str(novo), str(fonte)], check=True)
     novo.replace(destino)  # de uma vez: jogo aberto continua com a antiga
     return destino

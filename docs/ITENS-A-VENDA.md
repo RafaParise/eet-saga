@@ -666,7 +666,7 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | dwhalb01 | Equipamento dos drow: os roteiros da história o viram pó quando a equipe sai do Subterrâneo e de novo no Trono de Bhaal (ar2500, ar4500, ar6100, baldur, baldur25); comprado, sumiria da mochila. |
 | dwsper01 | Equipamento dos drow: os roteiros da história o viram pó quando a equipe sai do Subterrâneo e de novo no Trono de Bhaal (ar2500, ar4500, ar6100, baldur, baldur25); comprado, sumiria da mochila. |
 | dwxbow01 | Equipamento dos drow: os roteiros da história o viram pó quando a equipe sai do Subterrâneo e de novo no Trono de Bhaal (ar2500, ar4500, ar6100, baldur, baldur25); comprado, sumiria da mochila. |
-| halb11 | Passa de 1,5 vez a régua das armas até no fim da saga (1,55, medido pelo propor_vendas.py): vendido, tornaria outras armas inúteis. Continua sendo o que o Cespenar forja; a Devastadora +4 está à venda. |
+| halb11 | É o que o Cespenar forja a partir da Devastadora +4, que está à venda: a forja é o caminho dela. Desde a leva 19 decapita em 5% dos golpes e fica a 1,33 vez a régua das armas. |
 | halbrd01 | Alabarda comum igual à halb01, já à venda, e com a descrição errada de uma lança amaldiçoada. |
 | hamm09 | Passa de 1,5 vez a régua das armas até no fim da saga (1,60, medido pelo propor_vendas.py): vendido, tornaria outras armas inúteis. Continua sendo o que o Cromwell forja no BG2. |
 | helm29 | É o que a forja do Cespenar faz com as peças que a equipe lhe leva (Trono de Bhaal): vendido pronto, dispensaria a forja. As peças que têm poder próprio estão à venda. |

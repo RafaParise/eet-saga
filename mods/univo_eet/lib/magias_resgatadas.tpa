@@ -1,0 +1,14 @@
+// P392 (31/12/2026): Tremor de Terra, Matador Fantasmal e Neblina Mental. Tudo vem de univo_eet/magias_resgatadas/, gerado NA HORA: gerar_magias_resgatadas.py JOGO
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+// icone de estado novo; a linha tem de cair no numero que o gerador ja escreveu dentro das magias
+DEFINE_ACTION_FUNCTION uvm_estado INT_VAR espera = 0 STR_VAR texto = ~~ bam = ~~ BEGIN
+  OUTER_SET ref = RESOLVE_STR_REF(~%texto%~)
+  COPY_EXISTING ~statdesc.2da~ ~override~
+    COUNT_2DA_ROWS 3 indice
+    PATCH_IF indice != espera BEGIN PATCH_FAIL ~statdesc.2da mudou depois do gerador: rode gerar_magias_resgatadas.py de novo~ END
+    INSERT_2DA_ROW indice 3 ~%indice% %ref% %bam%~
+END
+
+COPY ~univo_eet/magias_resgatadas/copiar~ ~override~
+INCLUDE ~univo_eet/magias_resgatadas/magias_dados.tpa~

@@ -9,8 +9,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guardadas as g  # noqa: E402
+import usadas as u  # noqa: E402  antes do provar_gestos, que poe a pasta do projeto na frente da deste ramo
 import provar_gestos  # noqa: E402
-import usadas as u  # noqa: E402
 
 C = (Path(__file__).resolve().parent / "gestos" / "gestos.c").read_text(encoding="utf-8")
 PAL = b"\0\0\0\0" * 2 + b"\0\0\0\0" + b"\x20\x20\xc0\0" * 253  # a cor 2 e preta, como a sombra dos icones
@@ -137,3 +137,22 @@ def test_cada_prova_tem_o_seu_arquivo_de_alvo():
     assert a and b and not a & b
     for n, x in (("provar_gestos.py", a), ("provar_golpes.py", b)):
         assert set(re.findall(r'CreateCreature\("(\w+)"', (aqui / n).read_text())) == x
+
+
+def test_a_figura_vale_pelo_desenho_e_nao_pelo_numero():
+    """31/12: o 2770 tirou um item, o numero de todas as figuras seguintes andou, e 30 certas saiam como diferentes"""
+    certo = {"UVUS0000.BAM": b"b", u.VAZIO: b"v", u.MAOS: b"m", u.USAR: b"ITB UVUS0000 1\nITC - 0\n"}
+    f = lambda b: lambda: b  # noqa: E731
+    ov = {"UVUS0001.BAM": f(b"b"), u.VAZIO.upper(): f(b"v"), u.MAOS.upper(): f(b"m"), u.USAR.upper(): f(b"ITC - 0\nITB UVUS0001 1\n")}
+    assert u.faltas(certo, ov) == []
+    assert len(u.faltas(certo, ov | {"UVUS0001.BAM": f(b"x")})) == 1 and len(u.faltas(certo, ov | {"UVUS0009.BAM": f(b"b")})) == 1
+    assert len(u.faltas(certo, ov | {u.USAR.upper(): f(b"ITC - 0\n")})) == 2  # o item sem linha e a figura que sobra
+
+
+def test_o_que_nasce_depois_entra_na_lista_sem_mexer_no_que_ja_estava():
+    its = [("NOVO1", "ICA", 11, 2), ("NOVO2", "ICB", 11, 2), ("NOVO3", "ICB", 11, 2), ("NOVO4", "", 35, 0), ("VELHO", "ICA", 11, 2)]
+    pedidos = []
+    out, linhas = u.que_faltam(its, "VELHO UVUS0007 2\nROUPA - 0\n", lambda *x: pedidos.append(x) or b"figura")
+    assert linhas == ["NOVO1 UVUS0007 2", "NOVO2 UVUS0008 2", "NOVO3 UVUS0008 2", "NOVO4 - 0"]
+    assert out == {"UVUS0008.BAM": b"figura"} and pedidos == [("ICB", 11, 2)]
+    assert u.que_faltam(its, "\n".join(["VELHO UVUS0007 2", *linhas]), None) == ({}, [])

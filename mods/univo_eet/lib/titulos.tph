@@ -1,4 +1,4 @@
-// titulos.tph - P385 a P388 (31/12/2026), PROTOTIPO, fora do tp2 ate o Rafael ler os nomes: a placa da ficha e do inventario mostra o titulo da pessoa. Classe, kit e poderes nao mudam,
+// titulos.tph - P385 a P388 (31/12/2026), componente 2720. Aprovado pelo Rafael em 31/12 ('eu li cada letra e aprovo tudo'): a placa da ficha e do inventario mostra o titulo da pessoa. Classe, kit e poderes nao mudam,
 // e a lista ao lado segue com a classe e os niveis. Depois do 2690: o numero da biografia dos seis nasce la. Gera: titulos_na_ficha.py JOGO; confere: titulos_na_ficha.py JOGO --conferir
 OUTER_SET uv_n = 0
 ACTION_FOR_EACH uv_ficha IN OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER BEGIN

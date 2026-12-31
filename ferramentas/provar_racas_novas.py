@@ -63,9 +63,13 @@ def conferir(nome, nivel, dia, noite):
         exige("invisivel", bool(ops(noite, 20)), True)
     if nome in gr.NATURAL:
         cod = gr.NATURAL[nome][0]
-        exige("botao do ataque natural", dia["prontas"], [cod + "S"])
-        exige("botao de recolher depois de usar", noite["prontas"], [cod + "R"])
+        exige("botao do ataque natural", sorted(dia["prontas"]), gr.natos(nome))
+        exige("botao de recolher depois de usar", sorted(noite["prontas"]), sorted([cod + "R", *gr.pr.ao_nascer(nome)]))
         exige("arma natural na mao", (cod + "S" in dia["itens"], cod + "S" in noite["itens"]), (False, True))
+    if nome not in gr.NATURAL and nome not in ("pixie", "ogro mago"):
+        exige("poder da raca", sorted(dia["prontas"]), gr.natos(nome))  # P374
+    if nome == "orc":
+        exige("vigor incansavel", [e[1] for e in ops(dia, 208)], [1])
     if nome == "minotauro":
         exige("imune a labirinto", [e[2] for e in ops(dia, 101)], [213])
     if nome == "ogro mago":

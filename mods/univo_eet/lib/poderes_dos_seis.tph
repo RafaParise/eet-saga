@@ -1,0 +1,272 @@
+// poderes_dos_seis.tph - P370 e P378 (31/12/2026): cada um dos seis do Rafael com um poder, uma passiva e um feitico so dele. Frases, fontes e contas: docs/PODERES-DOS-SEIS.md
+// Aprovado pelo Rafael em 31/12/2026, 13h53. Componente 2740. Quem sao os seis: UVSEIS (1 a 6), a marca do 2660. O roteiro do mundo (poderes_dos_seis.baf) aplica UVSnP uma vez em cada um; a UVSnP barra a si mesma, para nunca valer dobrado.
+// Dissipar: o que e magia cai com Dissipar Magia, como nas magias do jogo (tira 3; no inimigo 1, que tambem passa pela resistencia a magia); as passivas, nao (0).
+// UVSnH = o poder, UVSnF = o feitico, os dois inatos, 1 vez por dia; UVSnP = da os dois e poe a passiva; UVSnG = o feitico do Rafael, da Elowen e da Astrid, que so vem no nivel 3. Nada cresce com o nivel, a nao ser a Dor que Sustenta. Teste: test_poderes_dos_seis.py
+
+// uma magia inata de uma forma so. alvo 1 = uma criatura, 5 = em si; alcance em pes
+DEFINE_ACTION_FUNCTION uv_ps_magia INT_VAR alvo = 1 alcance = 30 hostil = 0 tempo = 1 projetil = 1 STR_VAR arq = ~~ nome = ~~ texto = ~~ icone = ~~ BEGIN
+  CREATE SPL ~%arq%~
+  COPY_EXISTING ~%arq%.spl~ ~override~
+    PATCH_IF ~%nome%~ STRING_EQUAL ~~ BEGIN
+      PATCH_FOR_EACH uv_o IN 0x08 0x0c 0x50 0x54 BEGIN WRITE_LONG uv_o (0 - 1) END
+    END ELSE BEGIN
+      SAY_EVALUATED NAME1 ~%nome%~
+      SAY_EVALUATED UNIDENTIFIED_DESC ~%nome%
+
+%texto%~
+    END
+    PATCH_IF hostil BEGIN WRITE_LONG 0x18 (THIS BOR BIT10) END
+    WRITE_SHORT 0x1c 4
+    WRITE_LONG 0x34 1
+    WRITE_ASCIIE 0x3a ~%icone%C~ #8
+    INSERT_BYTES 0x72 0x28
+    WRITE_LONG 0x64 0x72
+    WRITE_SHORT 0x68 1
+    WRITE_LONG 0x6a 0x9a
+    WRITE_BYTE 0x72 1
+    WRITE_SHORT 0x74 4 // botao de habilidades especiais
+    WRITE_ASCIIE 0x76 ~%icone%B~ #8
+    WRITE_BYTE 0x7e alvo
+    WRITE_SHORT 0x80 alcance
+    WRITE_SHORT 0x82 1
+    WRITE_SHORT 0x84 tempo
+    WRITE_SHORT 0x98 projetil
+END
+
+// um efeito no fim da magia. quando: 0 = dura "dura" segundos, 1 = na hora, 4 = depois de "dura" segundos, 9 = para sempre
+DEFINE_ACTION_FUNCTION uv_ps_efeito INT_VAR op = 0 em = 2 a = 0 b = 0 quando = 0 dura = 0 dados = 0 faces = 0 salva = 0 esp = 0 tira = "-1" STR_VAR arq = ~~ res = ~~ BEGIN
+  COPY_EXISTING ~%arq%.spl~ ~override~
+    READ_SHORT 0x90 uv_n
+    PATCH_IF tira < 0 BEGIN SET tira = quando = 9 ? 0 : 3 END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = em parameter1 = a parameter2 = b timing = quando duration = dura dicenumber = dados dicesize = faces savingthrow = salva special = esp resist_dispel = tira insert_point = uv_n STR_VAR resource = EVAL ~%res%~ END
+END
+
+// ---------------------------------------------------------------- Rafael
+LAF uv_ps_magia STR_VAR arq = ~uvs1h~ icone = ~SPPR101~ nome = ~Luz de Prata~ texto = ~Alcance: 9 metros
+Duração: 5 rodadas
+Área de Efeito: 1 aliado
+Jogada de Salvamento: Nenhuma
+
+A claridade de prata que vela por Rafael volta um instante antes do perigo, e ele a empresta a um aliado. Durante 5 rodadas, esse aliado age 2 pontos mais cedo com a arma e ao conjurar.
+
+Pode ser usada uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 190 a = 2 dura = 30 STR_VAR arq = ~uvs1h~ END
+LAF uv_ps_efeito INT_VAR op = 189 a = 2 dura = 30 STR_VAR arq = ~uvs1h~ END
+LAF uv_ps_magia STR_VAR arq = ~uvs1f~ icone = ~SPPR108~ nome = ~Canção de Ilivarra~ texto = ~Alcance: 9 metros
+Duração: 5 rodadas
+Área de Efeito: 1 aliado
+Jogada de Salvamento: Nenhuma
+
+A canção que a mãe de Rafael lhe deixou, e que ele não se lembra de ter aprendido. O aliado que a ouve perde o medo que sente, não pode sentir outro durante 5 rodadas e, no começo de cada uma delas, volta a ter 5 pontos de vida provisórios. Os que sobram não se somam aos da rodada seguinte.
+
+Rafael a canta a partir do nível 3. Pode ser usada uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 161 quando = 1 STR_VAR arq = ~uvs1f~ END
+LAF uv_ps_efeito INT_VAR op = 101 b = 24 dura = 30 STR_VAR arq = ~uvs1f~ END
+LAF uv_ps_magia INT_VAR alvo = 1 STR_VAR arq = ~uvs1v~ icone = ~SPPR108~ END
+LAF uv_ps_efeito INT_VAR op = 18 a = 5 dura = 6 STR_VAR arq = ~uvs1v~ END
+OUTER_FOR (uv_r = 0; uv_r < 5; ++uv_r) BEGIN
+  LAF uv_ps_efeito INT_VAR op = 146 b = 1 quando = 4 dura = 6 * uv_r STR_VAR arq = ~uvs1f~ res = ~UVS1V~ END
+END
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs1p~ icone = ~SPWI219~ END
+LAF uv_ps_efeito INT_VAR op = 101 em = 1 b = 38 quando = 9 STR_VAR arq = ~uvs1p~ END
+
+// ---------------------------------------------------------------- Elowen
+LAF uv_ps_magia STR_VAR arq = ~uvs2h~ icone = ~SPPR413~ nome = ~Folha que Não Seca~ texto = ~Alcance: 9 metros
+Duração: 5 rodadas
+Área de Efeito: 1 aliado
+Jogada de Salvamento: Nenhuma
+
+A folha de carvalho que Silvanus lhe deu em pleno inverno guarda a vida que não se apaga. Durante 5 rodadas, o aliado que Elowen toca com ela não perde níveis para o toque dos mortos-vivos.
+
+Pode ser usada uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 101 b = 216 dura = 30 STR_VAR arq = ~uvs2h~ END
+LAF uv_ps_magia STR_VAR arq = ~uvs2f~ icone = ~SPPR315~ nome = ~Espírito que Cura~ texto = ~Alcance: 9 metros
+Duração: 5 rodadas
+Área de Efeito: 1 aliado
+Jogada de Salvamento: Nenhuma
+
+Quando os olhos de Elowen se acendem, um espírito toma a forma de um animal de luz e se deita ao lado de um aliado. Em cada uma das 5 rodadas, esse aliado recupera de 1 a 6 pontos de vida.
+
+Elowen o chama a partir do nível 3. Pode ser usado uma vez por dia.~ END
+OUTER_FOR (uv_r = 0; uv_r < 5; ++uv_r) BEGIN
+  LAF uv_ps_efeito INT_VAR op = 17 quando = 4 dura = 6 * uv_r dados = 1 faces = 6 STR_VAR arq = ~uvs2f~ END
+END
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs2p~ icone = ~SPPR105~ END
+LAF uv_ps_efeito INT_VAR op = 101 em = 1 b = 154 quando = 9 STR_VAR arq = ~uvs2p~ END
+// o Emaranhar tambem deixa lento e tira 2 da armadura: a magia inteira nao pega nela, nem o Crescimento de Plantas. Teia e graxa continuam a prender
+ACTION_FOR_EACH uv_x IN ~SPPR105~ ~SPWM111~ ~UVBA052~ ~SPIN688~ BEGIN
+  LAF uv_ps_efeito INT_VAR op = 206 em = 1 a = 0 - 1 quando = 9 STR_VAR arq = ~uvs2p~ res = EVAL ~%uv_x%~ END
+END
+
+// ---------------------------------------------------------------- Valkyrja
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs3h~ icone = ~SPWI203~ nome = ~De Olhos Fechados~ texto = ~Alcance: O personagem
+Duração: 5 rodadas
+Área de Efeito: O personagem
+Jogada de Salvamento: Nenhuma
+
+Valkyrja fecha os olhos e escuta a rocha. Durante 5 rodadas, a cegueira não a atrapalha, e o zumbido baixo que ninguém mais percebe lhe mostra onde pisa quem está invisível.
+
+Pode ser usado uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 75 em = 1 quando = 1 STR_VAR arq = ~uvs3h~ END
+LAF uv_ps_efeito INT_VAR op = 101 em = 1 b = 74 dura = 30 STR_VAR arq = ~uvs3h~ END
+LAF uv_ps_efeito INT_VAR op = 193 em = 1 b = 1 dura = 30 STR_VAR arq = ~uvs3h~ END
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs3f~ icone = ~SPWI614~ nome = ~Entrar na Pedra~ texto = ~Alcance: O personagem
+Duração: 3 rodadas
+Área de Efeito: O personagem
+Jogada de Salvamento: Nenhuma
+
+A pedra que um dia lhe estendeu a mão agora a recebe inteira. Durante 3 rodadas, Valkyrja fica dentro da rocha: nada a atinge, e ela não pode agir. Não há como sair antes.
+
+Pode ser usado uma vez por dia.~ END
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs3p~ icone = ~SPWI203~ END
+LAF uv_ps_efeito INT_VAR op = 91 em = 1 a = 10 quando = 9 STR_VAR arq = ~uvs3p~ END
+
+// ---------------------------------------------------------------- Astrid
+// projetil 159 (INAREANP do jogo): so os inimigos de quem lanca, raio 256, o mesmo da Bola de Fogo (9 metros), sem desenho
+LAF uv_ps_magia INT_VAR alvo = 5 projetil = 159 STR_VAR arq = ~uvs4h~ icone = ~SPWI609~ nome = ~Olho na Palma~ texto = ~Alcance: O personagem
+Duração: Instantânea
+Área de Efeito: 9 metros em volta de Astrid
+Jogada de Salvamento: contra Feitiço anula
+
+Astrid abre a mão, e o olho da manopla de Helm se abre com ela. Todo inimigo invisível a até 9 metros que falhe na jogada de salvamento aparece para a equipe inteira.
+
+Pode ser usado uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 116 quando = 1 salva = 1 tira = 1 STR_VAR arq = ~uvs4h~ END
+LAF uv_ps_magia STR_VAR arq = ~uvs4f~ icone = ~SPPR107~ nome = ~Elo do Guardião~ texto = ~Alcance: 9 metros
+Duração: 1 turno
+Área de Efeito: 1 aliado
+Jogada de Salvamento: Nenhuma
+
+Uma só palavra, "Vigilância", e Astrid liga a sua guarda à de um aliado. Durante 1 turno, ele ganha 1 ponto na classe de armadura e 1 em todas as jogadas de salvamento.
+
+Astrid o faz a partir do nível 3. Pode ser usado uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 0 a = 1 b = 0 dura = 60 STR_VAR arq = ~uvs4f~ END
+LAF uv_ps_efeito INT_VAR op = 325 a = 1 b = 0 dura = 60 STR_VAR arq = ~uvs4f~ END
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs4p~ icone = ~SPPR107~ END
+// sono magico = faz dormir (39) e pergunta se o alvo e elfo, que resiste a sono e nao a pancada; mais o BDSLEEP e o UVD001, o Sono do cerco. Fora: veneno drow, gas e desmaio de roteiro. Confere: poderes_dos_seis.py JOGO
+ACTION_FOR_EACH uv_x IN ~SPWI116~ ~SPPR102~ ~SPPR512~ ~IBODHI6~ ~IDIN169~ ~IDIN178X~ ~IWIN169~ ~UVBA056~ ~UVD044~ ~UVD053~ ~UVD054~ ~UVD075~ ~UVD076~ ~UVD081~ ~UVOSON~ ~UVW116~ ~BDSLEEP~ ~UVD001~ BEGIN
+  LAF uv_ps_efeito INT_VAR op = 206 em = 1 a = 0 - 1 quando = 9 STR_VAR arq = ~uvs4p~ res = EVAL ~%uv_x%~ END
+END
+
+// ---------------------------------------------------------------- Kaira
+LAF uv_ps_magia STR_VAR arq = ~uvs5h~ icone = ~SPPR404~ nome = ~Voz na Mente~ texto = ~Alcance: 9 metros
+Duração: 3 rodadas
+Área de Efeito: 1 aliado
+Jogada de Salvamento: Nenhuma
+
+Kaira fala sem abrir a boca, e a mente de um aliado se firma na dela. Durante 3 rodadas, ele ganha 5 pontos nas jogadas de salvamento contra Feitiço.
+
+Pode ser usada uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 37 a = 5 b = 0 dura = 18 STR_VAR arq = ~uvs5h~ END
+LAF uv_ps_magia INT_VAR hostil = 1 alcance = 60 STR_VAR arq = ~uvs5f~ icone = ~SPWI205~ nome = ~Sussurro sem Boca~ texto = ~Alcance: 18 metros
+Duração: 2 rodadas
+Área de Efeito: 1 criatura
+Jogada de Salvamento: contra Feitiço, metade do dano e nada de medo
+
+Uma segunda voz responde na mente do inimigo, e não vem chamar para jantar. Ele sofre 3d6 pontos de dano de magia e foge apavorado durante 2 rodadas. Se passar na jogada de salvamento, sofre metade do dano e não foge.
+
+Pode ser usado uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 12 b = 64 * 65536 quando = 1 dados = 3 faces = 6 salva = 1 esp = 256 tira = 1 STR_VAR arq = ~uvs5f~ END
+LAF uv_ps_efeito INT_VAR op = 24 dura = 12 salva = 1 tira = 1 STR_VAR arq = ~uvs5f~ END
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs5p~ icone = ~SPPR404~ END
+LAF uv_ps_efeito INT_VAR op = 33 em = 1 a = 1 b = 0 quando = 9 STR_VAR arq = ~uvs5p~ END
+
+// ---------------------------------------------------------------- Bodil
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs6h~ icone = ~SPPR103~ nome = ~Dor que Sustenta~ texto = ~Alcance: O personagem
+Duração: Instantânea
+Área de Efeito: O personagem
+Jogada de Salvamento: Nenhuma
+
+Quando o corpo quer cair, Bodil lhe dá uma dor maior, e a dor a mantém de pé. Ela recupera de 1 a 10 pontos de vida, mais 1 a cada dois níveis.
+
+Pode ser usada uma vez por dia.~ END
+LAF uv_ps_magia INT_VAR hostil = 1 STR_VAR arq = ~uvs6f~ icone = ~SPPR109~ nome = ~Desafio da Tribo~ texto = ~Alcance: 9 metros
+Duração: 3 rodadas
+Área de Efeito: 1 inimigo
+Jogada de Salvamento: contra Feitiço anula
+
+Na tribo de Bodil, só havia uma conversa: o desafio. O inimigo que ela chama e que falha na jogada de salvamento não consegue mais prestar atenção a outra coisa, e perde 5 pontos nas jogadas de ataque contra todos os outros durante 3 rodadas. Contra a própria Bodil, ataca como sempre.
+
+Pode ser usado uma vez por dia.~ END
+LAF uv_ps_efeito INT_VAR op = 54 a = 0 - 5 b = 0 dura = 18 salva = 1 tira = 1 STR_VAR arq = ~uvs6f~ END
+LAF uv_ps_efeito INT_VAR op = 178 a = 236 b = 6 dura = 18 salva = 1 esp = 5 tira = 1 STR_VAR arq = ~uvs6f~ END // devolve os 5 contra quem tem o SPECIFIC 236: so a Bodil, que o recebe do roteiro
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs6v~ icone = ~SPPR103~ END // abaixo de um quarto da vida: 1 rodada sem cair, e so amanha de novo
+LAF uv_ps_efeito INT_VAR op = 208 em = 1 a = 1 dura = 6 STR_VAR arq = ~uvs6v~ END
+LAF uv_ps_efeito INT_VAR op = 206 em = 1 a = 0 - 1 dura = 7200 STR_VAR arq = ~uvs6v~ res = ~UVS6V~ END
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs6w~ icone = ~SPPR103~ END // o 232 corta tudo o que vem depois dele na mesma magia (partida de 31/12: a Bodil ficou sem os botoes): vai num feitico so dele
+LAF uv_ps_efeito INT_VAR op = 232 em = 1 a = 0 b = 3 quando = 9 STR_VAR arq = ~uvs6w~ res = ~UVS6V~ END
+LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs6p~ icone = ~SPPR103~ END
+LAF uv_ps_efeito INT_VAR op = 146 em = 1 b = 1 quando = 1 tira = 0 STR_VAR arq = ~uvs6p~ res = ~UVS6W~ END
+
+// Dor que Sustenta: uma forma por par de niveis, porque o motor nao soma nivel a cura
+COPY_EXISTING ~uvs6h.spl~ ~override~
+  INSERT_BYTES 0x9a (20 * 0x28)
+  FOR (uv_i = 0; uv_i <= 20; ++uv_i) BEGIN
+    SET uv_o = 0x72 + 0x28 * uv_i
+    PATCH_IF uv_i > 0 BEGIN FOR (uv_k = 0; uv_k < 0x28; uv_k += 4) BEGIN WRITE_LONG (uv_o + uv_k) (LONG_AT (0x72 + uv_k)) END END
+    WRITE_SHORT (uv_o + 0x10) (uv_i = 0 ? 1 : 2 * uv_i)
+    WRITE_SHORT (uv_o + 0x1e) 1
+    WRITE_SHORT (uv_o + 0x20) uv_i
+  END
+  WRITE_SHORT 0x68 21
+  SET uv_f = 0x72 + 0x28 * 21
+  WRITE_LONG 0x6a uv_f
+  INSERT_BYTES uv_f (21 * 0x30)
+  FOR (uv_i = 0; uv_i <= 20; ++uv_i) BEGIN
+    SET uv_o = uv_f + 0x30 * uv_i
+    WRITE_SHORT uv_o 17
+    WRITE_BYTE (uv_o + 0x02) 1
+    WRITE_LONG (uv_o + 0x04) uv_i
+    WRITE_BYTE (uv_o + 0x0c) 1
+    WRITE_BYTE (uv_o + 0x12) 100
+    WRITE_LONG (uv_o + 0x1c) 1
+    WRITE_LONG (uv_o + 0x20) 10
+  END
+
+// Entrar na Pedra: as protecoes da Esfera Resistente do jogo, por 3 rodadas, sem a bolha
+COPY_EXISTING - ~spwi413a.spl~ ~override~
+  READ_LONG 0x64 uv_h
+  READ_LONG 0x6a uv_f
+  READ_SHORT (uv_h + 0x1e) uv_n
+  READ_SHORT (uv_h + 0x20) uv_q
+  FOR (uv_i = 0; uv_i < 12 * uv_n; ++uv_i) BEGIN SET $uv_ps_esfera(~%uv_i%~) = LONG_AT (uv_f + 0x30 * uv_q + 4 * uv_i) END
+COPY_EXISTING ~uvs3f.spl~ ~override~
+  INSERT_BYTES 0x9a (0x30 * uv_n)
+  FOR (uv_i = 0; uv_i < 12 * uv_n; ++uv_i) BEGIN WRITE_LONG (0x9a + 4 * uv_i) $uv_ps_esfera(~%uv_i%~) END
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    SET uv_o = 0x9a + 0x30 * uv_i
+    WRITE_BYTE (uv_o + 0x02) 1
+    WRITE_BYTE (uv_o + 0x0c) 0
+    WRITE_LONG (uv_o + 0x0e) 18
+    READ_SHORT uv_o uv_x
+    PATCH_IF uv_x = 215 OR uv_x = 174 OR uv_x = 142 OR uv_x = 328 BEGIN // a bolha, o som, o icone e o estado sao da Esfera: viram a imunidade a prender, que nada muda aqui
+      WRITE_SHORT uv_o 101
+      WRITE_LONG (uv_o + 0x04) 0
+      WRITE_LONG (uv_o + 0x08) 175
+      WRITE_ASCII (uv_o + 0x14) ~~ #8
+      WRITE_LONG (uv_o + 0x2c) 0
+    END
+  END
+  WRITE_SHORT 0x90 uv_n
+
+// os inatos, dados pela passiva (o feitico de 1, 2 e 4, pela UVSnG), uma vez cada; e a passiva barra a si mesma, porque o roteiro pode pedir de novo antes de a marca pegar
+OUTER_FOR (uv_i = 1; uv_i <= 6; ++uv_i) BEGIN
+  LAF uv_ps_efeito INT_VAR op = 171 em = 1 quando = 9 STR_VAR arq = EVAL ~uvs%uv_i%p~ res = EVAL ~UVS%uv_i%H~ END
+  OUTER_SPRINT uv_x p
+  ACTION_IF uv_i = 1 OR uv_i = 2 OR uv_i = 4 BEGIN // no nivel 3 (Rafael, 31/12/2026, 15h13): 2o circulo nos livros, e a conta da forca so fecha assim
+    OUTER_SPRINT uv_x g
+    LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = EVAL ~uvs%uv_i%g~ icone = ~SPPR101~ END
+  END
+  LAF uv_ps_efeito INT_VAR op = 171 em = 1 quando = 9 STR_VAR arq = EVAL ~uvs%uv_i%%uv_x%~ res = EVAL ~UVS%uv_i%F~ END
+  ACTION_IF uv_i = 1 OR uv_i = 2 OR uv_i = 4 BEGIN
+    LAF uv_ps_efeito INT_VAR op = 206 em = 1 a = 0 - 1 quando = 9 STR_VAR arq = EVAL ~uvs%uv_i%g~ res = EVAL ~UVS%uv_i%G~ END
+  END
+  LAF uv_ps_efeito INT_VAR op = 206 em = 1 a = 0 - 1 quando = 9 STR_VAR arq = EVAL ~uvs%uv_i%p~ res = EVAL ~UVS%uv_i%P~ END // a ULTIMA: o que vem depois dela, na mesma magia, ja nao pega (partida de 31/12)
+END
+
+// a entrega, pelo roteiro do mundo dos tres jogos
+ACTION_FOR_EACH uv_mundo IN baldur baldur25 bdbaldur BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mundo%.bcs~ BEGIN
+    EXTEND_TOP ~%uv_mundo%.bcs~ ~univo_eet/lib/poderes_dos_seis.baf~
+  END
+END

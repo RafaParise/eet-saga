@@ -14,7 +14,7 @@ def ficha(nome, noite=False, tamanho=True):
     ef = [(op, a, b) for op, _, _, a, b in ef if op not in (18, 171, 72) and (tamanho or (op, a) not in ((278, -1), (0, -1)))]
     if nome in r.SOL and not noite:
         ef.append((278, -1, 0))
-    return {"raca": r.RACAS[nome][1], "vida": (0, p.VIDA + x["vida_nivel_1"]), "efeitos": ef, "prontas": [], "itens": []}
+    return {"raca": r.RACAS[nome][1], "vida": (0, p.VIDA + x["vida_nivel_1"]), "efeitos": ef + ([(208, 1, 0)] if nome == "orc" else []), "prontas": r.natos(nome), "itens": []}
 
 
 SEM_BOTAO = ["orc", "goblin", "hobgoblin", "kobold", "gnoll", "bugbear", "meio-ogro", "ogro"]
@@ -45,3 +45,10 @@ def test_os_poderes_invertidos_reprovam():
     mau = humano(["UVFI03", "UVFI04", "UVFI07", "UVFI06", "UVFI06", "UVFI06"], [(278, 4, 0)])
     assert len(p.conferir("humano", 1, mau, mau)) == 3
     assert len(p.conferir("humano", 1, humano(["UVFI01"] * 4), humano(["UVFI01"] * 4))) == 3
+
+
+def test_raca_sem_o_poder_novo_reprova():
+    for nome, falta in (("kobold", "poder da raca"), ("bugbear", "poder da raca"), ("orc", "vigor incansavel")):
+        x = ficha(nome)
+        x["prontas"], x["efeitos"] = x["prontas"][1:], [e for e in x["efeitos"] if e[0] != 208]
+        assert [e.split(":")[0] for e in p.conferir(nome, 1, x, ficha(nome, noite=True))] == [falta]

@@ -34,7 +34,7 @@ def pronto(tmp_path_factory):
     t, l = tmp_path_factory.mktemp("cores"), Leitor(COPIA)
     antes = {f"{n.lower()}.dlg": l.ler(n, "dlg") for n in l.nomes("dlg")}
     antes |= {f"{n}.bcs": l.ler(n, "bcs") for n in ("baldur", "baldur25", "bdbaldur")} | {"ui.menu": l.ler("ui", "menu")}
-    brinquedo(t, [LIB / "virtude.tph", LIB / "cores_da_fala.tph"], antes.items(), [(f"{n}.ids", l.ler(n, "ids")) for n in l.nomes("ids")])
+    brinquedo(t, [LIB / "virtude.tph", LIB / "virtude_troca.lua", LIB / "cores_da_fala.tph"], antes.items(), [(f"{n}.ids", l.ler(n, "ids")) for n in l.nomes("ids")])
     shutil.copy(v.ATOS, t / "m/lib")
     shutil.copy(LIB / "cores_da_fala.lua", t / "m/lib")
     return t, antes, *instalar(t, 0, 1)
@@ -62,7 +62,7 @@ def test_interface(pronto):
     _, antes, um, _ = pronto
     a, d = antes["ui.menu"].decode("latin1"), um["ui.menu"].decode("latin1")
     assert d.count("uvCorDaFala(") == 1 and d.count("'Cores da Fala'") == 1
-    volta = re.sub(r"\n\t\{'Cores nas Respostas'[^\n]*", "", d).replace("uvCorDaFala(worldPlayerDialogChoices[row].text, row == worldPlayerDialogSelection)", "worldPlayerDialogChoices[row].text")
+    volta = re.sub(r"\n\t\{'(?:Cores nas Respostas|Alinhamento Pelos Atos|Queda do Paladino e do Patrulheiro)'[^\n]*", "", d).replace("uvCorDaFala(worldPlayerDialogChoices[row].text, row == worldPlayerDialogSelection)", "worldPlayerDialogChoices[row].text")
     assert volta == a
     lua = shutil.which("lua") or shutil.which("luajit") or shutil.which("lua5.4")
     if not lua:

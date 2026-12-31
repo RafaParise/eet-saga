@@ -483,15 +483,15 @@ def usadas():
     return list(dict.fromkeys(out))
 
 
-def conferir(jogo):
+def conferir(jogo, pasta="magias_iwd2"):
     """[erro] do que o 975 devia ter deixado na instalacao: todo recurso citado existe, todo texto esta la, cada pergaminho ensina e tem loja"""
     l, erros = Leitor(jogo), []
-    fs = json.loads((jogo / "univo_eet/magias_iwd2/feitas.json").read_text(encoding="utf-8"))
+    fs = json.loads((jogo / f"univo_eet/{pasta}/feitas.json").read_text(encoding="utf-8"))
     tem = {(n, t) for n, t in l.jogo.recursos}
     ext = {67: "cre", 111: "itm", 177: "eff", 272: "eff", 171: "spl", 326: "spl", 333: "spl", 147: "spl", 148: "spl", 146: "spl", 232: "spl"}
     existe = lambda n, x: f"{n}.{x}" in l.over or (n, TIPOS.get(x)) in tem  # noqa: E731
     vendido = {i for n in l.nomes("sto") if (d := l.ler(n, "sto"))[:8] == b"STORV1.0" for i, _, _ in ler_sto(d)[2]}
-    alvos = [f["spl"] + ".spl" for f in fs] + [p.name for p in (jogo / "univo_eet/magias_iwd2/copiar").iterdir()]
+    alvos = [f["spl"] + ".spl" for f in fs] + [p.name for p in (jogo / f"univo_eet/{pasta}/copiar").iterdir()]
     for a in dict.fromkeys(alvos):
         n, x = a.rsplit(".", 1)
         d = l.ler(n, x)

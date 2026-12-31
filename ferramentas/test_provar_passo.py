@@ -24,4 +24,5 @@ class Passo(unittest.TestCase):
         self.assertIsNone(P.julgar([(0x6100, 9)], {})[0][0])
 
 
-unittest.main()
+if __name__ == "__main__":
+    unittest.main()

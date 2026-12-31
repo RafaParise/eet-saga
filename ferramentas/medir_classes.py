@@ -112,7 +112,7 @@ class Medidor:
             yield nome, c, CLAB[c]
         for r in self.tab("kitlist").values():
             c = int(r["CLASS"]) if r.get("CLASS", "*").isdigit() else 0
-            if c in PURAS and r["ABILITIES"] != "*" and r["ROWNAME"] not in ("GRIZZLY_BEAR", "LATHANDER_X"):
+            if c in PURAS and r["ABILITIES"] != "*" and r["ROWNAME"] not in ("GRIZZLY_BEAR", "LATHANDER_X", "UVMONT"):  # o ultimo e so do Montaron (2730): nao se escolhe na criacao
                 yield r["ROWNAME"].upper(), c, "clabma01" if r["ROWNAME"].upper() == "WILDMAGE" else r["ABILITIES"].lower()  # o motor da a do mago ao desvairado (partida de 29/12)
 
     def linha(self, tabela, kit, classe):

@@ -965,3 +965,32 @@ O alvo passa a lutar ao lado de quem o encantou por 10 rodadas. Uma jogada de sa
 @1662 = ~A biografia de cada personagem da equipe pronta, entregue ao começar a partida~
 @1663 = ~Olhos acesos dos seis personagens da equipe pronta, no corpo em jogo e no boneco da mochila~
 @1664 = ~Legado de Bhaal: a salvaguarda certa também na Caelar inimiga e no Sarevok do palácio ducal~
+@1665 = ~O título de cada personagem na ficha: os seis da equipe pronta e os companheiros~
+@1666 = ~Um toque próprio para dez companheiros: Aerie, Alora, Coran, Garrick, Glint, Khalid, Montaron, Shar-Teel, Skie e Xzar~
+@1681 = ~ASSASSINO: Treinado para mortes discretas e eficientes, este guerreiro e ladrão confia no segredo e na surpresa.
+
+Vantagens:
+- Bônus de +1 para atingir e no dano.
+- Golpe por trás: x6 no nível 17 de ladrão e x7 no 21.
+- Pode usar a habilidade Envenenar Arma uma vez por dia no nível 1 de ladrão, e mais uma no 5 e a cada 4 níveis.
+- 7º nível de ladrão: Evasão.
+
+ENVENENAR ARMA: Cada ataque bem-sucedido dentro das próximas 5 rodadas injeta veneno no alvo. Cada alvo só pode ser atingido uma vez por rodada. O dano cresce nos níveis 5, 9 e 13. Uma salvaguarda contra morte evita o veneno que continua no corpo.~
+@1682 = ~Asas sem Jaula~
+@1683 = ~Asas sem Jaula
+
+Nível: 1
+Alcance: 0
+Duração: 3 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: O personagem
+Jogada de Salvamento: Nenhuma
+
+Quem já foi exposta numa jaula aprendeu a não se deixar prender de novo. Durante 3 rodadas, Teia e Emaranhar não prendem Aerie. O poder não solta quem já está preso.~
+@1690 = ~Cada boneco com um número só e os svirfneblins escuros com o desenho que faltava~
+@1667 = ~Os seis da equipe pronta: um poder, uma passiva e um feitiço só de cada um, tirados da biografia~
+@1668 = ~Um feitiço só de cada: as cópias iguais saem, e quem as usava passa a usar o que ficou~
+@1669 = ~Um item só de cada: as cópias iguais saem, e efeito que não fazia nada é tirado ou consertado~
+@1670 = ~Tremor de Terra, Matador Fantasmal e Neblina Mental, refeitos pelos livros~
+@1671 = ~O brilho do elemento ao conjurar também no Tremor de Terra, no Matador Fantasmal e na Neblina Mental~
+@1672 = ~Efeito que nunca agia sai dos feitiços e das criaturas, e o que tinha conserto é consertado~

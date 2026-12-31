@@ -1,0 +1,27 @@
+{
+ "_": "P394: motivos e propostas do itens_repetidos.py. 'fica': item (regex do nome inteiro) que nunca sai nem se junta. 'efeitos': 'classe|detalhe|item' (regex). 'texto': item cuja descricao promete o que o efeito nao da.",
+ "fica": {
+  "mfist\\d": "punho do monge: o nome é o degrau de nível na MONKFIST.2DA",
+  "dw#(attac|deseq|dispe|fgmag|fminv|haspt|magat|magme|marker_file|move0|nodor|noinv|nopre|noptn|notel)": "marca do SCS: a instalação dele lê ou copia o item por este nome (stratagems/*.tpa, *.tph); sem ele, reinstalar o SCS erra",
+  "ohbscrl2": "outra história no texto (quem escreveu o pergaminho é o Gerrold, e não o Dulf): cada conversa entrega o seu"
+ },
+ "efeitos": {
+  "falta o recurso\\|146 chama sw1h4[368]\\|.*": "tirar: a quebra da crise do ferro chama um feitiço que não existe. O EET a pôs; nos jogos comprados a katana, a wakizashi e a ninja-tô não quebram",
+  "falta o recurso\\|177 chama \\(nada\\)\\|ohbrew02": "consertar: o texto promete matar demônio e diabo em 50% dos golpes, e o efeito não aponta para arquivo nenhum (igual no BG2:EE comprado). Ligar a um .eff de morte (efeito 13) com chance de 50%, só contra a raça 121; o equilíbrio (P341) decide se o prometido fica",
+  "feitico vazio\\|326 chama uvd029\\|pnull": "tirar: é nosso (componente 1250), chama um feitiço sem efeito nenhum; o dissipar do óleo (58) já está no item. Consertar o gerador para não criar feitiço vazio",
+  "soma zero\\|89\\|(dntshd2|uvj057)": "consertar: 15% por 102 segundos (17 rodadas), como no IWD:EE comprado e na descrição. A conversão do iwd1_eet deixou 0% contra projétil e 120 segundos",
+  "soma zero\\|0\\|handgf": "tirar: +0 na armadura; a descrição não promete armadura nesse golpe",
+  "soma zero\\|0\\|dwchan02": "tirar: +0 na armadura contra corte, igual nos jogos comprados; a descrição (0, e 4 contra esmagamento) continua certa",
+  "soma zero\\|0\\|ohbscrl3": "tirar: +0 na armadura, igual no BG2:EE comprado; o bônus contra a Alada vem do outro efeito",
+  "acaba ao vestir\\|20\\|sengua04": "consertar: valer enquanto vestido (tempo 2), como no BG1:EE comprado; no BG2:EE o tempo é 0. Ver em partida antes",
+  "acaba ao vestir\\|126\\|plat17": "tirar: a descrição não fala de movimento, e o efeito dura zero segundo; igual no BG2:EE comprado",
+  "acaba ao vestir\\|1\\|j#janxbo": "FALTA FONTE: 1 ataque por rodada com duração zero; a descrição não fala de ataques. Ver em partida se conta, antes de decidir",
+  "acaba ao vestir\\|(101|135)\\|(abazring|cdsquirp)": "nada a fazer: ninguém usa o item",
+  "dobrado\\|.*": "tirar a segunda linha: proteção é sim ou não, duas iguais valem uma",
+  "nome que nao existe\\|.*": "tirar a linha: protege contra um feitiço que não existe com esse nome no jogo"
+ },
+ "texto": {
+  "ohdarmor": "corrigir o texto para 15%: é o que o item dá, e também o que dá no BG2:EE comprado",
+  "ringpico": "nada a fazer: ninguém entrega o anel; sem efeito nenhum também no BG2:EE comprado"
+ }
+}

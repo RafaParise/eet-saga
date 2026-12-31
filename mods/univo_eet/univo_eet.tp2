@@ -1939,6 +1939,78 @@ ACTION_BASH_FOR ~univo_eet/salvaguarda_fim~ ~^.+\.cre$~ BEGIN
 END
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P385 a P388 (31/12): o titulo de cada um dos seis e dos companheiros na placa da ficha. Depois do 2690, que cria o numero da biografia. Confere: titulos_na_ficha.py JOGO --conferir sai 0; em partida: provar_titulos.py
+BEGIN @1665 DESIGNATED 2720 LABEL ~univo_eet-titulos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~characters/OBBLADE.bio~ @3
+
+INCLUDE ~univo_eet/lib/titulos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P385 a P388: o toque proprio de dez companheiros, aprovado pelo Rafael em 31/12. Depois do 2190 (le a tabela do Assassino) e do 2460 (os tracos das racas nas mesmas fichas). Conta: toques_conta.py; confere: toques_na_ficha.py
+BEGIN @1666 DESIGNATED 2730 LABEL ~univo_eet-toques~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvpasso.spl~ @3
+
+INCLUDE ~univo_eet/lib/toques.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P393 (parise-linux, 31/12): bonecos repetidos, pela metade ou so anunciados. Depois do 2680 e do 2570, que gravam fichas; antes do 1690. Os desenhos saem do modelos_unidos.py na montagem, na pasta modelos. Confere: modelos_unidos.py conferir JOGO sai 0
+BEGIN @1690 DESIGNATED 2760 LABEL ~univo_eet-modelos-unidos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/modelos/msv3a1.bam~ @3
+
+INCLUDE ~univo_eet/lib/modelos_unidos.tph~
+// P370 e P378 (31/12, aprovado pelo Rafael as 13h53): um poder, uma passiva e um feitico so de cada um dos seis. Depois do 2660, que marca quem sao, antes do 1690. Confere: poderes_dos_seis.py JOGO sai 0
+BEGIN @1667 DESIGNATED 2740 LABEL ~univo_eet-poderes-dos-seis~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~2660~ @3
+
+INCLUDE ~univo_eet/lib/poderes_dos_seis.tph~
+// P392 (31/12): tres magias de livro que o jogo so tinha no nome. A pasta nasce na instalacao (gerar_magias_resgatadas.py), antes do 2750. Confere: gerar_magias_resgatadas.py JOGO --conferir sai 0
+BEGIN @1670 DESIGNATED 2745 LABEL ~univo_eet-magias-resgatadas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/magias_resgatadas/magias_dados.tpa~ @3
+
+INCLUDE ~univo_eet/lib/magias_resgatadas.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P343 e P392 (31/12): o brilho do elemento ao conjurar, nas magias que nascem depois do 2320 (as do 2745). A pasta nasce na instalacao (brilho_das_magias.py montar --faltam). Confere: brilho_das_magias.py conferir JOGO sai 0
+BEGIN @1671 DESIGNATED 2748 LABEL ~univo_eet-brilho-das-resgatadas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/brilho_resgatadas/brilho.tph~ @3
+
+INCLUDE ~univo_eet/brilho_resgatadas/brilho.tph~
+// os pergaminhos do 2745 na mao de quem le: a lista do 2380 ja estava escrita quando eles nasceram (usadas.py faltam)
+ACTION_IF FILE_EXISTS_IN_GAME ~uvusar.txt~ BEGIN
+  COPY ~univo_eet/mao_resgatadas~ ~override~
+END
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P389 e P392 (31/12): um feitico so de cada. A pasta univo_eet/enxuga nasce na instalacao (enxuga.py montar), porque a lista vale para o jogo como ele esta. Depois de todos os que mexem em feitico, antes do 1690. Confere: enxuga.py conferir JOGO sai 0
+BEGIN @1668 DESIGNATED 2750 LABEL ~univo_eet-um-feitico-de-cada~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/enxuga/enxuga.tph~ @3
+
+INCLUDE ~univo_eet/enxuga/enxuga.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P394 (31/12): um item so de cada, e nenhum efeito de item sem funcao. A pasta nasce na instalacao (enxuga_itens.py montar), depois do 2750. Confere: enxuga_itens.py conferir JOGO sai 0
+BEGIN @1669 DESIGNATED 2770 LABEL ~univo_eet-um-item-de-cada~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/enxuga_itens/enxuga.tph~ @3
+
+INCLUDE ~univo_eet/enxuga_itens/enxuga.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P391 (31/12): nenhum efeito que nunca age em feitico, ficha e .eff. A pasta nasce na instalacao (enxuga_efeitos.py montar), depois do 2770. Confere: enxuga_efeitos.py conferir JOGO e efeitos_certos.py JOGO saem 0
+BEGIN @1672 DESIGNATED 2780 LABEL ~univo_eet-efeitos-certos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/enxuga_efeitos/enxuga.tph~ @3
+
+INCLUDE ~univo_eet/enxuga_efeitos/enxuga.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

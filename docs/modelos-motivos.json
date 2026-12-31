@@ -1,0 +1,50 @@
+{
+ "familias": [
+  {
+   "padrao": "_LOW$",
+   "decisao": "junta: no corpo de mesmo nome sem _LOW; a ficha da animação é igual, só muda o número do tipo (5000 e 6000)"
+  },
+  {
+   "padrao": "^UV_.*(GNOMO|GNOMA|MEIO_ORC|MEIA_ORC|LADRA_ANA|GUERREIRA_ANA|CLERIGA_ANA|MAGA_ANA)_(CLASSICO_)?DO_BG1",
+   "decisao": "fica: a tela de aparência acha a opção pelo número (m_uvapar.lua, lembra): com um número só, quem abre a janela de novo viraria de outra raça, e as gravações com o número velho perderiam a marca. O desenho é o do humano ou do anão clássico, porque o BG1 não tinha outro"
+  },
+  {
+   "padrao": "^UV_MAG[OA]_HALFLING_MANTO",
+   "decisao": "fica: a tela de aparência acha a opção pelo número (m_uvapar.lua, lembra): com um número só, quem abre a janela de novo viraria de outra raça, e as gravações com o número velho perderiam a marca. O desenho é o do manto do anão, porque o halfling não tem corpo de mago no jogo original"
+  },
+  {
+   "padrao": "^(MONK|MAGE)_(FE)?MALE_(ELF|DWARF|HALFLING|GNOME|HALFORC)$",
+   "decisao": "fica: número do jogo original, que o motor escolhe sozinho pela classe e raça na criação"
+  },
+  {
+   "padrao": "^INVISIBLE_(SMALL|MEDIUM|GIANT)$|^NULL_ANIMATION$",
+   "decisao": "fica: vazio de propósito, é o corpo de quem não se vê"
+  },
+  {
+   "padrao": "^(FIRE_RING_BRIGHT|CHUNKS|EXPLODING_|SMOKE_PUFF_|TRAP_SKULL|CLOUD_|STORM_|GREASE_|WEB_)",
+   "decisao": "fica: efeito que o motor desenha por código, sem ficha; não é boneco"
+  },
+  {
+   "padrao": "^MDK2_",
+   "decisao": "descarta: sem desenho; só a invocação mdk2summ chama, e nada no jogo dá o item dela. Sai junto com o feitiço, o item, os três .eff e as três fichas"
+  },
+  {
+   "padrao": "^(ELLESIME_WHITE|GIANT_FIRE_2|SOLAR_FALLEN|DEVA_ASTRAL_FALLEN|DEVA_MOVANIC|DEVA_MOVANIC_FALLEN)$",
+   "decisao": "descarta: a produtora anunciou o número e nunca desenhou: não há desenho em nenhum dos jogos comprados e ninguém usa"
+  }
+ ],
+ "DEVA_ASTRAL": "descarta: a produtora anunciou o número e nunca desenhou. O MASL não é dela: é o desenho antigo da DEVA_MONADIC (o jogo anota \"MASL deva_monadic\" na ficha dela), com os mesmos 801 quadros, e em partida sai com um halo preto",
+ "MASL": "fica: arquivo do jogo original, a versão antiga do desenho da DEVA_MONADIC; sem número, não aparece em lista nenhuma",
+ "SVIRFNEBLIN_DARK_AXE": "termina: o desenho (MSV3) está no Icewind Dale original e não veio na união dos jogos; trazer os 26 arquivos",
+ "SVIRFNEBLIN_DARK_NOAXE": "termina: o desenho (MSV4) está no Icewind Dale original e não veio na união dos jogos; trazer os 26 arquivos",
+ "ELMINSTER_BLUE": "junta: em ELMINSTER; mesma ficha e mesmo desenho, uma criatura usa (fciwdelm)",
+ "ELMINSTER": "fica: corpo só de conjurador no jogo original; não tem golpe nem arco porque nunca leva arma",
+ "BARBARIAN_ICASARACHT": "fica: uma pessoa só usa (Wylfdene), que conversa e se transforma; o Icewind Dale original também só tem parado, andar e deitar",
+ "INVISIBLE_LARGE": "descarta: sem ficha, sem desenho e sem uso; INVISIBLE_GIANT faz o papel",
+ "DONOT_USE2": "descarta: marcado pela produtora como não usar; sem ficha, sem desenho e sem uso",
+ "FFFF": "fica: FFFF é o 'nenhum' da tabela splprot e de uma função da tela, não é animação",
+ "MDJC": "fica: arquivo do jogo original com a mesma forma de EFREETI_NOBLE; sem número, não aparece em lista nenhuma",
+ "MSOL": "fica: arquivo do jogo original com a mesma forma de PLANETAR; sem número, não aparece em lista nenhuma",
+ "MSPL": "fica: arquivo do jogo original com a mesma forma de STATIC_SPIDER_WOMAN; sem número, não aparece em lista nenhuma",
+ "NRWZ": "fica: arquivo do jogo original com a mesma forma de RED_WIZARD; sem número, não aparece em lista nenhuma"
+}
