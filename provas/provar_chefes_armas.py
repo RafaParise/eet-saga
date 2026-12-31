@@ -71,7 +71,9 @@ COM_MAGO = {"sarevok": {ELMO: "", CORPO: "", LUVAS: "BRAC02"}}
 ANIMAR = "SPPR301"
 # So no Legado, e igual para toda arma. O que o Rafael compra e usa (COMPRAS-BLACK-PITS.md): botas de velocidade nos seis e, para os magos, as varas de Invocacao e de Paralisacao
 VESTE_LEGADO = {"sarevok": {BOTAS: "BOOT01"}}
-VARAS = {"sarevok": (("WAND10", 10), ("WAND04", 10))}
+VARAS = {"sarevok": (("WAND10", 10), ("WAND04", 10), ("WAND05", 10))}
+PRENDE = {"sarevok": ("SEMAJ", "GALDOR")}  # a de Paralisacao atordoa: a ficha do Diarmid barra, o diario diz "Imune" no Tazok (2 ou 3 rodadas perdidas por luta) e o Sarevok resiste
+FOGO = {"sarevok": ("SEMAJ", "GALDOR", "Tazok", "diarmi")}  # Bola de Fogo da Varinha do Fogo (o BG1 a tem em bau); o Sarevok por ultimo nao entra: 40% de resistencia
 # A Crom Faeyr da Forca 25 a quem a leva, e foi ela que matou o Isair (663 dos 888 de dano, 30/12); os outros, com 18/75, erram por pouco a CA -12 do Belhifet. Sem isto a prova mede a Forca, nao a arma: as mesmas pocoes do Sarevok em todo chefe
 FORCA_LEGADO, VELOZ_LEGADO = ("POTN04", "POTN05"), 2
 FORCA_ACERTO = 3  # Forca 21 da +4 no acerto, 18 da +1 (diario de 31/12: "STR 4" com a pocao, "STR 1" sem)
@@ -87,7 +89,7 @@ FOGE = {"balthazar": ("balth",)}  # quem ataca o protagonista por estar perto de
 SO_ESPADA = {"balthazar", "irenicus"}  # batem com o corpo, e a Espada de Mordenkainen e imune a isso (diario de 31/12: 18 s cercado por elas sem ferir ninguem). O clerigo nao anima esqueleto, que tomava as vagas de invocado e atrasava as espadas para os 12 a 38 s
 # 31/12: contra eles a equipe entrava de placas +1, sem capa nem cinto, e no Trono (nivel 24 a 30) sem nenhuma habilidade epica: uma equipe que nao existe no jogo. Agora veste o que o caminho ate ali da,
 # uma peca de cada, igual para toda arma, e usa as epicas do nivel dela (lunumab.2da)
-BEM_VESTIDOS = {"balthazar", "irenicus"}
+BEM_VESTIDOS = {"balthazar", "irenicus", "sarevok", "belhifet-dragonspear", "belhifet-vale"}  # os gemeos ficam com a roupa das 6 lutas por arma e por classe ja medidas (31/12)
 FE = {"balthazar": 2}  # Armadura de Fe (SPPR111, 25% de todo dano, 138 s) do clerigo em si: uma antes da luta, a outra quando acaba
 GUARDA = {"balthazar": ((5, "SPPR508"), (4, "SPPR409"))}  # (circulo, magia) que o clerigo poe antes da luta nele e nos tres que batem. Ordens Caoticas: ele atordoa e derruba, um terco das mortes vinha logo depois.
 # Protecao contra Morte: a Palma Tremenda (SPCL820, efeito 55) mata na hora; em 31/12 o clerigo caiu com 55 de dano sofrido e o paladino com 58, de uns 105
@@ -706,7 +708,7 @@ def main(argv=None):
                 import provar_sozinho as so
                 usadas, sozinhos = set(), so.travas(l)[1]
                 veste = [roupa_de(so, *z, alcanca, usadas, ler_, sozinhos) for z in [*((TABELA[q], x["arq"]) for q, x in zip(GENTE_, armas)), ("CLERIC", MACA.lower())]]
-                veste = [veste[-1], *veste[:-1]]
+                veste = [{**v, **calca} for v in (veste[-1], *veste[:-1])]  # as botas de velocidade do Sarevok valem sobre as que so protegem
                 veste_mago = [{**COM_MAGO["sarevok"], **roupa_de(so, "MAGE", BASTAO.lower(), alcanca, usadas, ler_, sozinhos)} for _ in range(2)]
                 if k == 0:
                     print("   veste: " + "; ".join(f"{q}: {' '.join(n for n in v.values() if n)}" for q, v in zip(tl.PAPEIS, [*veste, *veste_mago])) + f"; epicas de quem bate {epico}", flush=True)
@@ -716,7 +718,7 @@ def main(argv=None):
                 nm = nivel_de(niveis, MAGO, xp)
                 magias = tl.magias_do_mago(vagas_m[str(nm)], {**(tl.COM_TEIA if a.teia else tl.PLANO), **(tl.COM_BRECHA if c in MAGO_INIMIGO else {}), **(tl.COM_EPICA if c in BEM_VESTIDOS and nm >= 18 else {})})
                 if f"uvmago{i}.bcs" not in postos:
-                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRIMEIRO.get(c, ())[1:]) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras else None, quem_bate=(1, 3, 4) if troca else (2, 3, 4)))
+                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.fogo(FOGO.get(c, ())) + tl.varas(PRENDE.get(c, ())) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras else None, quem_bate=(1, 3, 4) if troca else (2, 3, 4)))
                     print(f"   dois magos {nm} {"atras" if a.magos_atras else "na frente"}: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)
             elif c in COM_MAGO:
                 nm = nivel_de(niveis, MAGO, xp)

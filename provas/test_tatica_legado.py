@@ -66,6 +66,12 @@ def test_vara_so_em_quem_ainda_se_mexe():
     assert r.count("STATE_HELPLESS") == 2 and 'UseItem("WAND04","Tazok")' in r and "NumCreatureLT" in r
 
 
+def test_fogo_so_longe_da_equipe():
+    r = tl.fogo(("SEMAJ", "Tazok"))
+    assert r.count('",20,1)') == 2 and 'UseItemSlotAbility("SEMAJ",20,1)' in r and r.index('"SEMAJ"') < r.index('"Tazok"')
+    assert all(f'!TriggerOverride("{q}",Range(Player{p},17))' in r for q in ("SEMAJ", "Tazok") for p in range(1, 7)) and tl.fogo(()) == ""
+
+
 def test_cada_um_leva_o_nome_do_papel():
     g = bytearray(0x28 + 352 * 2)
     g[0x20:0x28] = (0x28).to_bytes(4, "little") + (2).to_bytes(4, "little")

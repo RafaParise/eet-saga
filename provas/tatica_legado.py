@@ -180,6 +180,12 @@ def varas(alvos, bicho="WAND10", prende="WAND04", vezes=2):
                              [GASTA, f'IncrementGlobal("UVVARA{i}","LOCALS",1)', f'UseItem("{prende}","{q}")']) for i, q in enumerate(alvos)))
 
 
+def fogo(alvos, gente=6, vara="WAND05", vezes=10, livre=17, lugar=20):
+    """do mago, antes de invocar: a Bola de Fogo da Varinha do Fogo (a segunda habilidade dela) no primeiro de alvos sem ninguem da equipe no raio. O invocado fica de fora da conta. Sarevok, 31/12: os magos tiravam uns 40 numa luta em que faltavam mil, e ele, Semaj e Tazok abrem juntos a 400 pontos. lugar = o da vara na conta do motor (18 = a primeira casa da mochila): so assim o roteiro escolhe a habilidade"""
+    return "".join(_bloco([VEZ, f'HasItem("{vara}",Myself)', f'GlobalLT("UVFOGO","LOCALS",{vezes})', f'See("{q}")', f'!StateCheck("{q}",STATE_REALLY_DEAD)', *(f'!TriggerOverride("{q}",Range(Player{p},{livre}))' for p in range(1, gente + 1))],
+                          [GASTA, 'IncrementGlobal("UVFOGO","LOCALS",1)', f'UseItemSlotAbility("{q}",{lugar},1)']) for q in alvos)
+
+
 def batiza(gam, nomes=PAPEIS):
     """o papel de cada um no lugar do nome: com os seis iguais o diario nao dizia quem fez o que"""
     b = bytearray(gam)
