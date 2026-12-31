@@ -177,3 +177,11 @@ def test_a_area_da_prova_fica_so_com_os_pontos():
     assert all(struct.unpack_from("<IHH", a, z + 0x88) == (0xFFFFFFFF, 100, 100) for z in (300, 500))
     pode = {*range(0x58, 0x5C), *range(0x94, 0x9C), *range(300 + 0x88, 300 + 0x90), *range(500 + 0x88, 500 + 0x90)}
     assert {i for i in range(len(d)) if a[i] != d[i]} <= pode
+
+
+def test_manso_so_perde_o_roteiro_e_a_inimizade():
+    import provar_bandos_equilibrados as p
+    d = bytes([7]) * 0x2D4
+    z = p.manso(d)
+    assert len(z) == len(d) and z[0x270] == 128 and {i for i in range(len(d)) if z[i] != d[i]} == {*range(0x248, 0x271)}
+    assert p.vazia(lambda *_: (bytes(400), {"x.cre": d}, {}), True)(None, None, None)[1] == {"x.cre": z}
