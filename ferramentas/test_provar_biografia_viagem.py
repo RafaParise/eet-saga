@@ -14,7 +14,8 @@ def test_marca_uma_vez_e_abre_a_lista_antes_de_cada_save():
 
 
 def test_as_viagens_de_verdade_recebem_a_lista_em_todo_save():
-    for fases, saves in ((q.pas.fases(), q.pas.PARADAS), (q.vi.fases(q.vi.ROTAS[False]), q.vi.PARADAS), (q.vi.fases(q.vi.ROTAS[True]), q.vi.PARADAS)):
+    for fases, saves in ((q.pas.fases(), q.pas.PARADAS), (q.vi.fases(q.vi.ROTAS[False]), q.vi.PARADAS), (q.vi.fases(q.vi.ROTAS[True]), q.vi.PARADAS),
+                         (q.tr.fases(), q.PARADAS["trono"]), (q.fo.fases(), q.PARADAS["fossos"])):
         assert sum(q.LISTA in x for _, x in q.com_marca(fases)) == len(saves)
 
 

@@ -15,8 +15,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 143 | 46,4% |
-| 🧪 Provado em cópia | 27 | 8,7% |
-| 🔨 Em andamento | 125 | 40,5% |
+| 🧪 Provado em cópia | 28 | 9,0% |
+| 🔨 Em andamento | 124 | 40,2% |
 | 📋 Na fila | 10 | 3,2% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
@@ -489,7 +489,7 @@ Ainda sem lugar nas seções acima.
 - P381 🔨 Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete)
 - P382 🔨 Itens próprios e personalizados para cada um dos seis: comuns, com efeitos simples, os melhores entre os itens comuns do jogo, que contem a história e combinem com as roupas deles
 - P383 📋 Biografias, só isto sobre a versão editada por ele: Valkyrja com clava (o cajado era erro); Rafael e Elowen fumam cannabis ou a similar dos Reinos; Valkyrja usa cogumelos alucinógenos; as modificações dele ficam
-- P384 🔨 Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale
+- P384 🧪 Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale
 - P385 🔨 Classe variante própria para cada um dos seis, só da equipe dele, como o Deathbringer do Sarevok: título tirado do deus, da fé, da classe, da biografia e do contexto dos Reinos (ex.: o Rafael deixa de ser só Espadachim)
 - P386 🔨 Sarevok chefe e Sarevok jogável são a mesma pessoa na ficha: a mesma classe (Deathbringer) nos dois, mudando só atributos, nível e aparência
 - P387 🔨 Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico
@@ -543,7 +543,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 388 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 221 componentes, um a um |
 
-Em números: 866 programas em Python e 3590 testes automáticos.
+Em números: 866 programas em Python e 3594 testes automáticos.
 
 ## Como o trabalho é conferido
 

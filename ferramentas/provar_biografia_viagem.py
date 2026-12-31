@@ -7,6 +7,8 @@ existem, com essas duas coisas a mais: nada na viagem e simulado aqui.
   bg2     provar_passagem.py: fim do BG1 > Dragonspear > masmorra do BG2 > AR0700, cinco saves     ~6 min
   iwd1    provar_viagem.py: ida e volta ao Icewind Dale; tres saves     ~3 min
   iwd2    o mesmo com o Icewind Dale 2, a partir de Athkatla
+  trono   provar_trono.py: a cena do fim do BG2 > Trono de Bhaal, com tres criados e dois recrutaveis; dois saves     ~2 min
+  fossos  provar_fossos.py: fim do Black Pits (uma copia da gravacao dele) > Fortaleza da Vela, pela resposta do Najim; dois saves     ~2 min (na foto a equipe sai quase apagada: na gravacao ela esta invisivel, SPPR516)
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_biografia_viagem.py COPIA DESTINO CASO [--sem] [--so-comparar] [--base SAVE_DO_EET]
 --sem = sem a biblioteca (biografia.so): tem de reprovar, senao a prova nao enxerga o defeito. Saida 0 = todos certos em todos os saves; 1 = alguem com texto errado; 2 = sem prova
 """
@@ -23,8 +25,10 @@ import biografia  # noqa: E402
 import biografias_do_save as b  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_biografia as pb  # noqa: E402
+import provar_fossos as fo  # noqa: E402
 import provar_passagem as pas  # noqa: E402
 import provar_risco as r  # noqa: E402
+import provar_trono as tr  # noqa: E402
 import provar_viagem as vi  # noqa: E402
 import provar_volta as v  # noqa: E402
 
@@ -34,6 +38,8 @@ BASE = Path.home() / ".cache/eet-prova-volta/base"  # o mesmo do provar_final.sh
 MARCA, LISTA = pb.MARCA[1] + " ", pb.LISTA[1] + " "
 VAI = "if not uvC then uvC = C or CLUAConsole:new() end game:SelectAll() uvC:MoveToArea('%s')"
 FIM = [(6000, SALVA), (500, "uvLog('salvo')"), (500, "uvLog('fim')")]
+MODULOS = {"bg2": pas, "iwd1": vi, "iwd2": vi, "trono": tr, "fossos": fo}
+PARADAS = {"bg2": [n for n, _ in pas.PARADAS], "iwd1": vi.PARADAS, "iwd2": vi.PARADAS, "trono": [n for n, _ in tr.PARADAS], "fossos": [n for n, _ in fo.PARADAS]}
 CADEIA = {  # nome: (area em que o save tem de estar, fases)
     "vai": ("BG2300", [(1500, "uvLog('comeca')"), (500, MARCA), (12000, VAI % "BG2300"), (1500, LISTA), *FIM]),
     "volta": ("BG2600", [(1500, "uvLog('comeca')"), (1500, LISTA), (12000, VAI % "BG2600"), *FIM]),
@@ -102,17 +108,22 @@ def cadeia(copia, destino, base):
 
 
 def viagem(copia, destino, caso, base):
-    modulo = pas if caso == "bg2" else vi
+    modulo = MODULOS[caso]
     velhas, modulo.fases = modulo.fases, lambda *a: com_marca(velhas(*a))
     v.partida = partida
-    modulo.main([str(copia), str(destino), "--base", str(base), "--equipe", str(r.equipe_padrao())] + ["--segunda"] * (caso == "iwd2"))
+    modulo.main([str(copia), str(destino), "--save" if caso == "fossos" else "--base", str(base), "--equipe", str(r.equipe_padrao())] + ["--segunda"] * (caso == "iwd2"))
+
+
+def de_onde(caso):
+    """o save de partida de cada caso"""
+    return fo.achar_save() if caso == "fossos" else BASE
 
 
 def lugares(destino, caso):
     """[(parada, pasta dos saves dela)]"""
     if caso == "area":
         return [(n, destino / n / "fim") for n in CADEIA]
-    return [(n, destino / "partida" / n) for n in ([x for x, _ in pas.PARADAS] if caso == "bg2" else vi.PARADAS)]
+    return [(n, destino / "partida" / n) for n in PARADAS[caso]]
 
 
 def comparar(destino, caso):
@@ -145,8 +156,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("caso", choices=("area", "bg2", "iwd1", "iwd2"))
-    ap.add_argument("--base", type=Path, default=BASE)
+    ap.add_argument("caso", choices=("area", *MODULOS))
+    ap.add_argument("--base", type=Path, help="save de partida; o padrao e o da prova de cada caso")
     ap.add_argument("--sem", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
@@ -156,7 +167,7 @@ def main(argv=None):
         if not a.sem:
             os.environ["UVABRIU_SO"] = str(biografia.compilar())
         with tempfile.TemporaryDirectory(prefix="uvbio-", dir=Path.home() / ".cache") as t:
-            base = com_lugar0(a.base, Path(t) / "base")
+            base = com_lugar0(a.base or de_onde(a.caso), Path(t) / "base")
             cadeia(a.copia, destino, base) if a.caso == "area" else viagem(a.copia, destino, a.caso, base)
         print("--- biografias")
     return comparar(destino, a.caso)

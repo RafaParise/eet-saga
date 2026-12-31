@@ -27,11 +27,18 @@ DO_BG2 = {"Aerie": "aerie10", "Anomen": "anomen10", "Cernd": "cernd10", "Edwin":
           "Keldorn": "keldor10", "Korgan": "korgan11", "Mazzy": "mazzy11", "Minsc": "minsc10", "Nalia": "nalia10", "Valygar": "valyg11", "Viconia": "viconi11",
           "Neera": "neera10", "Rasaad": "rasaad10", "Dorn": "dorn10", "Hexxat": "ohhex10", "Imoen2": "imoen10", "Wilson": "wilson13"}
 # ganho do original, nao perda: os roteiros *25.BCS do BG2 elevam a 2.500.000 de XP quem chega ao Trono com menos, e o HAER25 da uma pericia ao Haer'Dalis;
+# o 2140 da a Mudanca para Matador (SPIN822), uma vez, a quem chega sem ela, como o heroi desta prova, que pula o BG2: so ele, o primeiro da equipe; duas, perde-la ou um companheiro com ela reprovam (31/12)
 # o roteiro da Hexxat troca o amuleto dela (OHHEXAM1 a 5) conforme o sol e o manto
 GANHOS = re.compile(r"HaerDalis: efeitos: \+\{\(233, \d, 'HAERPROF'\): \d+\} -\{\}|\w+: xp \d{1,7} -> 2500000|sumiu \{'OHHEXAM[1-5]': 1\}")
+MATADOR = re.compile(r"(?:sabe|memo): \+\{'SPIN822': 1\} -\{\}")
 TODOS = {**lote.FICHAS, **DO_BG2}
 GRUPOS = [dict(list(TODOS.items())[i:i + 4]) for i in range(0, len(TODOS), 4)]
 ITENS = ("sw2h08_", "ring37", "bdbook09", "misc4f")  # unico, anel, livro e um objeto sem uso: nenhum pode sumir
+
+
+def ganho(x, heroi):
+    """o jogo da isto, ou a passagem estragou?"""
+    return bool(GANHOS.fullmatch(x) or (x.startswith(f"{heroi}: ") and MATADOR.fullmatch(x[len(heroi) + 2:])))
 
 
 def fases(recrutas=RECRUTAS):
@@ -56,7 +63,8 @@ def comparar(lidas, recrutas=RECRUTAS):
     ruim = [f"{n}: a equipe esta em {lidas[n]['area']}, esperava {area}" for n, area in PARADAS if lidas[n]["area"] != area]
     foi = " ".join(lidas["antes"]["fichas"]).lower() + " " + " ".join(str(x.get("interno", "")) for x in lidas["antes"]["fichas"].values()).lower()
     ruim += [f"{n} nao entrou na equipe: a prova nao vale para recrutavel" for n in recrutas if n.lower() not in foi]
-    return ruim + [x for x in fo.diferencas(lidas["antes"], lidas["trono"]) if not GANHOS.fullmatch(x)]
+    heroi = next(iter(lidas["antes"]["fichas"]), "")
+    return ruim + [x for x in fo.diferencas(lidas["antes"], lidas["trono"]) if not ganho(x, heroi)]
 
 
 def tabela(pasta):

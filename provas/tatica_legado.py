@@ -111,10 +111,11 @@ def recua(pocoes, cura=50, perto=8):
                           ['SetGlobalTimer("UVCORRE","LOCALS",9)', "RunAwayFrom(NearestEnemyOf(Myself),30)"]) for p in pocoes)
 
 
-def epico(vigor, furacao, maior, alvos=()):
-    """de quem bate: Vigor (40% a menos de todo golpe, 90 s) com o inimigo a vista, e o Furacao so colado no alvo, porque dura uma rodada. alvos = os nomes internos, na ordem"""
+def epico(vigor, furacao, maior, alvos=(), classe=""):
+    """de quem bate: Vigor (40% a menos de todo golpe, 90 s) com o inimigo a vista, e o Furacao so colado no alvo, porque dura uma rodada. alvos = os nomes internos, na ordem; classe = so quem e dela (cada um tem as do seu nivel)"""
     perto = ["OR(%d)" % (len(alvos) or 1), *(f'  Range("{q}",5)' for q in alvos)] if alvos else ["Range(NearestEnemyOf(Myself),5)"]
-    return "".join(_bloco([f'GlobalLT("UV{m}","LOCALS",{n})', f'!GlobalTimerNotExpired("UVT{t}","LOCALS")', *cond], [f'SetGlobalTimer("UVT{t}","LOCALS",{s})', f'IncrementGlobal("UV{m}","LOCALS",1)', f'ForceSpellRES("{m}",Myself)'])
+    dela = [f"Class(Myself,{classe})"] if classe else []
+    return "".join(_bloco([*dela, f'GlobalLT("UV{m}","LOCALS",{n})', f'!GlobalTimerNotExpired("UVT{t}","LOCALS")', *cond], [f'SetGlobalTimer("UVT{t}","LOCALS",{s})', f'IncrementGlobal("UV{m}","LOCALS",1)', f'ForceSpellRES("{m}",Myself)'])
                    for m, n, t, s, cond in (("SPCL907", vigor, "VIGOR", 90, ["See(NearestEnemyOf(Myself))"]), ("SPCL901", maior, "FURACAO", 7, perto), ("SPCL900", furacao, "FURACAO", 7, perto)) if n)
 
 

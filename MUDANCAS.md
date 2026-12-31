@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P384 provado em copia; prova do Trono aceita a forma do Matador so no herói; Trono e Fossos no veredito das biografias
+- Junta trab-tel-biografia: P384 no Trono e do Black Pits ao Baldur's Gate; prova do Trono conhece o 2140
+- P384: a prova da biografia vai ao Trono e do Black Pits ao BG1; provar_trono aceita a Mudança para Matador do 2140, uma vez so
 - Junta trab-titulos: placa do título na ficha (P385 a P388), prototipo desligado até a leitura
 - Junta trab-objetos: Faixas da Enfermaria com desenho de tira de linho
 - 2200: o nome do componente diz que a troca de alinhamento nasce ligada

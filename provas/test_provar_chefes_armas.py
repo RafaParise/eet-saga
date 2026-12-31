@@ -392,3 +392,9 @@ def test_com_o_guerreiro_de_protagonista_quem_reza_e_o_segundo_e_os_lugares_troc
     assert 'ActionOverride(Player2,ReallyForceSpellRES("SPPR101",Player2))' in novo and 'ActionOverride(Player2,ReallyForceSpellRES("SPPR409",Player1))' in novo
     a, b = p.palco("balthazar")[1]
     assert f"ActionOverride(Player1,JumpToPoint([{a}.{b}]))" in velho and f"ActionOverride(Player2,JumpToPoint([{a}.{b}]))" in novo
+
+
+def test_cada_um_gasta_as_epicas_do_seu_nivel():
+    r = p.roteiro(("balth",), legado=True, epico=[("FIGHTER", p.epicas(28)), ("RANGER", p.epicas(24)), ("PALADIN", p.epicas(19))])
+    assert r.count("Class(Myself,FIGHTER)") == 3 and r.count("Class(Myself,RANGER)") == 3 and "PALADIN" not in r
+    assert 'GlobalLT("UVSPCL901","LOCALS",6)' in r and 'GlobalLT("UVSPCL901","LOCALS",2)' in r

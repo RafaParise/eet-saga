@@ -36,7 +36,7 @@ def passos(campanha, misto=False):
     vai = "" if campanha == "bg1" else f.campanha(campanha)
     return (f"{f.MENU} {vai} clique:390,315 espera:4 clique:390,315 espera:5 clique:CHARGEN/CREATE_PARTY_BUTTON espera:2 {' '.join(map(um, range(1, 7)))} foto:equipe "
             f"clique:IMPORTPARTY/PLAY_IMPORT_BUTTON espera:3 foto:jogar clique:CHARGEN_DIFFICULTY/VENTURE_FORTH {'espera:5 tecla:Escape ' * CAMPANHAS[campanha]} espera:8 foto:jogo "
-            f"{('tecla:1 espera:0.8 ' * 15 + 'foto:conversa ') * 4 if campanha == 'iwd1' else ''}tecla:q espera:3 grava:4 foto:salvo saves:save,1").split()  # o Hrothgar fala logo ao comecar; na arena ja ha luta, e a tecla de salvar nao vale: vai pelo console
+            f"{'tecla:1 espera:1 tecla:Return espera:1 ' * 20 + 'espera:6 foto:conversa ' if campanha == 'iwd1' else ''}tecla:q espera:3 grava:4 foto:salvo saves:save,1").split()  # o Hrothgar fala logo ao comecar (1 = a resposta, Enter = o botao Continuar); na arena ja ha luta, e a tecla de salvar nao vale: vai pelo console
 
 
 def certos(copia):

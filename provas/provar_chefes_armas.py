@@ -270,7 +270,7 @@ def roupa_de(so, classe, arma, tem, usadas, ler, sozinhos):
     return {NO_ANEL: "", **{q: n.upper() for q, n in v.items()}}
 
 
-def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=(), meio=MEIO, trava=False, epico=(0, 0, 0)):
+def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=(), meio=MEIO, trava=False, epico=()):
     """quem bate. trava = so ataca quem ja chegou perto: quem esta preso na Teia fica para depois. Quem esta sob Protecao contra Armas Magicas espera a vez (30/12: 11 golpes perdidos no Semaj numa luta so)"""
     livre = lambda q: f"  !CheckSpellState({q},PROTECTION_FROM_MAGICAL_WEAPONS)\n" if q[0] == '"' else ""  # noqa: E731
     ataca = "".join(f"""IF
@@ -280,7 +280,7 @@ def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=
     AttackReevaluate({q},30)
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
-    antes = tl.reencontro(meio) + tl.espera() + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) + tl.epico(*epico, primeiro) if legado else ""
+    antes = tl.reencontro(meio) + tl.espera() + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) + "".join(tl.epico(*tem, primeiro, classe) for classe, tem in epico) if legado else ""
     return acabou(fim) + antes + bebe_forca(forca) + (bebe_veloz() + bebe((*ANTES[1:], *seca), cura) if veloz else bebe((*ANTES, *seca), cura)) + ataca + (tl.segura(meio) if trava else "") + volta(*meio)
 
 
@@ -590,6 +590,7 @@ def main(argv=None):
     ap.add_argument("--invocados", type=int, default=tl.QUANTOS_BICHOS, help="no Legado, o teto de invocados ao mesmo tempo")
     ap.add_argument("--teia", action="store_true", help="no Legado, os magos travam o chao com Teia e quem bate so ataca quem chega perto (o jeito do Rafael)")
     ap.add_argument("--sem-santuario", action="store_true", help="no Legado, o clerigo sem Santuario (o piloto ate 31/12, 1h), para comparar")
+    ap.add_argument("--heroi", choices=("guerreiro", "clerigo"), default="guerreiro", help="quem e o protagonista contra o Balthazar e o Irenicus, que o cacam")
     ap.add_argument("--classe", choices=sorted(NOME_DA_CLASSE), help="P113, no Legado: esta classe no lugar do patrulheiro (FIGHTER = o controle); use um DESTINO por classe")
     ap.add_argument("--fichas", type=Path, default=Path.home() / ".cache/nucleo-medidas/p324/legado-farta/fichas", help="as fichas subidas pela provar_sozinho.py")
     ap.add_argument("--so-comparar", action="store_true")
@@ -688,9 +689,9 @@ def main(argv=None):
                 if c in SO_ESPADA:
                     extra, preparo = 0, [m for m in preparo if m != ANIMAR]
             seca = SECA.get(c, ()) if novo else ()
-            troca = novo and c in HEROI_BATE
+            troca = novo and c in HEROI_BATE and a.heroi == "guerreiro"
             foge = FOGE.get(c, ()) if novo and not troca else ()
-            epico = epicas(min(nvs)) if novo and c in BEM_VESTIDOS else (0, 0, 0)
+            epico = [(TABELA[z], epicas(q)) for z, q in zip(GENTE_, nvs)] if novo and c in BEM_VESTIDOS else ()
             for circulo, magia in GUARDA.get(c, ()) if novo else ():
                 curas[circulo] -= 4
                 preparo = [*preparo, *((magia, q) for q in (1, 2, 3, 4))]
