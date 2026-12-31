@@ -315,9 +315,11 @@ junto("BERSERKER", "Presença que intimida", 10)
 junto("BERSERKER", "Frenesi sem morte", 12)
 junto("BERSERKER", "Fôlego de ferro", 17)
 junto("BERSERKER", "Fúria poderosa", 20)
-dado("DWARVEN_DEFENDER", "Defesa sem medo", [1, *range(4, 49, 4)], lambda n: [ef("=SPDWD02", (86, 87, 88, 89, *([176] if n >= 15 else []))), ef(0, faixa(n, (1, 2), (8, 4)), 0, TURNO), ef(44, 1, 0, TURNO), ef(10, 2, 0, TURNO), *([ef(101, 0, 24, TURNO), ef(161, dur=0)] if n >= 11 else []), *([ef(176, 75, 2, TURNO)] if n >= 15 else [])],
+dado("DWARVEN_DEFENDER", "Defesa sem medo", [1, *range(4, 49, 4)], lambda n: [ef("=SPDWD02", (86, 87, 88, 89, *([176] if n >= 15 else []))), ef(0, 2, 0, TURNO), ef(44, 1, 0, TURNO), ef(10, 2, 0, TURNO), *([ef(101, 0, 24, TURNO), ef(161, dur=0)] if n >= 11 else []), *([ef(176, 75, 2, TURNO)] if n >= 15 else [])],
      icone="SPDWD02", vel=0, troca=("SPDWD02", "novo"), titulo="Postura Defensiva")
 junto("DWARVEN_DEFENDER", "Defesa que anda", 15)
+# reducao 1, 3 e 5 do Stalwart Defender (Pathfinder) no 5, 7 e 10 de prestigio: C17 e C18. No lugar dos 5% a cada 5 niveis do jogo (P341: com os 20% e a postura de 4 nenhuma equipe forte o dispensava)
+sempre("DWARVEN_DEFENDER", "Couro de pedra", {n: ([ef(321, res="-", dur=0)] if n > 12 else []) + [ef(o, v) for o in (86, 87, 88, 89)] for n, v in ((12, 3), (14, 9), (17, 15))}, troca=("SPDWD01", None))
 dado("DWARVEN_DEFENDER", "Defesa renovada", [17], lambda n: [ef(324, 81, 111, 0, "*"), ef(17, 0, 0, 0, dado=(5, 8))], icone="SPPR401", vel=0)
 dado("WIZARD_SLAYER", "Quebra-feitiço", [6, 12, 18], lambda n: [ef(321, res="*", dur=0), golpe([ef(326, 0, "UV_NAO_INCHADA", 0, [ef(58, n, 2, 0)]), ef(326, 0, "UV_INCHADA", 0, [ef(58, n + 12, 2, 0)])])], icone="SPWI326", vel=0)  # no Legado de Bhaal o nivel do alvo tem 12 a mais (1250)
 dado("FERALAN", "Flecha da morte", [15], lambda n: [ef(321, res="*", dur=0), golpe([morre(bonus=-faixa(n, (1, 1), (16, 2), (19, 3), (22, 4), (25, 5), (28, 6)))], longe=True)], icone="SPCL905", vel=0)
@@ -615,7 +617,8 @@ canto("SKALD", "Pele de canção", 9, "SPCL542A", lambda n: [ef(o, faixa(n, (1, 
 NUMEROS_DA_CANCAO = {"SPCL542A": (278, 73, 0)}  # cancao do jogo: opcodes que saem dela, porque quem os da agora e o canto
 SAI_DO_TEXTO = {  # kit: os trechos da descricao original que diziam os numeros velhos, e o que fica no lugar de cada um
     "SKALD": ((r", e varia de acordo com o n[^-]*confus[^-.]*\.", " (Canto de guerra, abaixo)."),),
-    "DWARVEN_DEFENDER": ((r"o An[^ ]* Defensor ganha 50% de resist[^,]*,", "o Anão Defensor ganha 2 pontos de Classe de Armadura (4 do nível 8 em diante), 1 de Força e 2 de Constituição,"),),
+    "DWARVEN_DEFENDER": ((r"o An[^ ]* Defensor ganha 50% de resist[^,]*,", "o Anão Defensor ganha 2 pontos de Classe de Armadura, 1 de Força e 2 de Constituição,"),
+                         (r"- Ganha 5% de resist[^.]*\.[^-]*", "")),  # a linha da ficha (Couro de pedra) entra no lugar
     "BARBARIAN": ((r"ganha \+4 de For", "ganha +2 de For"),),
     "BERSERKER": ((r"um b[^ ]*nus de \+2 para atingir e dano, bem como para sua Classe de Armadura, e se torna", "+1 para atingir e +3 no dano, e se torna"),
                   (r"ganha 15 pontos de vida tempor[^,]*, os quais s[^,]*, o que", "ganha 5 pontos de vida temporários, os quais são removidos ao final da fúria, o que")),

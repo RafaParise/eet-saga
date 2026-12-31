@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P341: Anão Defensor pelo Pathfinder: postura com 2 de armadura em todo nível, resistência física 3% no 12, 9% no 14 e 15% no 17 (antes 4 e 5% a cada 5 níveis); a prova em partida sobe o anão ao 17
 - Prova final conta os cinco conferidores da leva 18 (itens-inflados, algoz, itens-iwd2-texto, grafia, bandos-equilibrados)
 - P341: Armadura de Placa Sarevok no 2610, 30% para 10% de resistência a magia (item de autor de mod, sem fonte; SRD 3.5)
 - P341: os seis momentos medidos; seis obrigatorios, com a classe guerreiro na frente

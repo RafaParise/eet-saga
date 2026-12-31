@@ -86,10 +86,11 @@ def test_corte(monkeypatch):
         def __init__(self, nivel, corte, postura=0):
             super().__init__({0x234: nivel})
             self.x = {k: collections.Counter({(op, x, "SPDWD0"): 1 for op in e.CORTE} if x else {}) for k, x in (("efeitos", corte), ("passageiros", postura))}
-    julga = lambda *cortes: [certo for certo, _ in e.julgar_corte([{"UVT0": Ficha(1, 0), "UVT1": Ficha(8, x)} for x in cortes])]  # noqa: E731
-    assert julga(5, 5) == [True, True]
+    julga = lambda *cortes: [certo for certo, _ in e.julgar_corte([{"UVT0": Ficha(1, 0), "UVT1": Ficha(17, x)} for x in cortes])]  # noqa: E731
+    assert julga(15, 15) == [True, True] and julga(27, 27) == [True, False]   # os degraus nao somam
+    assert [e.couro(n) for n in (1, 11, 12, 13, 14, 16, 17, 40)] == [0, 0, 3, 3, 9, 9, 15, 15]
     assert julga(0, 0) == [True, False]    # a ficha pronta no nivel, sem o que a classe da: foi o que a 1a rodada deixou passar
-    assert [x for x, _ in e.julgar_corte([{"UVT0": Ficha(1, 0), "UVT1": Ficha(8, 5, 50)}] * 2)] == [True, False]   # os 50% do jogo original, que tem prazo
+    assert [x for x, _ in e.julgar_corte([{"UVT0": Ficha(1, 0), "UVT1": Ficha(17, 15, 50)}] * 2)] == [True, False]   # os 50% do jogo original, que tem prazo
     assert e.julgar_corte([{"UVT0": Ficha(1, 0), "UVT1": Ficha(1, 0)}] * 2)[1][0] is None  # nao subiu
     assert e.julgar_corte([])[0][0] is None
     assert {x: i for x, (i, *_) in e.SOBE.items()} == {x: i for i, x in enumerate([*e.ANOES, *e.DISCIPULOS], 1) if x in e.SOBE}

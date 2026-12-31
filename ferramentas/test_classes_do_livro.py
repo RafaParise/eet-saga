@@ -409,7 +409,10 @@ def test_p341_postura_furias_e_o_que_paladino_patrulheiro_e_ladrao_ganham():
     de = lambda kit, titulo: next(p for p in pl.PODERES if p.kit == kit and p.titulo == titulo)  # noqa: E731
     soma = lambda efs, op: sum(x.p1 for x in efs if x.op == op)  # noqa: E731
     postura = de("DWARVEN_DEFENDER", "Postura Defensiva").forma
-    assert [soma(postura(n), 0) for n in (1, 7, 8, 30)] == [2, 2, 4, 4] and {86, 87, 88, 89} <= set(postura(1)[0].p1) and 176 in postura(15)[0].p1
+    assert [soma(postura(n), 0) for n in (1, 7, 8, 30)] == [2, 2, 2, 2] and {86, 87, 88, 89} <= set(postura(1)[0].p1) and 176 in postura(15)[0].p1
+    couro = de("DWARVEN_DEFENDER", "Couro de pedra")
+    assert couro.troca == ("SPDWD01", None) and {n: {x.op: x.p1 for x in efs if x.op != 321} for n, efs in couro.niveis.items()} == {n: dict.fromkeys((86, 87, 88, 89), v) for n, v in ((12, 3), (14, 9), (17, 15))}
+    assert [efs[0].res for efs in couro.niveis.values()] == ["", "-", "-"]  # o degrau troca o anterior, nao soma
     furia = de("BARBARIAN", "Fúria Bárbara").forma
     assert [soma(furia(n), 44) for n in (1, 11, 20)] == [2, 3, 4] == [soma(furia(n), 10) for n in (1, 11, 20)]
     louco = de("BERSERKER", "Enfurecer").forma

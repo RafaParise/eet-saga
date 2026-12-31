@@ -4,7 +4,7 @@
   luta     Destruicao Divina: um uso soma os dados em UM golpe que acerta e acaba (2d8 no nivel 2, 4d8 no 17; usada duas vezes antes de bater, segue um golpe so)
            Marca do Cacador: 1d6 em todo golpe e em todo tiro; 1 turno no nivel 1, 1 hora do 2 em diante; usada de novo nao soma duas vezes
            O alvo e imune ao dano da arma: toda vida que ele perde veio do poder. A arma conta os proprios acertos numa variavel. Controle: quem nao usou poder nenhum tira zero
-  equipe   Postura do Anao defensor: armadura 2 (4 no nivel 8) e a mesma resistencia a dano fisico de antes dela (5% a cada 5 niveis), na ficha da tela e no save, igual depois de gravar e carregar
+  equipe   Postura do Anao defensor: armadura 2 em todo nivel e a mesma resistencia a dano fisico de antes dela (3% no 12, 9% no 14, 15% no 17), na ficha da tela e no save, igual depois de gravar e carregar
            O Anao de nivel 8 sobe do 1 ao 8 pela tela: a ficha pronta no nivel nao recebe do jogo os 5% da classe, e a comparacao seria de zero com zero
            Discipulo de dragao que so escolhe a cor depois do nivel, pelos dois caminhos (entra na equipe ja no 15; sobe do 1 ao 15 pela tela): sopro, garras e afinidade da cor, uma vez so, iguais depois de carregar
 Uso: python3 ferramentas/provar_poderes_novos.py COPIA DESTINO [--caso luta,equipe] [--por] [--so-comparar]     (~2 min por caso)
@@ -41,10 +41,10 @@ LUTA = {"n0": (GUERREIRO, 17, None, 0, False, 130, 200), "d2": (PALADINO, 2, CAS
 DADOS = {"d2": (2, 16), "d17": (4, 32), "dd": (2, 16)}  # de um golpe so
 DURA = {"m1": 60, "m2": 300, "t2": 300}
 MINIMO = 12  # acertos ate o ultimo save: com poucos, "um golpe so" e "somou duas vezes" nao se distinguem (o arco da 18, a maca 36)
-ANOES = {"UVT0": (1, 2), "UVT1": (8, 4)}   # pessoa: (nivel, armadura da postura)
+ANOES = {"UVT0": (1, 2), "UVT1": (17, 2)}   # pessoa: (nivel, armadura da postura)
 NIVEL, COR = 15, "uvds01a"
 DISCIPULOS = {"UVT2": "entrou na equipe no nivel 15", "UVT3": "subiu do 1 ao 15 pela tela"}
-SOBE = {"UVT1": (2, "FIGHTER", 8), "UVT3": (4, "SORCERER", NIVEL)}   # pessoa: (lugar na equipe, linha do xplevel, ate que nivel sobe pela tela)
+SOBE = {"UVT1": (2, "FIGHTER", 17), "UVT3": (4, "SORCERER", NIVEL)}   # pessoa: (lugar na equipe, linha do xplevel, ate que nivel sobe pela tela)
 CORTE = {86: "cortante", 87: "esmagamento", 88: "perfuracao", 89: "projetil"}
 RAPIDA = "000000001-(Abdel)-Gravação-Rápida"
 
@@ -197,8 +197,12 @@ def julgar_anoes(fs):
     return out
 
 
+def couro(nivel):
+    return 15 if nivel >= 17 else 9 if nivel >= 14 else 3 if nivel >= 12 else 0
+
+
 def julgar_corte(saves):
-    """a resistencia a dano fisico gravada: 5% a cada 5 niveis, dos quatro tipos, e nada da postura"""
+    """a resistencia a dano fisico gravada: 3% no 12, 9% no 14 e 15% no 17, dos quatro tipos, e nada da postura"""
     if len(saves) != 2:
         return [(None, f"Anao: {len(saves)} de 2 saves")]
     out = []
@@ -208,7 +212,7 @@ def julgar_corte(saves):
             continue
         lidas = [c.ler_cre(s[quem]) for s in saves]
         tem = [{CORTE[op]: sum(k[1] * n for k, n in (x["efeitos"] + x["passageiros"]).items() if k[0] == op) for op in CORTE} for x in lidas]  # a postura tem prazo: vem nos passageiros
-        out.append((all(set(x.values()) == {5 * (nivel // 5)} for x in tem), f"Anao nivel {nivel}: resistencia no save, na postura e recarregado: {tem}; tem de ser {5 * (nivel // 5)} em cada"))
+        out.append((all(set(x.values()) == {couro(nivel)} for x in tem), f"Anao nivel {nivel}: resistencia no save, na postura e recarregado: {tem}; tem de ser {couro(nivel)} em cada"))
     return out
 
 
