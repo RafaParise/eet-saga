@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Componente 2740 dos poderes dos seis em prova
 - Tabela de características com fonte
 - Racas_livro: efeito nas fichas sem o ADD_CRE_EFFECT (1 s por efeito), so os uv de 6 letras no teste de encanto, e a prova da Sugestão
 - Provar_final: racas-tracos entra na conta

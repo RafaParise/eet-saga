@@ -102,7 +102,7 @@ GUARDA = {"balthazar": ((5, "SPPR508"), (4, "SPPR409"))}  # (circulo, magia) que
 # Protecao contra Morte: a Palma Tremenda (SPCL820, efeito 55) mata na hora; em 31/12 o clerigo caiu com 55 de dano sofrido e o paladino com 58, de uns 105
 HEROI_BATE = {"balthazar", "irenicus"}  # aqui o protagonista e o Guerreiro, e nao o clerigo: o roteiro deles caca o Player1, e a morte dele acaba a partida. 31/12: Balthazar com 1022 a 1134 de dano em quatro lutas,
 # guerreiro de pe batendo nele, e as quatro perdidas porque ele derrubou o clerigo em 2 a 6 s
-MAGO_INIMIGO = {"irenicus"}  # os magos levam Brecha
+MAGO_INIMIGO = {"irenicus", "sarevok"}  # os magos levam Brecha. Sarevok, 31/12: em tres lutas o Semaj saiu com 0 de dano, sob Protecao contra Armas Magicas, e dele e dos elementais que conjura vieram 1124 dos 1926 que a equipe sofreu
 # um alvo por vez, como nos videos dele. Os gemeos (30/12) aguentaram 600 s com 607 de dano na Madae e 361 no Isair: os mesmos 968 num so passavam dos 870 que faltavam. Nos outros, o chefe antes de quem ele chama
 ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
 # marcadas para NAO cair do dono, e a conta de alcance da EET ainda as dava (30/12; consertado la no eba3e52, ramo trab-armas-equipe: com ele na main, esta linha nao muda nada)
