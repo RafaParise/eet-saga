@@ -434,3 +434,8 @@ def test_quem_atira_nao_espera_e_se_afasta():
     com, sem = p.roteiro(("x",), legado=True, arco=True), p.roteiro(("x",), legado=True)
     assert "UVESPERA" not in com and "RunAwayFrom(NearestEnemyOf(Myself),20)" in com and 'AttackReevaluate("x",30)' in com
     assert "UVESPERA" in sem and "RunAwayFrom(NearestEnemyOf(Myself),20)" not in sem
+
+
+def test_quem_leva_brecha_contra_mago_invisivel_leva_tambem_a_visao():
+    """Sarevok, 31/12: sem a Visao Verdadeira o See("SEMAJ") falha sob a Porta das Sombras, e tres lutas com Brecha nao lancaram nenhuma"""
+    assert "sarevok" in p.MAGO_INIMIGO and p.REVELA["sarevok"] >= 1

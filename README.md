@@ -8,16 +8,16 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**47,7% concluído: 147 de 308 pedidos**
+**46,6% concluído: 147 de 315 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 147 | 47,7% |
-| 🧪 Provado em cópia | 30 | 9,7% |
-| 🔨 Em andamento | 121 | 39,2% |
-| 📋 Na fila | 7 | 2,2% |
+| ✅ Concluído | 147 | 46,6% |
+| 🧪 Provado em cópia | 31 | 9,8% |
+| 🔨 Em andamento | 120 | 38,0% |
+| 📋 Na fila | 14 | 4,4% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 31/12 | 147 | 308 | 47,7% |
+| 31/12 | 147 | 315 | 46,6% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
@@ -483,7 +483,7 @@ Ainda sem lugar nas seções acima.
 - P375 📋 As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela
 - P376 🔨 Golens no passo do livro, em todos os jogos (fala de 30/12/2026, 22h37, dita na sessão do univo-core: 'golens no passo do livro por favor, em todos os jogos deve ter a mesma aparência pode ser a aparência do baldurs gate como base quando for reformular todos os modelos e animações')
 - P377 🔨 A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo)
-- P378 🔨 Feitiço único de cada um dos seis, só dele, que reflita a biografia (além da habilidade especial e da passiva do P370)
+- P378 🧪 Feitiço único de cada um dos seis, só dele, que reflita a biografia (além da habilidade especial e da passiva do P370)
 - P379 🔨 Os itens citados nas biografias dos seis existem no jogo como itens únicos, mágicos ou não conforme o texto (exemplos dele: a carta da mãe do Rafael, que ficou com a Elowen; o martelo da Bodil), com bônus pequeno, como os itens que vêm com os companheiros
 - P380 🔨 Capacete personalizado para cada um dos seis
 - P381 🔨 Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete)
@@ -494,6 +494,13 @@ Ainda sem lugar nas seções acima.
 - P386 🔨 Sarevok chefe e Sarevok jogável são a mesma pessoa na ficha: a mesma classe (Deathbringer) nos dois, mudando só atributos, nível e aparência
 - P387 🔨 Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico
 - P388 🔨 Mod público que torna o Sarevok Deathbringer (e os parecidos, de classe dos companheiros): achar, revisar contra as regras e os livros e aproveitar o que servir
+- P389 📋 Feitiços e poderes repetidos: um só de cada, sem cópia igual ou quase igual (originais, de monstro e trazidos por mods); a versão própria de um monstro só fica se for diferente de verdade, e diz de quem é e no que muda
+- P390 📋 Pacotes de resistência, imunidade e traço (exemplos dele: as várias resistências ao frio e o de 50% de resistência à magia do mod de sub-raças) reestruturados e separados por tipo, como já se fez com os feitiços naturais, arcanos e divinos
+- P391 📋 Efeitos e flags que dizem uma coisa e fazem outra, ou que não funcionam: corrigir em todo o banco de dados, inclusive o que nem os jogos originais corrigiram
+- P392 📋 Feitiços com nome e sem função (exemplo dele: o terremoto do nível 1) reaproveitados e reescritos com qualidade; o que não servir sai
+- P393 📋 Modelos de bonecos repetidos, quebrados ou pela metade: ver quem usa, juntar os repetidos, terminar os incompletos e descartar o que não dá
+- P394 📋 Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item)
+- P395 📋 Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar
 - Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
@@ -542,10 +549,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 388 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 395 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 223 componentes, um a um |
 
-Em números: 880 programas em Python e 3637 testes automáticos.
+Em números: 881 programas em Python e 3638 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -83,7 +83,7 @@ PRENDE = {"sarevok": ("SEMAJ", "GALDOR")}  # a de Paralisacao atordoa: a ficha d
 # A Crom Faeyr da Forca 25 a quem a leva, e foi ela que matou o Isair (663 dos 888 de dano, 30/12); os outros, com 18/75, erram por pouco a CA -12 do Belhifet. Sem isto a prova mede a Forca, nao a arma: as mesmas pocoes do Sarevok em todo chefe
 FORCA_LEGADO, VELOZ_LEGADO = ("POTN04", "POTN05"), 2
 FORCA_ACERTO = 3  # Forca 21 da +4 no acerto, 18 da +1 (diario de 31/12: "STR 4" com a pocao, "STR 1" sem)
-REVELA = {"belhifet-dragonspear": 2, "balthazar": 3}  # vagas do circulo 5 do clerigo guardadas para a Visao da Verdade: eles somem no meio da luta (Balthazar: Postura da Sombra, 20 s longe e volta no clerigo)
+REVELA = {"belhifet-dragonspear": 2, "balthazar": 3, "sarevok": 1}  # vagas do circulo 5 do clerigo guardadas para a Visao da Verdade: eles somem no meio da luta (Balthazar: Postura da Sombra, 20 s longe e volta no clerigo; Semaj, 31/12: a Porta das Sombras o deixa invisivel, o See() dos magos falha e a Brecha nunca saiu em tres lutas)
 SANTUARIO = 3  # do circulo 1 do clerigo, antes do Remover o Medo: ele e o protagonista, e a morte dele acaba a partida
 CORAGEM = 2  # Remover o Medo durante a luta: sai das curas do circulo 1
 # pocao de Resistir ao Fogo antes da luta: raio solar do Balthazar 28 a 34 em cada um dos seis de uma vez; chamas do Matador 114 e 125; do Belhifet 36 a 62

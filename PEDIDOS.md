@@ -5,13 +5,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 147 |
-| Provado em cópia | 30 |
-| Em andamento | 121 |
-| Na fila | 7 |
+| Provado em cópia | 31 |
+| Em andamento | 120 |
+| Na fila | 14 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
-| **Total** | **388** |
+| **Total** | **395** |
 
 ## ✅ Concluído (147)
 
@@ -165,7 +165,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P368 | Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto | Tabela com cada característica da ficha, do retrato e do texto e o trecho da biografia que a desenvolve, para os 6; ele leu e aprovou |
 | P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 
-## 🧪 Provado em cópia (30)
+## 🧪 Provado em cópia (31)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -198,9 +198,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
 | P369 | Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário | Foto de cada um dos 6 em jogo e no inventário com os olhos acesos na cor da biografia; só os personagens dele têm |
 | P372 | Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um | Para cada um dos 6: lista do que o retrato mostra (roupa, cabelo, pele, enfeites, olhos) e foto do corpo em jogo e do inventário com cada item da lista, ou o limite do motor escrito e dito a ele |
+| P378 | Feitiço único de cada um dos seis, só dele, que reflita a biografia (além da habilidade especial e da passiva do P370) | Cada um dos 6 com feitiço próprio ligado a um trecho citado da biografia, com fonte e conta (lei do equilíbrio, P341), texto e ícone no jogo, lançado em partida; nenhum outro personagem o recebe |
 | P384 | Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale | Causa provada no motor ou no save; na versão final, os seis com a biografia certa depois de criar, salvar, carregar, mudar de área, dispensar e chamar de volta, e de cada passagem entre jogos, conferido por programa que lê a biografia de cada um no save; vale também para equipe criada na tela e para personagem importado |
 
-## 🔨 Em andamento (121)
+## 🔨 Em andamento (120)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -316,7 +317,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P374 | Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão | Na versão final: docs com cada raça nova jogável, cada característica com fonte (livro e página, ou Baldur's Gate 3/5ª edição com a conta da conversão) e a história dela nos Reinos; programa em 0 para característica sem fonte; equipe_de_racas.py em 0 (nenhuma obrigatória nem morta); efeito de cada uma medido em jogo, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core |
 | P376 | Golens no passo do livro, em todos os jogos | Na versão final: programa lista 100% das fichas de golem de todos os jogos com o corpo e o passo; cada tipo anda no número do Monstrous Manual convertido pela escala do jogo (homem 12 no livro = 9 no jogo: carne 6, barro 5,25, pedra e ferro 4,5), 0 fora sem motivo escrito; o de barro guarda a aceleração do livro; passo visto em partida |
 | P377 | A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo) | Na versão final: programa lista 100% das criaturas que existem em mais de um jogo com o corpo de cada ficha; 0 criatura com corpos diferentes sem motivo escrito (enredo ou criatura de fato diferente); golem de carne sem o corpo do de barro nem o do ogrillon; fotos em partida para o Rafael ver |
-| P378 | Feitiço único de cada um dos seis, só dele, que reflita a biografia (além da habilidade especial e da passiva do P370) | Cada um dos 6 com feitiço próprio ligado a um trecho citado da biografia, com fonte e conta (lei do equilíbrio, P341), texto e ícone no jogo, lançado em partida; nenhum outro personagem o recebe |
 | P379 | Os itens citados nas biografias dos seis existem no jogo como itens únicos, mágicos ou não conforme o texto (exemplos dele: a carta da mãe do Rafael, que ficou com a Elowen; o martelo da Bodil), com bônus pequeno, como os itens que vêm com os companheiros | Programa lista 100% dos objetos citados nas 6 biografias, cada um com o trecho e a decisão (item, já existe no jogo, ou fora com motivo escrito); cada item com nome, descrição tirada da biografia e ícone; nenhum melhor que o item comum de companheiro do mesmo nível (P341); vistos no inventário em partida |
 | P380 | Capacete personalizado para cada um dos seis | 6 capacetes, um por pessoa, com nome, descrição e aparência ligados à biografia (o da Bodil: chifres de touro), sem bônus acima do capacete comum; foto de cada um vestido, no jogo e no inventário |
 | P381 | Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete) | Programa compara o monte com as perícias das 6 fichas: toda perícia com a sua arma de qualidade, toda arma de tiro ou arremesso com a pilha cheia, 0 armadura, 0 item fora da lista; foto do monte aberto em partida; com outra equipe o monte continua como hoje |
@@ -326,7 +326,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P387 | Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico | Programa lista 100% dos recrutáveis da saga com a classe de hoje, a proposta, a fonte (fala do jogo, livro ou material cortado) e o veredito: muda ou fica, com motivo; nenhum fica melhor que a classe original (P341); cada mudado sobe de nível e atravessa os jogos em partida sem perder poder, perícia nem item; falas e enredo intactos; ele leu a lista antes |
 | P388 | Mod público que torna o Sarevok Deathbringer (e os parecidos, de classe dos companheiros): achar, revisar contra as regras e os livros e aproveitar o que servir | Docs com cada mod achado (autor, endereço, versão, licença), o que faz, o que bate e o que não bate com os livros, e o veredito; o aproveitado instala na saga sem conflito com os nossos componentes, provado em partida |
 
-## 📋 Na fila (7)
+## 📋 Na fila (14)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -337,6 +337,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P373 | Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate | Foto de cada tela com os 6: rosto inteiro, centrado e nítido em cada tamanho, sem corte nem distorção; programa confere medida e arquivo dos três tamanhos |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
 | P383 | Biografias, só isto sobre a versão editada por ele: Valkyrja com clava (o cajado era erro); Rafael e Elowen fumam cannabis ou a similar dos Reinos; Valkyrja usa cogumelos alucinógenos; as modificações dele ficam | Docs/biografias/*.txt = o arquivo dele de 30/12 23h40 mais essas mudanças e nada além (diferença mostrada a ele); fonte da erva escrita; ferramentas/biografias.py em 0; as seis vistas na ficha, em jogo |
+| P389 | Feitiços e poderes repetidos: um só de cada, sem cópia igual ou quase igual (originais, de monstro e trazidos por mods); a versão própria de um monstro só fica se for diferente de verdade, e diz de quem é e no que muda | Na versão final, por programa com saída 0: lista de 100% dos .spl agrupados pelo que fazem; cada grupo com decisão (fica, juntou, reescrito, saiu) e quem usa; 0 grupo igual ou quase igual sem motivo escrito; quem usava o repetido passa a usar o que ficou, provado em partida |
+| P390 | Pacotes de resistência, imunidade e traço (exemplos dele: as várias resistências ao frio e o de 50% de resistência à magia do mod de sub-raças) reestruturados e separados por tipo, como já se fez com os feitiços naturais, arcanos e divinos | Na versão final, por programa com saída 0: tabela de 100% dos pacotes que dão resistência, imunidade ou traço, com código, nome claro em português, tipo, valor e quem usa; um pacote por valor e finalidade; 0 com o mesmo efeito e nome diferente |
+| P391 | Efeitos e flags que dizem uma coisa e fazem outra, ou que não funcionam: corrigir em todo o banco de dados, inclusive o que nem os jogos originais corrigiram | Na versão final, por programa com saída 0: cada efeito, marca e estado (opcode, flags, splstate, splprot) de 100% dos feitiços, itens, criaturas e .eff conferido contra o que o motor faz e contra o nome e o texto; 0 sem função, contraditório ou com recurso que falta, fora dos motivos escritos |
+| P392 | Feitiços com nome e sem função (exemplo dele: o terremoto do nível 1) reaproveitados e reescritos com qualidade; o que não servir sai | Na versão final, por programa com saída 0: lista de 100% dos feitiços com nome que não fazem nada, não são usados ou não se alcançam; cada um reescrito com fonte de livro e provado em partida, ou descartado com motivo; o terremoto de nível 1 decidido |
+| P393 | Modelos de bonecos repetidos, quebrados ou pela metade: ver quem usa, juntar os repetidos, terminar os incompletos e descartar o que não dá | Na versão final, por programa com saída 0: lista de 100% das animações com quem usa, se está inteira e se repete outra por imagem; 0 repetida, quebrada ou incompleta sem decisão; as terminadas vistas em partida com foto; as listas do EEKeeper iguais ao que ficou |
+| P394 | Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item) | Na versão final, por programa com saída 0: 100% dos .itm com decisão, texto igual ao efeito, 0 repetido sem motivo e 0 efeito sem função; trocado em loja, baú, criatura e roteiro, com partida |
+| P395 | Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar | Na versão final, por programa com saída 0: guia em português com 100% dos tipos de monstro: poderes, resistências e ataques com código, nome e o que faz, tirado das fichas do jogo; um monstro montado como personagem só pelo guia, visto em partida |
 
 ## 💬 Aguarda decisão (3)
 
