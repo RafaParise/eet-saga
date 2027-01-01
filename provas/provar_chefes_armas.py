@@ -33,10 +33,11 @@ ELMO, CORPO, ESCUDO, LUVAS, NO_ANEL, CINTO, BOTAS, ARMA1, RAPIDO = 0, 1, 2, 3, 4
 ALJAVA = 13  # tres lugares
 ARCO = "arco"  # --armas arco: a tatica do Rafael (P115, P118), os tres que batiam atiram. So no Legado, e fora da conta das fracas
 TETO, MEIO, ATRAS = 300, (1155, 700), (1155, 860)
-DIFICULDADE = ("Game Options/Difficulty Level=5",)  # Insano. Sem a secao ela caia em Program Options, que o jogo nao le: as quatro primeiras lutas (30/12, 18h51) foram no nivel 2 e nao contam
+SEM_DOBRO = "Game Options/Suppress Extra Difficulty Damage"  # 01/01/2027, 03h48: foi a 1 no Baldur.lua pessoal, que a prova copia, e 28 lutas sairam com o dano dos inimigos pela metade dizendo "legado 1"
+DIFICULDADE = ("Game Options/Difficulty Level=5", f"{SEM_DOBRO}=0")  # Insano. Sem a secao ela caia em Program Options, que o jogo nao le: as quatro primeiras lutas (30/12, 18h51) foram no nivel 2 e nao contam
 LEGADO = (*DIFICULDADE, "Game Options/BD_NIGHTMARE_MODE=1")
 TETO_LEGADO = 600  # segundos: la o inimigo tem o triplo da vida e mais
-DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game Options','Difficulty Level',0)) .. ' legado ' .. tostring(Infinity_GetINIValue('Game Options','BD_NIGHTMARE_MODE',0))) "
+DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game Options','Difficulty Level',0)) .. ' legado ' .. tostring(Infinity_GetINIValue('Game Options','BD_NIGHTMARE_MODE',0)) .. ' semdobro ' .. tostring(Infinity_GetINIValue('Game Options','Suppress Extra Difficulty Damage',0))) "
 LADO = 220  # os inimigos nascem a leste: ao norte (y 480) e muralha, e o Sarevok e o Isair ficaram presos num beco (30/12)
 # No Legado, o palco de cada chefe como no jogo, onde ja foi medido. Sarevok (BG0125, lido em 31/12): a luta abre quando ele ENXERGA a equipe (Detect, uns 448 pontos), com Semaj e Tazok ao lado; Angelo e Diarmid
 # entram pelas portas, uns 390 pontos dele, 3 s depois. Os cinco juntos a 220 eram mais duros que o jogo: os magos morriam aos 10 e 14 s
@@ -579,8 +580,8 @@ def marca_legado(gam, liga):
 
 
 def na_dificuldade(log, legado):
-    """o proprio jogo disse que estava na dificuldade pedida"""
-    return bool(re.search(r"UVREF dificuldade 5 legado 1\b" if legado else r"UVREF dificuldade 5(?! legado 1)\b", log))
+    """o proprio jogo disse que estava na dificuldade pedida, com o dano extra dela (o registro de antes de 01/01 nao diz o dano)"""
+    return not re.search(r"UVREF dificuldade \d+ legado \d+ semdobro [^0]", log) and bool(re.search(r"UVREF dificuldade 5 legado 1\b" if legado else r"UVREF dificuldade 5(?! legado 1)\b", log))
 
 
 def ler(log):

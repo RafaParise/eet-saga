@@ -5,9 +5,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 147 |
-| Provado em cópia | 35 |
+| Provado em cópia | 38 |
 | Em andamento | 128 |
-| Na fila | 7 |
+| Na fila | 4 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
@@ -165,7 +165,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P368 | Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto | Tabela com cada característica da ficha, do retrato e do texto e o trecho da biografia que a desenvolve, para os 6; ele leu e aprovou |
 | P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 
-## 🧪 Provado em cópia (35)
+## 🧪 Provado em cópia (38)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -204,6 +204,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P384 | Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale | Causa provada no motor ou no save; na versão final, os seis com a biografia certa depois de criar, salvar, carregar, mudar de área, dispensar e chamar de volta, e de cada passagem entre jogos, conferido por programa que lê a biografia de cada um no save; vale também para equipe criada na tela e para personagem importado |
 | P395 | Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar | Na versão final, por programa com saída 0: guia em português com 100% dos tipos de monstro: poderes, resistências e ataques com código, nome e o que faz, tirado das fichas do jogo; um monstro montado como personagem só pelo guia, visto em partida |
 | P396 | Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz | O comando terminais lista todas e terminais abrir abre uma janela com uma aba ao vivo por frente, onde ele digita; ele viu funcionando |
+| P398 | Fúria Animal: a loucura volta como no Icewind Dale original (sorteio por rodada, ataca todos por 1 rodada) | Na EET final, furia_animal.py em 0 e visto em partida: quem é sorteado ataca todos; inimigo e Escamas de Ogien |
+| P399 | Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original | Na EET final, a conferência contra o spwi030 comprado em 0, texto igual ao arquivo e dano visto em partida |
+| P400 | Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | Na EET final, a conferência contra o spwi812 comprado em 0, texto igual ao arquivo e dano visto em partida (Kieran ou Vaarglan) |
 
 ## 🔨 Em andamento (128)
 
@@ -338,7 +341,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P394 | Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item) | Na versão final, por programa com saída 0: 100% dos .itm com decisão, texto igual ao efeito, 0 repetido sem motivo e 0 efeito sem função; trocado em loja, baú, criatura e roteiro, com partida |
 | P397 | Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também | Pelo menos 6 frentes vivas no EET, cada uma com tarefa própria que não disputa o jogo aberto, e a entrega de cada uma conferida; o celular com tarefa do EET ou o motivo medido de não valer |
 
-## 📋 Na fila (7)
+## 📋 Na fila (4)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -346,9 +349,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
-| P398 | Fúria Animal: a loucura volta como no Icewind Dale original (sorteio por rodada, ataca todos por 1 rodada) | Na EET final, furia_animal.py em 0 e visto em partida: quem é sorteado ataca todos; inimigo e Escamas de Ogien |
-| P399 | Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original | Na EET final, a conferência contra o spwi030 comprado em 0, texto igual ao arquivo e dano visto em partida |
-| P400 | Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | Na EET final, a conferência contra o spwi812 comprado em 0, texto igual ao arquivo e dano visto em partida (Kieran ou Vaarglan) |
 
 ## 💬 Aguarda decisão (3)
 

@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Névoa certa em partida na leva 21; placar da 9n retirado (dano da dificuldade desligado no perfil desde 03h48)
 - 2830: os degraus do ácido da Névoa caem um por pulso (estados ACID_LEVEL), visto em partida que caiam juntos
 - Prova em partida dos três feitiços do 2830
 - Componente 2830: Fúria Animal com a loucura, Névoa da Morte com o ácido que cresce e Abi-Dalzim por nível (P398 a P400)

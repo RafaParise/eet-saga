@@ -153,7 +153,8 @@ def test_luta_fora_da_dificuldade_pedida_nao_e_prova():
     assert all(p.ler_luta(x + v) is None for x in ("UVREF dificuldade 5\n", "UVREF dificuldade 5 legado 0\n", "UVREF dificuldade 2 legado 1\n", ""))
     assert p.ler_luta("UVREF dificuldade 5\n" + v, False) == p.ler_luta("UVREF dificuldade 5 legado 0\n" + v, False) == "venceu"
     assert p.ler_luta("UVREF dificuldade 5 legado 1\n" + v, False) is None
-    assert p.LEGADO == ("Game Options/Difficulty Level=5", "Game Options/BD_NIGHTMARE_MODE=1")
+    assert p.LEGADO == ("Game Options/Difficulty Level=5", "Game Options/Suppress Extra Difficulty Damage=0", "Game Options/BD_NIGHTMARE_MODE=1")
+    assert p.ler_luta("UVREF dificuldade 5 legado 1 semdobro 0\n" + v) == "venceu" and p.ler_luta("UVREF dificuldade 5 legado 1 semdobro 1\n" + v) is None
     g = b"xx" + b"BD_NIGHTMARE_MODE".ljust(0x28, b"\0") + bytes(8)
     assert p.marca_legado(g, True)[2 + 0x28] == 1 and p.marca_legado(p.marca_legado(g, True), False) == g
 

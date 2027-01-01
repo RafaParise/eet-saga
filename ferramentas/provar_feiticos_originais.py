@@ -84,7 +84,7 @@ def fases():
     gente += [nasce(c, MEIO[0] - 60 + 60 * k, MEIO[1] + 260) for k, c in enumerate(SECA)] + [nasce(c, MEIO[0] - 120 + 34 * k, MEIO[1]) for k, c in enumerate((*RUINS, *BONS, MORTO))]
     n = [*la.fases(longe), (2500, " ".join(gente)), (6000, pe.SALVA), (900, "uvLog('salva0.')")]
     for k, (c, (spl, _)) in enumerate(SECA.items()):
-        n += [(600, lanca(c, spl, MEIO)), *salvas(k + 1, k + 2, 11000)]  # com 5,5 s o dano so aparecia no save seguinte (01/01/2027)
+        n += [(11000, lanca(c, spl, MEIO)), *salvas(k + 1, k + 2, 900)]  # o tempo de cada passo e a espera DEPOIS dele: com 600 aqui o save saia antes de o feitico cair (01/01/2027)
     n += [(600, " ".join(lanca(c, s, p) for c, (s, p) in NEVOA.items())), *salvas(4, SAVES_N, 6500), (2500, "uvLog('salvo.')"), (400, "uvLog('fim')")]
     roda = [nasce(c, 300 + 110 * (k % 6), 250 + 110 * (k // 6)) for k, c in enumerate(LOUCOS)]
     f = [*la.fases(longe), (2500, " ".join(roda)), (6000, pe.SALVA), (900, "uvLog('salva0.')"), (600, " ".join(E(f'ActionOverride("{c}",ReallyForceSpellRES("{s}",Myself))') for c, s in LOUCOS.items())),
