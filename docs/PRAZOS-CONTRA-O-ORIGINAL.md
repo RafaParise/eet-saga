@@ -10,7 +10,9 @@ Só leitura, na leva 19, sobre os feitiços com diferença de duração do `text
 | `iwpr111` Perdição | IWD2 `sppr111`: 1 minuto por nível | 1200 s em todo nível | 1 turno | 45 fichas, 28 roteiros | o -1 na equipe acaba antes: mais fácil |
 | `iwin968` Invocação de Monstro III | IWD2 `spin968`: 3 rodadas + 1 por nível | sem fim | 2 rodadas + 1 por nível | 0 fichas, 1 roteiro (63isaic1) | a criatura chamada vai embora: mais fácil |
 
-SIM do Rafael em 01/01/2027 ("pode consertar os prazos dos feitiços"): entram no componente 2820. Até 31/12 estavam assim: não corrigidos, porque mudam a luta. Não há ordem dele contra este conserto: em 26/12, 23h55 (`memoria/FALAS.md`, linha 703), ele respondeu "por enquanto não vamos mexer" a outra pergunta, a de igualar magias ao LIVRO (Dormir e Silêncio sem defesa, Teia, proteções mais curtas). Estender isso a erro de conversão foi interpretação nossa. Até lá o texto diz o que o arquivo faz.
+**CORRIGIDOS no componente 2820 (01/01/2027, com o sim do Rafael: "pode consertar os prazos dos feitiços").** Vigor Troll: 20 rodadas (2 turnos). Perdição: 1 turno por nível, do 1º ao 30º. Invocação de Monstro III: 3 rodadas + 1 por nível, do 1º ao 30º. Conta-se em rodadas e turnos, não em segundos: a rodada do Icewind Dale 2 tem 7 s, a daqui 6. O texto sai junto. Para quem lança acima do 20º nível a Perdição passa a durar MAIS que os 1200 s de antes (no 24º, 1440 s); das 45 fichas, são 14 acima do 20º.
+
+Confere: `prazos_originais.py JOGO` sai 0. Em partida: `provar_prazos_originais.py`. As 6 de prazo igual em todo nível (abaixo) seguem sem mexer.
 
 ## O original também é sem prazo: fica (2)
 

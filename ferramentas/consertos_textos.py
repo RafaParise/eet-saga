@@ -4,6 +4,7 @@
 A conta e do nucleo (univo-core/entregas-eet/texto_efeito.py --todos). Aqui se decide cada linha: o arquivo manda e o texto muda (arquivo que muda a luta so com o sim do Rafael), ou fica, com o motivo escrito em MOTIVOS.
 O texto certo sai do efeito do proprio arquivo: troca-se a linha do cabecalho ou junta-se a frase do salvamento; onde isso nao basta, entra a descricao montada pelo poderes_textos.py.
 Uso: python3 ferramentas/consertos_textos.py JOGO            diz o que falta; saida 1 = ha linha sem decisao ou por corrigir
+     python3 ferramentas/consertos_textos.py JOGO --luta     so o dano, o bonus, o estado e o texto trocado: o que ainda nao tem conserto nem motivo; saida 1 = ha linha solta
      python3 ferramentas/consertos_textos.py JOGO --gerar    (JOGO sem o conserto) escreve docs/textos-de-todos.json e mods/univo_eet/lib/consertos_textos.tph
 """
 import collections
@@ -17,6 +18,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 NUCLEO = Path.home() / "Projetos/univo-core/entregas-eet"
 CASOS = RAIZ / "docs/textos-de-todos.json"
 TPH = RAIZ / "mods/univo_eet/lib/consertos_textos.tph"
+TRIAGEM = RAIZ / "docs/luta-texto-propostas.json"
 DECIDE = RAIZ / "docs/textos-de-todos-decisoes.json"
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(NUCLEO)]
 import poderes_textos as pt  # noqa: E402
@@ -137,12 +139,64 @@ def de_outro(nome, texto):
     return len(a) < 50 and "(" not in a and not set(re.findall(r"\w{4,}", a)) & set(re.findall(r"\w{4,}", t.raso(nome)))
 
 
+def intervalo(texto):
+    """a frase de quanto em quanto tempo a criatura usa o poder; no texto ja consertado ela esta no fim"""
+    return next(x.strip() for x in reversed(texto.strip().splitlines()) if x.startswith("Esta criatura pode usar este poder"))
+
+
+def chamada(l, x):
+    """a criatura que esta linha de efeito invoca: 67 direto, ou 177 com um .eff de 67"""
+    op, r = struct.unpack_from("<H", x)[0], x[20:28].split(b"\0")[0].decode("latin1")
+    if op == 177 and len(e := l.ler(r, "eff")) > 0x38 and struct.unpack_from("<I", e, 0x10)[0] == 67:
+        return e[0x30:0x38].split(b"\0")[0].decode("latin1").lower()
+    return r.lower() if op == 67 else None
+
+
+def quantas(l, b):
+    """{quantas criaturas de mesmo nome podem vir de uma vez}, acima de uma. Cada linha repetida e uma a mais (01/01/2027); linhas com filtro diferente (alinhamento, lado de quem lanca) se excluem"""
+    nome = lambda r: l.txt(struct.unpack_from("<i", c, 8)[0]) if len(c := l.ler(r, "cre")) > 12 else r  # noqa: E731
+    out, (o, q), e0 = set(), struct.unpack_from("<IH", b, 0x64), struct.unpack_from("<I", b, 0x6A)[0]
+    for h in range(q):
+        k, i = struct.unpack_from("<HH", b, o + 40 * h + 0x1E)
+        v = [(nome(r), x[4:12] if x[0] == 177 else b"", x[19], x[18]) for j in range(i, i + k) if (r := chamada(l, x := b[e0 + 48 * j:e0 + 48 * j + 48]))]
+        for p in sorted({z[2] for z in v}):  # a conta so muda onde uma faixa de chance comeca
+            out |= set(collections.Counter(z[:2] for z in v if z[2] <= p <= z[3]).values())
+    return out - {1}
+
+
+NUM = r"(\d+|" + "|".join(sorted((k for k, x in t.PALAVRA.items() if k not in ("metade", "dobro", "dobra", "dobrado", "triplo")), key=len, reverse=True)) + ")"
+TEMPO = r"(?!rodada|turno|hora|dia|segundo|ponto|vez|nive|dv|dado|metro|de )"
+
+
+def diz_quantas(texto):
+    """os numeros de criaturas que as frases de invocar dizem: "4 Aranhas", "1d4 ratos", "de dois a cinco animais", "um servo a mais" """
+    out = set()
+    n = lambda x: int(x) if x.isdigit() else t.PALAVRA[x]  # noqa: E731
+    for f in re.split(r"[.\n]", t.raso(texto)):
+        if re.search(r"invo[cq]|convoc|conjur|cham[ae]|\bcria |anim|surg|aparec|servo|compel|vem ", f):
+            out |= {n(x) for x in re.findall(rf"\b{NUM} {TEMPO}[a-z]", f)}
+            out |= {k for a, b in re.findall(r"(\d+)d(\d+) [a-z]", f) for k in range(int(a), int(a) * int(b) + 1)}
+            out |= {k for a, b in re.findall(rf"\bde {NUM} a {NUM} [a-z]", f) for k in range(n(a), n(b) + 1)}
+            out |= {2} if "servo a mais" in f or "vem mais um" in f else set()
+    return out
+
+
 def aplicar(texto, troca, junta):
     for de, para in troca:
         if de not in texto:
             raise ValueError(f"sem o trecho: {de}")
         texto = texto.replace(de, para)
     return texto.rstrip() + "\n\n" + junta if junta else texto
+
+
+def pronto(montado, troca, junta, no_jogo):
+    """o texto montado com a troca; se um componente de cima ja refez o arquivo (o 2820 no iwin968) e o trecho sumiu do montado, vale o do jogo, que tem de trazer o que a troca pos"""
+    try:
+        return aplicar(montado, troca, junta)
+    except ValueError:
+        if all(para in no_jogo for _, para in troca) and junta in no_jogo:
+            return no_jogo
+        raise
 
 
 def decidir(jogo):
@@ -192,7 +246,47 @@ def decidir(jogo):
         if resta:
             ruim.append((n, next(iter(cs.values()))[0], cs, resta))
         out[n] = dict(nome=next(iter(cs.values()))[0], campos={k: v[1:] for k, v in cs.items()}, troca=troca, junta=junta, inteiro=inteiro, antes=texto)
+    prontos = dict(dec.get("escrito", {}))
+    for n, y in dec.get("montado", {}).items():
+        J, N = (J, N) if J else (pt.ler(jogo), json.loads(pt.NOMES.read_text("utf-8")))
+        y = {"intervalo": 1} if y == "intervalo" else {} if y == 1 else y
+        y = {**y, "junta": intervalo(t.g.descricao(l, n))} if y.get("intervalo") else y
+        prontos[n] = pronto(pt.descrever(J, n, N), [tuple(z) for z in y.get("troca", [])], y.get("junta", ""), t.g.descricao(l, n))
+    for n, novo in prontos.items():  # o texto feito a mao, ou o montado, vale no lugar de tudo, e passa tambem pela conta de dano, bonus e estado
+        antes, nome = t.g.descricao(l, n), l.txt(struct.unpack_from("<i", l.ler(n, "spl"), 8)[0])
+        ruim = [x for x in ruim if x[0] != n]
+        motivos = {c["campo"] for c in base if c["destino"] == "motivo" and n in c["feiticos"]}
+        resta = {k: v for k, v in (t.comparar(l, ids, n, novo) or {}).items() if k in t.DE_TODOS + t.LUTA and k not in motivos and n + "|" + k not in dec["motivo"]}
+        if resta:
+            ruim.append((n, nome, {}, resta))
+        out.pop(n, None)
+        if antes.strip() != novo.strip():
+            out[n] = dict(nome=nome, campos={"escrito": (" ".join(antes.split()), "ver o arquivo: progressão por nível")}, troca=[], junta="", inteiro=novo, antes=antes)
+    for n in l.nomes("spl"):  # todo texto com invocacao, apareca em tela ou nao
+        b = l.ler(n, "spl")
+        if len(b) > 0x72 and (vem := quantas(l, b)) and len(antes := t.g.descricao(l, n)) > 20 and n + "|quantidade" not in dec["motivo"]:
+            x = out.get(n)
+            agora = antes if not x else x["inteiro"] or aplicar(antes, x["troca"], x["junta"])
+            if (falta := vem - diz_quantas(agora)):
+                ruim.append((n, l.txt(struct.unpack_from("<i", b, 8)[0]), {}, {"quantidade": ("não diz", f"vêm {sorted(falta)}")}))
     return out, casos, ruim, total, fora
+
+
+def luta(jogo):
+    """[(campo, feitico, nome, texto, arquivo)] das linhas de luta sem destino. Vale o texto que o jogo tem; se o conserto ainda nao entrou, o que ele vai por"""
+    dec, novo = json.loads(DECIDE.read_text("utf-8")), {}
+    for x in re.finditer(r"COPY_EXISTING ~([^~]+)\.spl~ ~override~\n.*?\n    TEXT_SPRINT uv_novo ~(.*?)~\n", TPH.read_text("utf-8"), re.S):
+        novo[x[1]] = x[2]
+    casos = json.loads(t.MOTIVOS.read_text("utf-8")) + [c for c in json.loads(TRIAGEM.read_text("utf-8")) if c["grupo"] == "motivo"]
+    l, out = t.f.carregar(jogo)[0], []
+    ids = t.f.projeteis(l)
+    for (campo, nome, diz, faz, ns, _), _c in [x for x in t.com_destino(t.levantar(jogo, None, collections.Counter(), t.LUTA)[0], casos) if not x[1]]:
+        for n in ns:
+            tx = novo.get(n, "%uv_antes%")
+            if n in dec["motivo"] or n + "|" + campo in dec["motivo"] or tx != "%uv_antes%" and campo not in (t.comparar(l, ids, n, tx) or {}):
+                continue
+            out.append((campo, n, nome, diz, faz))
+    return out
 
 
 CABECA = """// consertos_textos.tph - P154 (telemetria, 31/12/2026): a duracao, o salvamento e o ajuste que o texto de cada feitico diz sao os que o arquivo faz. GERADO por consertos_textos.py --gerar; nao editar a mao
@@ -238,6 +332,10 @@ def tph(out):
 
 def main(argv):
     jogo, gera = Path(argv[0]), "--gerar" in argv
+    if "--luta" in argv:
+        soltas = luta(jogo)
+        print(*(" | ".join(x) for x in soltas), f"{len(soltas)} linha(s) de luta sem destino", sep="\n")
+        return bool(soltas)
     out, casos, ruim, total, fora = decidir(jogo)
     for n, nome, cs, resta in ruim:
         print(f"SEM SAIDA {n} {nome}: {resta}")

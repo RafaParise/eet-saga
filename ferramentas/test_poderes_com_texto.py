@@ -57,3 +57,9 @@ def test_o_2500_escreve_por_cima():
         'ACTION_IF x THEN BEGIN\n  COPY_EXISTING ~d.spl~ ~override~\n    SAY 0x08 @1\n    SAY 0x50 @2\n  BUT_ONLY\nEND\n'
     r = p.depois({"a": {"texto": "Dura 9 segundos"}, "c": {"texto": "Dura 9 segundos"}, "d": {"nome": "x", "texto": "y"}}, t, {1: "Sopro", 2: "frio"}.get)
     assert (r["a"]["texto"], r["c"]["texto"], r["d"]) == ("Dura 2 rodadas", "Dura 9 segundos", {"nome": "Sopro", "texto": "frio"})
+
+
+def test_descricao_reescrita_pelo_2800_sai_desta_regua_e_o_nome_fica():
+    casos = [{"destino": "texto", "feiticos": ["A"]}, {"destino": "motivo", "feiticos": ["b"]}]
+    r = p.sem_os_do_2800(T, casos)
+    assert (r["a"]["muda"], r["b"]["muda"], r["c"]) == (["nome", "icone"], ["texto"], T["c"]) and T["a"]["muda"] == ["nome", "texto", "icone"]

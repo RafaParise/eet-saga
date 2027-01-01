@@ -22,13 +22,37 @@ DEFINE_PATCH_FUNCTION uv_texto_junta STR_VAR txt = ~~ mais = ~~ RET txt BEGIN
 END
 
 
-ACTION_IF FILE_EXISTS_IN_GAME ~balth07.spl~ BEGIN  // Maldição Maior: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~balth06.spl~ BEGIN  // Projétil Mágico: escrito
+  COPY_EXISTING ~balth06.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Projétil Mágico
+(Evocação)
+
+Nível: 1
+Alcance: 21 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+Um projétil de energia mágica atinge o alvo sem errar e causa 2d2+1 de dano mágico.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~balth07.spl~ BEGIN  // Maldição Maior: escrito
   COPY_EXISTING ~balth07.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 2 rodadas/nível~ para = ~Duração: 4 turnos~ RET uv_novo = txt END
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Jogada de Salvamento: Nenhuma~ para = ~Jogada de Salvamento: Especial~ RET uv_novo = txt END
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita parte do efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Maldição Maior
+(Encantamento)
+
+Nível: 4
+Alcance: 9 metros
+Duração: Especial
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Anula
+
+Cada inimigo na área recebe −4 em todos os salvamentos por 4 turnos. Cada inimigo na área fica lento por 2 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita esse efeito.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -40,7 +64,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~bdcaela4.spl~ BEGIN  // Raio Brilhante: teste
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~bdcut57a.spl~ BEGIN  // Esfera Cromática: tempo na explicação, teste
+ACTION_IF FILE_EXISTS_IN_GAME ~bdcut57a.spl~ BEGIN  // Esfera Cromática: escrito
   COPY_EXISTING ~bdcut57a.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Esfera Cromática
@@ -53,7 +77,40 @@ Tempo de Lançamento: 1
 Área de Efeito: Uma criatura
 Jogada de Salvamento: Nenhuma
 
-O alvo sofre 2d8 de dano de ácido e morre.~
+A esfera atinge o alvo sem errar: ele sofre 2d8 de dano de ácido e morre, sem jogada de salvamento.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdshriek.spl~ BEGIN  // Grito Agudo: escrito
+  COPY_EXISTING ~bdshriek.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Grito Agudo
+
+Tipo: poder especial
+Alcance: 6 metros
+Duração: Especial
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 2,5 metros
+Jogada de Salvamento: Anula
+
+Em 30% das vezes, cada inimigo na área fica confuso e age ao acaso por 3 rodadas. Uma jogada de salvamento contra Sopro, com penalidade de 2, evita esse efeito. Em 29% das vezes, cada inimigo na área fica atordoado por 2 rodadas. Uma jogada de salvamento contra Sopro, com penalidade de 2, evita esse efeito. Em 62% das vezes, cada inimigo na área fica surdo por 4 rodadas. Uma jogada de salvamento contra Sopro, com penalidade de 2, evita esse efeito. 3 rodadas depois, em 40% das vezes, o lançador invoca Aranha Gigante para lutar ao seu lado. 3 rodadas depois, em 10% das vezes, o lançador invoca 2 Aranhas Gigantes para lutar ao seu lado. 3 rodadas depois, em 25% das vezes, o lançador invoca Aranha Translocadora para lutar ao seu lado. 3 rodadas depois, em 15% das vezes, o lançador invoca Aranha Espada para lutar ao seu lado.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdzhadro.spl~ BEGIN  // Labirinto: escrito
+  COPY_EXISTING ~bdzhadro.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Labirinto
+(Conjuração)
+
+Nível: 8
+Alcance: 21 metros
+Duração: Instantânea
+Tempo de Lançamento: 3
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo desaparece num labirinto de planos de força e, 5 segundos depois, morre. Não há jogada de salvamento.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -74,6 +131,69 @@ ACTION_IF FILE_EXISTS_IN_GAME ~bplyksum.spl~ BEGIN  // Animar os Mortos: duraç�
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~cdia480.spl~ BEGIN  // Mudança de Forma: Besouro Broca: escrito
+  COPY_EXISTING ~cdia480.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Besouro Broca
+
+Força: 18/51
+Destreza: 7
+
+Classe de Armadura Base: -2
+Número de Ataques: 1
+Dano de Ataque: 5d4 de corte
+
+Habilidades Especiais:
+– Resistência a Corte: 50%
+– Resistência a Perfuração: 50%
+– Resistência a Projéteis: 50%
+
+– Rapidez
+– Não lança feitiços enquanto a forma durar~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~cdia481.spl~ BEGIN  // Mudança de Forma: Urso Polar: escrito
+  COPY_EXISTING ~cdia481.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Urso Polar
+
+Força: 18/00
+Destreza: 10
+
+Classe de Armadura Base: 4
+Número de Ataques: 3
+Dano de Ataque: 1d12 de corte
+
+Habilidades Especiais:
+– Resistência a Frio: 75%
+– Resistência a Fogo: -25%
+
+– Não lança feitiços enquanto a forma durar~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~cdia482.spl~ BEGIN  // Mudança de Forma: Lobo da Neve: escrito
+  COPY_EXISTING ~cdia482.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Lobo da Neve
+
+Força: 18
+Destreza: 13
+
+Classe de Armadura Base: 2
+Número de Ataques: 2
+Dano de Ataque: 1d6 de corte
+
+Habilidades Especiais:
+– Resistência a Frio: 75%
+– Resistência a Fogo: -25%
+
+– Rapidez
+– Não lança feitiços enquanto a forma durar~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~demochm.spl~ BEGIN  // Dominação: duração, teste
   COPY_EXISTING ~demochm.spl~ ~override~
     READ_STRREF 0x50 uv_antes
@@ -91,7 +211,23 @@ O alvo fica encantado e passa a lutar ao lado do lançador por 8 horas. Elfos re
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~dw#airbu.spl~ BEGIN  // Tempestade de Vento: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~dvgasfrm.spl~ BEGIN  // Forma Gasosa: escrito
+  COPY_EXISTING ~dvgasfrm.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Forma Gasosa
+
+Nível: 1
+Alcance: Pessoal
+Duração: 20 segundos
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador perde os efeitos mágicos que estiverem sobre si. O lançador recebe na mão uma arma mágica por 20 segundos e vira névoa: não ataca nem lança feitiços, regenera 3 pontos de vida por segundo, fica com a Classe de Armadura 10 e é imune a magia, a veneno e a dano físico, de fogo, frio, eletricidade e ácido.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dw#airbu.spl~ BEGIN  // Tempestade de Vento: escrito
   COPY_EXISTING ~dw#airbu.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Tempestade de Vento
@@ -115,15 +251,40 @@ ACTION_IF FILE_EXISTS_IN_GAME ~dw#clone.spl~ BEGIN  // Simulacro: duração
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~dw#darkl.spl~ BEGIN  // Aura Sombria: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~dw#darkl.spl~ BEGIN  // Aura Sombria: escrito
   COPY_EXISTING ~dw#darkl.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: Permanente~ para = ~Duração: 1 turno~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Aura Sombria
+(Necromancia)
+
+Nível: 9
+Alcance: Toque
+Duração: 1 turno
+Tempo de Lançamento: 3
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+Cada inimigo na área perde 1 nível.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~dw#imsta.spl~ BEGIN  // Fogo Estelar: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~dw#detun.spl~ BEGIN  // Detonação Psíquica: escrito
+  COPY_EXISTING ~dw#detun.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Detonação Psíquica
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 3
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O lançador arrebenta a mente da vítima, e a explosão atinge quem está perto. O alvo morre. A explosão causa 5d6 de dano mágico em cada criatura perto dele.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dw#imsta.spl~ BEGIN  // Fogo Estelar: escrito
   COPY_EXISTING ~dw#imsta.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Fogo Estelar
@@ -156,6 +317,23 @@ O lançador cria uma imagem de si mesmo que age no seu lugar.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~dw#ogrem.spl~ BEGIN  // Pele de Pedra: escrito
+  COPY_EXISTING ~dw#ogrem.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Pele de Pedra
+(Alteração)
+
+Nível: 4
+Alcance: Pessoal
+Duração: 12 horas
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+Uma pele de pedra mágica cobre o lançador por 12 horas. São 12 peles, e cada uma impede um ataque físico, de arma de combate corpo a corpo ou de projétil. Elas somem com os golpes ou com Dissipar Magia, e não protegem de ataques mágicos como Bola de Fogo.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~dw#rilts.spl~ BEGIN  // Parar o Tempo: tempo na explicação
   COPY_EXISTING ~dw#rilts.spl~ ~override~
     READ_STRREF 0x50 uv_antes
@@ -165,11 +343,18 @@ ACTION_IF FILE_EXISTS_IN_GAME ~dw#rilts.spl~ BEGIN  // Parar o Tempo: tempo na e
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~dw#vmrat.spl~ BEGIN  // Mudança de Forma: Rato: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~dw#vmrat.spl~ BEGIN  // Mudança de Forma: Rato: escrito
   COPY_EXISTING ~dw#vmrat.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 4 rodadas + 1 rodada/nível~ para = ~Duração: 3 rodadas~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Rato
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: 3 rodadas
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador vira um rato por 3 rodadas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -190,7 +375,54 @@ ACTION_IF FILE_EXISTS_IN_GAME ~dw#wish3.spl~ BEGIN  // Parar o Tempo: tempo na e
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~ibodhi2.spl~ BEGIN  // Escuridão Abissal: ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~dwsp721.spl~ BEGIN  // Lâminas de Energia (lançado anteriormente): escrito
+  COPY_EXISTING ~dwsp721.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Lâminas de Energia (Qualquer Escola)
+Nível: Missão
+Alcance: Especial
+Duração: 4 turnos
+Tempo de Lançamento: 3
+Área de Efeito: Especial
+Jogada de Salvamento: Nenhuma
+
+Uma lâmina de energia é um disco feito de energia pura. O disco tem um bônus de +10 para o PACA0, e, quando arremessado, causa 1D4+5 de dano físico além de 1D10 de dano elétrico adicional. Este feitiço cria 1 disco de energia por nível do lançador, e modifica o numero de ataques do lançador para 9 enquanto ele tiver os discos, já contada a rapidez que o feitiço dá.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dwsw920.spl~ BEGIN  // Lâminas de Energia (lançado anteriormente): escrito
+  COPY_EXISTING ~dwsw920.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Lâminas de Energia (Qualquer Escola)
+Nível: 10
+Alcance: Especial
+Duração: 4 turnos
+Tempo de Lançamento: 3
+Área de Efeito: Especial
+Jogada de Salvamento: Nenhuma
+
+Uma lâmina de energia é um disco feito de energia pura. O disco tem um bônus de +10 para o PACA0, e, quando arremessado, causa 1D4+5 de dano físico além de 1D10 de dano elétrico adicional. Este feitiço cria 1 disco de energia por nível do lançador, e modifica o numero de ataques do lançador para 9 enquanto ele tiver os discos, já contada a rapidez que o feitiço dá.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ibodhi1.spl~ BEGIN  // Nuvem de Morcegos: escrito
+  COPY_EXISTING ~ibodhi1.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Nuvem de Morcegos
+(Conjuração)
+
+Tipo: poder especial
+Alcance: Alcance visual do lançador
+Duração: Especial
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Anula
+
+Cada inimigo na área sofre 2 de dano perfurante, a cada 1 segundo, tem 100% de chance de falhar ao lançar feitiços arcanos e tem 100% de chance de falhar ao lançar feitiços divinos por 3 rodadas. Cada inimigo na área foge em pânico por 1 rodada. Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita esse efeito.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ibodhi2.spl~ BEGIN  // Escuridão Abissal: escrito
   COPY_EXISTING ~ibodhi2.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Escuridão Abissal
@@ -207,15 +439,41 @@ Cada inimigo na área fica cego por 2 horas. Uma jogada de salvamento contra Fei
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~ibodhi5.spl~ BEGIN  // Toque da Morte: duração
-  COPY_EXISTING ~ibodhi5.spl~ ~override~
+ACTION_IF FILE_EXISTS_IN_GAME ~ibodhi4.spl~ BEGIN  // Frio da Sepultura: escrito
+  COPY_EXISTING ~ibodhi4.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: Instantânea~ para = ~Duração: 1 hora~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Frio da Sepultura
+(Necromancia)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: 1/2
+
+Cada inimigo na área sofre 16d8 de dano de frio. Uma jogada de salvamento contra Feitiço reduz o dano à metade.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~ibodhi6.spl~ BEGIN  // Sono Sepulcral: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~ibodhi5.spl~ BEGIN  // Toque da Morte: escrito
+  COPY_EXISTING ~ibodhi5.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Toque da Morte
+(Necromancia)
+
+Tipo: poder especial
+Alcance: 15 metros
+Duração: 1 hora
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+O lançador recebe +36 no máximo de pontos de vida por 1 hora. Cada inimigo na área sofre 36 de dano mágico e desaparece (se for criatura invocada ou ilusão). Cada inimigo na área de nível até 8 morre. Contra criaturas que a dificuldade do jogo fortalece, esses limites de nível são mais altos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ibodhi6.spl~ BEGIN  // Sono Sepulcral: escrito
   COPY_EXISTING ~ibodhi6.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Sono Sepulcral
@@ -256,7 +514,24 @@ Cada inimigo na área fica confuso e age ao acaso por 3 rodadas. Uma jogada de s
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~idin998.spl~ BEGIN  // Poder Camaleônico: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~idin997.spl~ BEGIN  // Pacto Sombrio: escrito
+  COPY_EXISTING ~idin997.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Pacto Sombrio
+(Necromancia)
+
+Tipo: poder especial
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 10d2 de dano mágico.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idin998.spl~ BEGIN  // Poder Camaleônico: escrito
   COPY_EXISTING ~idin998.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Poder Camaleônico
@@ -273,7 +548,7 @@ O lançador recebe +3 na classe de armadura por 28 turnos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~idin999.spl~ BEGIN  // Afinidade com Animais: duração, teste
+ACTION_IF FILE_EXISTS_IN_GAME ~idin999.spl~ BEGIN  // Afinidade com Animais: escrito
   COPY_EXISTING ~idin999.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Afinidade com Animais
@@ -284,15 +559,13 @@ Alcance: Pessoal
 Duração: 28 turnos
 Tempo de Lançamento: 1
 Área de Efeito: O lançador
-Jogada de Salvamento: Morte anula
+Jogada de Salvamento: Especial
 
-O lançador recebe na mão uma arma mágica por 28 turnos.
-
-Quem é atingido por ela faz uma jogada de salvamento contra Morte para evitar o efeito.~
+O lançador recebe na mão uma arma mágica por 28 turnos. Cada golpe causa 1d3 de dano cortante e envenena a vítima: 1 ponto por segundo durante 1 rodada; uma jogada de salvamento contra Morte evita o veneno.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~idpr398.spl~ BEGIN  // Convocar Homens-lagarto: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~idpr398.spl~ BEGIN  // Convocar Homens-lagarto: escrito
   COPY_EXISTING ~idpr398.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Convocar Homens-lagarto
@@ -305,11 +578,11 @@ Tempo de Lançamento: 3
 Área de Efeito: O ponto escolhido
 Jogada de Salvamento: Nenhuma
 
-Em 17% das vezes, o lançador invoca Homem Lagarto para lutar ao seu lado. Em 16% das vezes, o lançador invoca Homem Lagarto para lutar ao seu lado. Em 17% das vezes, o lançador invoca Homem-lagarto Valentão para lutar ao seu lado. Em 17% das vezes, o lançador invoca Homem-lagarto Valentão para lutar ao seu lado. Em 17% das vezes, o lançador invoca Homem-lagarto Valentão para lutar ao seu lado. Em 17% das vezes, o lançador invoca Homem Lagarto para lutar ao seu lado.~
+O lançador invoca uma criatura para lutar ao seu lado: um Homem Lagarto em metade das vezes, um Homem-lagarto Valentão na outra metade.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~idpr399.spl~ BEGIN  // Convocar Trolls: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~idpr399.spl~ BEGIN  // Convocar Trolls: escrito
   COPY_EXISTING ~idpr399.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Convocar Trolls
@@ -322,7 +595,134 @@ Tempo de Lançamento: 3
 Área de Efeito: O ponto escolhido
 Jogada de Salvamento: Nenhuma
 
-O lançador invoca Troll para lutar ao seu lado. Em 51% das vezes, o lançador invoca Troll para lutar ao seu lado.~
+O lançador invoca um Troll para lutar ao seu lado. Em metade das vezes, vem mais um.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idpr608.spl~ BEGIN  // Esfera Solar Cáustica: escrito
+  COPY_EXISTING ~idpr608.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Esfera Solar Cáustica
+(Conjuração)
+
+Nível: 6
+Alcance: Alcance visual do lançador
+Duração: 3 rodadas
+Tempo de Lançamento: 6
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Especial
+
+Uma esfera quente e brilhante explode no alvo num clarão. Ele sofre 2d10 de dano de fogo; se falhar em uma jogada de salvamento contra Feitiço, sofre mais 2d10 e fica cego por 3 rodadas. Contra mortos-vivos, cada 2d10 vira 3d10.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idpr613.spl~ BEGIN  // Redemoinho: escrito
+  COPY_EXISTING ~idpr613.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Redemoinho
+(Invocação)
+
+Nível: 6
+Esfera: Elemental do Ar
+Alcance: Alcance visual do lançador
+Duração: Especial
+Tempo de Lançamento: 9
+Área de Efeito: Especial
+Jogada de Salvamento: Especial
+
+Este feitiço cria um pequeno redemoinho dentro do alcance de visão do lançador. O redemoinho voará aleatoriamente, atingindo aliados e inimigos. O lançador é imune ao próprio feitiço, e elementais e outras criaturas imensas também não são afetadas. Se uma criatura é pega no caminho do redemoinho, ela sofre 1d6 pontos de dano de esmagamento, 1d6 pontos de dano cortante, e deve fazer uma Jogada de Salvamento contra Arma de Sopro ou ficar atordoada por 2 rodadas. Criaturas com 2 ou menos Dados de Vida são mortas automaticamente pelo feitiço. Um máximo de 8 alvos podem ser afetados, quando então o redemoinho se dissipará.
+
+Contra criaturas que a dificuldade do jogo fortalece, o limite de Dados de Vida é mais alto.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi019.spl~ BEGIN  // Névoa da Morte: escrito
+  COPY_EXISTING ~idwi019.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Névoa da Morte
+(Evocação)
+
+Nível: 6
+Alcance: 12 metros
+Duração: 1 turno
+Tempo de Lançamento: 6
+Área de Efeito: Raio de 4,5 metros
+Jogada de Salvamento: Nenhuma
+
+Uma névoa espessa cobre a área e reduz à metade o movimento de quem estiver dentro dela.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi020.spl~ BEGIN  // Dedo da Morte: escrito
+  COPY_EXISTING ~idwi020.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Dedo da Morte
+(Necromancia)
+
+Nível: 7
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 5
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Especial
+
+O lançador aponta o dedo para arrancar a vida da vítima. Em 76% das vezes o alvo morre; uma jogada de salvamento contra Feitiço, com bônus de 2, evita a morte. Mesmo que escape, ele sofre 1d6+1 de dano mágico.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi021.spl~ BEGIN  // Jato de Cores: escrito
+  COPY_EXISTING ~idwi021.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Jato de Cores
+(Alteração)
+
+Nível: 1
+Alcance: Alcance visual do lançador
+Duração: Especial
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Especial
+
+Um jato de cores vivas sai da mão do lançador, e o efeito depende do nível de cada criatura na área:
+- Até o nível 5: inconsciente por 5 rodadas, sem jogada de salvamento.
+- Nível 6: inconsciente por 5 rodadas.
+- Níveis 7 e 8: cega por 3 rodadas.
+- Nível 9 ou mais: atordoada por 1 rodada.
+
+Do nível 6 em diante, uma jogada de salvamento contra Feitiço evita o efeito. Contra criaturas que a dificuldade do jogo fortalece, esses limites de nível são mais altos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi022.spl~ BEGIN  // Projétil Mágico: escrito
+  COPY_EXISTING ~idwi022.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Projétil Mágico
+
+Nível: 1
+Alcance: 15 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+Um projétil de energia mágica atinge o alvo sem errar e causa 2d3 de dano mágico.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi023.spl~ BEGIN  // Bola de Fogo: escrito
+  COPY_EXISTING ~idwi023.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Bola de Fogo
+(Alteração)
+
+Nível: 3
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 3
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Especial
+
+Uma bola de fogo explode no ponto escolhido. Cada criatura na área sofre 1d8 de dano de fogo, e mais 1d8 se falhar em uma jogada de salvamento contra Feitiço.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -334,11 +734,105 @@ ACTION_IF FILE_EXISTS_IN_GAME ~idwi024.spl~ BEGIN  // Carne para Pedra: ajuste d
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~idwi417.spl~ BEGIN  // Sangue Ardente de Beltyn: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi220.spl~ BEGIN  // Atentado de Bolas de Neve de Snilloc: escrito
+  COPY_EXISTING ~idwi220.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Atentado de Bolas de Neve de Snilloc
+(Evocação)
+
+Nível: 2
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 2
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Especial
+
+Um turbilhão de bolas de neve irrompe no ponto escolhido. Cada criatura na área sofre 3d3 de dano de frio, e mais 2d3 se falhar em uma jogada de salvamento contra Feitiço. Quem tem evasão pode escapar por completo.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi304a.spl~ BEGIN  // Bola de Fogo: escrito
+  COPY_EXISTING ~idwi304a.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Bola de Fogo
+(Evocação)
+
+Nível: 3
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 3
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+A bola de fogo desta cena é só o clarão da explosão: não fere ninguém.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi318.spl~ BEGIN  // Lança de Gelo: escrito
+  COPY_EXISTING ~idwi318.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Lança de Gelo
+(Alteração)
+
+Nível: 3
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 3
+Área de Efeito: 1 criatura
+Jogada de Salvamento: Especial
+
+Este feitiço arremessa uma lança de gelo mágica em um alvo à escolha do lançador. Ela o atinge automaticamente, causando 2d6 pontos de dano de frio e obriga o alvo a fazer uma Jogada de Salvamento contra Feitiço ou ser atordoado por 3 rodadas.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi404.spl~ BEGIN  // Tempestade de Gelo: escrito
+  COPY_EXISTING ~idwi404.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Tempestade de Gelo
+(Evocação)
+
+Nível: 4
+Alcance: Alcance visual do lançador
+Duração: 4 rodadas
+Tempo de Lançamento: 4
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+Quando este feitiço é lançado, enormes pedras de granizo desabam por quatro rodadas numa área de 8 metros de diâmetro e causam 1d6+1 pontos de dano de frio a qualquer criatura na área de efeito. Além disso, qualquer um que permanecer na área de efeito sofre 1d6+1 pontos de dano de frio por rodada por 4 rodadas.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi417.spl~ BEGIN  // Sangue Ardente de Beltyn: escrito
   COPY_EXISTING ~idwi417.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 1 rodada/2 níveis~ para = ~Duração: 2 rodadas~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Sangue Ardente de Beltyn
+(Necromancia)
+
+Nível: 4
+Alcance: Alcance visual do lançador
+Duração: 2 rodadas
+Tempo de Lançamento: 4
+Área de Efeito: 1 criatura
+Jogada de Salvamento: Anula
+
+Este feitiço transforma o sangue do alvo em fogo, causando 2d4 pontos de dano a cada rodada e deixando a vítima em loucura furiosa em razão da dor. O alvo tem que Salvar contra Feitiço a cada rodada; se for bem-sucedido, o dano e a condição de furioso são anulados. Este feitiço não funciona contra mortos-vivos ou criaturas extraplanares que não têm sangue (como os elementais). Se a criatura for resistente a fogo, essa resistência diminuirá ou anulará o dano do feitiço.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi517.spl~ BEGIN  // Contatar Outros Planos: escrito
+  COPY_EXISTING ~idwi517.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Contatar Outros Planos
+(Adivinhação)
+
+Nível: 2
+Alcance: Pessoal
+Duração: Instantânea
+Tempo de Lançamento: 10
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador contata poderes de outros planos para receber aconselhamento e informação sobre inimigos poderosos, objetos mágicos e feitiços. Ele invoca um Espírito Planar, que aparece para responder.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -358,6 +852,57 @@ ACTION_IF FILE_EXISTS_IN_GAME ~idwi599.spl~ BEGIN  // Animar os Mortos: duraçã
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi612.spl~ BEGIN  // Esfera Congelante de Otiluke: escrito
+  COPY_EXISTING ~idwi612.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Esfera Congelante de Otiluke
+(Alteração, Evocação)
+
+Nível: 6
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 6
+Área de Efeito: 1 criatura
+Jogada de Salvamento: Anula
+
+Este feitiço lança uma esfera de gelo em uma criatura e inflige 2d6+3 pontos de dano de frio. Se o alvo é bem-sucedido em uma Jogada de Salvamento contra Feitiço, ele evita a esfera e todo o dano.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi619.spl~ BEGIN  // Devorador de Almas: escrito
+  COPY_EXISTING ~idwi619.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Devorador de Almas
+(Necromancia)
+
+Nível: 6
+Alcance: Alcance visual do lançador
+Duração: Especial
+Tempo de Lançamento: 5
+Área de Efeito: Raio de 2 metros
+Jogada de Salvamento: Nenhuma
+
+Este feitiço causa 2d6 pontos de dano mágico a todas as criaturas vivas dentro de um raio de 2 metros. Todas as criaturas que morrem em decorrência desse dano são destruídas, e sua essência é transformada em um esqueleto de 3 Dados de Vida sob o controle do lançador por cerca de 167 rodadas. Além disso, para cada criatura que morre dessa forma, o lançador recebe um bônus de +1 para Força, Destreza e Constituição por 1 turno. Devorador de Almas não afeta mortos-vivos, construtos e elementais.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi707.spl~ BEGIN  // Fúria de Malavon: escrito
+  COPY_EXISTING ~idwi707.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Fúria de Malavon
+(Evocação)
+
+Nível: 7
+Alcance: Pessoal
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 2 metros
+Jogada de Salvamento: Especial
+
+Dardos de pura energia saem do corpo do lançador em todas as direções e ferem aliados e inimigos. Cada criatura na área sofre 4d4 de dano perfurante, e mais 3d4 se falhar em uma jogada de salvamento contra Feitiço. Quem tem evasão pode escapar por completo.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~idwi899.spl~ BEGIN  // Invocação de Monstro VI: duração
   COPY_EXISTING ~idwi899.spl~ ~override~
     READ_STRREF 0x50 uv_antes
@@ -366,11 +911,53 @@ ACTION_IF FILE_EXISTS_IN_GAME ~idwi899.spl~ BEGIN  // Invocação de Monstro VI:
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~iwin107.spl~ BEGIN  // Forma Selvagem - Urso Polar: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi904.spl~ BEGIN  // Névoa Corrosiva de Malavon: escrito
+  COPY_EXISTING ~idwi904.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Névoa Corrosiva de Malavon
+(Evocação)
+
+Nível: 9
+Alcance: 12 metros
+Duração: 1 turno
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+Cada criatura na área sofre 3d8 de dano de ácido.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~igwi615.spl~ BEGIN  // Cadeia de Raios: escrito
+  COPY_EXISTING ~igwi615.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Cadeia de Raios
+(Invocação, Evocação)
+
+Nível: 6
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 5
+Área de Efeito: Especial
+Jogada de Salvamento: Nenhuma
+
+Os raios desta cena são só o clarão: saltam pelo alvo e não ferem ninguém.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwin107.spl~ BEGIN  // Forma Selvagem - Urso Polar: escrito
   COPY_EXISTING ~iwin107.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: Permanente~ para = ~Duração: 500 dias~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Forma Selvagem - Urso Polar
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: 500 dias
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador muda de corpo por 500 dias. O lançador recupera 30 pontos de vida e recebe na mão uma arma mágica: cada golpe causa 1d10 de dano cortante.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -400,19 +987,54 @@ ACTION_IF FILE_EXISTS_IN_GAME ~iwin281.spl~ BEGIN  // Teia: duração, ajuste do
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~iwin968.spl~ BEGIN  // Invocação de Monstro III: duração
-  COPY_EXISTING ~iwin968.spl~ ~override~
+ACTION_IF FILE_EXISTS_IN_GAME ~iwin967.spl~ BEGIN  // Adaga de Gelo: escrito
+  COPY_EXISTING ~iwin967.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 2 rodadas + 1 rodada/nível~ para = ~Duração: Permanente~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Adaga de Gelo
+(Evocação)
+
+Nível: 1
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 8 de dano mágico.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~iwin999.spl~ BEGIN  // Afinidade com Animais: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~iwin968.spl~ BEGIN  // Invocação de Monstro III: escrito
+  COPY_EXISTING ~iwin968.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Invocação de Monstro III
+(Conjuração)
+
+Nível: 1
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 3
+Área de Efeito: O ponto escolhido
+Jogada de Salvamento: Nenhuma
+
+O lançador invoca um grupo para lutar ao seu lado, com a mesma chance para cada um: 2 Cachorros, 3 Besouros, 4 Goblins ou 5 Besouros.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwin999.spl~ BEGIN  // Afinidade com Animais: escrito
   COPY_EXISTING ~iwin999.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Jogada de Salvamento: Nenhuma~ para = ~Jogada de Salvamento: Morte anula~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Afinidade com Animais
+(Evocação)
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: 28 turnos
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Especial
+
+O lançador recebe na mão uma arma mágica por 28 turnos. Cada golpe causa 1d12 de dano cortante e envenena a vítima: 2 pontos por segundo durante 2 rodadas; uma jogada de salvamento contra Morte evita o veneno.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -433,11 +1055,20 @@ Cada inimigo na área recebe −1 em todos os salvamentos e −1 nas jogadas de 
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~iwpr219.spl~ BEGIN  // Escudo de Feitiço: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~iwpr219.spl~ BEGIN  // Escudo de Feitiço: escrito
   COPY_EXISTING ~iwpr219.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 3 rodadas/nível~ para = ~Duração: 5 rodadas~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Escudo de Feitiço
+(Abjuração)
+
+Nível: 2
+Alcance: Alcance visual do lançador
+Duração: 5 rodadas
+Tempo de Lançamento: 2
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo recebe +3 no salvamento contra Feitiço, +3 no salvamento contra Polimorfia e +3 no salvamento contra Varinha por 5 rodadas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -455,6 +1086,24 @@ ACTION_IF FILE_EXISTS_IN_GAME ~iwpr316.spl~ BEGIN  // Exaltação: duração
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~%uv_antes%~
     LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 1 turno~ para = ~Duração: 70 segundos~ RET uv_novo = txt END
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwpr323.spl~ BEGIN  // Carapaça da Tempestade: escrito
+  COPY_EXISTING ~iwpr323.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Carapaça da Tempestade
+(Abjuração)
+
+Nível: 3
+Esfera: Proteção, Clima
+Alcance: 0
+Duração: 1 turno
+Tempo de Lançamento: 6
+Área de Efeito: O Lançador
+Jogada de Salvamento: Nenhuma
+
+Este feitiço cerca o lançador com uma esfera clara de energia disruptiva que se move com ele. A carapaça aumenta a resistência ao dano de fogo, frio, e elétrico do lançador em 75%.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -480,6 +1129,42 @@ ACTION_IF FILE_EXISTS_IN_GAME ~iwpr428.spl~ BEGIN  // Lâmina de Gelo: duração
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~%uv_antes%~
     LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 4 rodadas + 1 rodada/nível~ para = ~Duração: 34 rodadas~ RET uv_novo = txt END
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwpr514.spl~ BEGIN  // Escudo de Lathander: escrito
+  COPY_EXISTING ~iwpr514.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Escudo de Lathander
+(Conjuração)
+
+Nível: 5
+Esfera: Guardiã
+Alcance: Toque
+Duração: 2 rodadas
+Tempo de Lançamento: 8
+Área de Efeito: 1 criatura
+Jogada de Salvamento: Nenhuma
+
+Este feitiço concede ao receptor 15% de resistência a todo dano, físico, mágico e dos elementos (fogo, frio, eletricidade e ácido), enquanto durar. Criaturas malignas não podem ser protegidas pelo Escudo de Lathander. Este feitiço só pode ser lançado por personagens de alinhamento bom.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwpr517.spl~ BEGIN  // Fúria Animal: escrito
+  COPY_EXISTING ~iwpr517.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Fúria Animal
+(Encantamento)
+
+Nível: 5
+Esfera: Combate
+Alcance: Toque
+Duração: 15 rodadas
+Tempo de Lançamento: 8
+Área de Efeito: 1 criatura
+Jogada de Salvamento: Nenhuma
+
+Este feitiço imbui o alvo com ferocidade animal. Ele ganha uma Força de 21, +25 Pontos de Vida, +40% de taxa de movimentação e um bônus de +3 para todas as Jogadas de Salvamento. O alvo perde a habilidade de lançar feitiços enquanto Fúria Animal estiver em efeito. Quando inimigos estiverem na linha de visão da criatura, ela atacará corpo a corpo imediatamente, usando o que tiver na mão.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -524,6 +1209,23 @@ ACTION_IF FILE_EXISTS_IN_GAME ~iwpr716.spl~ BEGIN  // Mente Inviolável: duraç�
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwpr717.spl~ BEGIN  // Destruição: escrito
+  COPY_EXISTING ~iwpr717.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Destruição
+(Necromancia)
+
+Nível: 7
+Alcance: Pessoal
+Duração: 10 horas
+Tempo de Lançamento: 10
+Área de Efeito: O lançador
+Jogada de Salvamento: Especial
+
+O toque do lançador destrói a vítima. Ele recebe na mão uma arma mágica por 10 horas, que vale para um golpe: quem for atingido sofre 10d6 de dano mágico e morre se falhar em uma jogada de salvamento contra Morte. Não afeta mortos-vivos e golens.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~iwpr729.spl~ BEGIN  // Aura de Vitalidade: duração
   COPY_EXISTING ~iwpr729.spl~ ~override~
     READ_STRREF 0x50 uv_antes
@@ -546,6 +1248,23 @@ Tempo de Lançamento: 3
 Jogada de Salvamento: Nenhuma
 
 O alvo sofre 3d6 de dano de fogo.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi220.spl~ BEGIN  // Atentado de Bolas de Neve de Snilloc: escrito
+  COPY_EXISTING ~iwwi220.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Atentado de Bolas de Neve de Snilloc
+(Evocação)
+
+Nível: 2
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 2
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Especial
+
+Um turbilhão de bolas de neve irrompe no ponto escolhido. Cada criatura na área sofre 3d8 de dano de frio, e mais 2d8 se falhar em uma jogada de salvamento contra Feitiço. Quem tem evasão pode escapar por completo.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -574,11 +1293,68 @@ ACTION_IF FILE_EXISTS_IN_GAME ~iwwi417.spl~ BEGIN  // Sangue Ardente de Beltyn: 
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~iwwi511.spl~ BEGIN  // Mortalha de Fogo: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi421.spl~ BEGIN  // Emoção: Esperança: escrito
+  COPY_EXISTING ~iwwi421.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Emoção: Esperança
+(Encantamento)
+
+Nível: 4
+Alcance: Alcance visual do lançador
+Duração: 1 hora
+Tempo de Lançamento: 4
+Área de Efeito: Raio de 2 metros
+Jogada de Salvamento: Nenhuma
+
+Este feitiço cria a emoção de esperança dentro da área de efeito. Todas as criaturas afetadas pelo feitiço ganham +2 no moral, nas jogadas de salvamento, no ataque e no dano, +1 de Inteligência e +10 pontos em saber, abrir fechaduras, achar armadilhas, furtar bolsos e rastrear. Este feitiço anula todos os efeitos de desesperança dentro da área de efeito no momento do lançamento.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi511.spl~ BEGIN  // Mortalha de Fogo: escrito
   COPY_EXISTING ~iwwi511.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 1 rodada/2 níveis (especial)~ para = ~Duração: 1 turno~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Mortalha de Fogo
+(Invocação)
+
+Nível: 5
+Alcance: Alcance visual do lançador
+Duração: 5 rodadas
+Tempo de Lançamento: 5
+Área de Efeito: Raio de 1,8 metro
+Jogada de Salvamento: Anula
+
+Este feitiço faz uma criatura arder em chamas se falhar em uma Jogada de Salvamento contra Feitiço. A criatura queimará por 3d6 pontos de dano de fogo por rodada, e podagras de fogo saem do corpo do alvo, causando 1d6 pontos de dano de fogo a todas as criaturas num raio de 1,8 metro dela. As criaturas atingidas pelas chamas da vítima também devem fazer uma Jogada de Salvamento contra Feitiço para evitarem contrair a mortalha. A mortalha de fogo se dissipa se o lançador e o alvo não mais estiverem na mesma área. Este feitiço é particularmente útil contra bandos de trolls e salamandras do gelo.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi525.spl~ BEGIN  // Relâmpago Globular: escrito
+  COPY_EXISTING ~iwwi525.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Relâmpago Globular
+(Evocação)
+
+Nível: 5
+Alcance: Pessoal
+Duração: 2 turnos
+Tempo de Lançamento: 5
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador recebe na mão 8 relâmpagos globulares por 2 turnos e arremessa até 5 por rodada. Cada um causa 2d6 de dano de eletricidade.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi605.spl~ BEGIN  // Névoa Ácida: escrito
+  COPY_EXISTING ~iwwi605.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Névoa Ácida
+(Evocação)
+
+Nível: 6
+Duração: 1 turno
+Jogada de Salvamento: Nenhuma
+
+Uma névoa ácida cobre a área por 1 turno. Cada criatura dentro dela sofre 2d6 de dano de ácido e anda com metade da velocidade.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -587,6 +1363,23 @@ ACTION_IF FILE_EXISTS_IN_GAME ~iwwi610.spl~ BEGIN  // Toque do Lich: duração
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~%uv_antes%~
     LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 1 rodada/nível~ para = ~Duração: 2 turnos~ RET uv_novo = txt END
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi612.spl~ BEGIN  // Esfera Congelante de Otiluke: escrito
+  COPY_EXISTING ~iwwi612.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Esfera Congelante de Otiluke
+(Alteração, Evocação)
+
+Nível: 6
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 6
+Área de Efeito: 1 criatura
+Jogada de Salvamento: Anula
+
+Este feitiço lança uma esfera de gelo em uma criatura e inflige 20d6+3 pontos de dano de frio. Se o alvo é bem-sucedido em uma Jogada de Salvamento contra Feitiço, ele evita a esfera e todo o dano.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -615,7 +1408,41 @@ O lançador lança Vômito de Víboras sobre si mesmo por 2 turnos. O lançador 
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~ohbcsfd.spl~ BEGIN  // Dedo da Morte: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi902.spl~ BEGIN  // Invocar Monstro IX: escrito
+  COPY_EXISTING ~iwwi902.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Invocar Monstro IX
+(Conjuração)
+
+Nível: 9
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 9
+Área de Efeito: O ponto escolhido
+Jogada de Salvamento: Nenhuma
+
+Em 26% das vezes, o lançador invoca Gigante do Gelo para lutar ao seu lado. Em 25% das vezes, o lançador invoca Feyr Maior para lutar ao seu lado. Em 25% das vezes, o lançador invoca Lobisomem Maior para lutar ao seu lado. Em 25% das vezes, o lançador invoca Remorhaz para lutar ao seu lado.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi909.spl~ BEGIN  // Égide: escrito
+  COPY_EXISTING ~iwwi909.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Égide
+(Abjuração)
+
+Nível: 9
+Alcance: 0
+Duração: 10 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+Protege o lançador com 45% de resistência a ácido, frio, fogo e eletricidade, 5 pontos a mais na Classe de Armadura, 15% de resistência a magia e +2 em todas as jogadas de salvamento, além dos efeitos de Pele de Pedra (5 peles), Globo Menor de Invulnerabilidade (feitiços de 1º a 3º nível) e Ação Livre.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohbcsfd.spl~ BEGIN  // Dedo da Morte: escrito
   COPY_EXISTING ~ohbcsfd.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Dedo da Morte
@@ -661,11 +1488,19 @@ Entre esses níveis, o efeito cresce aos poucos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~ohdcdawg.spl~ BEGIN  // Uivo do Cão da Lua: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~ohdcdawg.spl~ BEGIN  // Uivo do Cão da Lua: escrito
   COPY_EXISTING ~ohdcdawg.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Uivo do Cão da Lua
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: Especial
+Tempo de Lançamento: 2
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Anula
+
+O uivo fere os inimigos malignos na área: 5 de dano de concussão na hora, mais 5 depois de 1 rodada e mais 5 depois de 2 rodadas, e eles fogem em pânico por 3 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita tudo.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -678,11 +1513,36 @@ ACTION_IF FILE_EXISTS_IN_GAME ~ohdcut02.spl~ BEGIN  // Parar o Tempo: tempo na e
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~ohhdrain.spl~ BEGIN  // Beber Sangue: ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~ohhdrain.spl~ BEGIN  // Beber Sangue: escrito
   COPY_EXISTING ~ohhdrain.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Morte evita o efeito, com bônus de 3 ou de 6, conforme a parte.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Beber Sangue
+
+Tipo: poder especial
+Alcance: Toque
+Duração: 7 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+Para sobreviver, um vampiro precisa se alimentar. A vítima perde de 1 a 4 pontos de Constituição por 5 rodadas: uma vez na hora, outra 1 rodada depois e outra 2 rodadas depois. Uma jogada de salvamento contra Morte evita cada perda, com bônus de 3 na segunda e de 6 na terceira. O vampiro fica parado enquanto bebe. Só afeta humanoides e animais.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohrdemi.spl~ BEGIN  // Monstros Meiossombras: escrito
+  COPY_EXISTING ~ohrdemi.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Monstros Meiossombras
+(Conjuração)
+
+Tipo: poder especial
+Alcance: 9 metros
+Duração: 11 rodadas
+Tempo de Lançamento: 4
+Área de Efeito: O ponto escolhido
+Jogada de Salvamento: Nenhuma
+
+O lançador invoca 2 Demônios das Sombras para lutar ao seu lado por 11 rodadas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -694,15 +1554,96 @@ ACTION_IF FILE_EXISTS_IN_GAME ~ohrrock.spl~ BEGIN  // Desabamento: duração
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~senspisu.spl~ BEGIN  // Invocar Aranha: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~senspisu.spl~ BEGIN  // Invocar Aranha: escrito
   COPY_EXISTING ~senspisu.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 8 rodadas + 1 rodada/nível~ para = ~Duração: Permanente~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Invocar Aranha
+(Conjuração)
+
+Tipo: poder especial
+Alcance: 7,5 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: O ponto escolhido
+Jogada de Salvamento: Nenhuma
+
+O lançador invoca 4 Aranhas Vórtice para lutar ao seu lado.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin114.spl~ BEGIN  // Invocar Lobo Pavoroso: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~spcl611.spl~ BEGIN  // Mudança de Forma: Urso Marrom: escrito
+  COPY_EXISTING ~spcl611.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Urso Marrom
+
+Ataques por Rodada: 3
+Dano: 1d6 (perfuração, atinge como uma arma +1)
+Classe de Armadura Base: 6
+Força: 18/00
+Destreza: 12
+Habilidades Especiais: Taxa de movimento aumentada
+
+O druida puro, a partir do nível 7, recupera de 10% a 60% da vida perdida ao assumir esta forma.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spcl612.spl~ BEGIN  // Mudança de Forma: Lobo: escrito
+  COPY_EXISTING ~spcl612.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Lobo
+
+Ataques por Rodada: 2
+Dano: 1d8 (perfuração, atinge como uma arma +1)
+Classe de Armadura Base: 6
+Força: 15
+Destreza: 18
+Resistência ao Frio: 100%
+Resistência à Eletricidade: 50%
+Resistência ao Frio Mágico: 100%
+Habilidades Especiais: Taxa de movimento aumentada
+
+O druida puro, a partir do nível 7, recupera de 10% a 60% da vida perdida ao assumir esta forma.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spcl613.spl~ BEGIN  // Mudança de Forma: Urso Negro: escrito
+  COPY_EXISTING ~spcl613.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Urso Negro
+
+Ataques por Rodada: 3
+Dano: 1d6 (perfuração, atinge como uma arma +1)
+Classe de Armadura Base: 7
+Força: 18/00
+Destreza: 12
+Habilidades Especiais: Taxa de movimento aumentada
+
+O druida puro, a partir do nível 7, recupera de 10% a 60% da vida perdida ao assumir esta forma.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin109.spl~ BEGIN  // Curar pelas Mãos: escrito
+  COPY_EXISTING ~spin109.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Curar pelas Mãos
+(Necromancia)
+
+Tipo: poder especial
+Alcance: Toque
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+Do nível 1: O alvo recupera 2 pontos de vida.
+
+Do nível 20 em diante: O alvo recupera 40 pontos de vida.
+
+Entre esses níveis, o efeito cresce aos poucos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin114.spl~ BEGIN  // Invocar Lobo Pavoroso: escrito
   COPY_EXISTING ~spin114.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Invocar Lobo Pavoroso
@@ -719,7 +1660,7 @@ O lançador invoca Lobo Pavoroso para lutar ao seu lado por 2 horas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin115.spl~ BEGIN  // Invocar Carniçal Terrível: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~spin115.spl~ BEGIN  // Invocar Carniçal Terrível: escrito
   COPY_EXISTING ~spin115.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Invocar Carniçal Terrível
@@ -732,7 +1673,7 @@ Tempo de Lançamento: 5
 Área de Efeito: O ponto escolhido
 Jogada de Salvamento: Nenhuma
 
-O lançador invoca Esqueleto para lutar ao seu lado por 2 horas.~
+O lançador invoca um Esqueleto para lutar ao seu lado por 2 horas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -750,7 +1691,7 @@ Jogada de Salvamento: Morte anula
 
 O lançador recebe um objeto criado pelo poder.
 
-Quem é atingido por uma das flechas faz uma jogada de salvamento contra Morte para evitar o efeito.~
+O veneno das flechas fere quem for atingido; uma jogada de salvamento contra Morte o evita.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -771,11 +1712,21 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin127.spl~ BEGIN  // Mudança de Forma: Salaman
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin143.spl~ BEGIN  // Emaranhado de Teias: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin143.spl~ BEGIN  // Emaranhado de Teias: escrito
   COPY_EXISTING ~spin143.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Sopro evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Emaranhado de Teias
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: 2 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo fica preso numa teia por 2 rodadas. Uma jogada de salvamento contra Sopro evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 12 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -793,6 +1744,25 @@ Tempo de Lançamento: 1
 Jogada de Salvamento: Anula
 
 Cada criatura na área fica presa numa teia por 7 segundos. Uma jogada de salvamento contra Sopro, com penalidade de 4, evita esse efeito. O lançador invoca Pássaro para lutar ao seu lado por 1 turno.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin146.spl~ BEGIN  // Teletransporte Sem Erro: escrito
+  COPY_EXISTING ~spin146.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Teletransporte Sem Erro
+(Alteração)
+
+Tipo: poder especial
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador se teletransporta para o ponto escolhido.
+
+Esta criatura pode usar este poder à vontade.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -829,27 +1799,76 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin172.spl~ BEGIN  // Prole de Aranhas: duraçã
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin177.spl~ BEGIN  // Telecinesia: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin176.spl~ BEGIN  // Curar pelas Mãos: escrito
+  COPY_EXISTING ~spin176.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Curar pelas Mãos
+(Necromancia)
+
+Tipo: poder especial
+Alcance: Toque
+Duração: 7 rodadas; 8 rodadas a partir do nível 16; 9 rodadas a partir do nível 18; 1 turno a partir do nível 20
+Tempo de Lançamento: 3
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O lançador lança Regeneração no alvo. O alvo recupera os níveis drenados, recupera o moral, recupera a inteligência perdida, deixa de fugir em pânico, deixa de estar confuso, fica livre de veneno e doenças e recupera todos os pontos de vida.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin177.spl~ BEGIN  // Telecinesia: escrito
   COPY_EXISTING ~spin177.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Telecinesia
+
+Tipo: poder especial
+Alcance: 7,5 metros
+Duração: 4 segundos
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo é arremessado para longe e fica paralisado por 4 segundos. 1 segundo depois, o alvo sofre 1d8 de dano de concussão. 2 segundos depois, o alvo sofre 1d8 de dano de concussão. 3 segundos depois, o alvo sofre 1d8 de dano de concussão. Uma jogada de salvamento contra Feitiço evita qualquer um desses efeitos.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin178.spl~ BEGIN  // Enervação: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin178.spl~ BEGIN  // Enervação: escrito
   COPY_EXISTING ~spin178.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Morte evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Enervação
+(Alteração)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo morre. Uma jogada de salvamento contra Morte evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin180.spl~ BEGIN  // Raio de Morte: ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin180.spl~ BEGIN  // Raio de Morte: escrito
   COPY_EXISTING ~spin180.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Morte, com penalidade de 2, evita parte do efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Raio de Morte
+(Alteração)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo sofre 2d8 de dano mágico. O alvo morre. Uma jogada de salvamento contra Morte, com penalidade de 2, evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -870,6 +1889,22 @@ Cada inimigo na área recupera a audição, recupera a inteligência perdida, pe
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin184.spl~ BEGIN  // Nuvem de Morcegos: escrito
+  COPY_EXISTING ~spin184.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Nuvem de Morcegos
+
+Tipo: poder especial
+Alcance: 18 metros
+Duração: 7 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo sofre 1 de dano perfurante, a cada 2 segundos, tem 50% de chance de falhar ao lançar feitiços arcanos, tem 50% de chance de falhar ao lançar feitiços divinos e recebe −2 nas jogadas de ataque e −2 na classe de armadura por 7 rodadas. Uma jogada de salvamento contra Sopro, com penalidade de 4, evita esse efeito.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~spin185.spl~ BEGIN  // Mesmerismo: ajuste do teste
   COPY_EXISTING ~spin185.spl~ ~override~
     READ_STRREF 0x50 uv_antes
@@ -879,7 +1914,23 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin185.spl~ BEGIN  // Mesmerismo: ajuste do test
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin531.spl~ BEGIN  // Onda de Choque de Abazigal: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin400.spl~ BEGIN  // Armar Armadilhas: escrito
+  COPY_EXISTING ~spin400.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Armar Armadilhas
+
+Tipo: poder especial
+Alcance: 4,5 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+Em 70% das vezes, o alvo sofre 2d6 de dano de projétil.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin531.spl~ BEGIN  // Onda de Choque de Abazigal: escrito
   COPY_EXISTING ~spin531.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Onda de Choque de Abazigal
@@ -896,7 +1947,7 @@ Cada criatura, menos o lançador, sofre 4d10 de dano elétrico. Uma jogada de sa
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin532.spl~ BEGIN  // Diminuir Resistência Elétrica: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin532.spl~ BEGIN  // Diminuir Resistência Elétrica: escrito
   COPY_EXISTING ~spin532.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Diminuir Resistência Elétrica
@@ -938,7 +1989,41 @@ O alvo é desintegrado. Uma jogada de salvamento contra Morte evita esse efeito.
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin547.spl~ BEGIN  // Projetar Força: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin545.spl~ BEGIN  // Drenagem de Vida: escrito
+  COPY_EXISTING ~spin545.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Drenagem de Vida
+(Necromancia)
+
+Nível: 1
+Alcance: 3 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 1d6+4 de dano mágico, e o lançador ganha os pontos de vida tirados, no máximo os que o alvo ainda tinha; o que passar do máximo dele dura 1 turno. Não afeta mortos-vivos, golens nem o próprio lançador.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin546.spl~ BEGIN  // Barreira Inercial: escrito
+  COPY_EXISTING ~spin546.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Barreira Inercial
+(Abjuração)
+
+Tipo: poder especial
+Alcance: Toque
+Duração: 1 hora
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo fica protegido de um tipo de projétil mágico e recebe +100% de resistência a ácido por 1 hora.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin547.spl~ BEGIN  // Projetar Força: escrito
   COPY_EXISTING ~spin547.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Projetar Força
@@ -955,15 +2040,92 @@ O alvo é arremessado para longe por 2 segundos. O alvo fica inconsciente por 3 
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin552.spl~ BEGIN  // Desintegrar: teste, ajuste do teste
-  COPY_EXISTING ~spin552.spl~ ~override~
+ACTION_IF FILE_EXISTS_IN_GAME ~spin548.spl~ BEGIN  // Portão: escrito
+  COPY_EXISTING ~spin548.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Portão
+
+Tipo: poder especial
+Alcance: 15 metros
+Duração: Especial
+Tempo de Lançamento: 3
+Área de Efeito: O ponto escolhido
+Jogada de Salvamento: Nenhuma
+
+O lançador recupera 50 pontos de vida. O lançador fica com 90% de resistência a magia por 3 rodadas. O lançador invoca 4 Glabrezus para lutar ao seu lado por 8 horas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin558.spl~ BEGIN  // Encantar Pessoa: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin549.spl~ BEGIN  // Invocar a Hoste Infernal: escrito
+  COPY_EXISTING ~spin549.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Invocar a Hoste Infernal
+
+Tipo: poder especial
+Alcance: 15 metros
+Duração: 8 horas
+Tempo de Lançamento: 8
+Área de Efeito: O ponto escolhido
+Jogada de Salvamento: Nenhuma
+
+O lançador invoca 2 Mariliths para lutar ao seu lado por 8 horas.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin550.spl~ BEGIN  // Raio Antimagia: escrito
+  COPY_EXISTING ~spin550.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Raio Antimagia
+
+Tipo: poder especial
+Duração: 1 rodada
+Jogada de Salvamento: Nenhuma
+
+O alvo perde as magias que estiverem sobre ele; se for uma ilusão, desaparece. Por 1 rodada, não consegue lançar feitiços nem usar objetos, fica com 110% de resistência à magia e nenhum feitiço de 1º a 9º nível o atinge. Cada objeto mágico dele perde 5 cargas, e ele esquece uma magia arcana decorada, a de círculo mais alto.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin551.spl~ BEGIN  // Causar Ferimentos Sérios: escrito
+  COPY_EXISTING ~spin551.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Causar Ferimentos Sérios
+(Necromancia)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 5d8 de dano mágico.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin552.spl~ BEGIN  // Desintegrar: escrito
+  COPY_EXISTING ~spin552.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Desintegrar
+(Alteração)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo é desintegrado. Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin558.spl~ BEGIN  // Encantar Pessoa: escrito
   COPY_EXISTING ~spin558.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Encantar Pessoa
@@ -976,15 +2138,76 @@ Tempo de Lançamento: 1
 Área de Efeito: Uma criatura
 Jogada de Salvamento: Anula
 
-O lançador volta a ficar visível. O alvo fica encantado e passa a lutar ao lado do lançador por 5 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 5, evita esse efeito. Elfos resistem em 90% das vezes e meio-elfos, em 30%.~
+O lançador volta a ficar visível. O alvo fica encantado e passa a lutar ao lado do lançador por 5 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 5, evita esse efeito. Elfos resistem em 90% das vezes e meio-elfos, em 30%.
+
+Esta criatura pode usar este poder à vontade.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin644.spl~ BEGIN  // Escudo de Fogo do Balor: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~spin569.spl~ BEGIN  // Invocar Salamandra de Gelo: escrito
+  COPY_EXISTING ~spin569.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Invocar Salamandra de Gelo
+(Conjuração)
+
+Tipo: poder especial
+Alcance: 9 metros
+Duração: cerca de 33 rodadas
+Tempo de Lançamento: 7
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+O lançador invoca Salamandra de Gelo para lutar ao seu lado por cerca de 33 rodadas.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin570.spl~ BEGIN  // Invocar Elemental do Fogo: escrito
+  COPY_EXISTING ~spin570.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Invocar Elemental do Fogo
+(Conjuração)
+
+Tipo: poder especial
+Alcance: 9 metros
+Duração: cerca de 33 rodadas
+Tempo de Lançamento: 7
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+O lançador invoca Elemental do Fogo Maior para lutar ao seu lado por cerca de 33 rodadas.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin597.spl~ BEGIN  // Sopro Elétrico de Dragão Azul: escrito
+  COPY_EXISTING ~spin597.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Sopro Elétrico de Dragão Azul
+
+Tipo: poder especial
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 5
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: 1/2
+
+Cada inimigo na área sofre 24d10+6 de dano elétrico. Uma jogada de salvamento contra Sopro reduz o dano à metade. Quem tem evasão pode escapar por completo.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin644.spl~ BEGIN  // Escudo de Fogo do Balor: escrito
   COPY_EXISTING ~spin644.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 3 rodadas + 1 rodada/nível~ para = ~Duração: Permanente~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Escudo de Fogo do Balor
+(Evocação)
+
+Nível: 4
+Alcance: Pessoal
+Duração: Permanente
+Tempo de Lançamento: 4
+Área de Efeito: Raio de 1,5 metros
+Jogada de Salvamento: Nenhuma
+
+Enquanto vive, o Balor fica envolto em chamas. Sempre que é atingido, elas explodem sobre quem o atacou: cada criatura a até 1,5 metro desse ponto sofre 4d6 de dano de fogo, sem jogada de salvamento.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -996,27 +2219,54 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin651.spl~ BEGIN  // Resistência à Magia: dur
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin652.spl~ BEGIN  // Resistência à Magia: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~spin652.spl~ BEGIN  // Resistência à Magia: escrito
   COPY_EXISTING ~spin652.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 3 rodadas + 1 rodada/nível~ para = ~Duração: 15 rodadas~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Resistência à Magia
+(Alteração)
+
+Nível: 5
+Alcance: Toque
+Duração: 15 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo fica imune a magia por 15 rodadas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin653.spl~ BEGIN  // Resistência à Magia: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~spin653.spl~ BEGIN  // Resistência à Magia: escrito
   COPY_EXISTING ~spin653.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 3 rodadas + 1 rodada/nível~ para = ~Duração: 15 rodadas~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Resistência à Magia
+(Alteração)
+
+Nível: 5
+Alcance: Toque
+Duração: 15 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo fica imune a frio por 15 rodadas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin654.spl~ BEGIN  // Resistência à Magia: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~spin654.spl~ BEGIN  // Resistência à Magia: escrito
   COPY_EXISTING ~spin654.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 3 rodadas + 1 rodada/nível~ para = ~Duração: 15 rodadas~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Resistência à Magia
+(Alteração)
+
+Nível: 5
+Alcance: Toque
+Duração: 15 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo fica imune a fogo por 15 rodadas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1036,7 +2286,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin673.spl~ BEGIN  // Nuvem Assassina: duração
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin682.spl~ BEGIN  // Diminuir Resistência ao Fogo: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin682.spl~ BEGIN  // Diminuir Resistência ao Fogo: escrito
   COPY_EXISTING ~spin682.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Diminuir Resistência ao Fogo
@@ -1052,6 +2302,27 @@ Cada inimigo na área recebe −50% de resistência a fogo por 6 rodadas. Uma jo
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin687.spl~ BEGIN  // Criar Sombras: escrito
+  COPY_EXISTING ~spin687.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Criar Sombras
+(Ilusão)
+
+Tipo: poder especial
+Alcance: Toque
+Duração: Especial
+Tempo de Lançamento: 4
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+Do nível 1: O alvo fica sob invisibilidade aprimorada por 1 turno.
+
+Do nível 20 em diante: O alvo fica sob invisibilidade aprimorada por 23 rodadas.
+
+Entre esses níveis, o efeito cresce aos poucos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~spin688.spl~ BEGIN  // Crescimento de Plantas: duração
   COPY_EXISTING ~spin688.spl~ ~override~
     READ_STRREF 0x50 uv_antes
@@ -1060,7 +2331,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin688.spl~ BEGIN  // Crescimento de Plantas: du
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin689.spl~ BEGIN  // Invocar Insetos: tempo na explicação, teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin689.spl~ BEGIN  // Invocar Insetos: escrito
   COPY_EXISTING ~spin689.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Invocar Insetos
@@ -1085,7 +2356,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin692.spl~ BEGIN  // Silêncio, Raio 5 m: dura�
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin695.spl~ BEGIN  // Batida de Asas: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin695.spl~ BEGIN  // Batida de Asas: escrito
   COPY_EXISTING ~spin695.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Batida de Asas
@@ -1101,11 +2372,22 @@ Cada inimigo na área é arremessado para longe por 2 segundos. Cada inimigo na 
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin697.spl~ BEGIN  // Imagem de Espelho: duração
+ACTION_IF FILE_EXISTS_IN_GAME ~spin697.spl~ BEGIN  // Imagem de Espelho: escrito
   COPY_EXISTING ~spin697.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 15 rodadas~ para = ~Duração: 6 rodadas; 15 rodadas a partir do nível 12~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Imagem de Espelho
+(Ilusão)
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: Especial
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+Até o nível 11: O lançador fica cercado de 4 imagens ilusórias por 6 rodadas.
+
+No nível 12 em diante: O lançador fica cercado de 5 imagens ilusórias por 15 rodadas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1143,7 +2425,24 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin710.spl~ BEGIN  // Absorção de Feitiço: du
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin718.spl~ BEGIN  // Terminar Transformação no Matador: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin715.spl~ BEGIN  // Invocar Rato Doente: escrito
+  COPY_EXISTING ~spin715.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Invocar Rato Doente
+(Alteração)
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador invoca 12 Ratos Doentes para lutar ao seu lado. O lançador sofre 5 de dano de ácido.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin718.spl~ BEGIN  // Terminar Transformação no Matador: escrito
   COPY_EXISTING ~spin718.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Terminar Transformação no Matador
@@ -1151,16 +2450,16 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin718.spl~ BEGIN  // Terminar Transformação n
 
 Tipo: poder especial
 Alcance: Pessoal
-Duração: Permanente
+Duração: Instantânea
 Tempo de Lançamento: 1
 Área de Efeito: O lançador
 Jogada de Salvamento: Nenhuma
 
-O lançador muda de corpo, até que o efeito seja removido. O lançador fica mais cansado (4 de fadiga).~
+O lançador volta à forma normal. O lançador fica mais cansado (4 de fadiga).~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin718a.spl~ BEGIN  // Terminar Transformação no Matador: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin718a.spl~ BEGIN  // Terminar Transformação no Matador: escrito
   COPY_EXISTING ~spin718a.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Terminar Transformação no Matador
@@ -1168,12 +2467,46 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin718a.spl~ BEGIN  // Terminar Transformação 
 
 Tipo: poder especial
 Alcance: Pessoal
-Duração: Permanente
+Duração: 44 segundos
 Tempo de Lançamento: 1
 Área de Efeito: O lançador
 Jogada de Salvamento: Nenhuma
 
-O lançador muda de corpo, até que o efeito seja removido. O lançador fica imune a dano mágico por 44 segundos. O lançador fica mais cansado (4 de fadiga).~
+O lançador volta à forma normal. O lançador fica imune a dano mágico por 44 segundos. O lançador fica mais cansado (4 de fadiga).~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin719.spl~ BEGIN  // Chuva de Meteoros: escrito
+  COPY_EXISTING ~spin719.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Chuva de Meteoros
+(Evocação)
+
+Nível: 9
+Alcance: 15 metros
+Duração: 4 rodadas
+Tempo de Lançamento: 9
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+Quando o lançador recita as palavras deste poderoso feitiço, ele invoca forças realmente poderosas. Estas forças atraem meteoros do céu, atirando-os aleatoriamente em qualquer um na área de efeito. Quem quer que seja pego no caminho destrutivo dos meteoros, amigo ou inimigo, sofrerá 4d10+10 pontos de dano de fogo, sem jogada de Salvamento. É bom o lançador tomar cuidado quando for usar este feitiço.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin730.spl~ BEGIN  // Invocar Fungos: escrito
+  COPY_EXISTING ~spin730.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Invocar Fungos
+(Conjuração)
+
+Tipo: poder especial
+Alcance: 9 metros
+Duração: cerca de 33 rodadas
+Tempo de Lançamento: 7
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+O lançador invoca 2 Miconídeos para lutar ao seu lado por cerca de 33 rodadas.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1185,20 +2518,72 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin774.spl~ BEGIN  // Labirinto Psiônico: teste
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin775.spl~ BEGIN  // Explosão Mental: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin775.spl~ BEGIN  // Explosão Mental: escrito
   COPY_EXISTING ~spin775.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Explosão Mental
+(Conjuração)
+
+Tipo: poder especial
+Alcance: Alcance visual do lançador
+Duração: 4 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo fica inconsciente por 4 rodadas. Uma jogada de salvamento contra Feitiço evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 18 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin788.spl~ BEGIN  // Prender a Alma: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin783.spl~ BEGIN  // Mudança para Matador: escrito
+  COPY_EXISTING ~spin783.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Transformação no Matador
+
+Ao usar esta habilidade, você assume a forma da essência brutal de Bhaal: uma criatura violenta e poderosa armada com dentes e garras.
+
+O Matador concede os seguintes benefícios:
+
+- Força e Destreza fixadas em 25
+- Classe de Armadura definida em -9
+- Resistência mágica definida em 40%
+- Jogadas de Salvamento definidas em 2
+- Ataques por rodada definidos em 4 (1d20 de esmagamento)
+- PACA0 definida em 0
+- Os pontos de vida não caem abaixo de 1
+- Imunidade a aprisionamento, dreno de nível, atordoamento e ataques de projéteis~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin788.spl~ BEGIN  // Prender a Alma: escrito
   COPY_EXISTING ~spin788.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Jogada de Salvamento: Nenhuma~ para = ~Jogada de Salvamento: Morte com -5 anula~ RET uv_novo = txt END
-    LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Não há jogada de Salvamento.~ para = ~Uma jogada de salvamento contra Morte, com penalidade de 5, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Prender a Alma
+
+Tipo: poder especial
+Duração: Permanente
+Jogada de Salvamento: Morte com -5 anula
+
+O alvo é aprisionado sob a terra até que alguém lance Liberdade. Uma jogada de salvamento contra Morte, com penalidade de 5, evita o efeito.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin789.spl~ BEGIN  // Uivo de Demi-lich: escrito
+  COPY_EXISTING ~spin789.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Uivo de Demi-lich
+(Necromancia)
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: 5 segundos
+Tempo de Lançamento: 9
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Anula
+
+O lançador fica imune a morte instantânea por 5 segundos. Cada inimigo na área morre. Uma jogada de salvamento contra Morte evita esse efeito.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1216,6 +2601,23 @@ Tempo de Lançamento: 3
 Jogada de Salvamento: Nenhuma
 
 O alvo sofre 10d8+20 de dano de fogo.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin819.spl~ BEGIN  // Explosão de Lava: escrito
+  COPY_EXISTING ~spin819.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Explosão de Lava
+(Evocação)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: 1/2
+
+Cada criatura na área sofre 14d6 de dano de fogo. Uma jogada de salvamento contra Feitiço reduz o dano à metade.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1253,27 +2655,107 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin866.spl~ BEGIN  // Dissipar Magia: teste
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin882.spl~ BEGIN  // Medo de Vampiro: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin869.spl~ BEGIN  // Forma de Urso: escrito
+  COPY_EXISTING ~spin869.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Forma de Urso
+
+Tipo: poder especial
+Alcance: Toque
+Duração: Especial
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+A druida assume o corpo e as garras de um urso. O alvo muda de corpo por cerca de 33 horas. O alvo não cai abaixo de 40 pontos de vida por cerca de 33 rodadas. O alvo recebe na mão uma arma mágica: cada golpe causa 3d4 de dano.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin882.spl~ BEGIN  // Medo de Vampiro: escrito
   COPY_EXISTING ~spin882.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita parte do efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Medo de Vampiro
+
+Tipo: poder especial
+Alcance: 18 metros
+Duração: 2 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Anula
+
+Cada inimigo na área de nível até 4 foge em pânico por 2 rodadas. Cada inimigo na área de nível 4 a 14 recebe −2 nas jogadas de ataque por 2 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita qualquer um desses efeitos. Contra criaturas que a dificuldade do jogo fortalece, esses limites de nível são mais altos.
+
+Esta criatura pode usar este poder uma vez a cada 12 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin891.spl~ BEGIN  // Uivo do Cão da Lua: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin891.spl~ BEGIN  // Uivo do Cão da Lua: escrito
   COPY_EXISTING ~spin891.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita parte do efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Uivo do Cão da Lua
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: Especial
+Tempo de Lançamento: 2
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Anula
+
+O uivo fere os inimigos malignos na área: 5 de dano de concussão na hora, mais 5 depois de 1 rodada e mais 5 depois de 2 rodadas, e eles fogem em pânico por 3 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita tudo. Cada membro do grupo deixa de sentir medo e, por 15 rodadas, fica imune a ele e sob Proteção contra o Mal: criaturas malignas o atacam com -2 e demônios invocados não o atacam.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin909.spl~ BEGIN  // Chicote de Ego: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin909.spl~ BEGIN  // Chicote de Ego: escrito
   COPY_EXISTING ~spin909.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Morte evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Chicote de Ego
+
+Tipo: poder especial
+Alcance: 3 metros
+Duração: 4 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo fica atordoado por 4 rodadas. Uma jogada de salvamento contra Morte evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 12 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin911.spl~ BEGIN  // Ataque Balístico: escrito
+  COPY_EXISTING ~spin911.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Ataque Balístico
+
+Tipo: poder especial
+Alcance: 3 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 5d12 de dano de concussão.
+
+Esta criatura pode usar este poder uma vez a cada 12 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin912.spl~ BEGIN  // Detonar: escrito
+  COPY_EXISTING ~spin912.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Detonar
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Nenhuma
+
+Cada inimigo na área sofre 5d6 de dano mágico.
+
+Esta criatura pode usar este poder uma vez a cada 12 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1282,6 +2764,22 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin914.spl~ BEGIN  // Cola de Mímico: teste
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~%uv_antes%~
     LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Sopro evita o efeito.~ RET uv_novo = txt END
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin915.spl~ BEGIN  // Forma de Aranha: escrito
+  COPY_EXISTING ~spin915.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Forma de Aranha
+
+Nível: 1
+Alcance: Pessoal
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador assume a forma de Aranha. O lançador invoca 4 Aranhas para lutar ao seu lado.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1309,6 +2807,22 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin927.spl~ BEGIN  // Tempestade Fervente: teste
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin929.spl~ BEGIN  // Bola de Névoa: escrito
+  COPY_EXISTING ~spin929.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Bola de Névoa
+
+Tipo: poder especial
+Alcance: 15 metros
+Duração: 2 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Especial
+
+Uma bola de névoa turva a visão do alvo e o deixa cego por 2 rodadas, sem jogada de salvamento. Ela também causa 1d4+1 de dano mágico; uma jogada de salvamento contra Sopro evita o dano.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~spin934.spl~ BEGIN  // Cristais de Sal: teste
   COPY_EXISTING ~spin934.spl~ ~override~
     READ_STRREF 0x50 uv_antes
@@ -1333,11 +2847,20 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin936.spl~ BEGIN  // Fragmento de Gelo: teste
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin939.spl~ BEGIN  // Jato de Chamas: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin939.spl~ BEGIN  // Jato de Chamas: escrito
   COPY_EXISTING ~spin939.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Sopro reduz o dano à metade.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Jato de Chamas
+(Evocação)
+
+Tipo: poder especial
+Alcance: 4,5 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: 1/2
+
+Uma labareda queima o alvo, que sofre 2d4+1 de dano de fogo; uma jogada de salvamento contra Sopro reduz o dano à metade.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1349,19 +2872,93 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin940.spl~ BEGIN  // Nuvem Fedorenta: duração
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin959.spl~ BEGIN  // Explosão Psiônica: teste, ajuste do teste
-  COPY_EXISTING ~spin959.spl~ ~override~
+ACTION_IF FILE_EXISTS_IN_GAME ~spin956.spl~ BEGIN  // Sopro de Fogo do Cão do Inferno: escrito
+  COPY_EXISTING ~spin956.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Sopro de Fogo do Cão do Inferno
+
+Nível: 1
+Alcance: 3 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Cone de 2 metros
+Jogada de Salvamento: 1/2
+
+Cada criatura na área sofre 8 de dano de fogo. Uma jogada de salvamento contra Sopro reduz o dano à metade. Quem tem evasão pode escapar por completo.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin961.spl~ BEGIN  // Dedo da Morte: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin958.spl~ BEGIN  // Curar Ferimentos Sérios: escrito
+  COPY_EXISTING ~spin958.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Curar Ferimentos Sérios
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador recupera 25 pontos de vida.
+
+Esta criatura pode usar este poder uma vez a cada 12 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin959.spl~ BEGIN  // Explosão Psiônica: escrito
+  COPY_EXISTING ~spin959.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Explosão Psiônica
+
+Tipo: poder especial
+Alcance: 18 metros
+Duração: 2 turnos
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 2,5 metros
+Jogada de Salvamento: Anula
+
+Cada inimigo na área fica atordoado por 2 turnos. Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 12 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin961.spl~ BEGIN  // Dedo da Morte: escrito
   COPY_EXISTING ~spin961.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita parte do efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Dedo da Morte
+(Necromancia)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo morre. Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita esse efeito. O alvo sofre 2d8+1 de dano mágico.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin962.spl~ BEGIN  // Projétil Mágico: escrito
+  COPY_EXISTING ~spin962.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Projétil Mágico
+(Evocação)
+
+Tipo: poder especial
+Alcance: 18 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 1d4+1 de dano mágico.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1373,87 +2970,253 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin974.spl~ BEGIN  // Explosão Psiônica: tempo
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin975.spl~ BEGIN  // Dominação Psiônica: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin975.spl~ BEGIN  // Dominação Psiônica: escrito
   COPY_EXISTING ~spin975.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Dominação Psiônica
+
+Tipo: poder especial
+Alcance: 15 metros
+Duração: 8 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo fica encantado e passa a lutar ao lado do lançador por 8 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 12 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin980.spl~ BEGIN  // Encantar Pessoa: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin980.spl~ BEGIN  // Encantar Pessoa: escrito
   COPY_EXISTING ~spin980.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com bônus de 3, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Encantar Pessoa
+(Encantamento)
+
+Tipo: poder especial
+Alcance: 18 metros
+Duração: 5 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo fica encantado e passa a lutar ao lado do lançador por 5 rodadas. Uma jogada de salvamento contra Feitiço, com bônus de 3, evita esse efeito. Elfos resistem em 90% das vezes e meio-elfos, em 30%.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin981.spl~ BEGIN  // Medo: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin981.spl~ BEGIN  // Medo: escrito
   COPY_EXISTING ~spin981.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Medo
+(Encantamento)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: 3 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: O ponto escolhido
+Jogada de Salvamento: Anula
+
+Quem estiver no ponto foge em pânico por 3 rodadas. Uma jogada de salvamento contra Feitiço evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin982.spl~ BEGIN  // Desintegrar: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin982.spl~ BEGIN  // Desintegrar: escrito
   COPY_EXISTING ~spin982.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Desintegrar
+(Alteração)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo é desintegrado. Uma jogada de salvamento contra Feitiço evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin983.spl~ BEGIN  // Diminuir Velocidade: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin983.spl~ BEGIN  // Diminuir Velocidade: escrito
   COPY_EXISTING ~spin983.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Diminuir Velocidade
+(Alteração)
+
+Tipo: poder especial
+Alcance: 7,5 metros
+Duração: 8 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: O ponto escolhido
+Jogada de Salvamento: Anula
+
+Quem estiver no ponto fica lento e recebe −4 na classe de armadura e −4 nas jogadas de ataque por 8 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin984.spl~ BEGIN  // Carne para Pedra: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin984.spl~ BEGIN  // Carne para Pedra: escrito
   COPY_EXISTING ~spin984.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Carne para Pedra
+(Alteração)
+
+Tipo: poder especial
+Alcance: 15 metros
+Duração: 3 segundos
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo vira pedra. O alvo fica imune a magia por 3 segundos. Uma jogada de salvamento contra Feitiço evita qualquer um desses efeitos.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin985.spl~ BEGIN  // Dominação: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin985.spl~ BEGIN  // Dominação: escrito
   COPY_EXISTING ~spin985.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Dominação
+(Encantamento)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: 8 rodadas
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo fica encantado e passa a lutar ao lado do lançador por 8 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita esse efeito. Elfos resistem em 90% das vezes e meio-elfos, em 30%.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin988.spl~ BEGIN  // Imobilizar Pessoa: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin986.spl~ BEGIN  // Causar Ferimentos Sérios: escrito
+  COPY_EXISTING ~spin986.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Causar Ferimentos Sérios
+(Necromancia)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 17 de dano mágico.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin987.spl~ BEGIN  // Raio de Queimadura: escrito
+  COPY_EXISTING ~spin987.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Raio de Queimadura
+(Evocação)
+
+Tipo: poder especial
+Alcance: 4,5 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 3d6 de dano de fogo.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin988.spl~ BEGIN  // Imobilizar Pessoa: escrito
   COPY_EXISTING ~spin988.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 1, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Imobilizar Pessoa
+(Encantamento)
+
+Tipo: poder especial
+Alcance: 12 metros
+Duração: 1 turno
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo fica paralisado por 1 turno. Uma jogada de salvamento contra Feitiço, com penalidade de 1, evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin989.spl~ BEGIN  // Raio: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin989.spl~ BEGIN  // Raio: escrito
   COPY_EXISTING ~spin989.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço reduz o dano à metade.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Raio
+(Evocação)
+
+Tipo: poder especial
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: 1/2
+
+Do nível 1: O alvo sofre 5d6 de dano elétrico. Uma jogada de salvamento contra Feitiço reduz o dano à metade.
+
+Do nível 10 em diante: O alvo sofre 10d6 de dano elétrico. Uma jogada de salvamento contra Feitiço reduz o dano à metade.
+
+Entre esses níveis, o efeito cresce aos poucos.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin990.spl~ BEGIN  // Paralisar: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin990.spl~ BEGIN  // Paralisar: escrito
   COPY_EXISTING ~spin990.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Uma jogada de salvamento contra Feitiço, com penalidade de 1, evita o efeito.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Paralisar
+(Encantamento)
+
+Tipo: poder especial
+Alcance: 10,5 metros
+Duração: 2 turnos
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Anula
+
+O alvo fica paralisado por 2 turnos. Uma jogada de salvamento contra Feitiço, com penalidade de 1, evita esse efeito.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin996.spl~ BEGIN  // Olhar Mortal: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin992.spl~ BEGIN  // Raio Antimagia: escrito
+  COPY_EXISTING ~spin992.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Raio Antimagia
+
+Tipo: poder especial
+Duração: 1 rodada
+Jogada de Salvamento: Nenhuma
+
+O alvo perde as magias que estiverem sobre ele; se for uma ilusão, desaparece. Por 1 rodada, não consegue lançar feitiços nem usar objetos, fica com 110% de resistência à magia e nenhum feitiço de 1º a 9º nível o atinge.
+
+Esta criatura pode usar este poder uma vez a cada 8 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin996.spl~ BEGIN  // Olhar Mortal: escrito
   COPY_EXISTING ~spin996.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Olhar Mortal
@@ -1465,7 +3228,28 @@ Tempo de Lançamento: 1
 Área de Efeito: Uma criatura
 Jogada de Salvamento: Anula
 
-O alvo fica paralisado por 5 rodadas. Uma jogada de salvamento contra Morte evita esse efeito. O alvo sofre 1d8 de dano de ácido e 1d8 de dano de fogo.~
+O alvo fica paralisado por 5 rodadas. Uma jogada de salvamento contra Morte evita esse efeito. O alvo sofre 1d8 de dano de ácido e 1d8 de dano de fogo.
+
+Esta criatura pode usar este poder à vontade.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin997.spl~ BEGIN  // Toque do Vampiro: escrito
+  COPY_EXISTING ~spin997.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Toque do Vampiro
+(Necromancia)
+
+Tipo: poder especial
+Alcance: Toque
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O alvo sofre 6d6 de dano mágico, e o lançador ganha os pontos de vida tirados, no máximo os que o alvo ainda tinha; o que passar do máximo dele dura 5 turnos. Não afeta mortos-vivos, golens nem o próprio lançador.
+
+Esta criatura pode usar este poder à vontade.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1477,7 +3261,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin998.spl~ BEGIN  // Silêncio, Raio 5 m: dura�
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spin999.spl~ BEGIN  // Paralisar: teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spin999.spl~ BEGIN  // Paralisar: escrito
   COPY_EXISTING ~spin999.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Paralisar
@@ -1489,7 +3273,19 @@ Tempo de Lançamento: 1
 Área de Efeito: Raio de 4 metros
 Jogada de Salvamento: Anula
 
-Cada inimigo na área fica paralisado por 6 rodadas. Uma jogada de salvamento contra Feitiço, com bônus de 1, evita esse efeito.~
+Cada inimigo na área fica paralisado por 6 rodadas. Uma jogada de salvamento contra Feitiço, com bônus de 1, evita esse efeito.
+
+Esta criatura pode usar este poder à vontade.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spinhum.spl~ BEGIN  // Mudança de Forma: Forma Natural: escrito
+  COPY_EXISTING ~spinhum.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Forma Natural
+Esta habilidade faz o personagem voltar à sua forma natural e encerra o efeito da transformação.
+
+Ao voltar, recupera 3d10 pontos de vida.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1501,7 +3297,25 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spja01.spl~ BEGIN  // Chamado Harpista: teste
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~sppr984.spl~ BEGIN  // Esfera Cromática: tempo na explicação
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr698.spl~ BEGIN  // Barreira de Lâminas: escrito
+  COPY_EXISTING ~sppr698.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Barreira de Lâminas
+(Evocação)
+
+Nível: 6
+Esfera: Guardiã
+Alcance: 0
+Duração: 1 turno
+Tempo de Lançamento: 9
+Área de Efeito: Especial
+Jogada de Salvamento: Especial
+
+O sacerdote usa este feitiço para criar uma muralha de lâminas afiadíssimas, que ficam girando em torno do lançador, formando uma barreira impenetrável. Qualquer criatura que tente passar pela barreira sofre 6d8 pontos de dano. Criaturas na área da barreira quando ela é invocada recebem uma jogada de Salvamento contra Feitiço. Se for bem-sucedida, nenhum dano é recebido. A barreira dura um turno.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr984.spl~ BEGIN  // Esfera Cromática: escrito
   COPY_EXISTING ~sppr984.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Esfera Cromática
@@ -1634,11 +3448,46 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spwi802.spl~ BEGIN  // Absorção de Feitiço: du
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi927.spl~ BEGIN  // Etéreo: escrito
+  COPY_EXISTING ~spwi927.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Etéreo
+
+Tipo: poder especial
+Alcance: Pessoal
+Duração: Especial
+Tempo de Lançamento: 1
+Área de Efeito: O lançador
+Jogada de Salvamento: Nenhuma
+
+O lançador fica invisível por cerca de 13 horas. O lançador fica com 75% de resistência a magia e recupera 2 pontos de vida por segundo por 5 rodadas. O lançador fica imune a feitiços de Adivinhação por 2 turnos.
+
+Esta criatura pode usar este poder uma vez a cada 18 segundos.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~spwi943.spl~ BEGIN  // Encantamento Terrível: duração
   COPY_EXISTING ~spwi943.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~%uv_antes%~
     LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 5 rodadas~ para = ~Duração: 2 turnos~ RET uv_novo = txt END
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi955.spl~ BEGIN  // Símbolo, Dor: escrito
+  COPY_EXISTING ~spwi955.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Símbolo, Dor
+(Conjuração)
+
+Tipo: poder especial
+Alcance: 21 metros
+Duração: 4 horas
+Tempo de Lançamento: 1
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: Anula
+
+Cada inimigo na área recebe −2 na destreza e −4 nas jogadas de ataque por 4 horas. Uma jogada de salvamento contra Feitiço, com penalidade de 4, evita esse efeito.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1651,7 +3500,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spwish17.spl~ BEGIN  // Parar o Tempo: tempo na e
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~spyanc01.spl~ BEGIN  // Furacão: duração, teste, ajuste do teste
+ACTION_IF FILE_EXISTS_IN_GAME ~spyanc01.spl~ BEGIN  // Furacão: escrito
   COPY_EXISTING ~spyanc01.spl~ ~override~
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~Furacão
@@ -1668,6 +3517,22 @@ Cada inimigo na área é arremessado para longe por 2 segundos. Cada inimigo na 
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~ubsnobr.spl~ BEGIN  // Sopro de Golem de Neve: escrito
+  COPY_EXISTING ~ubsnobr.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Sopro de Golem de Neve
+
+Tipo: poder especial
+Alcance: 2,5 metros
+Duração: Instantânea
+Tempo de Lançamento: 2
+Área de Efeito: Cone de 5,5 metros
+Jogada de Salvamento: Especial
+
+Cada criatura na área sofre 2d4+2 de dano de frio, depois mais 2d4+2 de dano de frio, e fica sem agir por 1 segundo. Uma jogada de salvamento contra Sopro evita o segundo dano e a parada.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~uvba05dl.spl~ BEGIN  // Zona de Ar Puro: duração
   COPY_EXISTING ~uvba05dl.spl~ ~override~
     READ_STRREF 0x50 uv_antes
@@ -1676,11 +3541,83 @@ ACTION_IF FILE_EXISTS_IN_GAME ~uvba05dl.spl~ BEGIN  // Zona de Ar Puro: duraçã
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~uvbk01.spl~ BEGIN  // Enfurecer: teste
+ACTION_IF FILE_EXISTS_IN_GAME ~uvbb01.spl~ BEGIN  // Fúria Bárbara: escrito
+  COPY_EXISTING ~uvbb01.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Fúria do Bárbaro
+
+A fúria dura 5 rodadas. Enquanto ela dura, o personagem ganha +2 de Força e de Constituição e +2 nas jogadas de salvamento contra Feitiço, sofre -2 na Classe de Armadura e fica imune a encantamento, confusão, imobilização, imbecilidade, medo, labirinto, atordoamento, dreno de nível e sono.
+
+Com o nível, a fúria melhora:
+- Nível 11: +3 de Força e de Constituição. Uma vez por dia, o golpe que o mataria em fúria o deixa com 1 ponto de vida por 1 rodada.
+- Nível 14: o bônus contra Feitiço sobe para +4.
+- Nível 20: +4 de Força e de Constituição.
+- Nível 24: ao entrar em fúria, os inimigos a até 9 metros fogem de medo; uma jogada de salvamento contra Feitiço, com penalidade de 5, evita.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvbg04.spl~ BEGIN  // Destruir o Bem: escrito
+  COPY_EXISTING ~uvbg04.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~DESTRUIR O BEM
+
+O Destruir o Mal do paladino, virado contra os bons: 3d6 de dano mágico no nível 8 e mais 1d6 a cada 3 níveis a partir do 9, até 11d6 no nível 30. 1 vez por dia; 2 no 11 e 3 no 16. No 20 vale contra qualquer um.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvbk01.spl~ BEGIN  // Enfurecer: escrito
   COPY_EXISTING ~uvbk01.spl~ ~override~
     READ_STRREF 0x50 uv_antes
-    TEXT_SPRINT uv_novo ~%uv_antes%~
-    LPF uv_texto_junta STR_VAR txt = EVAL ~%uv_novo%~ mais = ~Do 10º nível em diante, o inimigo que ele vê foge de medo por 2 rodadas, a não ser que passe em uma jogada de salvamento contra Feitiço.~ RET uv_novo = txt END
+    TEXT_SPRINT uv_novo ~Enfurecer
+
+O estado enfurecido dura 1 turno. Enquanto enfurecido, o personagem ganha +1 para acertar, +3 no dano e 5 pontos de vida temporários, e fica imune a encantamento, confusão, imobilização, imbecilidade, medo, labirinto, aprisionamento, atordoamento, dreno de nível e sono.
+
+Com o nível, a fúria melhora:
+- Nível 6: meio ataque a mais por rodada.
+- Nível 9: o bônus no dano sobe para +4.
+- Nível 10: uma vez por fúria, o inimigo mais próximo foge por 2 rodadas; uma jogada de salvamento contra Feitiço evita.
+- Nível 12: uma vez por fúria, o golpe que o mataria o deixa com 1 ponto de vida por 1 rodada.
+- Nível 17: deixa de perder o fôlego no fim da fúria.
+- Nível 20: +3 para acertar e +6 no dano.
+
+Até o nível 16, o personagem perde o fôlego depois da fúria: -2 para acertar, no dano e na Classe de Armadura.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvcl01.spl~ BEGIN  // Curandeiro perito: escrito
+  COPY_EXISTING ~uvcl01.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~CURANDEIRO PERITO
+
+Uma Curar Ferimentos Leves por dia, além das memorizadas.
+
+Cada uma recupera 8 pontos de vida.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvfe05.spl~ BEGIN  // Chuva de flechas: escrito
+  COPY_EXISTING ~uvfe05.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~CHUVA DE FLECHAS
+
+1 vez por dia, uma flecha em cada inimigo à vista, até 1 por nível. Cada flecha causa 1d6 de dano perfurante, sem errar.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvocon.spl~ BEGIN  // Cone de Frio: escrito
+  COPY_EXISTING ~uvocon.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Cone de Frio
+(Evocação)
+
+Tipo: poder especial
+Alcance: 3,5 metros
+Duração: Instantânea
+Tempo de Lançamento: 5
+Área de Efeito: Cone de 5,5 metros
+Jogada de Salvamento: 1/2
+
+Cada criatura na área sofre 8d8 de dano de frio. Uma jogada de salvamento contra Feitiço reduz o dano à metade. Quem tem evasão pode escapar por completo.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END
@@ -1689,6 +3626,73 @@ ACTION_IF FILE_EXISTS_IN_GAME ~uvpcon.spl~ BEGIN  // Confusão: duração
     READ_STRREF 0x50 uv_antes
     TEXT_SPRINT uv_novo ~%uv_antes%~
     LPF uv_texto_troca STR_VAR txt = EVAL ~%uv_novo%~ de = ~Duração: 5 rodadas + 1 rodada/6 níveis~ para = ~Duração: 5 rodadas~ RET uv_novo = txt END
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvph02.spl~ BEGIN  // Glifo de proteção: escrito
+  COPY_EXISTING ~uvph02.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~GLIFO DE PROTEÇÃO
+
+Glifo de Proteção 1 vez por dia, fora as magias: 5d4 de dano elétrico até o nível 5 e 1d4 por nível a partir do 6, até 20d4 no nível 20. Uma jogada de salvamento contra Feitiço evita o dano.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvq73p.spl~ BEGIN  // Forma Selvagem: Pantera: escrito
+  COPY_EXISTING ~uvq73p.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~O druida pode virar uma pantera uma vez por dia: classe de armadura 6, 2 ataques de 2d6 e, em 1 golpe de cada 10, mais 2d8 das patas de trás.
+
+Ao mudar de forma, recupera 12 pontos de vida. Enquanto a forma durar, não lança feitiços.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvq74p.spl~ BEGIN  // Forma Selvagem: Monte Trepidante: escrito
+  COPY_EXISTING ~uvq74p.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~O druida pode virar um monte trepidante uma vez por dia: classe de armadura 0, 2 ataques de 2d8, imune a fogo. Metade dos golpes prende o alvo por 7 segundos e o esmaga (1d4, três vezes; um salvamento contra morte evita o dano).
+
+Ao mudar de forma, recupera 12 pontos de vida. Enquanto a forma durar, não lança feitiços.~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvss01.spl~ BEGIN  // Mudança de Forma: Lobisomem: escrito
+  COPY_EXISTING ~uvss01.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Lobisomem
+
+Ataques por Rodada: 2
+Dano: 1d6 (cortante, atinge como uma arma +2; +3 a partir do nível 9 e +4 a partir do nível 11)
+Vida máxima: +5 por nível a partir do nível 2 (+10 no nível 2, até +60 no nível 12), enquanto durar a forma
+Dano adicional por golpe: 1d6 (cortante) a partir do nível 4, 1d8 a partir do nível 8 e 1d10 a partir do nível 12
+Classe de Armadura Base: 1
+Força: 19
+Destreza: 16
+Resistência à Magia: 20%~
+    PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvss02.spl~ BEGIN  // Mudança de Forma: Lobisomem Maior: escrito
+  COPY_EXISTING ~uvss02.spl~ ~override~
+    READ_STRREF 0x50 uv_antes
+    TEXT_SPRINT uv_novo ~Mudança de Forma: Lobisomem Maior
+
+Força: 21
+Destreza: 20
+Classe de Armadura Base: -6
+Ataques por Rodada: 3
+Dano: 1d8 (cortante, atinge como uma arma +2; +3 a partir do nível 9 e +4 a partir do nível 11)
+Vida máxima: +5 por nível a partir do nível 2 (+10 no nível 2, até +60 no nível 12), enquanto durar a forma
+Dano adicional por golpe: 1d6 (cortante) a partir do nível 4, 1d8 a partir do nível 8 e 1d10 a partir do nível 12
+
+Habilidades Especiais:
+- Resistência ao Fogo: 50%
+- Resistência ao Frio: 50%
+- Resistência à Eletricidade: 50%
+- Resistência ao Ácido: 50%
+- Resistência à Magia: 40%
+
+- Regeneração: 1 ponto de vida a cada 2 segundos~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END

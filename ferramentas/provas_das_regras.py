@@ -56,6 +56,7 @@ PROVAS = {
     "faixas": ("P138", "faixas", []),
     "estados": ("P391", "estados", []),
     "monstro-do-guia": ("P395", "monstro_do_guia", []),
+    "prazos-originais": ("P154", "prazos_originais", []),
     # pericias
     "busca": ("P329", "busca", EQ),
     "punga": ("P330", "punga", EQ),

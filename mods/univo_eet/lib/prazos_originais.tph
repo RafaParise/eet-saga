@@ -1,0 +1,78 @@
+// prazos_originais.tph - P154, componente 2820 (telemetria, 01/01/2027): tres feiticos do Icewind Dale 2 que a conversao deixou com prazo errado voltam ao do jogo comprado. Com o sim do Rafael (01/01/2027)
+// Vigor Troll (iwwi620): sem fim -> 20 rodadas. Perdicao (iwpr111): 1200 s em todo nivel -> 1 turno por nivel. Invocacao de Monstro III (iwin968): sem fim -> 3 rodadas + 1 por nivel.
+// Fontes: docs/PRAZOS-CONTRA-O-ORIGINAL.md. Confere: prazos_originais.py JOGO sai 0. Por cima do 2800 (o texto sai daqui). Rodar duas vezes da no mesmo.
+
+// por_nivel = 1: uma forma para cada nivel, de 1 a 30 (o teto do original), com os efeitos copiados da primeira. Prazo = base + passo * nivel, em segundos
+DEFINE_PATCH_FUNCTION uv_prazo INT_VAR base = 0 passo = 0 por_nivel = 0 BEGIN
+  READ_LONG 0x64 uv_ho
+  READ_SHORT 0x68 uv_hn
+  READ_LONG 0x6a uv_fo
+  PATCH_IF uv_hn < 1 || uv_fo < uv_ho + 0x28 * uv_hn BEGIN
+    PATCH_FAIL ~uv_prazo: %SOURCE_FILE% sem forma, ou com os efeitos antes dela~
+  END
+  PATCH_IF por_nivel = 1 && uv_hn = 1 BEGIN
+    READ_SHORT (uv_ho + 0x1e) uv_en
+    READ_SHORT (uv_ho + 0x20) uv_ei
+    uv_todos = (SOURCE_SIZE - uv_fo) / 0x30
+    uv_fim = uv_fo + 0x30 * uv_todos
+    INSERT_BYTES uv_fim (0x30 * uv_en * 29)
+    FOR (uv_i = 0; uv_i < 29; ++uv_i) BEGIN
+      FOR (uv_b = 0; uv_b < 0x30 * uv_en; uv_b += 4) BEGIN
+        READ_LONG (uv_fo + 0x30 * uv_ei + uv_b) uv_v
+        WRITE_LONG (uv_fim + 0x30 * uv_en * uv_i + uv_b) uv_v
+      END
+    END
+    INSERT_BYTES (uv_ho + 0x28) (0x28 * 29)
+    FOR (uv_i = 1; uv_i < 30; ++uv_i) BEGIN
+      FOR (uv_b = 0; uv_b < 0x28; uv_b += 4) BEGIN
+        READ_LONG (uv_ho + uv_b) uv_v
+        WRITE_LONG (uv_ho + 0x28 * uv_i + uv_b) uv_v
+      END
+      WRITE_SHORT (uv_ho + 0x28 * uv_i + 0x10) (uv_i + 1)
+      WRITE_SHORT (uv_ho + 0x28 * uv_i + 0x20) (uv_todos + uv_en * (uv_i - 1))
+    END
+    uv_hn = 30
+    uv_fo += 0x28 * 29
+    WRITE_SHORT 0x68 uv_hn
+    WRITE_LONG 0x6a uv_fo
+  END
+  FOR (uv_i = 0; uv_i < uv_hn; ++uv_i) BEGIN
+    READ_SHORT (uv_ho + 0x28 * uv_i + 0x10) uv_nivel
+    READ_SHORT (uv_ho + 0x28 * uv_i + 0x1e) uv_en
+    READ_SHORT (uv_ho + 0x28 * uv_i + 0x20) uv_ei
+    FOR (uv_j = uv_ei; uv_j < uv_ei + uv_en; ++uv_j) BEGIN
+      READ_SHORT (uv_fo + 0x30 * uv_j) uv_op
+      READ_BYTE (uv_fo + 0x30 * uv_j + 0xc) uv_quando
+      PATCH_IF uv_op = 177 || uv_quando = 0 BEGIN  // o 177 passa o prazo dele ao arquivo que chama; som e brilho (permanentes, sem prazo) ficam
+        WRITE_BYTE (uv_fo + 0x30 * uv_j + 0xc) 0
+        WRITE_LONG (uv_fo + 0x30 * uv_j + 0xe) (base + passo * uv_nivel)
+      END
+    END
+  END
+END
+
+// a linha Duracao passa a dizer o prazo novo; o texto ganha numero proprio, os outros donos dele nao mudam
+DEFINE_PATCH_FUNCTION uv_prazo_texto STR_VAR prazo = ~~ corpo = ~~ BEGIN
+  READ_STRREF 0x50 uv_antes
+  TEXT_SPRINT uv_novo ~%uv_antes%~
+  INNER_PATCH_SAVE uv_novo ~%uv_antes%~ BEGIN
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~Duração: *[^%WNL%%LNL%%MNL%]*~ ~Duração: %prazo%~
+    REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~por 4 horas~ ~%corpo%~
+  END
+  PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
+END
+
+COPY_EXISTING ~iwwi620.spl~ ~override~
+  LPF uv_prazo INT_VAR base = 120 END
+  LPF uv_prazo_texto STR_VAR prazo = ~2 turnos~ corpo = ~por 2 turnos~ END
+BUT_ONLY
+
+COPY_EXISTING ~iwpr111.spl~ ~override~
+  LPF uv_prazo INT_VAR passo = 60 por_nivel = 1 END
+  LPF uv_prazo_texto STR_VAR prazo = ~1 turno/nível~ corpo = ~por 1 turno por nível~ END
+BUT_ONLY
+
+COPY_EXISTING ~iwin968.spl~ ~override~
+  LPF uv_prazo INT_VAR base = 18 passo = 6 por_nivel = 1 END
+  LPF uv_prazo_texto STR_VAR prazo = ~3 rodadas + 1 rodada/nível~ corpo = ~por 3 rodadas mais 1 por nível~ END
+BUT_ONLY

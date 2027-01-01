@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Motivo do 2230: so o conferidor mudou
+- Leva 21 com o 2820: reguas dos textos conhecem o feitico mexido pelos dois componentes
+- Leva 21: as duas leituras reprovadas tratadas; régua dos poderes conhece o 2800
+- Junta o P154: 2820 (três prazos do original) e os textos dos feitiços que dizem o que o arquivo faz
+- Conserto do SUNAS a fazer
 - Notebook ocupado
 - Perguntas em aberto
 - P82: as 89 missões sem fim comparadas com os originais, nenhuma perdida; provas orfas na bateria
@@ -12,11 +17,19 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - O que espera o sim
 - P82: mede em que áreas o motor ja entrou (264 de 1270) e prova nova que entra em todas
 - Como seguir o ensaio
+- P154: os 67 textos com número errado ou calado dizem o que o arquivo faz (item 3)
 - Montagem do zero: cada passo para se nascer nome repetido so com outra caixa
 - Montagem do zero: item e bolsa depois da aparencia, que eles exigem (pararia no meio; achado no ensaio)
 - Retratos: os seis ja gravados pela equipe ficam (a montagem do zero parava aqui; achado no ensaio)
 - Prova dos estados: gênio e bardo com 5 ataques por rodada, para a cena não ficar sem prova por acaso
+- Merge branch 'trab-tel-luta' into junta-p154
+- Merge branch 'trab-tel-guia' into junta-p154
+- 2820: a partida da 0 nos três feitiços; a prova procura o 177 do Vigor Troll, que e o que o save guarda
+- P154: o texto diz quantas criaturas vem, conferido em todo texto com invocação (efeito 67, direto ou por 177)
+- P154: os nove devolvidos pela EET, e mais três (quantas criaturas vem, volta a forma normal)
+- P154: 78 poderes de criatura passam a dizer o que fazem (mostravam o texto de outro, ou so o intervalo)
 - Juntar depois da leva 21
+- P154: as dez descrições do jogador dizem o que o poder faz em cada nível (Enfurecer, Fúria Bárbara, lobisomens, lobo, ursos, Destruir o Bem, Glifo, Chuva de flechas)
 - Montagem do zero: trava de disco por passo
 - Passivas: efeito 326 dito como condição; tabela refeita na leva 20 (60 classes e kits, 0 a olhar)
 - P84: montagem do zero, parte 2 (do 975 em diante, com os scripts que receita nenhuma chamava)
@@ -25,6 +38,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Biografia na tela: equipe incompleta sai 2 (sem prova), não 1
 - Evasão: conferência do anuncio repetido no jogo instalado (a foto do fim vinha depois da recarga e não provava nada)
 - P84: base da montagem do zero (sem Subrace) na ordem provada pela leva 20, com o mapa que faltava na receita
+- Junta a main (anel dos saves, sub-racas) no ramo do 2820; a prova dos prazos usa o modulo comum dos saves
+- P154: componente 2820, três feitiços do Icewind Dale 2 com o prazo do original (Vigor Troll, Perdição, Invocação de Monstro III), com o sim do Rafael; conferidor, teste e prova em partida (partida ainda na fila)
 - P84: a montagem do zero põe as nossas sub-racas no lugar do mod Subrace (740 e 750 saem)
 - Provas: a ordem dos saves rapidos num modulo so (anel de 4), nem relógio nem número; leva 21 lançada e respostas do Rafael
 - P395: monstro montado so pelo guia, visto em partida

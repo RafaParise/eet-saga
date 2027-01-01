@@ -96,8 +96,17 @@ def tra(numero):
     return re.search(rf"(?m)^@{numero}\s*=\s*~([^~]*)~", (MOD / "tra/pt_br/setup.tra").read_text(encoding="utf-8"))[1]
 
 
+def sem_os_do_2800(textos, casos):
+    """o 2800 reescreve a descricao destes feiticos; quem a confere e o consertos_textos.py (leitura textos-de-todos). Nome e icone continuam aqui"""
+    dele = {n.lower() for c in casos if c["destino"] == "texto" for n in c["feiticos"]}
+    return {n: {**x, "muda": [q for q in x.get("muda", []) if q != "texto"]} if n.lower() in dele else x for n, x in textos.items()}
+
+
 def esperado(jogo, textos):
-    if "#2500 " not in (Path(jogo) / "WeiDU.log").read_text(encoding="utf-8", errors="replace"):
+    log = (Path(jogo) / "WeiDU.log").read_text(encoding="utf-8", errors="replace")
+    if "#2800 " in log:
+        textos = sem_os_do_2800(textos, json.loads((Path(__file__).resolve().parents[1] / "docs/textos-de-todos.json").read_text("utf-8")))
+    if "#2500 " not in log:
         return textos
     return depois(textos, (MOD / "lib/poderes_de_criaturas.tph").read_text(encoding="utf-8"), tra)
 

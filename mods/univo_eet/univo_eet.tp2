@@ -2034,6 +2034,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~k#famsum.bcs~ @3
 INCLUDE ~univo_eet/lib/consertos_familiar_vaga.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P154 (telemetria, 01/01/2027, com o sim do Rafael): Vigor Troll, Perdicao e Invocacao de Monstro III voltam ao prazo do Icewind Dale 2 comprado. Por cima do 2800, que escreve o texto antigo. Confere: prazos_originais.py JOGO sai 0
+BEGIN @1693 DESIGNATED 2820 LABEL ~univo_eet-prazos-originais~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~iwwi620.spl~ && FILE_EXISTS_IN_GAME ~iwpr111.spl~ && FILE_EXISTS_IN_GAME ~iwin968.spl~ @3
+
+INCLUDE ~univo_eet/lib/prazos_originais.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
