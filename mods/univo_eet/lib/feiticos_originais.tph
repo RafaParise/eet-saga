@@ -49,8 +49,13 @@ END ELSE BEGIN
 END
 OUTER_SET uv_num_nevoa = uvnevoa
 
-// os tres degraus do acido: cada um, ao ferir, segura os outros ate a vez deles. Numeros do #deathf1, #deathf2 e #deathf3
-DEFINE_ACTION_FUNCTION uv_degrau INT_VAR acido = 0 espera1 = 0 espera2 = 0 espera3 = 0 STR_VAR nome = ~~ BEGIN
+// os tres degraus do acido: 4, 8 e 16 (#deathf1 a #deathf3). No original cada um segura os outros pelo efeito 206, mas os tres sao lancados no mesmo instante e, na 1a rodada, caem juntos: 28 (visto em partida, 01/01/2027).
+// Aqui quem decide o degrau sao dois estados do proprio jogo que ninguem usa: ACID_LEVEL_2 (ja levou o 1o) e ACID_LEVEL_3 (ja levou o 2o). Duram 9 s: passam de um pulso (6,7 s) e nao chegam a dois; quem sai da nevoa por uma rodada recomeca do 4.
+OUTER_SET uv_n2 = IDS_OF_SYMBOL (~splstate~ ~ACID_LEVEL_2~)
+OUTER_SET uv_n3 = IDS_OF_SYMBOL (~splstate~ ~ACID_LEVEL_3~)
+ACTION_IF uv_n2 < 1 || uv_n3 < 1 BEGIN FAIL ~2830: splstate.ids sem ACID_LEVEL_2 e ACID_LEVEL_3~ END
+// imune a si mesmo quando o estado barra1 (ou barra2) esta (linha 110 da splprot) ou nao esta (111)
+DEFINE_ACTION_FUNCTION uv_degrau INT_VAR acido = 0 barra1 = 0 linha1 = 0 barra2 = 0 linha2 = 0 marca = 0 STR_VAR nome = ~~ BEGIN
   CREATE SPL ~%nome%~
     WRITE_LONG 0x08 (0 - 1)
     WRITE_LONG 0x0c (0 - 1)
@@ -65,19 +70,18 @@ DEFINE_ACTION_FUNCTION uv_degrau INT_VAR acido = 0 espera1 = 0 espera2 = 0 esper
     WRITE_BYTE 0x72 1
     WRITE_BYTE (0x72 + 0xc) 1
     WRITE_SHORT (0x72 + 0x26) 1
-    LPF ADD_SPELL_EFFECT INT_VAR opcode = 12 target = 2 power = 6 parameter1 = acido parameter2 = 65536 timing = 1 resist_dispel = 1 savingthrow = 0x1000000 insert_point = 0 END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 324 target = 2 power = 6 parameter1 = barra1 parameter2 = linha1 resist_dispel = 2 insert_point = 0 STR_VAR resource = EVAL ~%nome%~ END
     uv_onde = 1
-    FOR (uv_i = 1; uv_i < 4; ++uv_i) BEGIN
-      uv_s = (uv_i = 1 ? espera1 : (uv_i = 2 ? espera2 : espera3))
-      PATCH_IF uv_s > 0 BEGIN
-        LPF ADD_SPELL_EFFECT INT_VAR opcode = 206 target = 2 power = 6 parameter1 = (0 - 1) duration = uv_s insert_point = uv_onde STR_VAR resource = EVAL ~uvnevo%uv_i%~ END
-        uv_onde += 1
-      END
+    PATCH_IF barra2 > 0 BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 324 target = 2 power = 6 parameter1 = barra2 parameter2 = linha2 resist_dispel = 2 insert_point = 1 STR_VAR resource = EVAL ~%nome%~ END
+      uv_onde = 2
     END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 12 target = 2 power = 6 parameter1 = acido parameter2 = 65536 timing = 1 resist_dispel = 1 savingthrow = 0x1000000 insert_point = uv_onde END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 328 target = 2 power = 6 parameter2 = marca duration = 9 special = 1 insert_point = (uv_onde + 1) END
 END
-LAF uv_degrau INT_VAR acido = 4  espera1 = 7 espera2 = 5 espera3 = 5 STR_VAR nome = ~uvnevo1~ END
-LAF uv_degrau INT_VAR acido = 8  espera1 = 7 espera2 = 7 espera3 = 5 STR_VAR nome = ~uvnevo2~ END
-LAF uv_degrau INT_VAR acido = 16 espera1 = 7 espera2 = 7 STR_VAR nome = ~uvnevo3~ END
+LAF uv_degrau INT_VAR acido = 4  barra1 = uv_n2 linha1 = 110 barra2 = uv_n3 linha2 = 110 marca = uv_n2 STR_VAR nome = ~uvnevo1~ END
+LAF uv_degrau INT_VAR acido = 8  barra1 = uv_n2 linha1 = 111 barra2 = uv_n3 linha2 = 110 marca = uv_n3 STR_VAR nome = ~uvnevo2~ END
+LAF uv_degrau INT_VAR acido = 16 barra1 = uv_n3 linha1 = 111 marca = uv_n3 STR_VAR nome = ~uvnevo3~ END
 
 COPY_EXISTING ~idwi019.spl~ ~override~
   READ_LONG 0x64 uv_ho
@@ -87,8 +91,8 @@ COPY_EXISTING ~idwi019.spl~ ~override~
   PATCH_IF uv_en = 1 BEGIN  // so a lentidao: falta tudo o mais
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 15 target = 2 power = 6 parameter1 = (0 - 2) resist_dispel = 1 duration = 6 savingthrow = 1 insert_point = 0 END
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 44 target = 2 power = 6 parameter1 = (0 - 2) resist_dispel = 1 duration = 6 savingthrow = 1 insert_point = 1 END
-    FOR (uv_i = 1; uv_i < 4; ++uv_i) BEGIN
-      LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 2 power = 6 parameter2 = 1 timing = 1 insert_point = (2 + uv_i) STR_VAR resource = EVAL ~uvnevo%uv_i%~ END
+    FOR (uv_i = 3; uv_i > 0; --uv_i) BEGIN  // do 3o ao 1o: o estado que um degrau poe nao abre o seguinte no mesmo pulso
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 2 power = 6 parameter2 = 1 timing = 1 insert_point = (6 - uv_i) STR_VAR resource = EVAL ~uvnevo%uv_i%~ END
     END
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 142 target = 2 power = 6 parameter2 = 41 duration = 2 insert_point = 6 END
   END

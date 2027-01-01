@@ -30,7 +30,7 @@ RUINS, BONS, MORTO = ("uvqr0", "uvqr1", "uvqr2", "uvqr3"), ("uvqb0", "uvqb1", "u
 MEIO = (550, 250)
 LOUCOS = {f"uvqf{k:x}": "uvzfur1" for k in range(12)} | {f"uvqg{k}": "uvzfur0" for k in range(4)}
 SAVES_N, SAVES_F = 20, 16
-DEGRAUS = [0, 4, 12] + [12 + 16 * k for k in range(1, 16)]  # o motor da 17 pulsos para o 15 do projetil: 252 no fim (medido em 01/01/2027)
+DEGRAUS = [0, 4, 12] + [12 + 16 * k for k in range(1, 14)]  # 15 pulsos: 220 no fim
 
 
 def montar(copia):
@@ -84,7 +84,7 @@ def fases():
     gente += [nasce(c, MEIO[0] - 60 + 60 * k, MEIO[1] + 260) for k, c in enumerate(SECA)] + [nasce(c, MEIO[0] - 120 + 34 * k, MEIO[1]) for k, c in enumerate((*RUINS, *BONS, MORTO))]
     n = [*la.fases(longe), (2500, " ".join(gente)), (6000, pe.SALVA), (900, "uvLog('salva0.')")]
     for k, (c, (spl, _)) in enumerate(SECA.items()):
-        n += [(600, lanca(c, spl, MEIO)), *salvas(k + 1, k + 2, 5500)]
+        n += [(600, lanca(c, spl, MEIO)), *salvas(k + 1, k + 2, 11000)]  # com 5,5 s o dano so aparecia no save seguinte (01/01/2027)
     n += [(600, " ".join(lanca(c, s, p) for c, (s, p) in NEVOA.items())), *salvas(4, SAVES_N, 6500), (2500, "uvLog('salvo.')"), (400, "uvLog('fim')")]
     roda = [nasce(c, 300 + 110 * (k % 6), 250 + 110 * (k // 6)) for k, c in enumerate(LOUCOS)]
     f = [*la.fases(longe), (2500, " ".join(roda)), (6000, pe.SALVA), (900, "uvLog('salva0.')"), (600, " ".join(E(f'ActionOverride("{c}",ReallyForceSpellRES("{s}",Myself))') for c, s in LOUCOS.items())),
@@ -128,7 +128,7 @@ def julgar_n(s):
         if not agora:
             out.append((not any(perdas), f"nevoa de antes: perdas {perdas}"))
             continue
-        out.append((perdas[-1] in DEGRAUS[-3:] and set(perdas) <= set(DEGRAUS) and {4, 12} & set(perdas) != set(), f"nevoa de agora: perdas {perdas}; devia subir 4, 12, 28, e de 16 em 16 ate 252"))
+        out.append((perdas[-1] in DEGRAUS[-2:] and set(perdas) <= set(DEGRAUS) and {4, 12} <= set(perdas), f"nevoa de agora: perdas {perdas}; devia subir 4, 12, 28, e de 16 em 16 ate 220"))
         pena = [sorted(falta(x[a], t, "uvznev1", {15, 44})) for t, x in s[3:]]
         out.append(([15, 44] in pena, f"nevoa de agora: Forca e Destreza a menos em {pena.count([15, 44])} dos saves"))
     return out
@@ -167,7 +167,7 @@ def main(argv=None):
             gam = q.v.gam_de(base)
             gam.write_bytes(q.mm.forte(gam.read_bytes()))
         passos = {c: la.VAZIA + "".join(f" log:UVREF.salva{k}[.]" * 2 + (f" foto:cena{k}" if k in (1, 3, 6, 10) else "") + (f" saves:s{k // 3},0" if k % 3 == 2 or k == n - 1 else "") for k in range(n)) + " log:UVREF.salvo[.]" * 2 + " log:UVREF.fim" for c, n in (("n", SAVES_N), ("f", SAVES_F))}
-        saiu = q.p.rodar(a.copia, a.destino, fases(), passos, base=base, juntos=1, prazo=420, postos=q.p.quieto(a.copia) | {a.copia / "override" / n: d for n, d in montar(a.copia).items()})
+        saiu = q.p.rodar(a.copia, a.destino, fases(), passos, base=base, juntos=1, prazo=480, postos=q.p.quieto(a.copia) | {a.copia / "override" / n: d for n, d in montar(a.copia).items()})
         print("".join(f"{x}\n" for c in saiu for x in saiu[c] if x.startswith(("ERRO", "nao"))), end="")
     fim = julgar_n(ler(a.destino / "n")) + julgar_f(ler(a.destino / "f"))
     for certo, texto in fim:

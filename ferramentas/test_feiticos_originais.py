@@ -28,7 +28,7 @@ def jogo(tmp_path_factory):
     (t / "lang/en_US").symlink_to("pt_BR")
     for n in VEM:
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
-    for n in ("projectl", "missile"):
+    for n in ("projectl", "missile", "splstate"):
         (t / f"override/{n}.ids").write_bytes(l.ler(n, "ids"))
     (t / "override/uvpr023.pro").write_bytes(l.ler("uvpr023", "pro"))
     for n in ("furia_animal", "feiticos_originais", "consertos_textos"):
@@ -78,3 +78,16 @@ def test_sem_o_projetil_proprio_a_regua_reprova(jogo):
     b = bytearray(l.ler("idwi019", "spl"))
     struct.pack_into("<H", b, struct.unpack_from("<I", b, 0x64)[0] + 0x26, 718)
     assert p.projetil(l, bytes(b)) != p.PULSO
+
+
+def test_quem_sai_da_nevoa_recomeca(jogo):
+    l = Leitor(jogo[0])
+    assert p.pulsos(l, 7) == [4, 8, 16, 16, 16, 16, 16]
+    assert p.pulsos(l, 6, sai=(3, 4)) == [4, 8, 16, 0, 0, 4]
+
+
+def test_os_estados_do_acido_sao_so_nossos(jogo):
+    """ACID_LEVEL_2 e 3 existem no jogo e nenhum feitico ou item os punha antes"""
+    l = Leitor(COPIA)
+    donos = {n for ext in ("spl", "itm") for n in l.nomes(ext) if len(b := l.ler(n, ext) or b"") >= 0x72 for op, _, p2, *_ in fu.efeitos(b) if op == 328 and p2 in (253, 254)}
+    assert donos <= {"uvnevo1", "uvnevo2", "uvnevo3"}

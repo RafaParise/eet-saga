@@ -16,6 +16,8 @@ from prazos_originais import formas, no_nivel  # noqa: E402
 ORIGINAL = Path(__file__).resolve().parent.parent / "Icewind Dale Enhanced Edition"
 ACIDO, MAGICO, METADE = 65536, 4194304, 256
 DEGRAUS = {1: (4, {1: 7, 2: 5, 3: 5}), 2: (8, {1: 7, 2: 7, 3: 5}), 3: (16, {1: 7, 2: 7})}  # degrau: (acido, {degrau que segura: segundos})
+PASSO, ESTADO = 100 / 15, 9  # segundos entre pulsos; quanto dura o estado que lembra o degrau
+SEQUENCIA = [4, 8] + [16] * 13  # o que os 15 pulsos tem de tirar de quem fica parado na nevoa
 PULSO = {"raio do gatilho": 200, "raio": 200, "espera entre pulsos": 100, "pulsos": 15}
 AQUI = {"nevoa": "idwi019", "degrau": "uvnevo%d", "seca": "idwi805"}
 LA = {"nevoa": "spwi030", "degrau": "#deathf%d", "seca": "spwi812"}
@@ -43,6 +45,25 @@ def projetil(l, b):
     return {}
 
 
+def pulsos(l, n=15, sai=()):
+    """[acido de cada pulso], seguindo os efeitos dos tres degraus como o motor: 324 barra o proprio feitico, 328 poe o estado. sai = pulsos em que a criatura esta fora"""
+    ordem = [e["res"] for e in efeitos(l.ler(AQUI["nevoa"], "spl")) if e["op"] == 146]
+    estado, out = {}, []
+    for k in range(n):
+        agora, soma = k * PASSO, 0
+        for nome in () if k in sai else ordem:
+            for e in efeitos(l.ler(nome, "spl")):
+                tem = estado.get(e["p1"], -1) > agora
+                if e["op"] == 324 and e["res"] == nome and tem == {110: True, 111: False}[e["p2"]]:
+                    break
+                if e["op"] == 12 and e["p2"] == ACIDO:
+                    soma += e["p1"]
+                if e["op"] == 328:
+                    estado[e["p2"]] = agora + e["seg"]
+        out.append(soma)
+    return out
+
+
 def nevoa(l, nomes):
     b, out = l.ler(nomes["nevoa"], "spl"), []
     es = efeitos(b)
@@ -51,8 +72,9 @@ def nevoa(l, nomes):
         out.append(f"Forca e Destreza: {pena}")
     if [(e["p1"], e["seg"]) for e in es if e["op"] == 126] != [(50, 2)]:
         out.append("o passo nao cai a metade")
-    if [e["res"] for e in es if e["op"] == 146] != [nomes["degrau"] % k for k in DEGRAUS]:
-        out.append("nao chama os tres degraus do acido, nesta ordem")
+    ordem = [e["res"] for e in es if e["op"] == 146]
+    if sorted(ordem) != [nomes["degrau"] % k for k in DEGRAUS]:
+        out.append(f"nao chama os tres degraus do acido: {ordem}")
     for k, (acido, segura) in DEGRAUS.items():
         d = l.ler(nomes["degrau"] % k, "spl")
         if not d:
@@ -61,8 +83,10 @@ def nevoa(l, nomes):
         ds = efeitos(d)
         if [(e["p1"], e["p2"], e["salva"]) for e in ds if e["op"] == 12] != [(acido, ACIDO, 0)]:
             out.append(f"degrau {k}: o dano nao e {acido} de acido")
-        if {e["res"]: e["seg"] for e in ds if e["op"] == 206} != {nomes["degrau"] % q: s for q, s in segura.items()}:
+        if nomes is LA and {e["res"]: e["seg"] for e in ds if e["op"] == 206} != {nomes["degrau"] % q: s for q, s in segura.items()}:
             out.append(f"degrau {k}: as esperas nao sao as do original")
+    if nomes is AQUI and not any("falta o degrau" in x for x in out) and (v := pulsos(l)) != SEQUENCIA:
+        out.append(f"os pulsos tiram {v}, e deviam tirar {SEQUENCIA}")
     if (p := projetil(l, b)) != PULSO:
         out.append(f"projetil: {p}")
     return out
