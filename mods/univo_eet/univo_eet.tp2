@@ -2058,6 +2058,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bgee.lua~ @3
 INCLUDE ~univo_eet/lib/missoes_gemeas.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P89 (telemetria, 01/01/2027): o que ficou por entregar num jogo caia em quem tem o mesmo nome no save carregado depois. Serve nas duas interfaces. Depois do 1360 e da univo_aparencia; so mexe no ui.menu e no m_uvtale.lua. Confere: entrega_esquecida.py JOGO. Prova: provar_entrega_esquecida.py COPIA DESTINO --instalado
+BEGIN @1696 DESIGNATED 2850 LABEL ~univo_eet-entrega-esquecida~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ui.menu~ && FILE_EXISTS_IN_GAME ~m_uvtald.lua~ && FILE_EXISTS_IN_GAME ~m_uvapar.lua~ @3
+
+INCLUDE ~univo_eet/lib/entrega_esquecida.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P86 (01/01/2027): no BG1 e no Dragonspear, 61 das 82 descricoes de classe diziam a regra velha. Depois de TODOS os que escrevem descricao. So mexe em quatro tabelas de texto. Confere: regras_iguais.py JOGO
 BEGIN @1697 DESIGNATED 2860 LABEL ~univo_eet-textos-iguais~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

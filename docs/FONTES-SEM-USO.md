@@ -11,6 +11,9 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 | COMBINACOES-MODS 2, 7, 20 | P176 | CONFERIDO. 2 (música do menu do BG1) e 7 (Korlasz) já estão no `BUGS-CONHECIDOS.md` como relatos 288 e 268 do Fixpack, ainda por medir em jogo. 20 (experiência alta no prólogo do IWD2) não se aplica: é do componente 130 da IWD_EET_Integration, e aqui só o 100 está instalado | medir 288 e 268 |
 | PUNHO-DO-MONGE | P324, P139 | Dano do punho por nível em cada jogo e edição; o IWD2 conta os ataques por rodada de outro jeito | usar como fonte na ficha do monge |
 | BARDOS, BARDOS-2 | P322, P139, P391 | CONFERIDO contra o livro, abaixo. Um defeito: o texto da habilidade Canção do Escaldo dizia +2 e +4; a canção dá +1, +2 no 8 e +3 no 14. Corrigido no `setup.tra`, com teste | entra na próxima montagem |
+| PALADINOS-2, GUERREIROS-2 | P322 | Lidas em 01/01 contra o `CLASSES-LIVROS.md`. Paladino: doença, salvaguarda, cura pelas mãos e expulsar já entram pelo 2190. Kensai da Dragon 189: +1 a cada 3 níveis e iniciativa -1 a cada 4, como no jogo; os tetos do livro (+5 e -3) ENFRAQUECERIAM. Mestre no Combat & Tactics: já no ESTADO | nada |
+| MAGIAS-LIVROS | P336 | 115 diferenças contra o livro | nada: o Rafael disse "por enquanto não vamos mexer" (FALAS.md:703) |
+| QUEBRAS-DE-REGRA-3, GUIA-PROVAS-SEM-PARTIDA | P270, P275 | já têm dono no univo-core (`ORDEM-DE-TRABALHO.md` e as provas de lá) | nada aqui |
 | PATRULHEIROS, PATRULHEIROS-2 | P334, P322 | O livro do patrulheiro não tem arqueiro: o `FERALAN` do livro é outra coisa. O Archer élfico é kit de guerreiro | citar a fonte certa na ficha do Arqueiro |
 | XAMA-2, XAMA-FEITICEIRO | P322 | Três livros, três preços para o xamã. A 2ª edição lida não tem conjurador espontâneo | escolher um livro e escrever qual |
 | MAGIA-SELVAGEM | P322, P148 | As duas tabelas do Tome of Magic; a de variação de nível para no 9 | comparar com a tabela de surtos do jogo |
@@ -39,8 +42,8 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 | Mortalha de Fogo (3 textos) | "podagras de fogo saem do corpo": podagra é a doença gota | CORRIGIDO em `correcoes_tlk.json` e no `consertos_textos`: "jatos de fogo" |
 | Esfera Cromática `spwi118` | no nível 7 o texto diz paralisa; o efeito é atordoar (45) por 2 turnos. Os níveis 2 e 6 não dizem a duração (10 s e 1 turno) | CORRIGIDO em `correcoes_tlk.json`, com os dois prazos |
 | Emoção: Coragem e Esperança `spwi426`, `spwi427` | os textos dizem 3 m e 2 m; as duas usam o mesmo projétil, raio 128 (o da Emoção: Medo, 2,5 m) | CORRIGIDO em `correcoes_tlk.json`: 2,5 m nos dois (128 pontos = 2,25 m pela escala das outras magias) |
-| Invocação de Animal I `sppr402` | o texto diz 2 ou 3; a wiki diz que vêm 1 ou 2. O arquivo pede 14 níveis, de lobo (4) e cão (2) | MEDIDO 01/01: vieram 1 ou 2 em 5 lançamentos limpos (leva 20, `provar_animais.py`, saída 1). O "2 ou 3" está errado no mínimo; amostra maior na fila antes de escrever o texto |
-| Invocação de Animal II `sppr501`, III `sppr602`, Conjurar Animais `sppr604` | os textos dizem 1 a 3, 2 ou 3, 1 ou 2; o arquivo pede 28, 50 e 80 níveis, pelo mesmo efeito 127 da I, cuja conta é do motor | NA FILA: `provar_animais.py --magia sppr501,sppr602,sppr604` |
+| Invocação de Animal I `sppr402` | o texto dizia 2 ou 3 | CORRIGIDO em `correcoes_tlk.json`: 1 ou 2 (10 lançamentos limpos na leva 20: 5 com 1, 5 com 2) |
+| Invocação de Animal II `sppr501`, III `sppr602`, Conjurar Animais `sppr604` | 1 a 3, 2 ou 3, 1 ou 2 | CERTOS, nenhum fora do texto (01/01, `provar_animais.py`, saída 0): II deu 1 duas vezes e 2 cinco (3 não saiu); III deu 2 quatro vezes e 3 uma; Conjurar deu 2 nas seis |
 | Invocação de Monstro I a VII, Convocar Sombra, Espreitador, Inseto Gigante | contagem do texto contra o efeito 331 | CERTO por leitura: 2d3, 1d6, 1d4, 1d3, 1d3, 1d3, 1d2; 3; 2; 1 mais 1d2 |
 | Hobgoblin e kobold invocados `hobgobsu`, `koboldsu` | a ficha diz 0 ataques por rodada | com o arco, certo: ele põe 2 (efeito 1). SUSPEITA: são 20 flechas (10 rodadas) e a Invocação III dura 13 ou mais; depois sobra a espada, com 0 ataques. Falta a partida |
 

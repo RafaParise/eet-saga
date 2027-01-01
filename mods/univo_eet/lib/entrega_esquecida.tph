@@ -1,0 +1,15 @@
+// P89: entrar noutro jogo esquece o que ficou por entregar no de antes (talento, cor, corpo); caia em quem tem o mesmo nome no save novo. Vale o botao Carregar e o Continuar do menu principal.
+// Entra por cima de uma montagem pronta: troca so o que falta, e o menu Carregar fica igual ao do projeto (iwd2_ui.py conferir). Pede o M_UVAPAR.lua com uvAparCarregou; sem ele os botoes fazem o de sempre.
+// Prova: provar_entrega_esquecida.py COPIA DESTINO --instalado
+COPY ~univo_eet/lib/m_uvtale.lua~ ~override/m_uvtale.lua~ // trocar o filtro nao troca o talento escolhido
+COPY_EXISTING ~ui.menu~ ~override~
+  PATCH_IF INDEX_BUFFER (~uvAparCarregou() end~) < 0 BEGIN
+    REPLACE_TEXTUALLY ~startEngine:OnContinueGame()~ ~if uvAparCarregou then uvAparCarregou() end
+			startEngine:OnContinueGame()~
+  END
+  PATCH_IF INDEX_BUFFER (~uvAparCarregou(gameSaves~) < 0 BEGIN
+    REPLACE_TEXTUALLY ~loadScreen:LoadGame(gameSaves~ ~if uvAparCarregou then uvAparCarregou(gameSaves.isImporting) end
+			loadScreen:LoadGame(gameSaves~
+  END
+  PATCH_IF INDEX_BUFFER (~uvAparCarregou() end~) < 0 OR INDEX_BUFFER (~uvAparCarregou(gameSaves~) < 0 BEGIN PATCH_FAIL ~ui.menu sem os botoes Continuar e Carregar conhecidos~ END
+BUT_ONLY

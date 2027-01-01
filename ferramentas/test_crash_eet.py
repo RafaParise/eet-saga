@@ -80,6 +80,7 @@ class Crash(unittest.TestCase):
             menu.write_text("name 'RIGHT_SIDEBAR'")
             self.assertNotIn("convidados.so", c.com_convidados(self.jogo)["LD_PRELOAD"])
             self.assertIn("biografia.so", c.com_convidados(self.jogo)["LD_PRELOAD"])  # P384: conserto do motor, nao depende de componente
+            self.assertIn("quedas.so", c.com_convidados(self.jogo)["LD_PRELOAD"])  # P82: idem; queda 20270101-132442
             menu.write_text("name 'UV_CONVIDADOS'")
             self.assertIn("convidados.so", c.com_convidados(self.jogo)["LD_PRELOAD"])
             exe.write_bytes(b"\x7fELF" + b"GNU\0" + bytes(20))

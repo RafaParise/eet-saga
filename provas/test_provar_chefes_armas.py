@@ -498,3 +498,13 @@ def test_espalha_espera_antes_de_bater_e_so_pula_quando_o_inimigo_nasce():
     nasce = next(f for _, f in longe if "CreateCreature" in f)
     assert 'SetGlobalTimer("UVLONGE","GLOBAL",20)' in nasce and nasce.index("JumpToPoint") < nasce.index("CreateCreature")
     assert set(p.ESPERA_LONGE) <= set(p.CHEFES)
+
+
+def test_nenhum_gole_da_equipe_pode_ser_cortado():
+    r = p.bebe_forca(["POTN25"]) + p.bebe_veloz() + p.bebe()
+    linhas = [x.strip() for x in p.sem_corte(r).splitlines()]
+    usos = [i for i, x in enumerate(linhas) if x.startswith("UseItem(")]
+    assert len(usos) == r.count("UseItem(") > 4
+    assert all((linhas[i - 1], linhas[i + 1]) == ("SetInterrupt(FALSE)", "SetInterrupt(TRUE)") for i in usos)
+    fonte = open(p.__file__, encoding="utf-8").read()  # todo roteiro de gente da equipe passa pelo compila
+    assert fonte.count("= compila(lambda: ") == 5 and not [x for x in fonte.splitlines() if '"uv' in x and "d.compilar(" in x]

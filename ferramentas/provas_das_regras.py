@@ -57,6 +57,7 @@ PROVAS = {
     "estados": ("P391", "estados", []),
     "monstro-do-guia": ("P395", "monstro_do_guia", []),
     "prazos-originais": ("P154", "prazos_originais", []),
+    "entrega-esquecida": ("P89", "entrega_esquecida", ["--instalado"]),
     # pericias
     "busca": ("P329", "busca", EQ),
     "punga": ("P330", "punga", EQ),

@@ -96,7 +96,7 @@ def main(argv=None):
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
         arq = {pi.AREA: pi.area_da_prova(l)} | fichas(l)
-        vigia = la.VAZIA + " log:UVREF.meio foto:meio log:UVREF.salvo[.] foto:fim saves:s,0 log:UVREF.fim"
+        vigia = la.VAZIA + " log:UVREF.meio foto:meio log:UVREF.bate1 log:UVREF.bate3 log:UVREF.salvo[.] foto:fim saves:s,0 log:UVREF.fim"
         for y in q.p.rodar(a.copia, a.destino, {"f": fases()}, {"f": vigia}, base=base, juntos=1, postos={a.copia / "override" / n: b for n, b in arq.items()})["f"]:
             if y.startswith(("ERRO", "nao")):
                 print(y)

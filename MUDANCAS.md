@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Queda do controle da prova da quedas.so fechada
+- P89: componente 2850 (carregar ou continuar outro jogo esquece o que ficou por entregar), provado em partida; P154: Invocação de Animal I diz 1 ou 2
 - Provas: o convidado so obedece com o roteiro automatico ligado (convite-tela) e o bardo para de atirar antes do save; mapa dos pedidos em dia, P390 com 387 grupos por juntar
 - P86: componente 2860, as descrições de classe e de raça do BG1 e do Dragonspear dizem a regra da saga (61 de 82 eram as velhas); regras_iguais.py na bateria; o fechar_zero põe 2850 e 2860 juntos
 - Descrições de classe sem a linha de lixo: o 2150 e o 2160 montavam o nome da variavel com uma uv_l que outro componente deixava na memória; teste contra o padrao (P19 P327 P329)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""quedas.py - P82: compila a biblioteca que evita quedas do proprio motor (quedas/quedas.c).
+"""quedas.py - P82: compila a biblioteca que impede quedas do proprio motor (quedas/quedas.c). O lancador a poe em todo jogo cujo executavel ela conhece.
 
 Uso: python3 ferramentas/quedas.py compilar [DESTINO.so]     (padrao ~/.cache/eet-convidados/quedas.so; so recompila se o .c mudou)
 """

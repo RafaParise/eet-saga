@@ -221,8 +221,14 @@ def com_convidados(pasta):
     except Exception as e:  # noqa: BLE001
         print(f"sem a cor dos olhos: {e}")
         so7 = None
-    if so or so2 or so3 or so4 or so5 or so6 or so7:
-        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4, so5, so6, so7) if x)
+    try:  # P82: quedas do proprio motor (conversa com quem acabou de sair do mapa); vale em todo jogo cujo executavel ela conhece
+        import quedas
+        so8 = quedas.compilar() if quedas.convidados.serve(pasta) else None
+    except Exception as e:  # noqa: BLE001
+        print(f"sem o conserto das quedas do motor: {e}")
+        so8 = None
+    if so or so2 or so3 or so4 or so5 or so6 or so7 or so8:
+        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4, so5, so6, so7, so8) if x)
     return amb
 
 

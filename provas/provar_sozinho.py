@@ -318,9 +318,7 @@ def bloco(cond, acao):
     return "IF\n" + "".join(f"  {c}\n" for c in cond) + "THEN\n  RESPONSE #100\n" + "".join(f"    {a}\n" for a in acao) + "END\n"
 
 
-def sem_corte(roteiro):
-    """cada UseItem vai ate o fim: sem isto, o bloco seguinte (poder, ataque) cancela o gole e a rodada do relogio ja foi gasta. 01/01/2027: o guerreiro ficou 46 s abaixo de metade da vida no Belhifet, com 15 pocoes, e nao bebeu"""
-    return re.sub(r"^( *)(UseItem\(.*\))$", r"\1SetInterrupt(FALSE)\n\1\2\n\1SetInterrupt(TRUE)", roteiro, flags=re.M)
+sem_corte = pca.sem_corte
 
 
 def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=(), procura=(), so=False, chao=None, mira=(), costas=False, metade=50):

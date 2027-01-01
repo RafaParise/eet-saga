@@ -183,6 +183,11 @@ function uvCapitulo() if not uvMorto then uvMorto = true uvDiario() uvLog('DERRO
 """
 
 
+def sem_corte(roteiro):
+    """cada UseItem vai ate o fim: sem isto, o bloco seguinte (poder, ataque) cancela o gole e a rodada do relogio ja foi gasta. Medido em 01/01/2027, guerreiro sozinho: 14 s abaixo de metade da vida sem beber, ate morrer; com isto, de 0 a 2 s (reacao_do_gole.py)"""
+    return re.sub(r"^( *)(UseItem\(.*\))$", r"\1SetInterrupt(FALSE)\n\1\2\n\1SetInterrupt(TRUE)", roteiro, flags=re.M)
+
+
 def bebe_forca(pocoes):
     """so com a forca abaixo de 20, com ou sem inimigo a vista: a segunda fica para quando dissiparem a primeira"""
     return "".join(f"""IF
@@ -650,6 +655,7 @@ def main(argv=None):
     ap.add_argument("--vezes", type=int, default=1)
     ap.add_argument("--juntos", type=int, default=2, help="lutas ao mesmo tempo")
     ap.add_argument("--listar", action="store_true")
+    ap.add_argument("--gole-cortado", action="store_true", help="controle: a equipe de antes de 01/01/2027, 13h50, em que outro bloco do roteiro podia cancelar a pocao")
     ap.add_argument("--normal", action="store_true", help="dificuldade do perfil da prova (2), como ate 30/12; sem isto, Legado de Bhaal, a unica em que o Rafael joga")
     ap.add_argument("--piloto-antigo", action="store_true", help="no Legado, a equipe de cinco que batem (perdeu 12 de 12 em 30/12)")
     ap.add_argument("--magos-atras", action="store_true", help="no Legado, os magos atras com o clerigo, e so os invocados na frente")
@@ -701,6 +707,7 @@ def main(argv=None):
         # salvaguarda.consertar: ate a rodada z4 (31/12) o Sarevok lutou com a salvaguarda em 20 no Legado, porque o salvaguarda_bhaal.py o tomava por recrutavel (na EET, componente 2710). O placar dele ate ali vale so para esse Sarevok mais fraco
         postos = {f"uvch{i}{j}.cre": do_chefe(salvaguarda.consertar(ler_(n, "cre")), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
         postos["eebelkil.bcs"] = d.compilar(a.copia, cena_vazia)
+        compila = lambda f: d.compilar(a.copia, lambda: f() if a.gole_cortado else sem_corte(f()))  # noqa: E731
         ficha = lambda z, n, arma, prof, momento, sv, *resto: pessoa(d.mm.pc.nua(molde, z, 0, (n, 0)), efeito, z, n, arma, prof, momento, int(tac0[TABELA[z]][str(n)]), [int(sv[s][str(n)]) for s in ("DEATH", "WANDS", "POLY", "BREATH", "SPELL")], *resto)  # noqa: E731
         onde = lambda c: c if novo or c in PEDIDAS else ""  # noqa: E731
         chao = {c: alcanca_a_pe(ler_("bg2600sr", "bmp"), palco(onde(c))[0]) for c in chefes}
@@ -778,8 +785,8 @@ def main(argv=None):
                 curas[circulo] -= 4
                 preparo = [*preparo, *((magia, q) for q in (1, 2, 3, 4))]
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia and w != ARCO, epico, PERSEGUE.get(c, ()) if novo else (), w == ARCO, a.espalha))
-                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: pergunta_dificuldade() + roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.fe(fe) + tl.some(santo) + tl.revela(alvos, ve, depois=REVELA_DEPOIS.get(c, 0)) + tl.coragem(medo) if novo else "", atras, foge, a.espalha))
+                postos[f"uvbate{i}.bcs"] = compila(lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia and w != ARCO, epico, PERSEGUE.get(c, ()) if novo else (), w == ARCO, a.espalha))
+                postos[f"uvreza{i}.bcs"] = compila(lambda: pergunta_dificuldade() + roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.fe(fe) + tl.some(santo) + tl.revela(alvos, ve, depois=REVELA_DEPOIS.get(c, 0)) + tl.coragem(medo) if novo else "", atras, foge, a.espalha))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}
             veste = [{**v, **calca} for v in EQUIPE.get(c, ({},) * (len(GENTE) + 1))]
@@ -798,12 +805,12 @@ def main(argv=None):
                 nm = nivel_de(niveis, MAGO, xp)
                 magias = tl.magias_do_mago(vagas_m[str(nm)], {**(tl.COM_TEIA if a.teia else tl.PLANO), **(tl.COM_BRECHA if c in MAGO_INIMIGO else {}), **(tl.COM_LIMPA if a.limpa and c in LIMPA else {}), **(tl.COM_EPICA if c in BEM_VESTIDOS and nm >= 18 else {})})
                 if f"uvmago{i}.bcs" not in postos:
-                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRENDE.get(c, ())) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras or a.espalha else None, quem_bate=(1, 3, 4) if troca else (2, 3, 4), limpa=LIMPA.get(c, ()) if a.limpa else ()))
+                    postos[f"uvmago{i}.bcs"] = compila(lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRENDE.get(c, ())) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras or a.espalha else None, quem_bate=(1, 3, 4) if troca else (2, 3, 4), limpa=LIMPA.get(c, ()) if a.limpa else ()))
                     print(f"   dois magos {nm} {"atras" if a.magos_atras else "na frente"}: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)
             elif c in COM_MAGO:
                 nm = nivel_de(niveis, MAGO, xp)
                 if f"uvmago{i}.bcs" not in postos:
-                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_mago(MAGIAS_DO_MAGO, PRIMEIRO.get(c, ()), BEBE_COM.get(c, 50)))
+                    postos[f"uvmago{i}.bcs"] = compila(lambda: roteiro_mago(MAGIAS_DO_MAGO, PRIMEIRO.get(c, ()), BEBE_COM.get(c, 50)))
                     print(f"   mago {nm} no lugar do ultimo: {MAGIAS_DO_MAGO}", flush=True)
                 gente.pop()
             fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, (*forca, *seca), veloz, (), x.get("aljava", ())) for z, n, x, m in gente]
@@ -811,7 +818,7 @@ def main(argv=None):
             if a.classe:
                 if c not in trocada:
                     f, joga, diz, leva = da_classe(so, a.classe, (a.fichas / f"{a.classe}-{xp}.cre").read_bytes(), alcanca, ler_, alvo, momento, CA_LEGADO[c], travas, efeito, alvos, meio, forca, veloz, seca, f"UVCLAS{i}")
-                    postos[f"uvclas{i}.bcs"] = d.compilar(a.copia, lambda: joga)
+                    postos[f"uvclas{i}.bcs"] = compila(lambda: joga)
                     trocada[c] = f, max(goles, 2 + max(0, min(leva, 90) - 16) // 6 + 1)
                     print(f"   no lugar do patrulheiro: {diz}; preparo {leva} s", flush=True)
                 fichas[2], goles = trocada[c]
