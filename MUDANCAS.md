@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- 2840 livre
+- Lacuna das despedidas do ToB
 - As 541 áreas são partida emperrada, não visitada de verdade
 - Provar_classes_do_livro: conta pelo nome que ficou depois do 2750 (17 kits certos reprovavam); saves da leva 20 rejulgados, 60 classes em 0
 - Instalar_mods: o mod que mexe no perfil real do jogador e desfeito (o SCS desligou o dano extra da dificuldade em 01/01)
