@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- O que espera o sim
+- P82: mede em que áreas o motor ja entrou (264 de 1270) e prova nova que entra em todas
 - Como seguir o ensaio
 - Montagem do zero: cada passo para se nascer nome repetido so com outra caixa
 - Montagem do zero: item e bolsa depois da aparencia, que eles exigem (pararia no meio; achado no ensaio)
@@ -449,7 +451,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 - P153: feitiços iguais medidos na versão instalada, saida 0 (e 0 na leva 10c); documento refeito
 - Prova do 2390: fichas dos alvos iam para a pasta do projeto; a prova rápida recusa arquivo fora da copia
-- Componente 2390 a espera da partida; fila de provas em servico
+- Componente 2390 a espera da partida; fila de provas em serviço
 - Documentos do P310 e do P344 regerados na copia com a leva 10c inteira
 - P310: armadura por tipo de dano medida por jogo; as armaduras do jogo batem com a tabela 52 do livro
 - Prova em partida do 2390: bala, flecha e virote contra alvos imunes a um tipo so

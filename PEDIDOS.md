@@ -6,8 +6,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 147 |
 | Provado em cópia | 35 |
-| Em andamento | 127 |
-| Na fila | 5 |
+| Em andamento | 128 |
+| Na fila | 4 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
@@ -205,13 +205,14 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P395 | Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar | Na versão final, por programa com saída 0: guia em português com 100% dos tipos de monstro: poderes, resistências e ataques com código, nome e o que faz, tirado das fichas do jogo; um monstro montado como personagem só pelo guia, visto em partida |
 | P396 | Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz | O comando terminais lista todas e terminais abrir abre uma janela com uma aba ao vivo por frente, onde ele digita; ele viu funcionando |
 
-## 🔨 Em andamento (127)
+## 🔨 Em andamento (128)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P19 | Tudo em português do Brasil, inclusive interjeições e mods | 0 texto em inglês na versão final, fora o que estiver escrito aqui |
 | P50 | Continuidade total da equipe entre todos os jogos (Black Pits, BG1, SoD, IWD1, IWD2, BG2, ToB) no MESMO save, sem exportar personagem: status, XP, abates, inimigo mais poderoso e itens | Na versão final, comparar_personagem.py antes e depois de CADA passagem entre jogos sem nenhuma diferença fora do que a história tira |
 | P51 | Nenhum item se perde entre jogos se não for parte da história, inclusive os inuteis e livros, e os itens do Icewind Dale 1 e 2 voltam com a equipe | Na versão final, inventário contado (bolsas inclusive) antes e depois de cada passagem, IWD incluido; o que sumir tem o trecho da história que explica |
+| P82 | Garantir que as missões e as passagens entre os jogos (com Black Pits > BG1) funcionem sem travar nem dar bug, do original e dos mods: ele grava gameplays e não pode recomeçar a saga | Na versão final nova: toda referência de missão, diálogo, roteiro e área conferida por programa sem falta; as passagens e campanhas do testar_tudo.sh em 0; lista do que NÃO foi possível testar entregue a ele; a versão atual guardada inteira para voltar |
 | P83 | HUD completo do Icewind Dale 2 em toda a saga (BG1, SoD, BG2, ToB, IWD1, IWD2) | Na versão final: fotos do HUD, inventário, ficha, diário, mapa e magias com a cara do IWD2 em cada jogo, provas da interface em 0; lista do que o motor não permite |
 | P84 | Sub-raças do IWD2 num mod próprio, integrado ao jogo, no lugar do mod Subrace (que parece um remendo) | Na versão final: Subrace fora do WeiDU.log, o nosso no lugar, escolha dentro da tela de raça com a mesma cara do resto, foto e provas racas e subraca em 0 |
 | P86 | As mesmas regras em todos os jogos da saga | Ele escolhe A ou B em docs/COMO-FUNCIONA-O-IWD2.md e a conferência de regras sai 0 na versão final |
@@ -337,11 +338,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P394 | Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item) | Na versão final, por programa com saída 0: 100% dos .itm com decisão, texto igual ao efeito, 0 repetido sem motivo e 0 efeito sem função; trocado em loja, baú, criatura e roteiro, com partida |
 | P397 | Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também | Pelo menos 6 frentes vivas no EET, cada uma com tarefa própria que não disputa o jogo aberto, e a entrega de cada uma conferida; o celular com tarefa do EET ou o motivo medido de não valer |
 
-## 📋 Na fila (5)
+## 📋 Na fila (4)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
-| P82 | Garantir que as missões e as passagens entre os jogos (com Black Pits > BG1) funcionem sem travar nem dar bug, do original e dos mods: ele grava gameplays e não pode recomeçar a saga | Na versão final nova: toda referência de missão, diálogo, roteiro e área conferida por programa sem falta; as passagens e campanhas do testar_tudo.sh em 0; lista do que NÃO foi possível testar entregue a ele; a versão atual guardada inteira para voltar |
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |

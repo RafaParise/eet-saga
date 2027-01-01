@@ -16,8 +16,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 147 | 46,3% |
 | 🧪 Provado em cópia | 35 | 11,0% |
-| 🔨 Em andamento | 127 | 40,0% |
-| 📋 Na fila | 5 | 1,5% |
+| 🔨 Em andamento | 128 | 40,3% |
+| 📋 Na fila | 4 | 1,2% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -280,7 +280,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Bloco do roteiro localizado; conserto por fazer | P169 ✅ P176 🔨 |
 | **Chefes que somem ou não atacam** | Purvis, Vaarglan, a saída da casa do Malavon, o Templo de Tempus | Purvis e Malavon certos em jogo; os outros em prova | P169 ✅ |
 | **Save do começo da campanha** | O jogo gravava antes da abertura; carregar esse save começava tudo errado | A gravação espera a abertura acabar | P171 ✅, componente 1210 |
-| **Passagens entre os jogos** | Uma falha aqui custa a saga inteira | Provadas com a mesma equipe; revisão geral em curso | P82 📋 |
+| **Passagens entre os jogos** | Uma falha aqui custa a saga inteira | Provadas com a mesma equipe; revisão geral em curso | P82 🔨 |
 | **A cena que leva ao Cerco de Dragonspear** | Podia prender a tela depois da morte de Sarevok | Consertada | P169 ✅, componente 1330 |
 | **Liga dos Mercadores** | Com os doppelgangers do Stratagems, a missão podia ficar aberta para sempre | Fecha como no original | P87 🔨, componente 1430 |
 
@@ -538,7 +538,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 397 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 235 componentes, um a um |
 
-Em números: 1220 programas em Python e 4020 testes automáticos.
+Em números: 1222 programas em Python e 4027 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -68,13 +68,13 @@ FALA = f"""C:Eval('ActionOverride("{MORADOR}",StartDialogNoSet(Player1))')"""
 
 
 def conversa(fala=220543):
-    """um .dlg de uma fala so (um texto que o jogo ja tem), com a condicao True() e a saida que encerra"""
+    """um .dlg de uma fala so (um texto que o jogo ja tem), com a condicao True() e uma resposta escrita que encerra: sem resposta, o motor so escreve a fala no registro e a janela nao fica (6o ensaio, 01/01)"""
     se = b"True()\r\n"
     estado, saida = 0x34, 0x44
     gatilho = saida + 32
     texto = gatilho + 8
     b = b"DLG V1.0" + struct.pack("<11I", 1, estado, 1, saida, gatilho, 1, texto, 0, texto, 0, 0)
-    b += struct.pack("<4I", fala, 0, 1, 0) + struct.pack("<5I8sI", 8, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, b"", 0)
+    b += struct.pack("<4I", fala, 0, 1, 0) + struct.pack("<5I8sI", 1 | 8, fala, 0xFFFFFFFF, 0, 0, b"", 0)
     return b + struct.pack("<2I", texto, len(se)) + se
 
 

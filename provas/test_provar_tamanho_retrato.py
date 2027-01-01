@@ -65,7 +65,7 @@ def test_a_conversa_comeca_por_um_estado_com_condicao():
     onde, tam = struct.unpack_from("<2I", b, gatilhos + 8 * gatilho)
     assert (n, saidas, quantos, fala, primeira, tem, gatilho) == (1, 1, 1, 7, 0, 1, 0)
     assert b[onde:onde + tam].strip() == b"True()" and onde + tam == len(b)
-    assert struct.unpack_from("<I", b, saida)[0] == 8
+    assert struct.unpack_from("<2I", b, saida) == (9, 7)  # 1 = tem texto: segura a janela; 8 = encerra
 
 
 def test_trocar_nao_mexe_na_copia_que_partilha_o_arquivo(tmp_path):
