@@ -426,6 +426,12 @@ def partidos(k, nomes, inchada):
     return bons - ruins
 
 
+def chama_a_sombra(es, linhas, ler):
+    """o 1o efeito da habilidade desvia a ficha marcada para a sombra; antes dele so o 328, a marca de estado do 2790, que tem de vir antes da barreira e nao fere ninguem"""
+    e = next((e for e in es if e.op != 328), None)
+    return bool(e and e.op == 326 and e.p2 in linhas and ler(e.res.lower()))
+
+
 def conferir(jogo):
     k, d = Leitor(jogo), decisoes()
     nomes = ids(k.ler("splstate", "ids").decode("latin1"))
@@ -444,7 +450,7 @@ def conferir(jogo):
     feitos, copias = 0, copias_do_norte()
 
     def desviada(es):
-        return bool(es and es[0].op == 326 and es[0].p2 in (inchada, contraria) and k.ler(es[0].res.lower(), "spl"))
+        return chama_a_sombra(es, (inchada, contraria), lambda n: k.ler(n, "spl"))
     # componente 2190: a copia de magia ja adaptada chama a sombra sozinha; o feitico proprio se parte em dois (inchada e nao inchada) por quem o chama
     das_fichas = {n.upper() for n in k.nomes("spl") if cl.dono("GA_" + n)}
     separados = partidos(k, das_fichas, inchada)

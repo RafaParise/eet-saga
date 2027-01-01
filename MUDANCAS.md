@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Familiar com 3 partidas a fazer
+- Motivo das nove canções do 2790
 - P373: cada tamanho de retrato dos seis com o seu enquadramento, ligado na montagem e no portão; P383 conferido na copia
 - P391 e P154: componente 2800 (conserto do guia) no instalador, na ordem e no portão
 - Junta o conserto do guia (P391, P154)

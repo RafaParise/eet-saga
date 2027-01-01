@@ -6,8 +6,10 @@ o segundo (OCTOTEMI) ganha o S no campo pequeno. Joga os dois pelo provar_equipe
 Com --mapa a cor de cada ponto diz de onde ele veio (vermelho = quanto da largura, verde = quanto da altura): mostra o pedaco do retrato que a barra desenha e se ela espreme.
 Com --novos ou --estreita entram os retratos de verdade (retratos_da_equipe.py) nos dois, os dois com o S no campo pequeno, para olhar as fotos: --novos = o S esticado na barra de hoje;
 --estreita = o S sem esticar e a caixa da barra na proporcao do arquivo (o ui.menu da copia muda e volta).
-Uso: python3 provar_tamanho_retrato.py COPIA DESTINO [--mapa | --novos | --estreita]     (a copia tem de ser sua e estar parada)
-Saida 0 = mediu os dois e devolveu a copia; 2 = nao mediu
+Com --conversa (31/12/2026): alguem da equipe fala, e a foto diz qual arquivo a tela de conversa desenha. Duas partidas: a copia como esta (olhar: real/conversa.png) e com as cores.
+Quem troca o S pelo M na conversa NAO e o motor: e o getDialogPortrait() do ui.menu, e so quando existe um .BMP de nome identico com M no fim; sem ele a tela estica o S.
+Uso: python3 provar_tamanho_retrato.py COPIA DESTINO [--mapa | --novos | --estreita | --conversa]     (a copia tem de ser sua e estar parada)
+Saida 0 = mediu os dois e devolveu a copia (na conversa: o M, e so ele); 1 = a conversa desenha outro tamanho; 2 = nao mediu
 """
 import re
 import shutil
@@ -18,10 +20,11 @@ from pathlib import Path
 
 from PIL import Image
 
-import retratos_da_equipe as r
-from retratos_da_equipe import TAMANHOS, bmp
-
 EET = Path.home() / "Projetos-locais/Enhanced Edition Trilogy (EET)/ferramentas/provar_equipe.py"
+sys.path.insert(1, str(EET.parent))
+import retratos_da_equipe as r  # noqa: E402  (mora na EET desde 31/12)
+from retratos_da_equipe import TAMANHOS, bmp  # noqa: E402
+
 CORES = {"S": (255, 0, 0), "M": (0, 255, 0), "L": (0, 0, 255)}
 QUEM = {"OGBERSER": "BERSE", "OCTOTEMI": "TOTEM"}
 
@@ -57,6 +60,37 @@ def cores(foto):
     return out
 
 
+FALA = """C:Eval('ActionOverride(Player1,StartDialogOverride("GORION3",Player1))')"""  # a 1a fala dela nao tem condicao
+
+
+def julgar_conversa(c):
+    """(saida, texto) do cores() da foto da conversa: o retrato grande da tela tem de sair do M. Menos de 2000 pontos nao e o retrato (90x141 = 12690): a conversa nao abriu"""
+    c = {t: n for t, (n, _) in c.items() if n >= 2000}
+    if not c:
+        return 2, "a conversa nao abriu, ou o retrato nao apareceu"
+    return int(set(c) != {"M"}), "a conversa desenha " + " e ".join(f"{t} ({n} pontos)" for t, n in sorted(c.items()))
+
+
+def conversar(jogo, destino, nome):
+    """uma partida nova com aquele pronto, e ele abre a conversa: DESTINO/conversa.png"""
+    import foto_jogo as f
+    import prova_rapida as rapida
+    import provar_equipe as q
+    passos = [*q.passos(nome)[:-1], "tecla:i", "espera:2", "console:1", "espera:4", "foto:conversa"]  # sem o ultimo, que espera o save
+    try:
+        rapida.jogar([sys.executable, f.__file__, str(jogo), str(destino), "--sem-depuracao", "--console", FALA, *passos], 280)
+    except subprocess.TimeoutExpired:  # sem foto = nao mediu (2), nunca "tamanho errado" (1)
+        print("a partida passou de 280 s")
+    return destino / "conversa.png"
+
+
+def trocar(p, b):
+    """arquivo novo no lugar do velho: gravar por cima mudaria tambem a copia que partilha o mesmo arquivo"""
+    novo = p.with_name(p.name + ".novo")
+    novo.write_bytes(b)
+    novo.replace(p)
+
+
 def estreitar(menu):
     """(ui.menu com a caixa de cada retrato da barra na proporcao do arquivo, sem sair do centro; quantas mudou)"""
     def troca(m):
@@ -67,7 +101,7 @@ def estreitar(menu):
 
 
 def main():
-    modo = next((a for a in sys.argv if a in ("--mapa", "--novos", "--estreita")), "")
+    modo = next((a for a in sys.argv if a in ("--mapa", "--novos", "--estreita", "--conversa")), "")
     ver, reais = modo == "--mapa", modo in ("--novos", "--estreita")
     if modo:
         sys.argv.remove(modo)
@@ -89,24 +123,32 @@ def main():
         muda[arqs["ui.menu"]] = menu.encode("latin-1")
     if reais:
         muda.update({arqs[f"{b}{t}.bmp".lower()]: bmp(r.desenhar(r.abrir(b, r.ORIGINAIS), r.ROSTOS[b], t)) for b in QUEM.values() for t in CORES})
-    for nome, base in QUEM.items() if reais else [("OCTOTEMI", "TOTEM")]:
+    for nome, base in QUEM.items() if reais or modo == "--conversa" else [("OCTOTEMI", "TOTEM")]:
         ficha = arqs[f"{nome.lower()}.chr"]
         d = bytearray(ficha.read_bytes())
         o, = struct.unpack_from("<I", d, 0x28)
         d[o + 0x34:o + 0x3C] = f"{base}S".encode().ljust(8, b"\0")
         muda[ficha] = bytes(d)
     destino.mkdir(parents=True, exist_ok=True)
+    if modo == "--conversa" and not conversar(jogo, destino / "real", "OGBERSER").is_file():  # a copia como esta: antes de trocar qualquer coisa
+        print("sem a foto da conversa na copia como esta")
+        return 2
     guarda = destino / "guarda"
     guarda.mkdir()
     for p in muda:
         shutil.copy2(p, guarda / p.name)
     try:
         for p, b in muda.items():
-            p.write_bytes(b)
+            trocar(p, b)
+        if modo == "--conversa":
+            foto = conversar(jogo, destino / "cores", "OGBERSER")
+            s, texto = julgar_conversa(cores(foto)) if foto.is_file() else (2, "sem a foto da conversa com as cores")
+            print(texto)
+            return s
         subprocess.run([sys.executable, str(EET), str(jogo), str(destino / "fotos"), *QUEM], cwd=EET.parent.parent, timeout=1500)
     finally:
         for p in muda:
-            shutil.copy2(guarda / p.name, p)
+            trocar(p, (guarda / p.name).read_bytes())
     fotos = sorted((destino / "fotos").rglob("*.png"))
     for p in fotos:
         print(p.relative_to(destino / "fotos"), Image.open(p).size, "" if reais else mapa(p) if ver else cores(p))

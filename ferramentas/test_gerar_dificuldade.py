@@ -133,3 +133,15 @@ def test_marcar_a_ficha_nao_estraga_o_que_vem_depois(novo, ja):
 def test_copia_do_norte_herda_a_decisao_do_original():
     assert g.copias_do_norte("  ~uvj058 doves 1560~\n ~uvj001 amaunat~") == {"UVJ058": "DOVES"}
     assert g.copias_do_norte()["UVJ058"] == "DOVES" and "DOVES.itm" in g.decisoes()
+
+
+def test_marca_de_estado_antes_do_desvio_nao_reprova():
+    """leva 20: o 2790 pos o 328 na frente do 326 da Nevoa Mortal; qualquer outro efeito antes do desvio ainda reprova"""
+    from types import SimpleNamespace as E
+
+    import gerar_dificuldade as gd
+    marca, desvio, dano = E(op=328, p2=158, res=""), E(op=326, p2=225, res="UVD051"), E(op=12, p2=0, res="")
+    vale = lambda es, tem=b"x": gd.chama_a_sombra(es, (225, 226), lambda n: tem)  # noqa: E731
+    assert vale([desvio, dano]) and vale([marca, desvio, dano])
+    assert not vale([dano, desvio]) and not vale([marca, dano, desvio]) and not vale([marca]) and not vale([])
+    assert not vale([desvio], b"") and not vale([E(op=326, p2=9, res="UVD051")])
