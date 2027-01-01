@@ -6,7 +6,7 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 |---|---|---|---|
 | EFEITOS-DO-MOTOR | P391, P168 | Lista valores de efeito que fecham o jogo. Virou `ferramentas/efeitos_que_fecham.py`: leva 21 em 0 (317.732 efeitos; 41 mil dos tipos perigosos). A fonte erra no 140: a IESDP diz que fecham os tipos 1 a 8, não só o 8 | pôr na auditoria única e rodar na versão final |
 | EFEITOS-DO-MOTOR | P391, P138 | O efeito 239 (Visão de Longa Distância) é dado como sem função no motor 2.5. Usam: `sppr415`, `spwi424`, `uvba05fd`, `uvclari`. SUSPEITA: a página não fala do nosso motor, 2.7 | FECHADO 01/01: FUNCIONA. Partida na leva 20 com controle: com a magia, o mapa abre e o ponto clicado acende; sem ela, nada. A fonte não vale para o motor 2.7 |
-| COMBINACOES-MODS 3 | P176 | EET 14 com EE Fixpack: o Raio Gélido do Guardião Insone (BD0130, começo do SoD) fechava o jogo; "consertou" ao pôr o Fixpack nos dois jogos e subir para a 14.1, dito só por quem relatou | FECHADO 01/01: NÃO fecha o jogo. 6 raios no Abdel e 12 na equipe de seis, com dano e lentidão na tela (leva 20, `provar_visao_e_raio.py`, saída 0) |
+| COMBINACOES-MODS 3 | P176 | EET 14 com EE Fixpack: o Raio Gélido do Guardião Insone (BD0130, começo do SoD) fechava o jogo; "consertou" ao pôr o Fixpack nos dois jogos e subir para a 14.1, dito só por quem relatou | FECHADO 01/01: NÃO fecha o jogo. 6 raios no Abdel e 12 na equipe de seis, com dano e lentidão na tela (leva 20, `provar_visao_e_raio.py`, saída 0). O raio também mata direito: a Dynaheir, com 4 de vida, levou 4 e morreu no lugar; o Xan que fala em seguida estava fora da equipe, ao lado, e se oferece para a vaga |
 | COMBINACOES-MODS 4 | P82, P176 | A emboscada do Gorion ia para a AR2700, visto também no Linux. Na leva 21, por leitura, nenhum roteiro `cut*`, `bg*`, `ar26*` e `ar27*` junta a AR2700 com Gorion ou com áreas do BG1 | nada; a rodada 34 pede a causa |
 | COMBINACOES-MODS 2, 7, 20 | P176 | CONFERIDO. 2 (música do menu do BG1) e 7 (Korlasz) já estão no `BUGS-CONHECIDOS.md` como relatos 288 e 268 do Fixpack, ainda por medir em jogo. 20 (experiência alta no prólogo do IWD2) não se aplica: é do componente 130 da IWD_EET_Integration, e aqui só o 100 está instalado | medir 288 e 268 |
 | PUNHO-DO-MONGE | P324, P139 | Dano do punho por nível em cada jogo e edição; o IWD2 conta os ataques por rodada de outro jeito | usar como fonte na ficha do monge |
@@ -39,7 +39,10 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 | Mortalha de Fogo (3 textos) | "podagras de fogo saem do corpo": podagra é a doença gota | CORRIGIDO em `correcoes_tlk.json` e no `consertos_textos`: "jatos de fogo" |
 | Esfera Cromática `spwi118` | no nível 7 o texto diz paralisa; o efeito é atordoar (45) por 2 turnos. Os níveis 2 e 6 não dizem a duração (10 s e 1 turno) | CORRIGIDO em `correcoes_tlk.json`, com os dois prazos |
 | Emoção: Coragem e Esperança `spwi426`, `spwi427` | os textos dizem 3 m e 2 m; as duas usam o mesmo projétil, raio 128 (o da Emoção: Medo, 2,5 m) | CORRIGIDO em `correcoes_tlk.json`: 2,5 m nos dois (128 pontos = 2,25 m pela escala das outras magias) |
-| Invocação de Animal I `sppr402` | o texto diz 2 ou 3; a wiki diz que vêm 1 ou 2. O arquivo pede 14 níveis, de lobo (4) e cão (2) | SUSPEITA: uma partida, contar os animais |
+| Invocação de Animal I `sppr402` | o texto diz 2 ou 3; a wiki diz que vêm 1 ou 2. O arquivo pede 14 níveis, de lobo (4) e cão (2) | MEDIDO 01/01: vieram 1 ou 2 em 5 lançamentos limpos (leva 20, `provar_animais.py`, saída 1). O "2 ou 3" está errado no mínimo; amostra maior na fila antes de escrever o texto |
+| Invocação de Animal II `sppr501`, III `sppr602`, Conjurar Animais `sppr604` | os textos dizem 1 a 3, 2 ou 3, 1 ou 2; o arquivo pede 28, 50 e 80 níveis, pelo mesmo efeito 127 da I, cuja conta é do motor | NA FILA: `provar_animais.py --magia sppr501,sppr602,sppr604` |
+| Invocação de Monstro I a VII, Convocar Sombra, Espreitador, Inseto Gigante | contagem do texto contra o efeito 331 | CERTO por leitura: 2d3, 1d6, 1d4, 1d3, 1d3, 1d3, 1d2; 3; 2; 1 mais 1d2 |
+| Hobgoblin e kobold invocados `hobgobsu`, `koboldsu` | a ficha diz 0 ataques por rodada | com o arco, certo: ele põe 2 (efeito 1). SUSPEITA: são 20 flechas (10 rodadas) e a Invocação III dura 13 ou mais; depois sobra a espada, com 0 ataques. Falta a partida |
 
 **PROVA-DA-SAGA (P176).** Lidos os relatos que tocam o que está instalado:
 
@@ -47,9 +50,9 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 |---|---|
 | A1, Dorn recusado volta com a fala do BG2 | não se aplica: a recusa grava `DORNP_`, a fala do BG1 |
 | A2, EET 210, postura do Defensor Anão | consertado: `consertos_relatos.tph`, e o `bugs_conhecidos.py` confere (eet-210) |
-| A8, Imoen some no fim do SoD com "ToB-Style NPCs" | A causa de 2017 (feitiço de morte na Imoen verdadeira) está consertada no EET: `BD0103` b99 e b100 usam `DestroySelf`. Sobra outro caminho, EM PROVA: o EndlessBG1 (`c#st2so2` b3 a b6, fim do BG1) leva a Imoen verdadeira ao `BG0110` e a destrói, e o epílogo (`BD6200` b7) só faz `MoveGlobal`. Ver `provar_imoen_epilogo.py` |
+| A8, Imoen some no fim do SoD com "ToB-Style NPCs" | Causa de 2017 consertada no EET. O EndlessBG1 destrói a Imoen no fim do BG1, mas o `BD0103` cria outra (`bdimoen`) e o registro antigo fica no save com área vazia. 1ª partida: o epílogo a trouxe nos três casos ("Ei! Aqui!"); a conversa não abriu NEM no controle, porque a prova deixava o herói longe. Refazendo com ele ao lado |
 | A12 e A13, textos 31809 e 262086 | certos: `BPENDA` usa 231809 e `MOVIDESC` usa 62086 |
-| A14 e A15, o Plano de Bolso some ao recarregar | há conserto: o `baldur25` devolve o `SPIN649` a quem não o tem; falta a partida |
+| A14 e A15, o Plano de Bolso some ao recarregar | CERTO em partida (01/01, leva 20, `provar_plano_de_bolso.py`): a carga TIRA mesmo o poder (com a variável em 0 ele não volta) e o `baldur25` o devolve, um só, pronto e funcionando; vale também para o save feito dentro do Plano. Falta só um detalhe: na 2ª visita o jogo recusou a gravação logo na chegada; repetindo 19 s depois |
 | A17, Minsc ou Dynaheir morto no acampamento | certo na `BD1000`: as condições do conserto estão lá |
 | B6, rakshasas cedo demais (SCS 8050, instalado) | certo: o roteiro pede capítulo maior que 17, já na conta da EET |
 

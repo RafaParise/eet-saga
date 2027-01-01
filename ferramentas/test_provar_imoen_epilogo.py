@@ -20,3 +20,11 @@ def test_so_o_controle_pula_o_fim_do_bg1():
     tem = {c: any("c#st2so2" in x for _, x in m.fases(c)) for c in m.CASOS}
     assert tem == {"direto": False, "fora": True, "membro": True}
     assert any("JoinParty" in x for _, x in m.fases("membro")) and not any("JoinParty" in x for _, x in m.fases("fora"))
+
+
+def test_chega_pela_porta_do_jogo_e_nao_salta_depois():
+    for c in m.CASOS:
+        x = [y for _, y in m.fases(c)]
+        k = next(n for n, y in enumerate(x) if "BD6200" in y)
+        assert "LeaveAreaLUA" in x[k] and "[1048.616]" in x[k] and "BD_PLOT" in x[k - 1]
+        assert not any("JumpToPoint" in y or "MoveToArea" in y for y in x[k:])  # o salto depois da chegada perdia a conversa

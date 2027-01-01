@@ -4,12 +4,22 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Bateria: plano de bolso, Imoen no epilogo, feitiços originais, animais e sem flecha
+- Merge branch 'trab-tel-visao'
+- P166: a queda da fila suja so acontece carregando pelo console; o caso sai da bateria
+- Merge branch 'main' into trab-tel-visao
+- P176: Plano de Bolso volta depois da carga, provado; raio na Dynaheir fechado; ler_roteiro.py descompila sem escrever no jogo
+- P50, P176: Imoen chega pela porta do BD6000, sem salto depois; Plano de Bolso grava duas vezes na segunda visita
 - Ensaiar_geradores: apaga o clone mesmo com pasta so de leitura
+- P154: prova do hobgoblin e do kobold invocados depois que a flecha acaba, com controle
 - 2745: o molde da Neblina Mental sai da Névoa da Morte, não do número uvpr023, que muda com a montagem
+- P19, P154: Hobgoblin Elite na ordem certa; invocações do mago conferidas contra o arquivo
+- P154: provar_animais mede as quatro invocações do sacerdote, cada uma contra o próprio texto
 - P84: ensaio dos geradores junto conforme a memória; borda da escola com --aplicar
 - P84: a retomada não refaz duas vezes o componente ja consertado
 - Junta pc-astrid-luth: título da Astrid, Vigilante de Helm (P385); cena do Luth e da Bodil espera leitura (P286, P362)
 - P84: a flecha na corda espera a aparencia na montagem do zero; ensaio dos geradores num clone
+- P176, P154, P50: prova do Plano de Bolso; animais contados pela diferença; Imoen com o herói ao lado; alvo do raio pela ordem do save
 - P385: título da Astrid passa a Vigilante de Helm (escolha do Rafael, 01/01/2027); P286, P362: Bodil e sobrinha-bisneta do Luth, cena escrita, espera a leitura dele
 - Junta trab-tel-visao (três elementais, provas dos animais e da Imoen)
 - P84/P19: 46 textos do Icewind Dale 2 em ingles na montagem do zero voltam ao português da leva (passo ingles do montar_por_cima)

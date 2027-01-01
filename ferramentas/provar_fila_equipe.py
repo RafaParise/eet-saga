@@ -5,7 +5,7 @@ O motor guarda quem chegou com a equipe cheia numa fila (CInfGame+0x6670) que so
 e quem sair depois puxa essa pessoa; sem area, o jogo cai (CGameSprite::Select, 25/12/2026). Casos, todos ao alcance de quem joga:
   dois     dois entram juntos (Khalid e Jaheira) com a equipe cheia; o jogador tira dois
   desiste  um entra e o jogador tira o proprio que chegou
-  carrega  a janela "Remover membros" esta aberta e o jogador carrega um jogo
+  carrega  a janela "Remover membros" esta aberta e o CONSOLE carrega um jogo: cai sempre (defeito do motor), e o jogador nao chega la, a tecla e ignorada (`tecla`, 01/01/2027). So roda pedido: --casos carrega
   volta    como `dois`, e depois carrega um jogo
   tecla    como `carrega`, mas pela tecla L de verdade (o `carrega` usa o Lua, que o jogador nao tem); se o jogo ignora a tecla, a janela fica e o jogador tira Khalid
   controle a mesma tecla SEM a janela: Branwen sai, L, e ela tem de voltar (sem isto, "ignorada" podia ser tecla que nunca funcionou)
@@ -87,7 +87,7 @@ def main(argv=None):
     a.add_argument("copia", type=Path)
     a.add_argument("destino", type=Path)
     a.add_argument("--base", type=Path, default=can.BASE)
-    a.add_argument("--casos", type=lambda s: s.split(","), default=list(CASOS))
+    a.add_argument("--casos", type=lambda s: s.split(","), default=[c for c in CASOS if c != "carrega"])
     a.add_argument("--juntos", type=int, default=1)
     a.add_argument("--so-comparar", action="store_true")
     a = a.parse_args(argv)

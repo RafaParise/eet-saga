@@ -108,6 +108,11 @@ PROVAS = {
     "telas-convidado": ("P228", "telas_convidado", SAGA),
     "retratos-convidado": ("P228", "retratos_convidado", SAGA),
     "chegada-iwd": ("P50", "cena_chegada", ["--base", str(SAVES / "id1006")]),
+    "plano-de-bolso": ("P176", "plano_de_bolso", ["--base", str(SAVES / "trono")]),
+    "imoen-epilogo": ("P50 P82", "imoen_epilogo", []),
+    "feiticos-originais": ("P398 P399 P400", "feiticos_originais", []),
+    "animais": ("P154", "animais", ["--magia", "sppr402,sppr501,sppr602,sppr604"]),
+    "sem-flecha": ("P154", "sem_flecha", []),
     "fim-de-jogo": ("P175", "fim_de_jogo", ["--vale", str(SAVES / "vale"), "--bg", str(SAVES / "bg")]),
     "volta-mapa": ("P284", "volta_mapa", ["--base", str(SAVES / "bg2")]),
     "yoshimo-ao-mau": ("P332", "yoshimo_ao_mau", ["--base", str(SAVES / "vilao")]),
@@ -130,6 +135,7 @@ FORA = {  # prova que nao entra em bateria, e por que
     "desfile": "precisa da pasta do que cada prova abriu: roda depois de todas, pelo conferir_componentes.py (P168)",
     "passo": "o mesmo-corpo e o corpos-restantes chamam a medida dele; os golens se medem caso a caso, tres por partida (P376)",
     "todas_areas": "ela mesma pede as vagas e leva horas: o eet-areas a roda sozinha (P82)",
+    "visao_e_raio": "a parte da visao se le nas fotos; o raio do Guardiao ficou fechado em 01/01/2027 (P176)",
     "titulos": "o componente dos titulos esta desligado ate o Rafael ler a lista (P385 a P388)",
 }
 

@@ -37,6 +37,6 @@ Parentesco aprovado pelo Rafael em 01/01/2027: Bodil é sobrinha-bisneta do Luth
 O sobrenome desce pelos homens até Gunnhild. Ele só soube do sumiço, nunca do cativeiro: se soubesse e calasse, seria cúmplice.
 
 ## Para quem montar, depois do sim dele
-- CONFERIR: como a conversa reconhece a Bodil. A placa do título usa a biografia; numa conversa isso não foi testado.
+- MEDIDO em partida pela pc-linux (01/01/2027, `provar_bodil_na_conversa.py`, na `_prova-leva20`): a conversa reconhece a Bodil com `IsValidForPartyDialogue([PC.0.0.0.236])`; 236 é o SPECIFIC que o 2740 dá só a ela, então a cena entra depois dele. Acha viva, em sexto e como protagonista; não acha morta nem com a equipe sem ela. Não usar a marca `UVSEIS` = 6: continua valendo com ela morta. Não medido: ela longe de quem fala.
 - CONFERIR: se o velho Luth ainda está junto ao fogo depois da volta, e se ele aceita uma segunda conversa.
 - Provar em partida: com ela, sem ela, com ela morta, com o protagonista sendo ela, e a cena uma vez só.

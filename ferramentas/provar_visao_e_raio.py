@@ -5,7 +5,7 @@
   controle   o mesmo clique, sem lancar: o que mudar aqui nao e da magia
   raio-1     6 raios no Abdel de nivel 1 (falha mais na salvaguarda), com cura entre eles
   raio-6     2 raios em cada um da equipe de 6, por um Guardiao criado ao lado (--equipe PASTA_DO_SAVE)
-  raio-alvo  1 raio so no da posicao --alvo (padrao 6), com uma foto a cada passo: morreu, saiu da equipe ou voltou? (o Xan, 01/01/2027)
+  raio-alvo  1 raio so no PlayerN de --alvo, com uma foto a cada passo: morreu, saiu da equipe ou voltou? N e a ordem do registro no save, NAO a do retrato (01/01/2027: o 6 era a Corwin)
 O raio so conta se todas as ordens sairam e o jogo chegou ao fim; se ele ACERTOU, quem diz e a foto com o texto do dano.
 Uso: python3 ferramentas/provar_visao_e_raio.py COPIA DESTINO [--so CASO ...] [--clique X,Y] [--equipe PASTA]      (~2 min por caso, uma partida por vez)
 Saida 0 = todo caso chegou ao fim; 1 = algum parou no meio (ver jogo.log). Se a visao abriu, le-se nas fotos.
@@ -73,7 +73,7 @@ def main(argv=None):
     ap.add_argument("--so", nargs="+", default=["visao", "controle", "raio-1", "raio-6"])
     ap.add_argument("--clique", default="300,300")
     ap.add_argument("--equipe", type=Path)
-    ap.add_argument("--alvo", type=int, default=6)
+    ap.add_argument("--alvo", type=int, default=5)
     o = ap.parse_args(argv)
     x, y = map(int, o.clique.split(","))
     casos, passos, base, raios = {}, {}, {}, {}
