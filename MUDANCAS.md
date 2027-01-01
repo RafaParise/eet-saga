@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Prova em partida dos três feitiços do 2830
+- Componente 2830: Fúria Animal com a loucura, Névoa da Morte com o ácido que cresce e Abi-Dalzim por nível (P398 a P400)
+- Merge branch 'trab-tel-furia'
+- Prova dos estados na fila; Luth so na base do zero
 - Prova das áreas: aperta PRONTO na tela de capítulo e retoma do último save pulando so a culpada
 - Motivo do 2230: so o conferidor mudou
 - Leva 21 com o 2820: reguas dos textos conhecem o feitico mexido pelos dois componentes
@@ -13,6 +17,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Notebook ocupado
 - Perguntas em aberto
 - P82: as 89 missões sem fim comparadas com os originais, nenhuma perdida; provas orfas na bateria
+- P154: o Abi-Dalzim fraco também e de Kieran e Vaarglan; os 241 roteiros que não pareiam foram vistos
+- P154: a loucura da Fúria Animal volta como no original (furia_animal.tph, sem número de componente ainda) e quatro feitiços contra o jogo comprado
 - Queda das 02h36 fechada; motivo do 1250; WeiDU esquecido anotado
 - Parar uma prova não deixa mais gancho na copia (35 provas); áreas na fila
 - O que espera o sim

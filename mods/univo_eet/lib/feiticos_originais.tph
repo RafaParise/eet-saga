@@ -1,0 +1,175 @@
+// feiticos_originais.tph - P398 a P400, componente 2830 (01/01/2027): tres feiticos que a conversao deixou mais fracos voltam ao do Icewind Dale comprado. Com o sim do Rafael (01/01/2027, "feiticos: sim aos tres")
+// Furia Animal: a loucura (furia_animal.tph). Nevoa da Morte (idwi019, spwi030 no original): acido de 4, 8 e 16 por rodada e -2 de Forca e Destreza. Abi-Dalzim (idwi805, spwi812 no original): de 16d8 a 30d8, pelo nivel.
+// Fonte: docs/FEITICOS-CONTRA-O-ORIGINAL.md. Confere: feiticos_originais.py JOGO e furia_animal.py JOGO saem 0. Por cima do 2800 (o texto sai daqui). Rodar duas vezes da no mesmo.
+
+INCLUDE ~univo_eet/lib/furia_animal.tph~
+
+// a descricao ganha numero proprio so se mudou
+DEFINE_PATCH_FUNCTION uv_descreve STR_VAR texto = ~~ BEGIN
+  READ_STRREF 0x50 uv_antes
+  PATCH_IF NOT (~%uv_antes%~ STRING_EQUAL ~%texto%~) BEGIN SAY_EVALUATED 0x50 ~%texto%~ END
+END
+
+/////////////////////////////////////////// Nevoa da Morte
+// Projetil proprio: o de hoje e tambem o da Nevoa da Morte do jogador, e pulsa a cada 5 s. O original pulsa a cada 100 quadros (uma rodada), 15 vezes, em raio 200; as esperas de 5 e 7 s dos tres degraus dependem disso.
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~uvnevoa.pro~ BEGIN
+  COPY_EXISTING ~idwi019.spl~ ~override~
+    READ_LONG 0x64 uv_ho
+    READ_SHORT (uv_ho + 0x26) uv_velho
+  BUT_ONLY
+  ACTION_IF uv_velho < 2 BEGIN FAIL ~2830: o idwi019 nao tem projetil de area~ END
+  OUTER_SET uv_velho -= 1
+  ACTION_CLEAR_ARRAY uv_nome_do
+  COPY_EXISTING ~projectl.ids~ ~override~
+    COUNT_2DA_ROWS 2 uv_lin
+    uv_achou = 0
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 0 2 uv_n
+      PATCH_IF IS_AN_INT ~%uv_n%~ && uv_achou = 0 BEGIN
+        PATCH_IF uv_n = uv_velho BEGIN
+          READ_2DA_ENTRY uv_i 1 2 uv_pro
+          uv_achou = 1
+        END
+      END
+    END
+    PATCH_IF uv_achou = 0 BEGIN PATCH_FAIL ~2830: o projetil %uv_velho% do idwi019 nao esta no projectl.ids~ END
+  BUT_ONLY
+  MKDIR ~univo_eet/gerado~
+  COPY_EXISTING ~%uv_pro%.pro~ ~univo_eet/gerado/uvnevoa.pro~
+    PATCH_IF SOURCE_SIZE < 0x300 BEGIN PATCH_FAIL ~2830: %SOURCE_FILE% nao e projetil de area~ END
+    WRITE_SHORT 0x204 200
+    WRITE_SHORT 0x206 200
+    WRITE_SHORT 0x210 100
+    WRITE_BYTE 0x216 15
+  ADD_PROJECTILE ~univo_eet/gerado/uvnevoa.pro~
+END ELSE BEGIN
+  OUTER_SET uvnevoa = IDS_OF_SYMBOL (~projectl~ ~uvnevoa~)
+  ACTION_IF uvnevoa < 1 BEGIN FAIL ~2830: uvnevoa.pro sem numero no projectl.ids~ END
+  OUTER_SET uvnevoa += 1
+END
+OUTER_SET uv_num_nevoa = uvnevoa
+
+// os tres degraus do acido: cada um, ao ferir, segura os outros ate a vez deles. Numeros do #deathf1, #deathf2 e #deathf3
+DEFINE_ACTION_FUNCTION uv_degrau INT_VAR acido = 0 espera1 = 0 espera2 = 0 espera3 = 0 STR_VAR nome = ~~ BEGIN
+  CREATE SPL ~%nome%~
+    WRITE_LONG 0x08 (0 - 1)
+    WRITE_LONG 0x0c (0 - 1)
+    WRITE_SHORT 0x1c 2
+    WRITE_LONG 0x34 1
+    WRITE_LONG 0x50 (0 - 1)
+    WRITE_LONG 0x54 (0 - 1)
+    INSERT_BYTES 0x72 0x28
+    WRITE_LONG 0x64 0x72
+    WRITE_SHORT 0x68 1
+    WRITE_LONG 0x6a 0x9a
+    WRITE_BYTE 0x72 1
+    WRITE_BYTE (0x72 + 0xc) 1
+    WRITE_SHORT (0x72 + 0x26) 1
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 12 target = 2 power = 6 parameter1 = acido parameter2 = 65536 timing = 1 resist_dispel = 1 savingthrow = 0x1000000 insert_point = 0 END
+    uv_onde = 1
+    FOR (uv_i = 1; uv_i < 4; ++uv_i) BEGIN
+      uv_s = (uv_i = 1 ? espera1 : (uv_i = 2 ? espera2 : espera3))
+      PATCH_IF uv_s > 0 BEGIN
+        LPF ADD_SPELL_EFFECT INT_VAR opcode = 206 target = 2 power = 6 parameter1 = (0 - 1) duration = uv_s insert_point = uv_onde STR_VAR resource = EVAL ~uvnevo%uv_i%~ END
+        uv_onde += 1
+      END
+    END
+END
+LAF uv_degrau INT_VAR acido = 4  espera1 = 7 espera2 = 5 espera3 = 5 STR_VAR nome = ~uvnevo1~ END
+LAF uv_degrau INT_VAR acido = 8  espera1 = 7 espera2 = 7 espera3 = 5 STR_VAR nome = ~uvnevo2~ END
+LAF uv_degrau INT_VAR acido = 16 espera1 = 7 espera2 = 7 STR_VAR nome = ~uvnevo3~ END
+
+COPY_EXISTING ~idwi019.spl~ ~override~
+  READ_LONG 0x64 uv_ho
+  READ_SHORT 0x68 uv_hn
+  PATCH_IF uv_hn != 1 BEGIN PATCH_FAIL ~2830: o idwi019 tem %uv_hn% formas, e devia ter uma~ END
+  READ_SHORT (uv_ho + 0x1e) uv_en
+  PATCH_IF uv_en = 1 BEGIN  // so a lentidao: falta tudo o mais
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 15 target = 2 power = 6 parameter1 = (0 - 2) resist_dispel = 1 duration = 6 savingthrow = 1 insert_point = 0 END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 44 target = 2 power = 6 parameter1 = (0 - 2) resist_dispel = 1 duration = 6 savingthrow = 1 insert_point = 1 END
+    FOR (uv_i = 1; uv_i < 4; ++uv_i) BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 2 power = 6 parameter2 = 1 timing = 1 insert_point = (2 + uv_i) STR_VAR resource = EVAL ~uvnevo%uv_i%~ END
+    END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 142 target = 2 power = 6 parameter2 = 41 duration = 2 insert_point = 6 END
+  END
+  READ_LONG 0x64 uv_ho
+  WRITE_SHORT (uv_ho + 0x26) uv_num_nevoa
+  LPF uv_descreve STR_VAR texto = ~Névoa da Morte
+(Evocação)
+
+Nível: 6
+Alcance: 12 metros
+Duração: 15 rodadas
+Tempo de Lançamento: 6
+Área de Efeito: Raio de 3,5 metros
+Jogada de Salvamento: Especial
+
+Uma névoa espessa e muito ácida cobre a área e reduz à metade o movimento de quem estiver dentro dela. O dano de ácido aumenta a cada rodada seguida na névoa:
+
+1ª rodada: 4 pontos de dano
+2ª rodada: 8 pontos de dano
+3ª rodada e seguintes: 16 pontos de dano
+
+A cada rodada na névoa, a criatura deve ter sucesso em uma Jogada de Salvamento contra Feitiço ou sofre -2 de Força e Destreza por 1 rodada.~ END
+BUT_ONLY
+
+/////////////////////////////////////////// Murchamento Horrendo de Abi-Dalzim
+// o dano com salvamento (metade) cresce com o nivel, de 16 a 30 dados; o segundo dano fixo da conversao da lugar a evasao, e morto-vivo fica de fora, como no original
+COPY_EXISTING ~idwi805.spl~ ~override~
+  READ_LONG 0x64 uv_ho
+  READ_SHORT 0x68 uv_hn
+  READ_LONG 0x6a uv_fo
+  PATCH_IF uv_hn = 1 BEGIN
+    READ_SHORT (uv_ho + 0x1e) uv_en
+    READ_SHORT (uv_ho + 0x20) uv_ei
+    READ_SHORT (uv_fo + 0x30 * uv_ei) uv_a
+    READ_SHORT (uv_fo + 0x30 * (uv_ei + 1)) uv_b
+    PATCH_IF uv_en != 3 || uv_a != 12 || uv_b != 12 BEGIN PATCH_FAIL ~2830: o idwi805 nao tem os dois danos da conversao~ END
+    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 12 END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 324 target = 2 power = 8 parameter2 = 1 resist_dispel = 2 insert_point = 0 STR_VAR resource = ~idwi805~ END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 324 target = 2 power = 8 parameter2 = 63 resist_dispel = 2 insert_point = 1 STR_VAR resource = ~idwi805~ END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 12 target = 2 power = 8 parameter2 = 4194304 timing = 1 resist_dispel = 1 dicenumber = 16 dicesize = 8 savingthrow = 0x1000001 special = 256 insert_point = 2 END
+    // uma forma para cada nivel de 17 a 30, com os efeitos da primeira e um dado a mais
+    READ_LONG 0x64 uv_ho
+    READ_LONG 0x6a uv_fo
+    READ_SHORT (uv_ho + 0x1e) uv_en
+    READ_SHORT (uv_ho + 0x20) uv_ei
+    uv_todos = (BUFFER_LENGTH - uv_fo) / 0x30
+    uv_fim = uv_fo + 0x30 * uv_todos
+    INSERT_BYTES uv_fim (0x30 * uv_en * 14)
+    FOR (uv_i = 0; uv_i < 14; ++uv_i) BEGIN
+      FOR (uv_b = 0; uv_b < 0x30 * uv_en; uv_b += 4) BEGIN
+        READ_LONG (uv_fo + 0x30 * uv_ei + uv_b) uv_v
+        WRITE_LONG (uv_fim + 0x30 * uv_en * uv_i + uv_b) uv_v
+      END
+      FOR (uv_j = 0; uv_j < uv_en; ++uv_j) BEGIN
+        READ_SHORT (uv_fim + 0x30 * (uv_en * uv_i + uv_j)) uv_op
+        PATCH_IF uv_op = 12 BEGIN WRITE_LONG (uv_fim + 0x30 * (uv_en * uv_i + uv_j) + 0x1c) (17 + uv_i) END
+      END
+    END
+    INSERT_BYTES (uv_ho + 0x28) (0x28 * 14)
+    FOR (uv_i = 1; uv_i < 15; ++uv_i) BEGIN
+      FOR (uv_b = 0; uv_b < 0x28; uv_b += 4) BEGIN
+        READ_LONG (uv_ho + uv_b) uv_v
+        WRITE_LONG (uv_ho + 0x28 * uv_i + uv_b) uv_v
+      END
+      WRITE_SHORT (uv_ho + 0x28 * uv_i + 0x10) (16 + uv_i)
+      WRITE_SHORT (uv_ho + 0x28 * uv_i + 0x20) (uv_todos + uv_en * (uv_i - 1))
+    END
+    WRITE_SHORT 0x68 15
+    WRITE_LONG 0x6a (uv_fo + 0x28 * 14)
+  END
+  LPF uv_descreve STR_VAR texto = ~Murchamento Horrendo de Abi-Dalzim
+(Necromancia)
+
+Nível: 8
+Alcance: Alcance visual do lançador
+Duração: Instantânea
+Tempo de Lançamento: 8
+Área de Efeito: Raio de 4 metros
+Jogada de Salvamento: 1/2
+
+Este feitiço evapora a umidade dos corpos de todas as criaturas vivas na área de efeito, causando dano de 1d8 por nível do lançador (no mínimo 16d8 e no máximo 30d8). Criaturas afetadas têm direito a uma Jogada de Salvamento contra Feitiço que, bem-sucedida, reduz o dano pela metade. Mortos-vivos não são afetados.
+
+Só atinge os inimigos do lançador.~ END
+BUT_ONLY

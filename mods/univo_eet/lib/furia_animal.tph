@@ -1,0 +1,14 @@
+// furia_animal.tph - P154 (telemetria, 01/01/2027): a loucura da Furia Animal, que a conversao perdeu, volta como no Icewind Dale comprado
+// O efeito 333 dos dois feiticos nao diz qual filho lancar; o motor procura o proprio nome + B, e idpr517b e iwpr517b nunca existiram. No original (sppr522b): a cada rodada, 5% de chance de atacar amigos e inimigos por 1 rodada.
+// Fonte: docs/FEITICOS-CONTRA-O-ORIGINAL.md. Confere: furia_animal.py JOGO sai 0. Por cima do 2800 (a frase volta ao texto do iwpr517). Rodar duas vezes da no mesmo.
+
+COPY_EXISTING ~sppr522b.spl~ ~override/idpr517b.spl~
+              ~sppr522b.spl~ ~override/iwpr517b.spl~
+
+COPY_EXISTING ~idpr517.spl~ ~override~
+              ~iwpr517.spl~ ~override~
+  READ_STRREF 0x50 uv_antes
+  PATCH_IF NOT (~%uv_antes%~ STRING_CONTAINS_REGEXP ~loucura furiosa~ = 0) BEGIN
+    SAY_EVALUATED 0x50 ~%uv_antes% Enquanto este feitiço estiver em efeito, há 5% de chance por rodada de o alvo entrar em loucura furiosa, e atacará amigos e inimigos.~
+  END
+BUT_ONLY

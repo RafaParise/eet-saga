@@ -2042,6 +2042,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~iwwi620.spl~ && FILE_EXISTS_IN_GAME ~iwpr
 INCLUDE ~univo_eet/lib/prazos_originais.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P398 a P400 (01/01/2027, com o sim do Rafael): Furia Animal com a loucura, Nevoa da Morte com o acido que cresce e Abi-Dalzim por nivel, como no Icewind Dale comprado. Por cima do 2800, que escreve os textos antigos. Confere: feiticos_originais.py e furia_animal.py JOGO saem 0
+BEGIN @1694 DESIGNATED 2830 LABEL ~univo_eet-feiticos-originais~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~idwi019.spl~ && FILE_EXISTS_IN_GAME ~idwi805.spl~ && FILE_EXISTS_IN_GAME ~idpr517.spl~ && FILE_EXISTS_IN_GAME ~iwpr517.spl~ && FILE_EXISTS_IN_GAME ~sppr522b.spl~ @3
+
+INCLUDE ~univo_eet/lib/feiticos_originais.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

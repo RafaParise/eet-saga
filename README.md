@@ -8,16 +8,16 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**46,3% concluído: 147 de 317 pedidos**
+**45,9% concluído: 147 de 320 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 147 | 46,3% |
-| 🧪 Provado em cópia | 35 | 11,0% |
-| 🔨 Em andamento | 128 | 40,3% |
-| 📋 Na fila | 4 | 1,2% |
+| ✅ Concluído | 147 | 45,9% |
+| 🧪 Provado em cópia | 35 | 10,9% |
+| 🔨 Em andamento | 128 | 40,0% |
+| 📋 Na fila | 7 | 2,1% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 01/01 | 147 | 317 | 46,3% |
+| 01/01 | 147 | 320 | 45,9% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
@@ -520,9 +520,13 @@ Ainda sem lugar nas seções acima.
 - P395 🧪 Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar
 - P396 🧪 Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz
 - P397 🔨 Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também
+- P398 📋 Fúria Animal: a loucura volta como no Icewind Dale original (sorteio por rodada, ataca todos por 1 rodada)
+- P399 📋 Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original
+- P400 📋 Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original
 - Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem
 - Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
 - Componente 2820: Três feitiços do Icewind Dale 2 com a duração do jogo original (Vigor Troll, Perdição, Invocação de Monstro III)
+- Componente 2830: Três feitiços do Icewind Dale com a força do jogo original (Fúria Animal, Névoa da Morte, Abi-Dalzim)
 
 # Por dentro do projeto
 
@@ -536,10 +540,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 397 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 236 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 400 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 237 componentes, um a um |
 
-Em números: 1229 programas em Python e 4058 testes automáticos.
+Em números: 1232 programas em Python e 4068 testes automáticos.
 
 ## Como o trabalho é conferido
 
