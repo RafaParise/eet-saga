@@ -20,8 +20,9 @@ Entrar prova que a área abre; não prova cada conversa dela. O save pode ser de
 Caminho inteiro, por leitura: BP > BG1 sim, BG1 > SoD sim, SoD > BG2 sim, BG2 > ToB sim, BG1 > IWD1 sim, IWD1 > BG1 sim, BG2 > IWD2 sim, IWD2 > BG2 sim.
 
 ## Missões que começam e nada marca como terminadas: 89
-O diário as mantém abertas. Parte é assim no jogo original (capítulos, anotações que não são tarefa). Não trava a partida; cada uma ainda precisa ser olhada contra o original.
+O diário as mantém abertas. Não trava a partida. Comparadas com os jogos originais por `missoes_sem_fim.py`.
 
+### Iguais ao jogo comprado, que também não as fecha: 74
 - Yoshimo precisa ver Renal Escalpo-de-sangue
 - Será que meu captor conhece um modo de ganhar poder?
 - Encontrar sangue de mímico para Jermien, o Mago Encapuzado
@@ -53,13 +54,11 @@ O diário as mantém abertas. Parte é assim no jogo original (capítulos, anota
 - Um culto dos sem olhos?
 - A máscara do Rei Strohm
 - Raelis Shai pede ajuda.
-- Descobrir o que aconteceu com Montaron
 - Recuperar o título das Colinas da Lança-de-Vento
 - Problemas em Encontrocomercial?
 - Um mago aprisionado?
 - Vítimas de aprisionamento: Bedlen Daglefodd?
 - Aldeia svirfneblin
-- Fugindo do andar de Carston
 - Saradush sob cerco
 - Derrotando Yaga-Shura
 - Ativando o ventilador
@@ -98,6 +97,8 @@ O diário as mantém abertas. Parte é assim no jogo original (capítulos, anota
 - Assuntos Pendentes
 - Círculo do Druida da Sombra
 - Os Defensores Desesperados
+
+### De mod: anotação de poucas linhas, que o autor não fecha: 13
 - Volte ao Palácio
 - Meus quartos no Palácio Ducal
 - Meu baú pessoal no Palácio Ducal
@@ -111,6 +112,11 @@ O diário as mantém abertas. Parte é assim no jogo original (capítulos, anota
 - Ataque aos enclaves
 - Chumbra
 - Esses ataques ficam cada vez mais ferozes. Desta vez foram cinco ogros magos! E a recompensa que diziam ter si
+
+### O fecho existe no arquivo, mas a partida não chega nele: 2
+- Descobrir o que aconteceu com Montaron
+- Fugindo do andar de Carston
+
 
 ## Áreas sem nenhum save de prova
 - **Baldur's Gate 1** (431): bg0002 bg0004 bg0005 bg0006 bg0007 bg0008 bg0009 bg0010 bg0011 bg0012 bg0013 bg0014 bg0015 bg0016 bg0017 bg0018 bg0019 bg0020 bg0021 bg0101 bg0102 bg0103 bg0104 bg0105 bg0106 bg0107 bg0109 bg0111 bg0112 bg0114 bg0115 bg0116 bg0117 bg0118 bg0119 bg0120 bg0121 bg0125 bg0126 bg0127 bg0130 bg0131 bg0132 bg0133 bg0134 bg0135 bg0136 bg0137 bg0138 bg0139 bg0140 bg0141 bg0142 bg0143 bg0144 bg0145 bg0146 bg0148 bg0149 bg0150 bg0151 bg0152 bg0153 bg0154 bg0155 bg0156 bg0157 bg0158 bg0159 bg0160 bg0161 bg0162 bg0163 bg0164 bg0165 bg0166 bg0167 bg0168 bg0169 bg0170 bg0171 bg0224 bg0225 bg0226 bg0300 bg0302 bg0303 bg0304 bg0305 bg0306 bg0307 bg0308 bg0400 bg0401 bg0500 bg0501 bg0502 bg0503 bg0505 bg0506 bg0507 bg0508 bg0509 bg0510 bg0511 bg0512 bg0513 bg0600 bg0601 bg0602 bg0603 bg0606 bg0607 bg0608 bg0609 bg0611 bg0612 bg0613 bg0614 bg0616 bg0617 bg0618 bg0619 bg0620 bg0621 bg0702 bg0703 bg0704 bg0705 bg0706 bg0707 bg0708 bg0709 bg0710 bg0711 bg0712 bg0713 bg0714 bg0715 bg0716 bg0717 bg0718 bg0719 bg0720 bg0721 bg0722 bg0723 bg0724 bg0725 bg0726 bg0800 bg0801 bg0802 bg0803 bg0804 bg0805 bg0806 bg0807 bg0808 bg0809 bg0810 bg0811 bg0812 bg0813 bg0814 bg0900 bg0901 bg1002 bg1003 bg1004 bg1005 bg1006 bg1007 bg1008 bg1009 bg1010 bg1100 bg1101 bg1102 bg1103 bg1104 bg1105 bg1106 bg1107 bg1108 bg1109 bg1110 bg1111 bg1112 bg1113 bg1114 bg1115 bg1116 bg1117 bg1200 bg1202 bg1203 bg1204 bg1205 bg1206 bg1207 bg1208 bg1209 bg1210 bg1211 bg1212 bg1213 bg1214 bg1215 bg1300 bg1301 bg1302 bg1303 bg1304 bg1305 bg1306 bg1307 bg1308 bg1309 bg1310 bg1311 bg1312 bg1313 bg1314 bg1315 bg1316 bg1317 bg1320 bg1400 bg1401 bg1402 bg1403 bg1404 bg1501 bg1502 bg1503 bg1504 bg1505 bg1600 bg1601 bg1602 bg1603 bg1700 bg1801 bg1802 bg1804 bg1805 bg1806 bg1807 bg1808 bg1809 bg1902 bg1903 bg1904 bg1905 bg1906 bg1907 bg2000 bg2001 bg2002 bg2003 bg2004 bg2005 bg2006 bg2007 bg2008 bg2009 bg2010 bg2011 bg2012 bg2100 bg2101 bg2200 bg2215 bg2304 bg2305 bg2306 bg2400 bg2602 bg2605 bg2606 bg2607 bg2608 bg2609 bg2610 bg2611 bg2612 bg2614 bg2615 bg2616 bg2617 bg2618 bg2619 bg2627 bg2628 bg2629 bg2630 bg2632 bg2633 bg2643 bg2900 bg3000 bg3100 bg3201 bg3302 bg3303 bg3304 bg3305 bg3306 bg3307 bg3308 bg3309 bg3310 bg3311 bg3312 bg3313 bg3314 bg3315 bg3316 bg3317 bg3318 bg3319 bg3320 bg3321 bg3322 bg3323 bg3324 bg3325 bg3326 bg3327 bg3328 bg3329 bg3330 bg3331 bg3332 bg3333 bg3334 bg3335 bg3336 bg3337 bg3338 bg3339 bg3340 bg3341 bg3342 bg3343 bg3345 bg3346 bg3347 bg3348 bg3349 bg3350 bg3351 bg3352 bg3355 bg3356 bg3357 bg3400 bg3401 bg3402 bg3500 bg3600 bg3601 bg3700 bg3800 bg3802 bg4001 bg4002 bg4004 bg4005 bg4006 bg4007 bg4008 bg4009 bg4010 bg4011 bg4012 bg4013 bg4014 bg4100 bg4101 bg4200 bg4300 bg4400 bg4401 bg4501 bg4600 bg4700 bg4701 bg4801 bg4802 bg4803 bg4804 bg4805 bg4806 bg4807 bg4808 bg4809 bg4810 bg4901 bg4902 bg4903 bg4904 bg4905 bg4906 bg4907 bg4908 bg4909 bg5001 bg5101 bg5102 bg5103 bg5200 bg5202 bg5300 bg5400 bg5401 bg5402 bg5404 bg5406 bg5500 bg5506 bg5601 bg5700 bg5701 bg5801 bg5900 bg5901 bg6000 bg6001 bg6100

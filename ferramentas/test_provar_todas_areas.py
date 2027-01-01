@@ -61,3 +61,9 @@ def test_lua_e_passos_falam_das_mesmas_areas():
 def test_documento_conta_so_o_que_a_partida_alcanca():
     d = aa.documento("x", {"ar0602", "bg2600", "bg0011"}, {"bg0011"}, {"ar0602", "bg0011", "zz"}, [[1, "Missao X"]], [["BP", "BG1", ["a"]], ["BG1", "SoD", []]])
     assert "Entrou em 1 de 2 áreas" in d and "- **Baldur's Gate 1** (1): bg2600" in d and "- Missao X" in d and "bg0011" not in d and "BP > BG1 sim, BG1 > SoD NÃO" in d
+
+
+def test_missoes_separadas_pelo_original():
+    m = [[1, "A"], [2, "B "], [3, "C"]]
+    assert aa.missoes_por_origem(m, {"A": "igual ao original", "B": "de mod"})[1::3] == ["- A", "- B", "- C"]
+    assert aa.missoes_por_origem(m, {})[0] == "### SEM OLHAR contra o original: 3"

@@ -113,7 +113,8 @@ def main(argv=None):
         gam = v.gam_de(base)
         gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes()), marca=False))
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         try:
             alvo.write_text(lua(marcar(corpos(base))), encoding="utf-8")
             menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))

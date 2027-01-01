@@ -103,7 +103,8 @@ def main(argv=None):
         if alvo.exists():
             sys.exit("outra prova esta usando esta copia")
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         try:
             alvo.write_text(lua(), encoding="utf-8")
             menu.write_bytes(r.gancho(original.decode("utf-8"), k.GANCHOS).encode("utf-8"))

@@ -1,5 +1,6 @@
 """Testes do estresse (P165): o aviso das telas, o sorteio que se repete e o vigia do log."""
 import random
+import subprocess
 import time
 
 import estresse as t
@@ -89,3 +90,17 @@ def test_na_criacao_o_sorteio_tem_rumo_e_fora_dela_nao_muda():
     assert 80 < raca.count(("clique", 804, 675, 250)) < 160 and 10 < raca.count(None) < 70  # sobra sorteio comum: Voltar e Escape também se provam
     assert any(a and a[1:3] == (1007, 675) for a in (t.rumo(r, ["CHARGEN"], mapa) for _ in range(200)))
     assert t.rumo(r, ["WORLD_ACTIONBAR", "INVENTORY"], mapa) is None
+
+
+def test_loja_espera_o_mundo_e_nao_abre_por_cima_do_menu():
+    """01/01/2027: a loja pedida por relógio abriu por cima do menu principal e o clique seguinte derrubou o jogo"""
+    lua = """agora, feito = 0, {}
+function uvLog() end
+function Infinity_GetClockTicks() return agora end
+function uvA(a) feito[#feito + 1] = a end
+""" + t.LUA + t.no_mundo('ActionOverride(Player1,StartStore("X",Player1))') + "\n" + t.no_mundo("RestParty()") + """
+local function passo(q, ...) agora = q for _, n in ipairs({...}) do uvTela(n) end return #feito end
+print(passo(100, 'START_MAIN'), passo(1000, 'WORLD_ACTIONBAR', 'START_MAIN'), passo(2000, 'INVENTORY'), passo(2400, 'WORLD_ACTIONBAR'), passo(2600, 'WORLD_ACTIONBAR'), passo(2700, 'WORLD_ACTIONBAR'), passo(2800, 'WORLD_ACTIONBAR'), feito[1])
+"""
+    saiu = subprocess.run(["luajit", "-"], input=lua, capture_output=True, text=True, check=True).stdout.split()
+    assert saiu == ["0", "0", "0", "0", "1", "2", "2", 'ActionOverride(Player1,StartStore("X",Player1))']

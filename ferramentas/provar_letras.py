@@ -115,7 +115,8 @@ def main():
     novos, tem = arquivos(a.copia), {p.name.upper() for p in ov.iterdir()}
     assert not {n.upper() for n in novos} & tem, "nome de prova ja existe no jogo"
     original = menu.read_bytes()
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    from uma_saida import uma_saida
+    signal.signal(signal.SIGTERM, uma_saida)
 
     def joga(nome):
         shutil.rmtree(a.destino / nome, ignore_errors=True)

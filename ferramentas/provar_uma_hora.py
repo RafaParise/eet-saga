@@ -116,7 +116,8 @@ def main(argv=None):
         gam = v.gam_de(base)
         gam.write_bytes(veterano(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes()))))
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         t0 = time.time()
         try:
             alvo.write_text(lua(a.minutos), encoding="utf-8")

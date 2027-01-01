@@ -216,7 +216,8 @@ def main(argv=None):
         reg, ficha = next(x for x in v.criados(v.gam_de(a.equipe).read_bytes()) if x[1][0x273] == 2)
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
 
         def joga(n):
             base = a.destino / f"base{n}"

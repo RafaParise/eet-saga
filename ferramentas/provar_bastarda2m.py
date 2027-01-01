@@ -82,7 +82,8 @@ def main(argv=None):
         shutil.rmtree(a.destino, ignore_errors=True)
         velho = {l.over[f"{i}.itm"]: l.ler(i, "itm") for i in (a.arma, irma)}
         original, fs = menu.read_bytes(), fases(a.arma, irma)
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         quando = [i for i, (_, x) in enumerate(fs, 1) if "SaveGame" in x]
         roteiro = v.ABRE + "".join(f"log:UVREF.fase.{n}[.] " + ("log:UVREF.segura foto:duas-maos tecla:i espera:1.5 foto:inventario tecla:i " if p == "uma" else "") + f"saves:{p},{k} "
                                    for k, (n, p) in enumerate(zip(quando, PASSOS), 1)) + "foto:fim"

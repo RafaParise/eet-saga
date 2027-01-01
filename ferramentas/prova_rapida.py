@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import foto_jogo as f  # noqa: E402
 import provar_reforma as r  # noqa: E402
+from uma_saida import uma_saida  # noqa: E402
 
 BASE = Path.home() / "Jogos/_fotos-provas/iwd2ui/partida/000000007-(Abdel)-Prologue Start"
 ENTRA = "pula:UVREF.menu log:UVREF.lista espera:1.5 clique:LOAD/LOAD_BUTTON log:UVREF.fase.1[.]"
@@ -119,12 +120,6 @@ def devolver(copia):
                 shutil.copy2(guarda / str(i), novo)
                 novo.replace(f)
     shutil.rmtree(guarda, ignore_errors=True)
-
-
-def uma_saida(*_):
-    """o 1o SIGTERM encerra pelo finally; os outros nao o interrompem. Funcao vazia, e nao SIG_IGN, porque o SIG_IGN passaria para o jogo aberto depois"""
-    signal.signal(signal.SIGTERM, lambda *_: None)
-    sys.exit(143)
 
 
 def troca(arquivo, dados):

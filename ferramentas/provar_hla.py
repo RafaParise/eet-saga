@@ -89,7 +89,8 @@ def main(argv=None):
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, k.nua(ficha, p[2], 0, (1, 1))) for p in PARADAS]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         try:
             alvo.write_text(lua(), encoding="utf-8")
             menu.write_bytes(r.gancho(original.decode("utf-8"), k.GANCHOS).encode("utf-8"))

@@ -54,6 +54,8 @@ PROVAS = {
     "terremoto": ("P162", "terremoto", []),
     "tempo-parado": ("P180", "tempo_parado", []),
     "faixas": ("P138", "faixas", []),
+    "estados": ("P391", "estados", []),
+    "monstro-do-guia": ("P395", "monstro_do_guia", []),
     # pericias
     "busca": ("P329", "busca", EQ),
     "punga": ("P330", "punga", EQ),
@@ -126,6 +128,7 @@ FORA = {  # prova que nao entra em bateria, e por que
     "dele": "abre a versao modificada dele, nao a EET",
     "desfile": "precisa da pasta do que cada prova abriu: roda depois de todas, pelo conferir_componentes.py (P168)",
     "passo": "o mesmo-corpo e o corpos-restantes chamam a medida dele; os golens se medem caso a caso, tres por partida (P376)",
+    "todas_areas": "ela mesma pede as vagas e leva horas: o eet-areas a roda sozinha (P82)",
     "titulos": "o componente dos titulos esta desligado ate o Rafael ler a lista (P385 a P388)",
 }
 

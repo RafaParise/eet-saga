@@ -119,7 +119,8 @@ def main(argv=None):
             gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(e).read_bytes())))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / LUA
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # senao o finally nao roda e o menu da copia fica com o gancho
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)  # senao o finally nao roda e o menu da copia fica com o gancho
         try:
             alvo.write_text(lua(), encoding="utf-8")
             menu.write_bytes(gancho(original.decode("utf-8")).encode("utf-8"))

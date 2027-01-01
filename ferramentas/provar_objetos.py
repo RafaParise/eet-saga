@@ -68,7 +68,8 @@ def main(argv=None):
         if alvo.exists():
             sys.exit("outra prova esta usando esta copia")
         original, fs = menu.read_bytes(), fases(a.ladrao)
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         roteiro = (v.ABRE + "log:UVREF.fase.2[.] log:UVREF.fase.2[.] saves:antes,1 log:UVREF.fase.4[.] espera:3 foto:ferido "
                    + "log:UVREF.fase.6[.] " * 2 + "saves:depois,2 foto:fim").split()
         try:

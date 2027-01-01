@@ -108,7 +108,8 @@ def main(argv=None):
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, d.caso(ficha, 7, k.GUERREIRO, d.KENSAI, (8, 8), XP))]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
         original, parar = menu.read_bytes(), threading.Event()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         t = ligar_vigia(a.destino, parar)
         try:
             alvo.write_text(lua(), encoding="utf-8")

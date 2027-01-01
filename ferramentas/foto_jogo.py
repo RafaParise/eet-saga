@@ -225,7 +225,8 @@ def main(argv=None):
     if not (jogo / "BaldursGateII").is_file():
         raise SystemExit(f"{jogo}: sem BaldursGateII")
     if threading.current_thread() is threading.main_thread():  # numa linha paralela o Python recusa; ali quem chama ja cuida do sinal
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # encerrado de fora: passa pelo finally e nao deixa jogo orfao (24/12)
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)  # encerrado de fora: passa pelo finally e nao deixa jogo orfao (24/12)
     destino.mkdir(parents=True, exist_ok=True)
     for f in (*fotos, destino / "parou.png"):
         f.unlink(missing_ok=True)

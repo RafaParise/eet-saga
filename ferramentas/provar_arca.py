@@ -79,7 +79,8 @@ def main(argv=None):
         sav = pas.arquivo(base, "baldur.sav")
         sav.write_bytes(pas.por_no_sav(sav.read_bytes(), "UVARCA.STO", pas.encher(l.ler("uvarca", "sto"), [(n.upper(), 1) for n in escolhidos(l)])))
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         roteiro = (v.ABRE + f"log:UVREF.arca.tem espera:2 foto:arca log:UVREF.pronto clique:{co.PRONTO} log:UVREF.fim saves:depois,0 foto:fim").split()
         try:
             alvo.write_text(lua(), encoding="utf-8")

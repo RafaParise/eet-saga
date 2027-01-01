@@ -36,16 +36,29 @@ PARADO = 20  # segundos sem nenhuma tela bater
 ERRO = re.compile(r"attempt to|syntax error|bad argument|stack traceback|Invalid token|Assert")
 CONHECIDO = re.compile(r"attempt to index field '\?'")  # o motor desenhando a ficha antes de ela chegar: aparece em toda partida, com ou sem os nossos mods
 LUA = r"""
-uvTelas, uvBate = {}, 0
+uvTelas, uvBate, uvEspera = {}, 0, {}
+function uvSoNoMundo(f) uvEspera[#uvEspera + 1] = f end
+function uvNoMundo(t)
+  for _, m in ipairs({'BACKGROUND', 'START', 'START_MAIN', 'START_SP', 'START_CAMPAIGN_SELECT', 'LOAD'}) do
+    if t - (uvTelas[m] or -9999) < 1500 then return false end
+  end
+  return true
+end
 function uvTela(nome)
   local t = Infinity_GetClockTicks()
   if t - (uvTelas[nome] or -9999) > 700 then uvTelas[nome] = t uvLog('tela ' .. nome) end
+  if nome == 'WORLD_ACTIONBAR' and uvEspera[1] and uvNoMundo(t) then table.remove(uvEspera, 1)() uvLog('abriu no mundo') end
   return ''
 end
 Infinity_ShutdownGame = function() uvLog('pediu para sair') end
 Infinity_LaunchURL = function() uvLog('pediu a internet') end
 """
 ABRE = ['StartStore("UVRUPERT",Player1)', 'StartStore("INN2616",Player1)', 'StartStore("TEM4003",Player1)', 'StartStore("STO4803",Player1)', "AddXPObject(Player1,20000)", "AddXPObject(Player2,90000)", 'GiveItemCreate("BAG02",Player1,1,0,0)', "RestParty()"]
+
+
+def no_mundo(acao):
+    """a ação espera o mundo na tela: loja aberta por cima do menu principal derruba o jogo (01/01/2027), e mão de jogador não chega lá"""
+    return f"uvSoNoMundo(function() {r.eval_(acao)} end)"
 
 
 CRIA = re.compile(r"CHARGEN_|CHARACTER_(PORTRAIT|COLOR|SOUND)$")
@@ -199,7 +212,7 @@ def joga(argv):
 
 
 def rodar(copia, destino, sementes, acoes, segundos, base, repetir, juntos, inicio="mundo", carregador=False):
-    casos = {f"s{s}": [(1200, "uvLog('comeca')")] + [(int(1000 * segundos / 14), r.eval_(f"ActionOverride(Player1,{x})")) for x in random.Random(s).sample(ABRE, len(ABRE))] for s in sementes}
+    casos = {f"s{s}": [(1200, "uvLog('comeca')")] + [(int(1000 * segundos / 14), no_mundo(f"ActionOverride(Player1,{x})")) for x in random.Random(s).sample(ABRE, len(ABRE))] for s in sementes}
     if inicio == "nivel":
         casos = {n: [(1200, "uvLog('comeca')")] + [(int(1000 * segundos / 20), r.eval_(f"ActionOverride(Player{k % 6 + 1},AddXPObject(Myself,{250000 * (k // 6 + 1)}))")) for k in range(18)] for n in casos}
     elif inicio != "mundo":  # uvEntra abre o save sozinho a cada volta ao menu: já entrou, desliga

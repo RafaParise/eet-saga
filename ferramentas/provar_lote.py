@@ -175,7 +175,8 @@ def main(argv=None):
         import provar_reforma as r
         alvo, menu = a.copia / "override" / LUA, a.copia / "override" / "ui.menu"
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # senao o finally nao roda
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)  # senao o finally nao roda
         try:
             alvo.write_text(lua(), encoding="utf-8")
             menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))

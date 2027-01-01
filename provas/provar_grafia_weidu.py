@@ -51,7 +51,8 @@ def main():
     jogo, por, tira = Path(a[0] if a else Path.home() / "Jogos/_prova-final-pclx").resolve(), *(a[1:3] if len(a) > 2 else ("1160", "1150"))
     if g.aberto(jogo):
         sys.exit("partida aberta no jogo")
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # morta por timeout, ainda apaga as duas copias do jogo
+    from uma_saida import uma_saida  # da EET: o systemd manda dois SIGTERM, e o 2o cortava o finally
+    signal.signal(signal.SIGTERM, uma_saida)  # morta por timeout, ainda apaga as duas copias do jogo
     provas = {}
     with tempfile.TemporaryDirectory(prefix="_prova-grafia-", dir=jogo.parent) as t, ThreadPoolExecutor(2) as ex:
         nova, velha = Path(t) / "nova", Path(t) / "velha"

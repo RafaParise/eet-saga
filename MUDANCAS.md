@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Notebook ocupado
+- Perguntas em aberto
+- P82: as 89 missões sem fim comparadas com os originais, nenhuma perdida; provas orfas na bateria
+- Queda das 02h36 fechada; motivo do 1250; WeiDU esquecido anotado
+- Parar uma prova não deixa mais gancho na copia (35 provas); áreas na fila
 - O que espera o sim
 - P82: mede em que áreas o motor ja entrou (264 de 1270) e prova nova que entra em todas
 - Como seguir o ensaio

@@ -109,7 +109,8 @@ def main(argv=None):
         gam.write_bytes(v.montar(gam.read_bytes(), [(guerreiro[0], t.pura(molde[k[0]], k[0])) for k in CASOS]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         try:
             t.PARTIDAS, t.fases = PARTIDAS, fases
             alvo.write_text(t.lua(), encoding="utf-8")

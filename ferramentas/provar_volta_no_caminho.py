@@ -126,7 +126,8 @@ def roteiro_da_prova(l, copia, area, quem):
         tmp = arq.with_name(arq.name + ".uv")
         tmp.write_bytes(dados)
         os.replace(tmp, arq)
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    from uma_saida import uma_saida
+    signal.signal(signal.SIGTERM, uma_saida)
     try:
         por(com_clique(copia, antes or l.ler(area, "bcs"), quem))
         yield

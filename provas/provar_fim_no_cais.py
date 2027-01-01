@@ -80,7 +80,8 @@ def main(argv=None):
             return 2
         novos = {} if tem else {n: b for n, (b, _t) in rc.consertar(copia, TPH, list(ROTEIROS)).items()}
         antes = {x: md.le(x) for x in (copia / "override").iterdir() if x.suffix.lower() == ".bcs" and x.stem.lower() in novos}
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # parada no meio ainda devolve os roteiros; em 29/12 ela morreu sem devolver
+        from uma_saida import uma_saida  # da EET: o systemd manda dois SIGTERM, e o 2o cortava o finally
+        signal.signal(signal.SIGTERM, uma_saida)  # parada no meio ainda devolve os roteiros; em 29/12 ela morreu sem devolver
         try:
             for x in antes:
                 x.write_bytes(novos[x.stem.lower()])

@@ -133,7 +133,8 @@ def main(argv=None):
         tem = {p.name.upper() for p in ov.iterdir()}
         novos = {n: b for n, b in arquivos(a.copia).items() if n.upper() not in tem}
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
 
         def joga(nome):
             shutil.rmtree(a.destino / nome, ignore_errors=True)

@@ -83,7 +83,8 @@ def main(argv=None):
             sys.exit("outra prova esta usando esta copia")
         shutil.rmtree(a.destino, ignore_errors=True)
         original, fs = menu.read_bytes(), fases()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         roteiro, k = v.ABRE, 0
         for i, (_ms, x) in enumerate(fs, 1):
             roteiro += f"log:UVREF.fase.{i}[.] " * 2

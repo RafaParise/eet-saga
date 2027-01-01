@@ -125,7 +125,8 @@ def main(argv=None):
         shutil.copytree(save, base)
         com_bolsa(a.copia, base)
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         roteiro = (v.ABRE + "log:UVREF.fase.2[.] espera:4 foto:antes saves:antes,0 log:UVREF.fase.3[.] espera:6 foto:conversa espera:10 foto:texto "
                    "pula:UVREF.fase.4[.] espera:4 foto:chegada saves:chegada,0 log:UVREF.fim foto:fim")
         try:

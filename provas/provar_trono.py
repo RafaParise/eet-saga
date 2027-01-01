@@ -170,7 +170,8 @@ def jogar(a, texto, roteiro):
         troca |= cp.consertados(a.copia, quais, tph)
     onde = {n: next(p for p in (a.copia / "override").iterdir() if p.name.lower() == n) for n in troca}
     velhos = {n: md.le(p) for n, p in onde.items()}
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    from uma_saida import uma_saida  # da EET: o systemd manda dois SIGTERM, e o 2o cortava o finally
+    signal.signal(signal.SIGTERM, uma_saida)
     try:
         for n, d in troca.items():
             onde[n].write_bytes(d)

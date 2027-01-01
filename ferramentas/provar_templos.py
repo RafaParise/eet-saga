@@ -103,7 +103,8 @@ def main(argv=None):
             sys.exit("outra prova esta usando esta copia")
         shutil.rmtree(a.destino, ignore_errors=True)
         original, fs = menu.read_bytes(), fases()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         roteiro = v.ABRE
         for k, loja in enumerate(LOJAS):
             roteiro += f"log:UVREF.fase.{4 + 5 * k}[.] log:UVREF.fase.{5 + 5 * k}[.] foto:{loja} log:UVREF.fase.{6 + 5 * k}[.] clique:STORE_CHOOSER/DONE_BUTTON "

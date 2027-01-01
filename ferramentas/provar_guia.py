@@ -102,7 +102,8 @@ def main(argv=None):
             sys.exit("outra prova esta usando esta copia")
         shutil.rmtree(a.destino, ignore_errors=True)
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         roteiro = v.ABRE
         for i, (_ms, _m, x) in enumerate(fs, 1):
             roteiro += f"log:UVREF.fase.{i}[.] " * 2 + (f"espera:1 foto:guia{i} " if "uvDiz" in x else "clique:POPUP_DETAILS/DONE_BUTTON " if "uvFechar" in x else "")

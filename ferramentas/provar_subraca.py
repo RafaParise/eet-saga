@@ -82,7 +82,8 @@ def main(argv=None):
             sys.exit("outra prova esta usando esta copia")
         shutil.rmtree(a.destino, ignore_errors=True)
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
 
         def joga(i):
             rapida.jogar([sys.executable, str(Path(f.__file__)), str(a.copia), str(a.destino / CASOS[i][0]), "--sem-depuracao", f"--ini=UVPARTE={i}", *passos()], 280)

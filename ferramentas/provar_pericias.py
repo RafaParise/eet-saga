@@ -128,7 +128,8 @@ def main(argv=None):
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, x) for x in fs]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         try:
             alvo.write_text(r.MOTOR + d.GASTA + ESPERA + "uvP = {\n" + "".join(f"  {{{ms}, function() {x} end}},\n" for ms, x in fases()) + "}\n", encoding="utf-8")
             menu.write_bytes(r.gancho(original.decode("utf-8"), d.GANCHOS).encode("utf-8"))

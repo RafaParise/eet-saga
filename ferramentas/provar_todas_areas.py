@@ -146,7 +146,8 @@ def main(argv=None):
     a.destino.mkdir(parents=True)
     (a.destino / "areas.json").write_text(json.dumps(areas), "utf-8")
     original = menu.read_bytes()
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    from uma_saida import uma_saida
+    signal.signal(signal.SIGTERM, uma_saida)
     fila = []
     try:
         postos[0].write_text(lua(areas), "utf-8")

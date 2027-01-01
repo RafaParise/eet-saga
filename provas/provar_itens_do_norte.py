@@ -150,7 +150,8 @@ def jogar(copia, destino, fs, tavernas=()):
     gam = v.gam_de(destino / "base")
     gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(ida.equipe()).read_bytes())[:5]))
     original = menu.read_bytes()
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    from uma_saida import uma_saida  # da EET: o systemd manda dois SIGTERM, e o 2o cortava o finally
+    signal.signal(signal.SIGTERM, uma_saida)
     roteiro = roteiro_da(fs, tavernas)
     mundo = lambda x: "" if "store" in x or "comprou" in x or "uvMarca" in x else ida.p.PRONTO  # noqa: E731
     try:

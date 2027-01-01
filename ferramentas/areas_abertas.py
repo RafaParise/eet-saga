@@ -24,6 +24,7 @@ CACHE = Path.home() / ".cache/eet-areas-abertas.json"
 REF = Path.home() / ".cache/eet-areas-abertas-ref.json"
 DOC = RAIZ / "docs/O-QUE-NAO-SE-TESTOU.md"
 CAMPANHA = (("bg", "Baldur's Gate 1"), ("bd", "Siege of Dragonspear"), ("oh", "Black Pits"), ("id", "Icewind Dale 1"), ("iw", "Icewind Dale 2"), ("ar", "Baldur's Gate 2 e Trono de Bhaal"))
+FIM = Path(__file__).resolve().parents[1] / "docs/missoes-sem-fim.json"
 
 
 def areas_do_sav(caminho):
@@ -85,7 +86,19 @@ def campanha(a):
     return next((n for p, n in CAMPANHA if a.startswith(p)), "outras")
 
 
-def documento(jogo, todas, fora, abertas, missoes, passagens):
+def missoes_por_origem(missoes, como):
+    """as linhas das missoes sem fim, separadas pelo que o missoes_sem_fim.py achou no jogo comprado"""
+    grupos = [("Iguais ao jogo comprado, que também não as fecha", "igual ao original"), ("De mod: anotação de poucas linhas, que o autor não fecha", "de mod"),
+              ("O fecho existe no arquivo, mas a partida não chega nele", None), ("SEM OLHAR contra o original", "")]
+    L = []
+    for titulo, chave in grupos:
+        nomes = [t.strip()[:110] for _, t in missoes if (como.get(t.strip()) if como else "") == chave]
+        if nomes:
+            L += [f"### {titulo}: {len(nomes)}", *(f"- {n}" for n in nomes), ""]
+    return L
+
+
+def documento(jogo, todas, fora, abertas, missoes, passagens, como=None):
     """o texto para o Rafael: o que o motor ja abriu, o que so se leu, e o que fica aberto no diario"""
     alcanca = todas - fora
     sim, nao = alcanca & abertas, alcanca - abertas
@@ -96,8 +109,8 @@ def documento(jogo, todas, fora, abertas, missoes, passagens):
          "Entrar prova que a área abre; não prova cada conversa dela. O save pode ser de uma versão anterior do mod.", "", "| Campanha | Já abriu | Alcançáveis |", "|---|---|---|"]
     L += [f"| {n} | {a} | {b} |" for n, (a, b) in por.items() if b]
     L += ["", "## Passagens entre os jogos", "Caminho inteiro, por leitura: " + ", ".join(f"{x[0]} > {x[1]} {'sim' if x[2] else 'NÃO'}" for x in passagens) + ".", "",
-          f"## Missões que começam e nada marca como terminadas: {len(missoes)}", "O diário as mantém abertas. Parte é assim no jogo original (capítulos, anotações que não são tarefa). Não trava a partida; cada uma ainda precisa ser olhada contra o original.", ""]
-    L += [f"- {t.strip()[:110]}" for _, t in missoes]
+          f"## Missões que começam e nada marca como terminadas: {len(missoes)}", "O diário as mantém abertas. Não trava a partida. Comparadas com os jogos originais por `missoes_sem_fim.py`.", ""]
+    L += missoes_por_origem(missoes, como or {})
     L += ["", "## Áreas sem nenhum save de prova"]
     L += [f"- **{n}** ({b - a}): " + " ".join(sorted(x for x in nao if campanha(x) == n)) for n, (a, b) in por.items() if b > a]
     return "\n".join(L) + "\n"
@@ -121,7 +134,7 @@ def main(argv):
     CACHE.write_text(json.dumps(cache), "utf-8")
     REF.write_text(json.dumps({"r": r, "saida": saida}, ensure_ascii=False), "utf-8")
     todas = set(Leitor(Path(argv[0])).nomes("are"))
-    texto = documento(Path(argv[0]).name, todas, set(r["fora"]), set(conta), r["abertas"], r["passagens"])
+    texto = documento(Path(argv[0]).name, todas, set(r["fora"]), set(conta), r["abertas"], r["passagens"], json.loads(FIM.read_text("utf-8"))["abertas"] if FIM.exists() else {})
     DOC.write_text(texto, "utf-8")
     print(f"{n} saves lidos agora, {len(cache)} na memoria;", *re.findall(r"^Entrou em .*$", texto, re.M))
     return 0

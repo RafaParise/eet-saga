@@ -208,7 +208,8 @@ def main(argv=None):
             gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes()), marca=False))
             sav.write_bytes(por_no_sav(sav.read_bytes(), "BAG01.STO", encher(arquivo(a.copia / "override", "bag01.sto").read_bytes(), NA_BOLSA)))
         original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        from uma_saida import uma_saida
+        signal.signal(signal.SIGTERM, uma_saida)
         try:
             alvo.write_text(lua(), encoding="utf-8")
             menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
