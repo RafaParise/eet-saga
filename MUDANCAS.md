@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Como seguir o ensaio
+- Montagem do zero: cada passo para se nascer nome repetido so com outra caixa
 - Montagem do zero: item e bolsa depois da aparencia, que eles exigem (pararia no meio; achado no ensaio)
 - Retratos: os seis ja gravados pela equipe ficam (a montagem do zero parava aqui; achado no ensaio)
 - Prova dos estados: gênio e bardo com 5 ataques por rodada, para a cena não ficar sem prova por acaso

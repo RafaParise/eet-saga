@@ -61,6 +61,11 @@ def test_rodar(leva, tmp_path, monkeypatch):
     assert m.rodar("c", [["true"]], [("univo_eet", 9999)], leva) == 1  # saiu 0 e nao esta no log
     assert m.rodar("d", [["sh", "-c", 'echo pedi $0', "FALTAM"]], [("univo_eet", 970), ("univo_eet", 5)], leva) == 1
     assert "pedi 5\n" in (tmp_path / "d.txt").read_text()  # so o que falta
+    (leva / "override").mkdir()
+    (leva / "override/BERSES.bmp").touch()
+    assert m.rodar("e", [["true"]], [], leva) == 0
+    (leva / "override/berses.bmp").touch()
+    assert m.rodar("e", [["true"]], [], leva) == 1 and m.repetidos(leva) == ["override/berses.bmp"]
 
 
 def test_recusa(tmp_path, leva):

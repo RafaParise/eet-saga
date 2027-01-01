@@ -17,6 +17,7 @@ So em _prova-*. Desfazer: apagar a copia. Rodar em systemd-run (horas). Saida 0 
 O univo_vidente (Luth) nao entra aqui: e o ultimo de todos, pelo luth_na_copia.py.
 """
 import argparse
+import collections
 import os
 import re
 import shutil
@@ -124,6 +125,15 @@ def diz(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+def repetidos(c):
+    """nomes que so diferem na caixa: no Linux sao dois arquivos, e o jogo le qualquer um (BERSES.bmp e berses.bmp, ensaio de 01/01/2027)"""
+    r = []
+    for d in ("override", "characters", "portraits", "scripts", "sounds"):
+        vistos = collections.Counter(x.lower() for x in os.listdir(c / d)) if (c / d).is_dir() else {}
+        r += [f"{d}/{n}" for n, k in vistos.items() if k > 1]
+    return r
+
+
 def rodar(nome, cmds, quer, c):
     """0 = os comandos sairam 0 e os componentes estao no log, sem aviso do WeiDU nosso"""
     reg = REGISTROS / f"{nome}.txt"
@@ -143,7 +153,10 @@ def rodar(nome, cmds, quer, c):
     falta = [x for x in quer if x not in ja]
     if falta:
         diz(f"  fora do WeiDU.log: {falta}")
-    return 1 if falta else 0
+    dois = repetidos(Path(c))
+    if dois:
+        diz(f"  {len(dois)} nome(s) repetido(s) so com outra caixa: {dois[:6]}")
+    return 1 if falta or dois else 0
 
 
 def folga(dado=5, meta=2):
