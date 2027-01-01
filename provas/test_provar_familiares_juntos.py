@@ -98,6 +98,9 @@ def test_o_remendo_compila_e_repetir_nao_muda(tmp_path):
     assert len(voltam) == 8 and all(b'"LOCALSUVVAGA"' in a for a in voltam)  # cada vaga reservada e sem uso volta, e sai pela porta que apaga a marca do dono
     marcam, soltam = ([a[0] for _, *a in blocos if a and re.search(rb'OB\n%d [-\d ]*"GLOBALUVFDONO\d"' % k, a[0])] for k in (1, 0))
     assert len(marcam) == len(soltam) == 5 and um.count(b'AddFamiliar') == velho.count(b'AddFamiliar')
+    # quem ja marcou o lugar do dono (UVFMEU) so some pela porta que o solta: "ja foi invocado" com a marca do dono atrasada prendia o lugar para sempre
+    somem = [b for b in um.split(b"CR\nCR\n") if b"LOCALSUVFAM\"" in b.split(b"RS\n")[0] and b"LOCALSUVVAGA" in b.split(b"RS\n")[0] and b'"LOCALSUVFAMK"' not in b and b"8537" in b]
+    assert len(somem) == 1 and b"LOCALSUVFMEU" in somem[0].split(b"RS\n")[0]
 
 
 def ordem(b):

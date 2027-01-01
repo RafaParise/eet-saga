@@ -24,6 +24,7 @@ from pathlib import Path
 import arma_que_fere as fere
 import armas_de_mao as mao
 import provar_chefes_armas as pca
+import tatica_legado as tl
 from armas_de_longe import SemLuth
 
 CONTROLE = "FIGHTER"
@@ -265,11 +266,12 @@ def bloco(cond, acao):
     return "IF\n" + "".join(f"  {c}\n" for c in cond) + "THEN\n  RESPONSE #100\n" + "".join(f"    {a}\n" for a in acao) + "END\n"
 
 
-def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=()):
-    """o roteiro da pessoa. alvos = nomes internos a bater primeiro, na ordem (na equipe); sem eles, o mais perto. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba"""
+def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=(), procura=()):
+    """o roteiro da pessoa. alvos = nomes internos a bater primeiro, na ordem (na equipe); sem eles, o mais perto. procura = nomes internos de quem seguir quando some da vista. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba"""
     espera = ['!GlobalTimerNotExpired("UVREZA","LOCALS")']
     marca = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
-    out = pca.acabou(*fim)
+    viu, _, anda = tl.persegue(procura).partition("END\n")
+    out = (viu + "END\n" if viu else "") + pca.acabou(*fim)  # a marca vem primeiro: qualquer magia para o roteiro antes dela
     out += bloco(["HPPercentLT(Myself,50)", f'HasItem("{cura}",Myself)', '!GlobalTimerNotExpired("UVBEBE","LOCALS")'], ['SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)', f'UseItem("{cura}",Myself)'])
     for p in antes:
         so = ["!StateCheck(Myself,STATE_HASTED)"] if p == "POTN14" else ["!See(NearestEnemyOf(Myself))", *espera]
@@ -299,7 +301,7 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None,
         for q in alvos:
             out += bloco([f'See("{q}")', f'!CheckSpellState("{q}",PROTECTION_FROM_MAGICAL_WEAPONS)', *acabaram], [f'AttackReevaluate("{q}",30)'])
         out += bloco([vejo, *acabaram], ["AttackReevaluate(NearestEnemyOf(Myself),30)"])
-    return out
+    return out + anda
 
 
 def da_area(l, ficha):
@@ -363,6 +365,11 @@ def sem_item(cre, fora):
                 struct.pack_into("<I", b, c, v - 20)
         lugares, = struct.unpack_from("<I", b, 0x2B8)
     return bytes(b)
+
+
+def nomes_de(crs):
+    """os nomes internos das fichas, na ordem; 'none' e vazio nao sao nome"""
+    return [n for b in crs if (n := b[0x280:0x2A0].split(b"\0")[0].decode("latin1")) and n.upper() != "NONE"]
 
 
 def inimigo(l, nome, interno):
@@ -550,7 +557,7 @@ def main(argv=None):
                 if a.listar:
                     print(f"{x} {c} nivel {f[0x234]}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)} | sem uso: {' '.join(dict.fromkeys(q for v in tabelas_da_ficha(f)[1] for q in (res(m[:8]) for m in v[4]) if not uso_da(q)))}", flush=True)
                     continue
-                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0]))
+                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem)))))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
                 prepara = min(114 if a.consumiveis else 96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):

@@ -489,3 +489,9 @@ def test_o_que_o_206_barra_e_a_resistencia_nao_mudam_a_numeracao():
     """30 minutos de saves viram lixo se a lista de casos andar (29/12)"""
     c = lambda s, res, salva: {"nivel": 9, "alvo": "c", "area": False, "gasta": False, "pre": (), "proj": 1, "duvida": [], "quer": [t.Efeito("c", 206, 0, 0, 1, s, "ja", (0, 0), res, salva)]}  # noqa: E731
     assert t.sem_repetir([c("UVA", "UVB", 4), c("UVC", "", 0)])[1] == 1
+
+
+def test_poder_de_chao_se_lanca_no_chao():
+    """31/12: o companheiro animal passava lancado numa criatura, e clicado no chao nao vinha ninguem"""
+    assert t.no_alvo({"spl": "UVBM01A", "chao": True}, "uvza00", "uvzb00", (355, 200)) == 'ActionOverride("uvza00",ReallyForceSpellPointRES("UVBM01A",[355.200]))'
+    assert t.no_alvo({"spl": "UVBM10", "chao": False}, "uvza00", "uvza00", (1, 2)) == 'ActionOverride("uvza00",ReallyForceSpellRES("UVBM10","uvza00"))'

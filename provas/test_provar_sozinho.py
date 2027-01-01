@@ -173,6 +173,20 @@ def test_mago_so_vai_de_arma_sem_magia_de_ataque():
     assert 'OR(2)\n  !HaveSpellRES("SPWI304")\n  ' + p.LONGE[1:] in fim  # a que explode pode sobrar com o inimigo colado: nao segura a arma
 
 
+def test_quem_perde_o_inimigo_de_vista_vai_atras_dele():
+    """31/12: o adivinho ficou invisivel, o chefe parou de segui-lo e os dois esperaram 536 s a 512 pontos um do outro, com o chefe a 56 de 332"""
+    b = p.piloto([("SPWI304", "ele"), ("SPWI408", "eu")], "POTN08", (), perto=False, procura=["UVALVO6"]).split("END\n")
+    assert 'SetGlobal("UVACHOU","LOCALS",1)' in b[0] and "Continue()" in b[0]  # antes de tudo: a magia para o roteiro e a marca nunca seria posta
+    anda = next(i for i, x in enumerate(b) if 'MoveToObject("UVALVO6")' in x)
+    assert "!See(NearestEnemyOf(Myself))" in b[anda] and 'Global("UVACHOU","LOCALS",1)' in b[anda] and anda > max(i for i, x in enumerate(b) if "SpellRES(" in x)
+    assert "MoveToObject" not in p.piloto([("SPWI304", "ele")], "POTN08", ())
+
+
+def test_nome_vazio_ou_none_nao_se_procura():
+    cre = lambda n: bytes(0x280) + n.ljust(32, b"\0")  # noqa: E731
+    assert p.nomes_de([cre(b"UVALVO6"), cre(b"none"), cre(b""), cre(b"c6bodhi")]) == ["UVALVO6", "c6bodhi"]
+
+
 def test_o_que_explode_so_vai_com_o_inimigo_longe():
     b = p.piloto([("SPWI412", "ele"), ("SPWI304", "ele"), ("SPWI112", "ele")], "POTN08", (), perto=False).split("END\n")
     de = lambda m: next(i for i, x in enumerate(b) if f'SpellRES("{m}",N' in x)  # noqa: E731

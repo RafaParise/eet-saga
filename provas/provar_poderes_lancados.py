@@ -593,7 +593,7 @@ def caso_de(j, s, nivel, estados=(), morto=False, hostil=False):
         alvo = "c"
         quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, True), alvo=alvo)
         vidas["c"] = FRACO
-    return {"spl": s, "nivel": nivel, "bom": bom, "chamado": chamado, "ilusao": any(e.op == 220 for e in quer), "gasta_costas": gasta_costas(j, s, nivel), "alvo": alvo, "quer": quer, "duvida": sorted(set(duvida)), "area": area,
+    return {"spl": s, "chao": j.forma(s, nivel)[0] == 4, "nivel": nivel, "bom": bom, "chamado": chamado, "ilusao": any(e.op == 220 for e in quer), "gasta_costas": gasta_costas(j, s, nivel), "alvo": alvo, "quer": quer, "duvida": sorted(set(duvida)), "area": area,
             "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "escondido": any("UVVISIVEL" in x for x in duvida), "proj": j.forma(s, nivel)[1], "morto": morto, "nivel_c": nivel_c, "mal": {CURA[e.op][0] for e in quer if e.op in CURA and e.quem != "a"}, "devolve": next((e.p2 for e in quer if e.op == DEVOLVE), None), "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas}
 
 
@@ -666,7 +666,7 @@ def sem_repetir(cs, pedidos=False):
         # o 171, o 172, o que o 206 barra e o teste de resistencia contam como quando nao se liam: a numeracao dos lotes nao anda e os saves antigos continuam legiveis
         quer = [e for e in c["quer"] if e.op not in (DA, TIRA)]
         duvida = sorted({x.split(": ", 1)[-1] for x in c["duvida"] if "arma" not in x} | {f"efeito {e.op}" for e in c["quer"] if e.op in (DA, TIRA)})
-        chave = (c["nivel"], c["alvo"], c["area"], c["gasta"], c["pre"], c["proj"], tuple(e._replace(fonte=troca(e.fonte), res=e.res if e.op == 67 else bool(e.res) and e.op != 206, salva=0) for e in quer), tuple(duvida))
+        chave = (c["nivel"], c["alvo"], c["area"], c["gasta"], c["pre"], c["proj"], c.get("chao"), tuple(e._replace(fonte=troca(e.fonte), res=e.res if e.op == 67 else bool(e.res) and e.op != 206, salva=0) for e in quer), tuple(duvida))
         if not quer or chave not in vistos:
             out.append(c)
         vistos.add(chave)
@@ -693,10 +693,17 @@ def elenco(lote):
     return out
 
 
+def no_alvo(c, quem, alvo, onde):
+    """a acao que lanca o poder como o jogador: cabeca de alvo 4 se clica no CHAO (a EET, 31/12: 14 companheiros davam certo lancados numa criatura, e no chao nao vinha ninguem)"""
+    mira = f'PointRES("{c["spl"]}",[{onde[0]}.{onde[1]}])' if c.get("chao") else f'RES("{c["spl"]}","{alvo}")'
+    return f'ActionOverride("{quem}",ReallyForceSpell{mira})'
+
+
 def fases(E, lote):
     gente = elenco(lote)
     junto = lambda xs, n, ms: [(ms, " ".join(xs[i:i + n])) for i in range(0, len(xs), n)]  # noqa: E731
     alvo = lambda i, c: f"uvz{c['alvo']}{i:02}"  # noqa: E731
+    lugar = {n: onde for n, _, _, onde in gente}
     def salva(k): return [(700, E("SaveGame(1)")), (900, f"uvLog('salvo{k}.')"), (1500, f"uvLog('copia{k}')")]  # noqa: E704
     out = [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)'))]
     out += junto([E(f'ActionOverride(Player1,CreateCreature("{n}",[{x}.{y}],0))') for n, _, _, (x, y) in gente], 12, 200) + [(2000, "uvLog('criados')")]
@@ -707,7 +714,7 @@ def fases(E, lote):
     out += junto(tirar, 12, 200) + [(1200, "uvLog('sabem')")] if tirar else []
     esconde = [E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("SPWI206","uvza{i:02}"))') for i, c in enumerate(lote) if c.get("escondido")]  # poder que so vale para quem nao esta a vista
     out += junto(esconde, 12, 200) + [(1200, "uvLog('escondidos')")] if esconde else []
-    out += junto([E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("{c["spl"]}","{alvo(i, c)}"))') for i, c in enumerate(lote)], 14, 100) + [(1500, "uvLog('lancados')")] + salva(1)
+    out += junto([E(no_alvo(c, f"uvza{i:02}", alvo(i, c), lugar[alvo(i, c)])) for i, c in enumerate(lote)], 14, 100) + [(1500, "uvLog('lancados')")] + salva(1)
     some = [E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("SPWI206","uvza{i:02}"))') for i, c in enumerate(lote) if c["costas"]]  # punhalada: invisivel, e o inimigo nasce de costas para `a`
     out += junto(some, 12, 200) + [(1200, "uvLog('sumiram')")] if some else []
     depois = [E(f'ActionOverride("uvza{i:02}",AttackReevaluate("uvzc{i:02}",30))') for i, c in enumerate(lote) if "golpe" in c["quando"]]
@@ -736,7 +743,7 @@ def fases_vida(E, lista):
     salva = lambda k: [(700, E("SaveGame(1)")), (900, f"uvLog('salvo{k}.')"), (1500, f"uvLog('copia{k}')")]  # noqa: E731
     n = lambda q, i: f"uvz{q}{i:02}"  # noqa: E731
     cria = [E(f'ActionOverride(Player1,CreateCreature("{n(q, i)}",[{LUGARES_AREA[i][0] + dx}.{LUGARES_AREA[i][1]}],0))') for i in range(len(lista)) for q, dx in (("a", 0), ("b", 55))]
-    lanca = [E(f'ActionOverride("{n("a", i)}",ReallyForceSpellRES("{c["spl"]}","{n(c["alvo"], i)}"))') for i, (c, *_) in enumerate(lista)]
+    lanca = [E(no_alvo(c, n("a", i), n(c["alvo"], i), (LUGARES_AREA[i][0] + (55 if c["alvo"] == "b" else 0), LUGARES_AREA[i][1]))) for i, (c, *_) in enumerate(lista)]
     fere = [E(f'ApplyDamage("{n(q, i)}",{INTEIRA + mais - SOBRA},0)') for i, (_, q, mais, _) in enumerate(lista)]
     return [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)')), (800, " ".join(cria)), (2000, "uvLog('criados')"), (300, " ".join(lanca)),
             (1200, "uvLog('lancados')"), *salva(1), (300, " ".join(fere)), (700, "uvLog('feridos')"), *salva(2), *((10000, f"uvLog('espera{k}.')") for k in range(ESPERAS)), *salva(3), *salva(4), (400, "uvLog('fim')")]
