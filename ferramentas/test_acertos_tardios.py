@@ -15,7 +15,8 @@ from lojas_itens import Leitor
 
 COPIA = Path(os.environ.get("EET_COPIA", Path.home() / "Jogos/_prova-leva21"))
 LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib"
-TABELAS = "kitlist", "thiefscl", "clastext", "splprot"
+TEXTOS = "clastext", "bgclatxt", "sodcltxt"  # BG2 em diante, BG1 e Dragonspear
+TABELAS = "kitlist", "thiefscl", *TEXTOS, "splprot"
 FIGURAS = {"uvas03": "SPCL905", "uvje04": "SPCL908", "uvbm07": "SPCL920"}  # poder: de quem e a figura
 
 
@@ -51,7 +52,7 @@ def jogo(tmp_path_factory):
     (t / "WeiDU.log").touch()
     for n in TABELAS:
         b = l.ler(n, "2da").decode("latin-1").splitlines()
-        if n == "clastext":
+        if n in TEXTOS:
             b = [x for x in b if not x.upper().startswith("UVMONT")]
         if n == "thiefscl" and b[2].split()[-1].upper() == "UVMONT":
             b = b[:2] + [x.rstrip().rsplit(None, 1)[0] for x in b[2:] if x.strip()]
@@ -113,12 +114,12 @@ def test_conserta_a_velha_e_nao_toca_na_certa(jogo):
     assert a.main([str(t)]) == 1
     um = por(t, "0")
     mudou = {n for n in um if um[n] != antes.get(n)}
-    assert mudou == {f"{n}.spl" for n in FIGURAS} | {"uvs4p.spl", "thiefscl.2da", "clastext.2da"}, mudou
+    assert mudou == {f"{n}.spl" for n in FIGURAS} | {"uvs4p.spl", "thiefscl.2da", *(f"{n}.2da" for n in TEXTOS)}, mudou
     for n, f in FIGURAS.items():
         x, y = antes[f"{n}.spl"], um[f"{n}.spl"]
         assert y[0x3A:0x42].upper() == f"{f}B".encode() and y[:0x3A] + y[0x42:] == x[:0x3A] + x[0x42:]
     tab = lambda n: tabela(um[n + ".2da"])  # noqa: E731
-    assert a.kit(tab("kitlist"), tab("thiefscl"), tab("clastext")) == []
+    assert all(a.kit(tab("kitlist"), tab("thiefscl"), tab(n)) == [] for n in TEXTOS)
     assert vigia(o) == sono
     barra = lambda b: sorted(x for x in ps.efeitos(b) if x[0] == 206 and not ps.SOMBRA.fullmatch(x[5]))  # noqa: E731
     assert barra(um["uvs4p.spl"]) == barra(antes["uvs4p.spl"]) and len(list(ps.efeitos(um["uvs4p.spl"]))) == len(list(ps.efeitos(antes["uvs4p.spl"])))

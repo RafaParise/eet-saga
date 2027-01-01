@@ -586,7 +586,7 @@ def de_outro(todos):
 
 def so_entrega(fx):
     """botao de escolha (o livro do bruxo, o segredo do bardo): abre a lista, da ou gasta um feitico e mais nada; o texto e o do feitico dado, comparado la"""
-    ops = {e["op"] for e in fx if e["op"] not in f.ENFEITE}
+    ops = {e["op"] for e in fx if e["op"] not in f.ENFEITE} - {146}  # 146 lanca outro feitico, e o efeitos() ja traz o que ele faz: a porta das vagas (componente 2870 do EET)
     return bool(ops) and ops <= {171, 172, 214}
 
 

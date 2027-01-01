@@ -62,6 +62,8 @@ def test_os_buracos_de_31_12():
     assert t.ve_rm(diz, d, 0x72) is None
     d[0x72 + 40 + 13] = 1
     assert t.ve_rm(diz, d, 0x72) and t.ve_rm("A resistência à magia pode deter o feitiço.", d, 0x72) is None and t.ve_rm("Causa dano.", d, 0x72) is None
+    porta = [{"op": 146}, {"op": 146}, {"op": 321}, {"op": 172}, {"op": 206}]
+    assert t.so_entrega(porta) and not t.so_entrega([*porta, {"op": 12}]) and not t.so_entrega([{"op": 146}, {"op": 206}])
     assert t.so_entrega([{"op": 171}, {"op": 214}, {"op": 50}]) and not t.so_entrega([{"op": 171}, {"op": 12}])
 
 

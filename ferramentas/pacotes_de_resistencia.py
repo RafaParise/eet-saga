@@ -262,6 +262,12 @@ def donos(usa, n=3):
 
 
 # ---- quem usa
+def usuarios(uso, n, ext):
+    """quem usa o pacote, menos ele mesmo. Mesmo nome e outro tipo e outro arquivo: o bdamul11.itm usa o bdamul11.eff, que o 2870 apagou por parecer sem dono (01/01/2027)"""
+    eu = ({"spl": "feitico", "itm": "item"}.get(ext), n)
+    return {(t, k) for t, k in uso if (t, k) != eu and t != "barra"}
+
+
 def uso_de_itens_e_eff(g):
     """({item: {(tipo, dono)}}, {eff: {(tipo, dono)}})"""
     itm, eff = collections.defaultdict(set), collections.defaultdict(set)
@@ -401,7 +407,7 @@ def medir(g, origem):
                 fora[ext, porque].append(n)
             if not formas:
                 continue
-            quem = {(t, k) for t, k in uso.get(n, ()) if k != n and t != "barra"}
+            quem = usuarios(uso.get(n, ()), n, ext)
             if not quem and f"{n}.{ext}" not in g.l.over:
                 fora[ext, sem_uso].append(n)
                 continue

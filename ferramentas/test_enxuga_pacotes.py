@@ -176,3 +176,20 @@ def test_partes_nao_depende_de_maiuscula_no_nome_do_arquivo(tmp_path):
     assert m.partes(tmp_path) == {}
     log.write_text("~UNIVO_EET/UNIVO_EET.TP2~ #0 #2870 // um pacote\n", encoding="utf-8")
     assert m.partes(tmp_path) == {"sr_x": ["uvtrc001"]}
+
+
+def test_mesmo_nome_de_outro_tipo_e_usuario():
+    """01/01/2027: o bdamul11.itm usa o bdamul11.eff, e o 2870 o apagou"""
+    assert m.pr.usuarios({("item", "x")}, "x", "eff") == {("item", "x")}
+    assert m.pr.usuarios({("item", "x"), ("barra", "y")}, "x", "itm") == set() and m.pr.usuarios({("feitico", "x")}, "x", "spl") == set()
+
+
+def test_o_numero_de_quem_da_poder_nao_separa_o_traco():
+    a, b = m.efeito(171, 2, 0, rec="srffire", tempo=9), m.efeito(171, 2, 1, rec="SRFFIRE", tempo=9)
+    assert a != b and m.mesma_grafia(a) == m.mesma_grafia(b) and len(m.mesma_grafia(a)) == 48
+    assert m.mesma_grafia(m.efeito(44, 2, 1)) != m.mesma_grafia(m.efeito(44, 2, 2))
+
+
+def test_eff_de_quem_saiu_sai_junto():
+    uso = {"a": {("feitico", "x")}, "b": {("feitico", "x"), ("feitico", "fica")}, "c": {("ficha", "x")}, "d": {("item", "i")}, "e": {("feitico", "x")}}
+    assert m.sem_dono(uso, {("x", "spl"), ("i", "itm")}, ["e"]) == {"a", "d"}

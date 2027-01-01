@@ -222,6 +222,17 @@ def novas(l):
     return sorted({x.lower() for x in re.findall(r"\bmagia = '(\w+)'", p.read_text(encoding="latin1"))}) if p else []
 
 
+def mesma_grafia(e):
+    """o motor nao separa grafia, nem le os dois numeros de quem da um poder (171): "uvdluz" e "UVDLUZ", e SRFFIRE com 0 e com 1, davam dois pacotes do mesmo traco (01/01/2027)"""
+    return (e[:4] + bytes(8) if op_rec(e)[0] == 171 else e[:12]) + e[12:20] + e[20:28].upper() + e[28:]
+
+
+def sem_dono(uso, sai, ficam=()):
+    """{.eff cujo uso inteiro era de feitico ou item que sai}: os 84 uvrn04*.eff sobravam na pasta depois do 2870 (01/01/2027)"""
+    tipo = {"feitico": "spl", "item": "itm"}
+    return {n for n, q in uso.items() if q and n not in ficam and all((k, tipo.get(t)) in sai for t, k in q)}
+
+
 def separar(g, n):
     """(cabecalho, base, [(chave, efeitos)]) de um pacote de raca, ou None se ja e um traco so com a base, ou se nao tem traco. chave = o mesmo traco, com o mesmo valor, em qualquer raca"""
     c = corpo(g.spl(n)[0])
@@ -243,7 +254,7 @@ def separar(g, n):
         return None
     if not base:
         raise ex.NaoSei(f"{n}: nada ficaria no arquivo da raca")
-    igual = lambda e: e[:20] + e[20:28].upper() + e[28:]  # noqa: E731  o motor nao separa grafia: "uvdluz" e "UVDLUZ" davam dois pacotes do mesmo traco (01/01/2027)
+    igual = mesma_grafia
     peca = lambda gu, efs: [com_rec(e, "@eu") for e in gu] + sorted(map(igual, efs))  # noqa: E731
     return c[0], base, [tuple(peca(gu, efs)) for (_, gu), efs in por.items()]
 
@@ -410,7 +421,8 @@ def planejar(jogo, motivos, saves):
     mortos = {n for n in muda["spl"] if ("spl", n) not in vivos}
     troca = {n: q for n, q in muda["spl"].items() if n not in mortos}
     sai = {(n, e) for e, m in muda.items() for n in m}
-    apaga = sorted(f"{n}.{e}" for n, e in sai if (n, e) not in bif and n not in guardados)
+    orfaos = {(n, "eff") for n in sem_dono(pr.uso_de_itens_e_eff(g)[1], sai, muda["eff"].values())} - sai
+    apaga = sorted(f"{n}.{e}" for n, e in sai | orfaos if (n, e) not in bif and n not in guardados)
 
     # as vagas
     raizes = set(vaga.values())

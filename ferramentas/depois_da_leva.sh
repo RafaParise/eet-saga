@@ -39,6 +39,7 @@ fi
 p retratos-da-base python3 ferramentas/retratos_da_base.py "$C" --base "$HOME/Jogos/EET-iwd/eet" --aplicar || fim 1 retratos-da-base
 p retratos-dos-seis python3 ferramentas/retratos_da_equipe.py --ligar "$C" || fim 1 retratos-dos-seis  # P373: cada tamanho com o seu enquadramento
 p retratos-dos-recrutaveis python3 ferramentas/retratos_recrutaveis.py --ligar "$C" || fim 1 retratos-dos-recrutaveis  # P419: depois de tudo que grava ficha
+p guia-de-missoes python3 ferramentas/missoes.py "$C" --aplicar || fim 1 guia-de-missoes  # P184: os numeros de texto mudam a cada passada (01/01/2027)
 p grafia python3 "$E/grafia_override.py" "$C" --aplicar || fim 1 grafia  # o WeiDU regrava na grafia do mod
 p conf-municao python3 "$E/conferir_municao.py" "$C" & p conf-gemeas python3 "$E/conferir_gemeas.py" "$C" & p conf-p26 python3 "$E/conferir_p26.py" "$C" & wait
 p conf-teto python3 "$E/conferir_teto_arremesso.py" "$C" & p conf-arremesso python3 ferramentas/arremesso_variantes.py "$C" --conferir & p conf-linhas python3 ferramentas/linhas_fixas.py conferir "$C" & wait

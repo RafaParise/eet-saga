@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- 2870: mesmo nome de outro tipo e usuário (bdamul11.eff), traço do 171 sem o número, .eff de quem saiu sai junto; título do Montaron no BG1 e no Dragonspear; guia de missões na passada
 - Alcance dos itens: loja citada so em RemoveStoreItem não conta como alcancada (equilibrio-de-itens e armas-fora-da-curva em 0 na zero)
 - P390: a lista de traços do 2870 pergunta ao WeiDU.log; em maiúscula ela vinha vazia e as racas pareciam sem traço
 - Quatro leituras de raça e item vermelhas depois do 2870, causa por apurar
