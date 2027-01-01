@@ -15,8 +15,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 147 | 45,6% |
-| 🧪 Provado em cópia | 38 | 11,8% |
-| 🔨 Em andamento | 130 | 40,3% |
+| 🧪 Provado em cópia | 37 | 11,4% |
+| 🔨 Em andamento | 131 | 40,6% |
 | 📋 Na fila | 4 | 1,2% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
@@ -241,7 +241,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Efeitos que nunca agiam** | Lança de Alicórnio, Invulnerabilidade, a nuvem do golem de ferro e o golpe da sombra | Agem | 1290 | P138 🔨 |
 | **A bolsa diz o próprio nome** | A janela de toda bolsa é igual | Mostra o nome dela | 1300 | P197 🔨 |
 | **Arremesso e munição para a saga inteira** | Martelo, faca, machado e lança de arremesso quase só na versão comum | Variantes de +1 a +4 e dos quatro elementos, sempre à venda em todos os jogos | 2000 | P299 ✅ P300 ✅ |
-| **O que ficou no Vale reaparece** | Item não recolhido em Icewind Dale se perde | À venda mais adiante, na loja e no jogo certos para a força dele | 1970 | P289 🧪 |
+| **O que ficou no Vale reaparece** | Item não recolhido em Icewind Dale se perde | À venda mais adiante, na loja e no jogo certos para a força dele | 1970 | P289 🔨 |
 | **Armas com os números do livro** | | Dano, dano contra criaturas grandes, velocidade, tipo e mãos; espada bastarda também com as duas mãos | 2070 2100 2110 | P308 🔨 P311 🧪 |
 | **Martelo de duas mãos** | Não existe | O malho dos livros, comum e de +1 a +4, com boneco e ícone próprios | 2080 | P312 🔨 |
 | **Nenhuma arma obrigatória** | A espada longa e o arco levam os melhores itens | Itens mágicos equilibrados por tipo de arma; besta e funda à altura do arco | 2270 2280 2310 | P309 🔨 P321 🔨 P342 🔨 |
