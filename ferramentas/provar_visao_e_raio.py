@@ -5,6 +5,7 @@
   controle   o mesmo clique, sem lancar: o que mudar aqui nao e da magia
   raio-1     6 raios no Abdel de nivel 1 (falha mais na salvaguarda), com cura entre eles
   raio-6     2 raios em cada um da equipe de 6, por um Guardiao criado ao lado (--equipe PASTA_DO_SAVE)
+  raio-alvo  1 raio so no da posicao --alvo (padrao 6), com uma foto a cada passo: morreu, saiu da equipe ou voltou? (o Xan, 01/01/2027)
 O raio so conta se todas as ordens sairam e o jogo chegou ao fim; se ele ACERTOU, quem diz e a foto com o texto do dano.
 Uso: python3 ferramentas/provar_visao_e_raio.py COPIA DESTINO [--so CASO ...] [--clique X,Y] [--equipe PASTA]      (~2 min por caso, uma partida por vez)
 Saida 0 = todo caso chegou ao fim; 1 = algum parou no meio (ver jogo.log). Se a visao abriu, le-se nas fotos.
@@ -53,6 +54,9 @@ def passos_visao(x, y):
             f"tecla:Escape espera:2 foto:4-tela {f.MAPA} espera:3 foto:5-mapa-depois tecla:Escape {p.FIM} {p.FIM}")
 
 
+PASSO_A_PASSO = f"log:UVREF.guardiao foto:0-antes log:UVREF.raio.1 espera:1.5 foto:1-raio espera:2 foto:2-antes-da-cura log:UVREF.fase.5 espera:0.3 foto:3-curado {p.FIM} espera:2 foto:4-depois"
+
+
 def julga(linhas, raios):
     """o que faltou para o caso valer; lista vazia = chegou ao fim"""
     falta = [] if "fim" in linhas else ["nao chegou ao fim"]
@@ -69,6 +73,7 @@ def main(argv=None):
     ap.add_argument("--so", nargs="+", default=["visao", "controle", "raio-1", "raio-6"])
     ap.add_argument("--clique", default="300,300")
     ap.add_argument("--equipe", type=Path)
+    ap.add_argument("--alvo", type=int, default=6)
     o = ap.parse_args(argv)
     x, y = map(int, o.clique.split(","))
     casos, passos, base, raios = {}, {}, {}, {}
@@ -76,6 +81,12 @@ def main(argv=None):
         base[c] = p.BASE
         if c in ("visao", "controle"):
             casos[c], passos[c], raios[c] = fases_visao(c == "visao"), passos_visao(x, y), 0
+            continue
+        if c == "raio-alvo":
+            if not o.equipe:
+                ap.error("raio-alvo pede --equipe PASTA_DO_SAVE")
+            casos[c], raios[c] = fases_raio((o.alvo,), 1)
+            passos[c], base[c] = PASSO_A_PASSO, o.equipe
             continue
         casos[c], raios[c] = fases_raio((1,) if c == "raio-1" else range(1, 7), 6 if c == "raio-1" else 2)
         passos[c] = "log:UVREF.raio.3 foto:meio " + " ".join([p.FIM] * 4) + " foto:fim"

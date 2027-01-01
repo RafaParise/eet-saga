@@ -47,7 +47,7 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 |---|---|
 | A1, Dorn recusado volta com a fala do BG2 | não se aplica: a recusa grava `DORNP_`, a fala do BG1 |
 | A2, EET 210, postura do Defensor Anão | consertado: `consertos_relatos.tph`, e o `bugs_conhecidos.py` confere (eet-210) |
-| A8, Imoen some no fim do SoD com "ToB-Style NPCs" | O COMPONENTE ESTÁ INSTALADO (cdtweaks 4020). Ele exclui 4 fichas da Imoen; falta ler o epílogo ou passar por ele em partida |
+| A8, Imoen some no fim do SoD com "ToB-Style NPCs" | A causa de 2017 (feitiço de morte na Imoen verdadeira) está consertada no EET: `BD0103` b99 e b100 usam `DestroySelf`. Sobra outro caminho, EM PROVA: o EndlessBG1 (`c#st2so2` b3 a b6, fim do BG1) leva a Imoen verdadeira ao `BG0110` e a destrói, e o epílogo (`BD6200` b7) só faz `MoveGlobal`. Ver `provar_imoen_epilogo.py` |
 | A12 e A13, textos 31809 e 262086 | certos: `BPENDA` usa 231809 e `MOVIDESC` usa 62086 |
 | A14 e A15, o Plano de Bolso some ao recarregar | há conserto: o `baldur25` devolve o `SPIN649` a quem não o tem; falta a partida |
 | A17, Minsc ou Dynaheir morto no acampamento | certo na `BD1000`: as condições do conserto estão lá |
@@ -88,3 +88,10 @@ Nada do que muda enredo entrou. As trocas de texto estão em `traducao/correcoes
 | Os outros | P387 | CONFERE: tendência e classe iguais às da fonte |
 | Romances, quadrinhos e 5ª edição: mortes, traições, Jaheira de Mielikki, Yoshimo de Kozakura, Xzar e Montaron a serviço de Sarevok | nenhum | fora: contradizem o jogo e mudam enredo |
 | Fichas da Dragon 262 (Jaheira e Sarevok) | P386 | a fonte não achou os números; nada a usar |
+
+**MESMA-CRIATURA-EM-CADA-JOGO, contra a leva 21 (01/01/2027, por leitura).** Um corpo por golem em todos os jogos: carne, pedra, areia, cérebro, osso, magia, neve e colossal têm corpo próprio; ferro e adamantita dividem o `GOLEM_IRON`, como no BG2. Gigante da colina com `GIANT_HILL` (o verbeeg do BG:EE não aparece). Nenhum defeito de corpo.
+Nomes errados achados no caminho, CORRIGIDOS em `correcoes_tlk.json`: 269185 "Golem de Água Menor" (o inglês é Lesser Water Elemental, 6 fichas) e 226705 e 226706 "Elemental do Fogo" (Lesser Fire Elemental, 14 fichas).
+
+**RASTROS-E-PROJETEIS, contra a leva 21.** O que trava o jogo não existe nela: cor de faísca 0 ou 13 em diante (efeito 41 em 4 arquivos e 88 projéteis com faísca, todos de 1 a 12); cometa só no `comet`, do jogo original. O resto é consulta para desenho novo.
+
+**ALINHAMENTO-POR-ATOS.** Nada a mudar: nos jogos da saga só a reputação muda por atos. A troca de alinhamento (2200) é regra nossa, sem número de jogo para comparar; o único mod que faz o mesmo (Virtue) não publica os números.

@@ -475,3 +475,26 @@ def test_o_feitico_forcado_sai_uma_vez_depois_do_amuleto_e_so_com_a_opcao():
     i, = [n for n, t in enumerate(com) if "ForceSpellRES" in t and "IDWI805" in t]
     assert "RemoveSpellRES" in com[i] and next(n for n, t in enumerate(com) if "AMULBAR" in t) < i < next(n for n, t in enumerate(com) if "uvLuta(" in t)
     assert not any("IDWI805" in t for t in conta())
+
+
+def test_espalhados_um_lance_do_abi_dalzim_no_meio_nao_pega_ninguem():
+    """01/01: 256 pontos de raio; 4 dos 6 mortos de uma vez em 4 de 6 lutas"""
+    meio, _ = p.palco("kieran")
+    longe = p.tl.ESPALHADOS(meio)
+    assert len(longe) == len(p.tl.PAPEIS)
+    centro = (meio[0] + 60, meio[1])  # onde nascem os invocados
+    assert all(((x - centro[0]) ** 2 + (y - centro[1]) ** 2) ** .5 > 256 for x, y in longe)
+    m1, m2 = longe[4:]
+    assert ((m1[0] - m2[0]) ** 2 + (m1[1] - m2[1]) ** 2) ** .5 > 512  # nenhum lance pega os dois magos
+
+
+def test_espalha_espera_antes_de_bater_e_so_pula_quando_o_inimigo_nasce():
+    sem, com = p.roteiro(("KieranNye",), legado=True), p.roteiro(("KieranNye",), legado=True, espalha=True)
+    assert "UVLONGE" not in sem and com.replace(p.tl.fora_do_raio(), "") == sem
+    assert com.index("UVLONGE") < com.index("AttackReevaluate") and com.index("UseItem") < com.index("UVLONGE")  # bebe antes de esperar
+    fs = lambda n: p.fases(lambda x: f"<{x}>", ["a", "b", "c"], {}, ("M",), legado=True, c="kieran", espalha=n)  # noqa: E731
+    junto, longe = fs(0), fs(20)
+    assert [i for i, (x, y) in enumerate(zip(junto, longe)) if x != y] == [i for i, (_, f) in enumerate(longe) if "CreateCreature" in f]
+    nasce = next(f for _, f in longe if "CreateCreature" in f)
+    assert 'SetGlobalTimer("UVLONGE","GLOBAL",20)' in nasce and nasce.index("JumpToPoint") < nasce.index("CreateCreature")
+    assert set(p.ESPERA_LONGE) <= set(p.CHEFES)

@@ -418,3 +418,37 @@ def test_luta_do_legado_so_vale_com_a_resposta_do_motor():
     assert not p.pca.na_dificuldade(diz + motor % 3, True)
     q = p.pca.pergunta_dificuldade()
     assert q.count("Continue()") == q.count("Difficulty(") == 5 and "Difficulty(5)" in q
+
+
+def test_baixa_a_resistencia_do_chefe_antes_de_ferir():
+    """01/01: o Malavon tem 96 de Resistencia a Magia e barrou 8 ou 9 dos 10 ou 11 feiticos; o adivinho nunca levava o que a baixa"""
+    m = [(p.BAIXA, p.uso_da(p.BAIXA)), ("SPWI112", "ele")]
+    b = p.piloto(m, "POTN08", (), perto=False, so=True, mira=("UVALVO13",)).split("END\n")
+    baixa = [i for i, x in enumerate(b) if f'SpellRES("{p.BAIXA}"' in x]
+    assert len(baixa) == 1 and baixa[0] < next(i for i, x in enumerate(b) if 'SpellRES("SPWI112"' in x)
+    assert f'CheckStatGT("UVALVO13",{p.SOBRA},RESISTMAGIC)' in b[baixa[0]] and 'See("UVALVO13")' in b[baixa[0]]  # com ela baixa, para de gastar
+    assert p.BAIXA not in p.piloto(m, "POTN08", (), perto=False, so=True)  # sem chefe marcado, nao se gasta em monstro
+
+
+def test_quantas_vezes_baixar_pela_forca_no_nivel():
+    spl = bytearray(0x72 + 40 * 2 + 48 * 2)
+    struct.pack_into("<IHI", spl, 0x64, 0x72, 2, 0x72 + 80)
+    for i, (nivel, tira) in enumerate(((1, -19), (12, -22))):
+        struct.pack_into("<H", spl, 0x72 + 40 * i + 0x10, nivel)
+        struct.pack_into("<HH", spl, 0x72 + 40 * i + 0x1E, 1, i)
+        struct.pack_into("<i", spl, 0x72 + 80 + 48 * i + 4, tira)
+    assert [p.quantas_baixas(rm, spl, 12) for rm in (0, 15, 16, 37, 38, 96)] == [0, 0, 1, 1, 2, 4]
+    assert p.quantas_baixas(96, spl, 9) == 5  # antes do nivel 12 tira 19
+
+
+def test_resistencia_soma_a_do_item():
+    cre, it = bytearray(0x2D4 + 20), bytearray(0x72 + 48 * 3)
+    cre[0x5D] = 86
+    struct.pack_into("<II", cre, 0x2BC, 0x2D4, 1)
+    cre[0x2D4:0x2DB] = b"WATCHER"
+    struct.pack_into("<IHH", it, 0x6A, 0x72, 0, 3)
+    for k, (op, v, modo) in enumerate(((166, 10, 0), (166, 50, 1), (31, 7, 0))):  # so a que soma na resistencia conta
+        struct.pack_into("<H", it, 0x72 + 48 * k, op)
+        struct.pack_into("<iI", it, 0x72 + 48 * k + 4, v, modo)
+    l = type("L", (), {"ler": lambda self, n, x: bytes(it) if (n, x) == ("watcher", "itm") else None})()
+    assert p.resistencia(l, bytes(cre)) == 96

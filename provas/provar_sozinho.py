@@ -87,6 +87,7 @@ EXPLODE = ("SPWI304", "SPWI313", "SPWI712")  # pega quem lanca (.pro sem a marca
 LONGE = "!Range(NearestEnemyOf(Myself),18)"
 FOGO, IMUNE = ("SPWI304", "SPWI712"), "CheckStatGT(Myself,99,RESISTFIRE)"  # sozinho e imune (pergaminho + pocao), queima a roda colada nele. 01/01: morreu cercado no Vale 2 com seis destas prontas
 FERE = ("SPWI112", "SPWI217", "SPWI304", "SPWI313", "SPWI503", "SPWI712", "SPWI812")  # as que se repetem nas vagas que sobram. 01/01: meio a meio com as de defesa, 6 de 18 vagas batiam, e o Mulahey ficou com 21 de vida
+BAIXA, SOBRA = "SPWI514", 15  # --baixa-rm: tira a Resistencia a Magia do chefe antes do ataque, ate sobrar pouco. 01/01: o Malavon tem 86 e mais 10 de um item, e o adivinho, que nunca levava esta, teve 8 ou 9 feiticos barrados em 10 ou 11 (0 de 3)
 ACABOU = {"SPWI408": "CheckStat(Myself,0,STONESKINS)", "SPWI212": "!StateCheck(Myself,STATE_MIRRORIMAGE)"}  # o jogo diz quando acabou: refaz na hora, sem esperar os dois minutos
 # poder do livro que abre uma lista (2190): o roteiro nao clica, entao gasta o poder e lanca a escolha, como o motor faz depois do clique. (escolha, uso, a vontade)
 DE_MENU = {"UVMO04": ("UVMO04A", "uma", True), "UVMO06": ("UVMO06B", "luta", False),  # rajada ligada; o Golpe Estonteante
@@ -265,11 +266,31 @@ def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve, nota=dano, contra
     return out + ([(pca.ARMA1, arma[1])] if arma else [])
 
 
+def resistencia(l, cre):
+    """a Resistencia a Magia da ficha: a do campo mais a dos itens (efeito 166 que soma)"""
+    ini, n = struct.unpack_from("<II", cre, 0x2BC)
+    total = cre[0x5D]
+    for i in range(n):
+        it = l.ler(res(cre[ini + 20 * i:ini + 20 * i + 8]).lower(), "itm") or b""
+        if len(it) >= 0x72:
+            efs, um, quantos = struct.unpack_from("<IHH", it, 0x6A)
+            total += sum(v for op, v, modo in ((struct.unpack_from("<H", it, efs + 48 * k)[0], *struct.unpack_from("<iI", it, efs + 48 * k + 4)) for k in range(um, um + quantos)) if op == 166 and modo == 0)
+    return total
+
+
+def quantas_baixas(rm, spl, nivel):
+    """quantas vezes lancar a BAIXA para sobrar no maximo SOBRA, pelo que ela tira neste nivel de conjurador"""
+    hab, n, efs = struct.unpack_from("<IHI", spl, 0x64)
+    o = max((hab + 40 * i for i in range(n) if i == 0 or struct.unpack_from("<H", spl, hab + 40 * i + 0x10)[0] <= nivel), key=lambda o: struct.unpack_from("<H", spl, o + 0x10)[0])
+    tira = -struct.unpack_from("<i", spl, efs + 48 * struct.unpack_from("<H", spl, o + 0x20)[0] + 4)[0]
+    return max(0, -((SOBRA - rm) // tira))
+
+
 def uso_da(nome):
-    """como o piloto usa a magia: 'uma' (vale o dia: uma vez so), 'antes' (armadilha), 'eu' (protege ou chama, vale a luta toda), 'luta' (em si, dura pouco), 'ele' (contra o inimigo), 'cura'; None = nao usa"""
+    """como o piloto usa a magia: 'uma' (vale o dia: uma vez so), 'antes' (armadilha), 'eu' (protege ou chama, vale a luta toda), 'luta' (em si, dura pouco), 'ele' (contra o inimigo), 'baixa' (so no chefe, antes das de ataque), 'cura'; None = nao usa"""
     if nome in DE_MENU:
         return DE_MENU[nome][1]
-    for uso, quais in (("antes", ARMADILHAS), ("cura", CURAM), ("luta", DURA_POUCO), ("ele", CONTRA)):
+    for uso, quais in (("antes", ARMADILHAS), ("cura", CURAM), ("luta", DURA_POUCO), ("baixa", (BAIXA,)), ("ele", CONTRA)):
         if nome in quais:
             return uso
     return "eu" if nome in DO_LIVRO or any(nome in ms for d in (MAGIAS, DE_SACERDOTE) for ms in d.values()) else None
@@ -314,6 +335,8 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None,
     for i, m in de("luta"):
         out += bloco([f'HaveSpellRES("{m}")', vejo, *espera], [marca, *lanca(m, eu)])
     for q in mira:
+        for i, m in de("baixa"):
+            out += bloco([f'HaveSpellRES("{m}")', f'See("{q}")', f'CheckStatGT("{q}",{SOBRA},RESISTMAGIC)', *espera], [marca, f'SpellRES("{m}","{q}")'])
         longe = f'!Range("{q}",18)'  # a explosao e em cima dele: a distancia que conta e a dele, e nao a de quem esta colado
         for i, m in sorted(de("ele"), key=lambda z: z[1] not in EXPLODE):
             out += bloco([f'HaveSpellRES("{m}")', f'See("{q}")', *(["OR(2)", longe, IMUNE] if so and m in FOGO else [longe] if m in EXPLODE else []), *espera], [marca, f'SpellRES("{m}","{q}")'])
@@ -502,11 +525,13 @@ def travas(l):
             {z.split()[0].lower() for z in l.ler("itemexcl", "2da").decode("latin-1").splitlines()[3:] if z.split()})
 
 
-def montar_pessoa(c, f, tem, ler, alvo, momento, mascara, sozinhos, efeito, consumiveis=False, etapa="fim", nota=dano, fora=(), bebidas=None, contra=0):
-    """(ficha com as magias, roupa, magias do piloto, pocoes de antes, cura, bomba, itens rapidos, efeitos) da classe c. fora = magias que nao entram; bebidas = as pocoes, no lugar das da luta sozinho (na equipe todos bebem o mesmo)"""
+def montar_pessoa(c, f, tem, ler, alvo, momento, mascara, sozinhos, efeito, consumiveis=False, etapa="fim", nota=dano, fora=(), bebidas=None, contra=0, baixas=0):
+    """(ficha com as magias, roupa, magias do piloto, pocoes de antes, cura, bomba, itens rapidos, efeitos) da classe c. fora = magias que nao entram; bebidas = as pocoes, no lugar das da luta sozinho (na equipe todos bebem o mesmo); baixas = quantas vagas do circulo 5 levam a BAIXA"""
     kit = mascara.get(c, 0x4000)
     roupa = guarda_roupa(tem, ler, c, kit, sozinhos, lambda b: pca.fere_o_chefe(fere.ler_arma(b), alvo), nota, contra)
     livro = {z: na_memoria([m for m in ms if m not in fora and (s := ler(m.lower(), "spl")) and s[0x25] != ESCOLA_PROIBIDA.get(c, -1)]) for z, ms in MAGIAS.items()} if c == "DIVINER" else {}
+    if livro and baixas:
+        livro[5] = [BAIXA] * baixas + [m for m in livro[5] if m in FERE]  # a vaga que sobrar fere
     f = com_magias(f, livro, DE_SACERDOTE if c == "BEASTMASTER" else {})
     if c == "THIEF":
         f = com_pontos(f)
@@ -537,6 +562,7 @@ def main(argv=None):
     ap.add_argument("--consumiveis", action="store_true", help="outra medida: com a protecao e as bombas de fogo que as lojas vendem (use outro DESTINO)")
     ap.add_argument("--dif-do-save", type=int, help="o GAMEDIFFICULTY gravado no save da prova (os saves dele no Legado trazem 7)")
     ap.add_argument("--mira-chefe", action="store_true", help="a magia de ataque vai primeiro no chefe, e nao em quem esta mais perto (use outro DESTINO)")
+    ap.add_argument("--baixa-rm", action="store_true", help="com --mira-chefe: o adivinho leva e lanca primeiro o feitico que baixa a Resistencia a Magia do chefe, as vezes que a ficha dele pedir (use outro DESTINO)")
     ap.add_argument("--insano", action="store_true", help="dificuldade 5 da tela de opcoes, sem o Legado de Bhaal")
     ap.add_argument("--so-fichas", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
@@ -546,6 +572,8 @@ def main(argv=None):
     classes, lutas = a.classes.split(","), a.lutas.split(",")
     if ruins := [c for c in classes if c not in CLASSES] + [x for x in lutas if x not in LUTAS]:
         ap.error(f"nao conheco {ruins}")
+    if a.baixa_rm and not a.mira_chefe:
+        ap.error("--baixa-rm pede --mira-chefe")
     if not a.copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
     if not a.insano:
@@ -578,8 +606,9 @@ def main(argv=None):
             if fora := [z for z in pca.lugares_dos_chefes(len(quem)) if (z[0] // 16, z[1] // 12) not in chao]:
                 sys.exit(f"nao se alcanca {fora}: lugar ruim na prova")
             vence = VENCE.get(x) or f"SPRITE_IS_DEAD{morre or f'UVALVO{i}'}"
+            rm = resistencia(l, postos[f"uvso{i:02d}0.cre"]) if a.baixa_rm else 0
             for c in classes:
-                f, roupa, magias, antes, cura, bomba, rapidos, efs = montar_pessoa(c, fichas[c, xp], tem, ler, {**alvo, "res": {}} if x == "bg1-fim" else alvo, momento, mascara, sozinhos, efeito, a.consumiveis, x.split("-")[1], contra=GOLPE_DE.get(x, 0))
+                f, roupa, magias, antes, cura, bomba, rapidos, efs = montar_pessoa(c, fichas[c, xp], tem, ler, {**alvo, "res": {}} if x == "bg1-fim" else alvo, momento, mascara, sozinhos, efeito, a.consumiveis, x.split("-")[1], contra=GOLPE_DE.get(x, 0), baixas=quantas_baixas(rm, ler(BAIXA.lower(), "spl"), fichas[c, xp][0x234]) if rm else 0)
                 f = bytearray(com_itens(f, [*((q, n, 0) for q, n in roupa), *rapidos], efs))
                 f[0x248:0x270] = f"UVS{i:02d}{CLASSES.index(c)}".encode().ljust(8, b"\0") + b"None\0\0\0\0" * 3 + b"BDDEFAI\0"
                 if a.listar:

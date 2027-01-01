@@ -4,7 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Junta trab-tel-visao (três elementais, provas dos animais e da Imoen)
 - P84/P19: 46 textos do Icewind Dale 2 em ingles na montagem do zero voltam ao português da leva (passo ingles do montar_por_cima)
+- P154: prova que conta os animais da SPPR402 por lançamento
+- P154, P391: três nomes de elemental; criaturas, projéteis e alinhamento conferidos contra a leva 21; prova da Imoen no epilogo do Siege (P50, P82)
 - P154/P19: Esfera Cromática, Emocoes (2,5 m) e Lâmina da Lua: o texto diz o que o arquivo faz
 - P19/P362: junta pc-fontes-clero: 23 trocas, nomes do clero em português
 - P19, P362, P385, P387: nomes do clero em português (67 textos da leva 21), Talos volta a ser deus na fala 290441, kit dos Alquebrados com um nome so
@@ -12,6 +15,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P84: montar_por_cima.py --mais: componente novo entra no lugar dele, antes das leituras
 - P154/P191: sub-racas na leitura final; poder com código da juncao vale pelo nome; linha repetida reprova
 - P84: a retomada da montagem refaz o componente que parou com aviso, em vez de o pular
+- P154: Esfera Cromática diz a duração dos níveis 2 e 6 e atordoa no 7; Emoção: Coragem com raio de 2 m
 - FALAS: fala das 10h29 registrada
 - P391/P154: junta trab-tel-visao: Visão de Longa Distância e raio do Guardião provados em partida, texto do Escaldo e da Mortalha de Fogo
 - P82: componente 2840, três missões repetidas do arestorationp saem do diario e a anotação volta a missão do jogo; missoes_gemeas.py nas leituras finais
@@ -790,7 +794,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P276: terreno alto fica como provável, só lido no executável
 - P276: cegueira, toque, dormindo e golpe por trás com medida
 - Comparar_copias.py acusa nome repetido em outra grafia
-- Textos: 51 correções da fila passam a valer; a biografia do Rafael fica como ele escreveu
+- Textos: 51 correcoes da fila passam a valer; a biografia do Rafael fica como ele escreveu
 - Depois_da_leva.sh: grafia depois da munição
 - Leva de 28/12 completa: gemeas.py, comparar_copias.py, retratos.py não se aplica por cima, motivos
 - Acentos_dobrados.py: o banterpack volta com os acentos certos (746 falas); a retomada pula os componentes ja postos

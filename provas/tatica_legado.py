@@ -138,6 +138,16 @@ def espera():
             + _bloco(['Global("UVVIU","LOCALS",1)', 'GlobalTimerNotExpired("UVESPERA","LOCALS")'], ["SmallWait(5)"]))
 
 
+# --espalha (01/01/2027): o Abi-Dalzim pega 256 pontos em volta do alvo e matou 4 dos 6 de uma vez, em 4 das 6 lutas do Legado. Cada grupo fica a mais disso do centro, onde ficam os invocados
+ESPALHADOS = lambda meio: [(meio[0] + x, meio[1] + y) for x, y in ((-260, 200), (-240, -30), (-240, 30), (-280, 0), (50, -326), (-10, 314))]  # noqa: E731  na ordem dos PAPEIS
+LONGE = 'GlobalTimerNotExpired("UVLONGE","GLOBAL")'
+
+
+def fora_do_raio():
+    """de quem bate: enquanto corre o tempo do feitico, espera longe; quem cola nele apanha"""
+    return _bloco([LONGE, "!Range(NearestEnemyOf(Myself),6)"], ["SmallWait(5)"])
+
+
 def segura(meio):
     """de quem bate, com a Teia no chao: ninguem perto, fica no lugar em vez de entrar nela"""
     return _bloco(["See(NearestEnemyOf(Myself))", f"!Range(NearestEnemyOf(Myself),{FORA_DA_TEIA})"], [f"MoveToPoint([{meio[0] - 90}.{meio[1]}])"])
