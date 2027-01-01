@@ -15,7 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-SOME = re.compile(r"^\s*(?:ActionOverride\((?:Myself|\"[^\"]+\"),)?(Deactivate|HideCreature|DestroySelf|EscapeArea\w*|MakeUnselectable|LeaveArea\w*|MoveBetweenAreas\w*|ChangeEnemyAlly|Enemy2?Ally|TeleportParty)\b[^\n]*", re.M)
+SOME = re.compile(r"^\s*(?:ActionOverride\((?:Myself|\"[^\"]+\"),)?(Deactivate|HideCreature|DestroySelf|EscapeArea\w*|MakeUnselectable|LeaveArea\w*|MoveBetweenAreas\w*|ChangeEnemyAlly|Enemy2?Ally|TeleportParty)\b[^\n]*|^\s*(?:JumpToPoint\(\[|SpellPoint\(\[[^\]]*\],WIZARD_DIMENSION_DOOR)[^\n]*", re.M)
 CONVERSA = re.compile(r"!?(NumTimesTalkedTo\w*|NumberOfTimesTalkedTo)\b")
 
 NEUTRO = re.compile(r"(?<!!)Allegiance\(Myself,NEUTRAL\)|!Allegiance\(Myself,ENEMY\)")  # a ficha da prova ja nasce hostil
@@ -29,6 +29,8 @@ LIDO = {  # (criatura, roteiro): por que nao para a luta na arena
     ("bdkorlas", "BDKORLAS"): "so na area BD0116",
     ("bdkorlas", "BDSHKORL"): "so nas areas BD0120 e BD0130",
     ("bdashati", "BDSHOUT"): "so se recua com bd_retreat e fora de combate",
+    ("bdashati", "BDASHATI"): "so no duelo marcado (bd_asha_duel 1), que a prova nao liga",
+    **{(q, "LWVAARTM"): "so com o Kieran ja morto, e ele nao esta nesta luta" for q in ("vaarglan", "alpheus", "mercwar1", "mercwar2", "mercthf")},
     ("duecla01", "ILYICH"): "so abre conversa, tirada da ficha",
     ("c6bodhi", "SHOUTINV"): "so abre conversa, tirada da ficha",
     ("c6bodhi", "C6BODHI"): "foge abaixo de 10% de vida: a prova conta isso como vitoria (QUASE)",
@@ -93,7 +95,7 @@ def main(argv=None):
     l = SemLuth(a.copia.resolve())
     donos, bcs = {}, {}
     for q in dict.fromkeys(q for v in lutas.values() for q in v):
-        f = ps.inimigo(l, q, None)
+        f = pca.do_chefe(l.ler(q, "cre"), q) if q in pca.DA_AREA else ps.inimigo(l, q, None)  # quem recebe os roteiros da area
         donos[q] = [n for o in range(0x248, 0x270, 8) if (n := ps.res(f[o:o + 8])) not in ("", "NONE")]
         for n in donos[q]:
             if n not in bcs and (b := l.ler(n, "bcs")):

@@ -82,7 +82,7 @@ class Dificuldade(unittest.TestCase):
         self.arq.write_text(self.orig)
 
     def rodar(self, *args, aberto=False):
-        return quieto(df.main, [str(self.arq), *args], aberto=lambda: aberto)[0]
+        return quieto(df.main, [str(self.arq), *args], aberto=lambda _a: aberto)[0]
 
     def test_ciclo(self):
         self.assertEqual(self.rodar(), 1)

@@ -41,8 +41,10 @@ DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game O
 LADO = 220  # os inimigos nascem a leste: ao norte (y 480) e muralha, e o Sarevok e o Isair ficaram presos num beco (30/12)
 # No Legado, o palco de cada chefe como no jogo, onde ja foi medido. Sarevok (BG0125, lido em 31/12): a luta abre quando ele ENXERGA a equipe (Detect, uns 448 pontos), com Semaj e Tazok ao lado; Angelo e Diarmid
 # entram pelas portas, uns 390 pontos dele, 3 s depois. Os cinco juntos a 220 eram mais duros que o jogo: os magos morriam aos 10 e 14 s
-PALCO = {"sarevok": ((1800, 816), (1800, 976)), "balthazar": (MEIO, (985, 760))}  # (meio, atras): a praca a leste, com 800 pontos livres
-NASCE = {"sarevok": ((420, 0, 0), (198, -317, 3000), (250, 230, 3000), (412, 57, 0), (378, 87, 0))}  # (x e y a partir do meio, ms de atraso), na ordem do CHEFES
+PALCO = {"sarevok": ((1800, 816), (1800, 976)), "balthazar": (MEIO, (985, 760)), **dict.fromkeys(("kieran", "vaarglan"), ((1800, 816), (1800, 976)))}  # (meio, atras): a praca a leste, com 800 pontos livres
+NASCE = {"sarevok": ((420, 0, 0), (198, -317, 3000), (250, 230, 3000), (412, 57, 0), (378, 87, 0)),
+         "kieran": ((220, -60, 0), (173, 53, 0), (413, 57, 0)),  # as distancias entre eles na ID9101.are
+         "vaarglan": ((420, -60, 0), (187, 52, 0), (277, 34, 0), (193, -24, 0), (140, 25, 0), (211, 110, 0))}  # (x e y a partir do meio, ms de atraso), na ordem do CHEFES
 PAREDE = {0, 8, 10, 12, 13}  # cores do mapa de passagem por onde ninguem anda
 GENTE = (2, 12, 6, 2, 2)  # classe de quem bate; o protagonista e o clerigo
 CLERIGO, MACA = 3, "BLUN04"
@@ -84,7 +86,7 @@ PRENDE = {"sarevok": ("SEMAJ", "GALDOR")}  # a de Paralisacao atordoa: a ficha d
 # A Crom Faeyr da Forca 25 a quem a leva, e foi ela que matou o Isair (663 dos 888 de dano, 30/12); os outros, com 18/75, erram por pouco a CA -12 do Belhifet. Sem isto a prova mede a Forca, nao a arma: as mesmas pocoes do Sarevok em todo chefe
 FORCA_LEGADO, VELOZ_LEGADO = ("POTN04", "POTN05"), 2
 FORCA_ACERTO = 3  # Forca 21 da +4 no acerto, 18 da +1 (diario de 31/12: "STR 4" com a pocao, "STR 1" sem)
-REVELA = {"belhifet-dragonspear": 2, "balthazar": 3, "sarevok": 1}  # vagas do circulo 5 do clerigo guardadas para a Visao da Verdade: eles somem no meio da luta (Balthazar: Postura da Sombra, 20 s longe e volta no clerigo; Semaj, 31/12: a Porta das Sombras o deixa invisivel, o See() dos magos falha e a Brecha nunca saiu em tres lutas)
+REVELA = {"belhifet-dragonspear": 2, "balthazar": 3, "sarevok": 1, "vaarglan": 1}  # vagas do circulo 5 do clerigo guardadas para a Visao da Verdade: eles somem no meio da luta (Balthazar: Postura da Sombra, 20 s longe e volta no clerigo; Semaj, 31/12: a Porta das Sombras o deixa invisivel, o See() dos magos falha e a Brecha nunca saiu em tres lutas)
 REVELA_DEPOIS = {"sarevok": 12}  # segundos: o Semaj nasce invisivel e lanca Remover Magia aos 8 s (tres lutas em tres, 31/12)
 SANTUARIO = 3  # do circulo 1 do clerigo, antes do Remover o Medo: ele e o protagonista, e a morte dele acaba a partida
 CORAGEM = 2  # Remover o Medo durante a luta: sai das curas do circulo 1
@@ -98,20 +100,20 @@ FOGE = {"balthazar": ("balth",)}  # quem ataca o protagonista por estar perto de
 SO_ESPADA = {"balthazar", "irenicus"}  # batem com o corpo, e a Espada de Mordenkainen e imune a isso (diario de 31/12: 18 s cercado por elas sem ferir ninguem). O clerigo nao anima esqueleto, que tomava as vagas de invocado e atrasava as espadas para os 12 a 38 s
 # 31/12: contra eles a equipe entrava de placas +1, sem capa nem cinto, e no Trono (nivel 24 a 30) sem nenhuma habilidade epica: uma equipe que nao existe no jogo. Agora veste o que o caminho ate ali da,
 # uma peca de cada, igual para toda arma, e usa as epicas do nivel dela (lunumab.2da)
-BEM_VESTIDOS = {"balthazar", "irenicus", "sarevok", "belhifet-dragonspear", "belhifet-vale"}  # os gemeos ficam com a roupa das 6 lutas por arma e por classe ja medidas (31/12)
+BEM_VESTIDOS = {"balthazar", "irenicus", "sarevok", "belhifet-dragonspear", "belhifet-vale", "kieran", "vaarglan"}  # os gemeos ficam com a roupa das 6 lutas por arma e por classe ja medidas (31/12)
 FE = {"balthazar": 2}  # Armadura de Fe (SPPR111, 25% de todo dano, 138 s) do clerigo em si: uma antes da luta, a outra quando acaba
 GUARDA = {"balthazar": ((5, "SPPR508"), (4, "SPPR409"))}  # (circulo, magia) que o clerigo poe antes da luta nele e nos tres que batem. Ordens Caoticas: ele atordoa e derruba, um terco das mortes vinha logo depois.
 # Protecao contra Morte: a Palma Tremenda (SPCL820, efeito 55) mata na hora; em 31/12 o clerigo caiu com 55 de dano sofrido e o paladino com 58, de uns 105
 HEROI_BATE = {"balthazar", "irenicus"}  # aqui o protagonista e o Guerreiro, e nao o clerigo: o roteiro deles caca o Player1, e a morte dele acaba a partida. 31/12: Balthazar com 1022 a 1134 de dano em quatro lutas,
 # guerreiro de pe batendo nele, e as quatro perdidas porque ele derrubou o clerigo em 2 a 6 s
 LIMPA = {"sarevok": ("SEMAJ",)}  # --limpa: em quem os magos jogam Remover Magia, sem precisar enxergar. DESLIGADA: 31/12, duas lutas (uma com ele a frente da fila dos arcos): o feitico pega, mas 994 e 902 de dano somado, 22 e 21 nele, contra 908 a 1029 so com arco. 0 em 2
-MAGO_INIMIGO = {"irenicus", "sarevok"}  # os magos levam Brecha. Sarevok, 31/12: em tres lutas o Semaj saiu com 0 de dano, sob Protecao contra Armas Magicas, e dele e dos elementais que conjura vieram 1124 dos 1926 que a equipe sofreu
+MAGO_INIMIGO = {"irenicus", "sarevok", "kieran", "vaarglan"}  # os magos levam Brecha. Sarevok, 31/12: em tres lutas o Semaj saiu com 0 de dano, sob Protecao contra Armas Magicas, e dele e dos elementais que conjura vieram 1124 dos 1926 que a equipe sofreu
 # um alvo por vez, como nos videos dele. Os gemeos (30/12) aguentaram 600 s com 607 de dano na Madae e 361 no Isair: os mesmos 968 num so passavam dos 870 que faltavam. Nos outros, o chefe antes de quem ele chama
-ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
+ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",), "kieran": ("KieranNye", "Murdaugh", "Roald Tunnelfist"), "vaarglan": ("Alpheus", "Vaarglan", "9100_PSHAR")}
 # marcadas para NAO cair do dono, e a conta de alcance da EET ainda as dava (30/12; consertado la no eba3e52, ramo trab-armas-equipe: com ele na main, esta linha nao muda nada)
 NAO_CAI = {"dwblun01", "dwsper01", "ohhphrey"}
 # CA de cada chefe no Legado, medida pelas jogadas das lutas (ver_luta.py, 31/12; a da ficha, com a Destreza, menos 5). Irenicus sem medida boa: e a conta. Sarevok: a do Diarmid, o primeiro que a equipe tem de matar
-CA_LEGADO = {"sarevok": -5, "belhifet-dragonspear": -19, "belhifet-vale": -17, "gemeos": -22, "balthazar": -22, "irenicus": -19}
+CA_LEGADO = {"sarevok": -5, "belhifet-dragonspear": -19, "belhifet-vale": -17, "gemeos": -22, "balthazar": -22, "irenicus": -19, "kieran": -10, "vaarglan": -11}  # os dois ultimos, 01/01: so a conta, sem medida
 UMA = "arma unica"
 FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
 ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
@@ -125,12 +127,27 @@ CHEFES = {
     "balthazar": ("Trono de Bhaal", 30, 5000000, ("balth",), {}, ("SPRITE_IS_DEADbalth",)),
     "belhifet-vale": ("Icewind Dale 1", 10, 1500000, ("belhif",), {}, ("IWDEET_IWD1_COMPLETE",)),
     "gemeos": ("Icewind Dale 2", 20, 2950000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, ("UVFIM",)),
+    # 01/01/2027, pedido da EET: seguem venciveis com o Abi-Dalzim de verdade (componente 2830)? Nao sao obrigatorias nem do P314: so entram pelo nome, em --chefes (PEDIDAS)
+    "kieran": ("Icewind Dale 1", 10, 1500000, ("kieran", "murdaugh", "roald"), {}, ("SPRITE_IS_DEADKieranNye", "SPRITE_IS_DEADMurdaugh", "SPRITE_IS_DEADRoald Tunnelfist")),
+    "vaarglan": ("Icewind Dale 1", 10, 1500000, ("vaarglan", "alpheus", "pshar", "mercwar1", "mercwar2", "mercthf"), {},
+                 ("SPRITE_IS_DEADVaarglan", "SPRITE_IS_DEADAlpheus", "SPRITE_IS_DEAD9100_PSHAR", "SPRITE_IS_DEAD9100_MERCWAR1", "SPRITE_IS_DEAD9100_MERCWAR2", "SPRITE_IS_DEAD9100_MERCTHF")),
 }
+PEDIDAS = ("kieran", "vaarglan")
+# --normal, experiencia de cada um: no Legado a morte paga o dobro e mais 1000. Suposicao (a equipe de nivel 10 e 11 que chega cedo a Bosque Desolado), sem medida
+XP_NORMAL = {"kieran": 700000, "vaarglan": 700000}
 # o Angelo (galdor) se apaga ao nascer enquanto DMWWMoveAngelo nao for 1, e sem a morte dele o Sarevok nao perde o anel de vida minima
 FIM = {"gemeos": ("Isair2", "Madae2")}  # a luta acaba quando um destes cai abaixo de 25% da vida
 SEM_CONVERSA = {"balth": 0x248}
 # nome e roteiros (classe, raca, geral, padrao) que a IW6305.are da a eles: a ficha vem sem nenhum. Ficam fora o IWHIDE1 e o 63BOSS0, que so esperam a cena da area
-GEMEOS = {"63isarn2": ("Isair2", "00T19ET", "63ISAIR2", "63ISAIRC", "00T19M"), "63madan2": ("Madae2", "00T19ET", "63MADAE2", "63MADAEC", "00T19M")}
+# Bosque Desolado, 01/01/2027, da ID9100.are e da ID9101.are. Atacar o Kieran levanta a taverna (EFTWNCHK). Fora: IWHIDE e IWTWNKI (so esperam a cena e contam inocente morto), e o LWALPWG do Alpheus, que salta
+# por Porta Dimensional para tres pontos fixos da vila. O vaarglnd que a taverna cria e cadaver de cena (estado 0x800), nao luta
+DA_AREA = {"63isarn2": ("Isair2", "00T19ET", "63ISAIR2", "63ISAIRC", "00T19M"), "63madan2": ("Madae2", "00T19ET", "63MADAE2", "63MADAEC", "00T19M"),
+           "kieran": ("KieranNye", "", "EFPIKWRN", "EFTWNCHK", "LWKIERAN"), "murdaugh": ("Murdaugh", "EFPIKWRN", "EFTWNCHK", "EFATKMEL", "LWMURD"), "roald": ("Roald Tunnelfist", "", "EFPIKWRN", "EFTWNCHK", "EFATKMEL"),
+           "vaarglan": ("Vaarglan", "", "", "LWVAARTM", "LWVAARG1"), "alpheus": ("Alpheus", "", "LWVAARTM", "", "LWALPH1"), "pshar": ("9100_PSHAR", "LWSHAR1", "LWSHAR2", "LWSHAR3", "LWSHAR4"),
+           **{n: (f"9100_{n.upper()}", "", "", "LWVAARTM", "EFATKMEL") for n in ("mercwar1", "mercwar2", "mercthf")}}
+AO_NASCER = {"vaarglan": 'ActionOverride("Vaarglan",UseItem("AMULBAR",Myself))'}  # a WizWar3, que abre a luta na vila, o manda usar o amuleto antes de virar inimigo
+# --forca-magia, pedido da EET: o roteiro dele so sorteia o Abi-Dalzim 1 vez em 21, e vitoria sem o feitico nao responde. Lanca uma vez no comeco e gasta o memorizado, como o LWKIERAN faz
+FORCA_MAGIA = {"vaarglan": ('ActionOverride("Vaarglan",ForceSpellRES("IDWI805",NearestEnemyOf(Myself)))', 'ActionOverride("Vaarglan",RemoveSpellRES("IDWI805"))')}
 POCAO = {1: ("POTN52", 5), 10: ("POTN52", 5), 20: ("POTN55", 10), 30: ("POTN55", 10)}
 ANEL = {1: "RING06", 10: "RING06", 20: "RING07", 30: "RING07"}
 LUA = """
@@ -536,15 +553,15 @@ def do_chefe(cre, nome):
     b[0x270] = 255
     if nome in SEM_CONVERSA:
         b[SEM_CONVERSA[nome]:SEM_CONVERSA[nome] + 8] = b"None\0\0\0\0"
-    if nome in GEMEOS:
-        interno, *roteiros = GEMEOS[nome]
+    if nome in DA_AREA:
+        interno, *roteiros = DA_AREA[nome]
         b[0x280:0x2A0] = interno.encode().ljust(32, b"\0")
         b[0x250:0x270] = b"".join(r.encode().ljust(8, b"\0") for r in roteiros)
         b = sem_efeito(b, 20)  # nascem invisiveis para sempre: a equipe nao os via (30/12)
     return bytes(b)
 
 
-def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False, legado=False, magos_atras=False, c="", heroi_bate=False):
+def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False, legado=False, magos_atras=False, c="", heroi_bate=False, forca_magia=False):
     (x, y), atras = palco(c)
     lugares = [atras] + [(x + 40 * (i % 3 - 1), y + 40 * (i // 3)) for i in range(len(GENTE))]
     if com_mago:  # o ultimo, ao lado do clerigo
@@ -560,7 +577,7 @@ def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False, legado
     olha = E(f"MoveViewPoint([{x}.{y}],INSTANT)") + " "  # a luta saia cortada no canto da foto
     nasce = [(z[2] if c in NASCE else 0, E(f'ActionOverride(Player1,CreateCreature("{q}",[{a}.{b}],0))')) for q, (a, b), z in zip(copias, lugares_dos_chefes(len(copias), c), NASCE.get(c, copias))]
     cria = olha + " ".join(e for ms, e in nasce if not ms)
-    depois = [(ms, " ".join(e for m, e in nasce if m == ms)) for ms in sorted({m for m, _ in nasce if m})]
+    depois = [(ms, " ".join(e for m, e in nasce if m == ms)) for ms in sorted({m for m, _ in nasce if m})] + ([(500, E(AO_NASCER[c]))] if c in AO_NASCER else []) + ([(2500, E(FORCA_MAGIA[c][0]) + " " + E(FORCA_MAGIA[c][1]))] if forca_magia and c in FORCA_MAGIA else [])
     lista = "{" + ",".join(f"'{v}'" for v in vence) + "}"
     return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (16000 + 6000 * (goles - 2), "uvLog('bebem')"), (3000, reza), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, "uvDiario() " + cria), *depois, (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
             (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (400, "uvLog('fim')")]
@@ -616,7 +633,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("--chefes", default=",".join(CHEFES))
+    ap.add_argument("--chefes", default=",".join(c for c in CHEFES if c not in PEDIDAS))
     ap.add_argument("--armas", default=",".join((*FRACAS, "forte")))
     ap.add_argument("--vezes", type=int, default=1)
     ap.add_argument("--juntos", type=int, default=2, help="lutas ao mesmo tempo")
@@ -631,6 +648,7 @@ def main(argv=None):
     ap.add_argument("--heroi", choices=("guerreiro", "clerigo"), default="clerigo", help="quem e o protagonista contra o Balthazar e o Irenicus, que o cacam. 31/12: com o Guerreiro, 0 em 7 no Balthazar; com o clerigo, 1 em 4")
     ap.add_argument("--classe", choices=sorted(NOME_DA_CLASSE), help="P113, no Legado: esta classe no lugar do patrulheiro (FIGHTER = o controle); use um DESTINO por classe")
     ap.add_argument("--fichas", type=Path, default=Path.home() / ".cache/nucleo-medidas/p324/legado-farta/fichas", help="as fichas subidas pela provar_sozinho.py")
+    ap.add_argument("--forca-magia", action="store_true", help="o Vaarglan lanca o Abi-Dalzim uma vez no comeco; use um DESTINO so para isto")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -669,8 +687,9 @@ def main(argv=None):
         postos = {f"uvch{i}{j}.cre": do_chefe(salvaguarda.consertar(ler_(n, "cre")), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
         postos["eebelkil.bcs"] = d.compilar(a.copia, cena_vazia)
         ficha = lambda z, n, arma, prof, momento, sv, *resto: pessoa(d.mm.pc.nua(molde, z, 0, (n, 0)), efeito, z, n, arma, prof, momento, int(tac0[TABELA[z]][str(n)]), [int(sv[s][str(n)]) for s in ("DEATH", "WANDS", "POLY", "BREATH", "SPELL")], *resto)  # noqa: E731
-        chao = {c: alcanca_a_pe(ler_("bg2600sr", "bmp"), palco(c if novo else "")[0]) for c in chefes}
-        if fora := [z for c in chefes for z in [palco(c if novo else "")[1], *lugares_dos_chefes(len(CHEFES[c][3]), c if novo else "")] if (z[0] // 16, z[1] // 12) not in chao[c]]:
+        onde = lambda c: c if novo or c in PEDIDAS else ""  # noqa: E731
+        chao = {c: alcanca_a_pe(ler_("bg2600sr", "bmp"), palco(onde(c))[0]) for c in chefes}
+        if fora := [z for c in chefes for z in [palco(onde(c))[1], *lugares_dos_chefes(len(CHEFES[c][3]), onde(c))] if (z[0] // 16, z[1] // 12) not in chao[c]]:
             sys.exit(f"a equipe nao alcanca {fora}: lugar ruim na prova")
         cenas, bases, trocada = {}, {}, {}
         if a.classe:
@@ -678,7 +697,8 @@ def main(argv=None):
             travas = so.travas(l)
         for c, w, k in casos:
             jogo, momento, xp, quem, globais, vence = CHEFES[c]
-            meio, atras = palco(c if novo else "")
+            xp = XP_NORMAL.get(c, xp) if a.normal else xp
+            meio, atras = palco(c if novo or c in PEDIDAS else "")
             alcanca = set().union(*(alc[j]["itm"] for j in fere.CAMINHO[jogo])) - NAO_CAI
             nvs = [nivel_de(niveis, z, xp) for z in GENTE_]
 
@@ -782,7 +802,7 @@ def main(argv=None):
                 fichas[2], goles = trocada[c]
             for veste_m in (veste_mago if novo else [COM_MAGO[c]] if c in COM_MAGO else []):
                 fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", {**veste_m, **calca}, seca if novo else (), 0, VARAS.get(c, ()) if novo else ()))
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{list(CHEFES).index(c)}{j}" for j in range(len(quem))], globais, vence, preparo, goles, c in COM_MAGO, novo, a.magos_atras, c if novo else "", troca), a.destino / f"base-{nome}"
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{list(CHEFES).index(c)}{j}" for j in range(len(quem))], globais, vence, preparo, goles, c in COM_MAGO, novo, a.magos_atras, c if novo or c in PEDIDAS else "", troca, a.forca_magia), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             cenas[nome] = [(cenas[nome][0][0], DIZ_DIFICULDADE + cenas[nome][0][1]), *cenas[nome][1:]]

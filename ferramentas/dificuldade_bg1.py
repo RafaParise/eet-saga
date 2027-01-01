@@ -3,7 +3,7 @@
 
   python3 ferramentas/dificuldade_bg1.py [BALDUR_LUA] [--aplicar | --desfazer]      sem opcao: so mostra
 Padrao: ~/.local/share/Baldur's Gate - Enhanced Edition Trilogy/Baldur.lua. ATENCAO: TODAS as copias do EET (a principal e a
-EET-saga) usam esse mesmo arquivo. Jogo aberto = recusa, porque ele regrava o arquivo ao sair.
+EET-saga) usam esse mesmo arquivo. Jogo aberto com esse arquivo = recusa, porque ele o regrava ao sair.
 Guarda o original em Baldur.lua.antes-dificuldade. Idempotente. Saida 0 = certo; 1 = ha o que mudar (simulacao); 2 = recusado.
 """
 import argparse
@@ -36,9 +36,25 @@ def ajustar(texto):
     return texto, mudou
 
 
-def jogo_aberto():
+def perfis_abertos(proc=Path("/proc")):
+    """o Baldur.lua de cada jogo aberto; None = jogo cujo perfil nao deu para ler"""
     # o nome do processo no Linux tem no maximo 15 letras; BaldursGateII tem 13
-    return subprocess.run(["pgrep", "-x", "BaldursGateII"], capture_output=True).returncode == 0
+    out = []
+    for pid in subprocess.run(["pgrep", "-x", "BaldursGateII"], capture_output=True, text=True).stdout.split():
+        try:
+            amb = dict(x.split("=", 1) for x in (proc / pid / "environ").read_bytes().decode("utf-8", "surrogateescape").split("\0") if "=" in x)
+        except FileNotFoundError:  # fechou agora
+            continue
+        except OSError:
+            amb = {}
+        dados = amb.get("XDG_DATA_HOME") or (amb["HOME"] + "/.local/share" if amb.get("HOME") else None)
+        out.append(Path(dados) / PADRAO.parent.name / PADRAO.name if dados else None)
+    return out
+
+
+def jogo_aberto(arq=PADRAO):
+    """ha jogo aberto que regravaria ESTE arquivo? As provas abrem com pasta pessoal propria e nao contam (01/01/2027); na duvida, sim"""
+    return any(p is None or p.resolve() == Path(arq).resolve() for p in perfis_abertos())
 
 
 def main(argv=None, aberto=jogo_aberto):
@@ -53,7 +69,7 @@ def main(argv=None, aberto=jogo_aberto):
     if not arq.is_file():
         print(f"{arq}: nao existe (abra o jogo uma vez)")
         return 2
-    if (a.aplicar or a.desfazer) and aberto():
+    if (a.aplicar or a.desfazer) and aberto(arq):
         print("O jogo esta aberto e regravaria o arquivo ao sair. Feche antes.")
         return 2
     if a.desfazer:

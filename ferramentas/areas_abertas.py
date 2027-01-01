@@ -2,7 +2,7 @@
 """areas_abertas.py - P82: em que areas da saga o motor ja entrou de verdade, e quais so foram conferidas por leitura (so le os saves das provas).
 
 Cada save guarda, no BALDUR.SAV, toda area visitada ate ali. Junta os nomes de todos os saves das provas e compara com as areas que a partida alcanca (referencias.py --json).
-Entrar na area prova que ela abre; nao prova cada conversa dela. O save pode ser de uma versao anterior do jogo: o resultado diz "ja abriu", nao "abriu na final".
+Soma as que o provar_todas_areas.py confirmou (ENTROU no resultado.json): area com a marca 1 nunca vai para o save. Entrar na area prova que ela abre; nao prova cada conversa dela. O save pode ser de uma versao anterior do jogo: o resultado diz "ja abriu", nao "abriu na final".
 Uso: python3 ferramentas/areas_abertas.py JOGO            ~1 min na primeira vez; depois so le save novo (memoria em ~/.cache/eet-areas-abertas.json)
 Saida 0 = escreveu docs/O-QUE-NAO-SE-TESTOU.md; 2 = faltou o jogo ou nenhum save achado.
 """
@@ -47,6 +47,15 @@ def areas_do_sav(caminho):
     return out
 
 
+def confirmadas(caminho):
+    """as areas que o provar_todas_areas.py confirmou com o jogo dizendo onde o heroi estava; vale tambem para area que nunca vai para o save"""
+    try:
+        r = json.loads(Path(caminho).read_text("utf-8"))
+        return set(r.get("ENTROU", ())) if isinstance(r, dict) else set()
+    except ValueError:
+        return set()
+
+
 def saves(raiz):
     """BALDUR.SAV debaixo de raiz, sem entrar em atalho nem nas pastas pesadas do jogo"""
     fila = [str(raiz)]
@@ -67,14 +76,15 @@ def juntar(raizes, cache):
     """{area: quantos saves}; cache = {caminho: [hora, areas]}: o que ja foi lido continua valendo mesmo se o save sumir"""
     with ThreadPoolExecutor(6) as ex:
         achados = [p for l in ex.map(lambda r: list(saves(r)), raizes) for p in l]
+        provas = [str(Path(r) / "resultado.json") for r in raizes if (Path(r) / "resultado.json").is_file()]
 
         def um(p):
             try:
                 h = os.stat(p).st_mtime
-                return p, cache[p] if p in cache and cache[p][0] == h else [h, sorted(areas_do_sav(p))]
+                return p, cache[p] if p in cache and cache[p][0] == h else [h, sorted((confirmadas if p.endswith(".json") else areas_do_sav)(p))]
             except OSError:
                 return p, None
-        cache.update((p, v) for p, v in ex.map(um, achados, chunksize=64) if v)
+        cache.update((p, v) for p, v in ex.map(um, achados + provas, chunksize=64) if v)
     conta = {}
     for _, areas in cache.values():
         for a in areas:
@@ -105,13 +115,13 @@ def documento(jogo, todas, fora, abertas, missoes, passagens, como=None):
     nomes = [n for _, n in CAMPANHA] + ["outras"]
     por = {n: (sum(campanha(a) == n for a in sim), sum(campanha(a) == n for a in alcanca)) for n in nomes}
     L = ["# O que ainda não se testou (P82)", "", f"Gerado por `python3 ferramentas/areas_abertas.py JOGO` sobre `{jogo}`. Não editar à mão.", "",
-         "## Áreas", f"Entrou em {len(sim)} de {len(alcanca)} áreas que a partida alcança. As outras {len(nao)} só foram conferidas por leitura do arquivo: portas, pessoas, conversas e roteiros existem, mas nenhum save de prova guardado passou por elas.",
-         "Entrar prova que a área abre; não prova cada conversa dela. O save pode ser de uma versão anterior do mod.", "", "| Campanha | Já abriu | Alcançáveis |", "|---|---|---|"]
+         "## Áreas", f"Entrou em {len(sim)} de {len(alcanca)} áreas que a partida alcança. As outras {len(nao)} só foram conferidas por leitura do arquivo: portas, pessoas, conversas e roteiros existem, mas nenhuma prova guardada passou por elas.",
+         "Entrar prova que a área abre; não prova cada conversa, luta ou missão dela. A prova pode ser de uma versão anterior do mod.", "", "| Campanha | Já abriu | Alcançáveis |", "|---|---|---|"]
     L += [f"| {n} | {a} | {b} |" for n, (a, b) in por.items() if b]
     L += ["", "## Passagens entre os jogos", "Caminho inteiro, por leitura: " + ", ".join(f"{x[0]} > {x[1]} {'sim' if x[2] else 'NÃO'}" for x in passagens) + ".", "",
           f"## Missões que começam e nada marca como terminadas: {len(missoes)}", "O diário as mantém abertas. Não trava a partida. Comparadas com os jogos originais por `missoes_sem_fim.py`.", ""]
     L += missoes_por_origem(missoes, como or {})
-    L += ["", "## Áreas sem nenhum save de prova"]
+    L += ["", "## Áreas em que nenhuma prova entrou"]
     L += [f"- **{n}** ({b - a}): " + " ".join(sorted(x for x in nao if campanha(x) == n)) for n, (a, b) in por.items() if b > a]
     return "\n".join(L) + "\n"
 

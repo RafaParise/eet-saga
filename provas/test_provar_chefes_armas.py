@@ -157,7 +157,7 @@ def test_lugar_atras_da_parede_ou_em_beco_de_uma_casa_nao_se_alcanca():
 
 
 def test_cada_inimigo_nasce_num_lugar_so_dele_a_leste_da_equipe():
-    for c in p.CHEFES.values():
+    for c in (v for q, v in p.CHEFES.items() if q not in p.NASCE or q == "sarevok"):
         v = p.lugares_dos_chefes(len(c[3]))
         assert len(set(v)) == len(c[3]) and all(x == p.MEIO[0] + p.LADO and abs(y - p.MEIO[1]) <= 120 for x, y in v)
 
@@ -446,3 +446,32 @@ def test_mago_desnudado_passa_a_frente_da_fila():
     assert p.na_frente(("a", "b"), ()) == ("a", "b")
     r = p.roteiro(("SEMAJ", "Tazok"), arco=True, legado=True)
     assert r.index('AttackReevaluate("SEMAJ"') < r.index('AttackReevaluate("Tazok"') and '!CheckSpellState("SEMAJ",PROTECTION_FROM_MAGICAL_WEAPONS)' in r
+
+
+def test_as_lutas_pedidas_pela_eet_so_entram_pelo_nome_e_nao_mexem_nas_seis():
+    assert set(p.PEDIDAS) == set(p.XP_NORMAL) and list(p.CHEFES)[-2:] == list(p.PEDIDAS)  # no fim: o numero de cada chefe da nome aos arquivos da prova
+    for c in p.PEDIDAS:
+        quem, vence = p.CHEFES[c][3], p.CHEFES[c][5]
+        assert len(quem) == len(vence) == len(p.NASCE[c]) and all(v == "SPRITE_IS_DEAD" + p.DA_AREA[q][0] for q, v in zip(quem, vence))  # so vence com todos mortos
+        assert set(p.ALVO_LEGADO[c]) <= {p.DA_AREA[q][0] for q in quem}
+
+
+def test_alpheus_fica_sem_o_salto_para_a_vila_e_sem_a_invisibilidade():
+    b = p.do_chefe(bytearray(0x2D4), "alpheus")
+    assert b[0x280:0x288] == b"Alpheus\0" and b[0x250:0x270] == b"\0" * 8 + b"LWVAARTM" + b"\0" * 8 + b"LWALPH1\0" and b"LWALPWG" not in b
+
+
+def test_o_vaarglan_usa_o_amuleto_depois_de_nascer_e_antes_da_luta():
+    textos = [t for _, t in p.fases(lambda x: x, ["a"] * 6, {}, ("V",), c="vaarglan")]
+    nasce, usa, luta = (next(i for i, t in enumerate(textos) if z in t) for z in ("CreateCreature", "AMULBAR", "uvLuta("))
+    assert nasce < usa < luta
+    assert not any("AMULBAR" in t for _, t in p.fases(lambda x: x, ["a"] * 3, {}, ("V",), c="kieran"))
+
+
+def test_o_feitico_forcado_sai_uma_vez_depois_do_amuleto_e_so_com_a_opcao():
+    def conta(**k):
+        return [t for _, t in p.fases(lambda x: x, ["a"] * 6, {}, ("V",), c="vaarglan", **k)]
+    com = conta(forca_magia=True)
+    i, = [n for n, t in enumerate(com) if "ForceSpellRES" in t and "IDWI805" in t]
+    assert "RemoveSpellRES" in com[i] and next(n for n, t in enumerate(com) if "AMULBAR" in t) < i < next(n for n, t in enumerate(com) if "uvLuta(" in t)
+    assert not any("IDWI805" in t for t in conta())

@@ -58,3 +58,9 @@ def test_cada_motivo_e_de_luta_que_existe():
     quem = {q for v in ps.LUTAS.values() for q in v[2]} | {q for v in pca.CHEFES.values() for q in v[3]}
     assert {q for q, _ in c.LIDO} <= quem
     assert all(c.LIDO.values())
+
+
+def test_salto_para_ponto_fixo_tira_da_arena():
+    baf = lambda a: f"IF\n  True()\nTHEN\n  RESPONSE #100\n    {a}\nEND\n"  # noqa: E731
+    assert c.suspeitos(baf("SpellPoint([2176.1333],WIZARD_DIMENSION_DOOR)")) and c.suspeitos(baf("JumpToPoint([825.1280])"))
+    assert not c.suspeitos(baf("SpellPoint([2176.1333],WIZARD_FIREBALL)")) and not c.suspeitos(baf("JumpToObject(NearestEnemyOf(Myself))"))
