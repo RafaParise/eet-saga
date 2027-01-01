@@ -1,0 +1,32 @@
+#!/bin/bash
+# fechar_zero.sh COPIA TUDO: o que falta entre a montagem do zero acabada e a marca "zero-pronta", que solta a auditoria e as provas (01/01/2027).
+# Antes era uma lista de seis passos na memoria de quem estivesse na sessao. Nada aqui reinstala a interface: isso apagaria a chamada dos retratos dos convidados e a ficha das racas novas.
+#   1 espera TUDO dizer "FIM saida 0"; parada de montagem = saida 3
+#   2 espera o 2850 estar no univo_eet.tp2 da main (quem junta o ramo e gente, com a rodada 7 em 0)
+#   3 poe o 2850 por cima, se a copia ainda nao tem
+#   4 fonte das telas igual ao do projeto; menu conferido; textos aplicados e conferidos de novo; fonte velho na copia = nenhum
+# So cria ~/.cache/eet-por-cima/zero-pronta com tudo em 0. Rodar de novo retoma. Desfazer: apagar a marca (e a COPIA-antes volta o 2850).
+set -u
+{
+[ $# = 2 ] && [[ $(realpath "$1") == */Jogos/_prova-* ]] || { echo "uso: fechar_zero.sh ~/Jogos/_prova-X TUDO.txt"; exit 2; }
+F=$(cd "$(dirname "$0")" && pwd); G=${FECHAR_FERRAMENTAS:-$F}; N=${FECHAR_MODS:-$F/../mods}; M=$N/univo_eet; C=$(realpath "$1"); T=$2; MARCA=${FECHAR_MARCA:-$HOME/.cache/eet-por-cima/zero-pronta}; P=${FECHAR_PAUSA:-10}
+parou() { echo "$(date +%T) PAROU: $*"; exit 1; }
+tem2850() { grep -qi '^~univo_eet/univo_eet.tp2~ #0 #2850 ' "$C/WeiDU.log"; }
+echo "$(date +%T) espera a montagem"
+until grep -qE '^FIM saida|PAROU|montagem saida [1-9]' "$T" 2>/dev/null; do sleep "$P"; done
+grep -qE 'PAROU|(FIM|montagem) saida [1-9]' "$T" && { echo "a montagem parou"; exit 3; }
+echo "$(date +%T) espera o 2850 na main"
+until grep -q 'DESIGNATED 2850 ' "$M/univo_eet.tp2"; do sleep "$P"; done
+if ! tem2850; then bash "$G/por_por_cima.sh" "$C" 2850 || echo "$(date +%T) por_por_cima reprovou leitura: ver acima"; fi
+tem2850 || parou "o 2850 nao entrou"
+for l in m_uvtale.lua m_uvapar.lua; do
+  a=$(find "$M/lib" "$N/univo_aparencia" -iname "$l" 2>/dev/null | head -1); b=$(find "$C/override" -iname "$l" | head -1)
+  [ -n "$a" ] && [ -n "$b" ] || parou "nao achei $l (fonte '$a', copia '$b')"
+  cmp -s "$a" "$b" || parou "$l da copia e diferente do fonte"
+done
+python3 "$G/iwd2_ui.py" conferir "$C" || parou "o menu nao confere"
+python3 "$G/corrigir_textos.py" "$C" --aplicar || parou "os textos nao entraram"
+python3 "$G/corrigir_textos.py" "$C" --conferir || parou "os textos nao conferem"
+v=$(LC_ALL=C diff -rq "$M" "$C/univo_eet" | grep '^Files ' | grep -v '\.md '); [ -z "$v" ] || { echo "$v"; parou "fonte velho na copia (componente instalado antes do conserto)"; }
+echo "FIM saida 0" > "$MARCA"; echo "$(date +%T) FIM: marca criada"; exit 0   # a linha e o que o regras_depois_da_leva.sh espera, e a hora dela separa clone limpo de sujo
+}

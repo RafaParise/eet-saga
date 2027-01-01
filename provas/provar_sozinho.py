@@ -309,7 +309,12 @@ def bloco(cond, acao):
     return "IF\n" + "".join(f"  {c}\n" for c in cond) + "THEN\n  RESPONSE #100\n" + "".join(f"    {a}\n" for a in acao) + "END\n"
 
 
-def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=(), procura=(), so=False, chao=None, mira=()):
+def sem_corte(roteiro):
+    """cada UseItem vai ate o fim: sem isto, o bloco seguinte (poder, ataque) cancela o gole e a rodada do relogio ja foi gasta. 01/01/2027: o guerreiro ficou 46 s abaixo de metade da vida no Belhifet, com 15 pocoes, e nao bebeu"""
+    return re.sub(r"^( *)(UseItem\(.*\))$", r"\1SetInterrupt(FALSE)\n\1\2\n\1SetInterrupt(TRUE)", roteiro, flags=re.M)
+
+
+def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=(), procura=(), so=False, chao=None, mira=(), costas=False):
     """o roteiro da pessoa. mira = nomes internos em quem a magia de ataque vai primeiro, enquanto estiverem a vista; so sem eles ela vai em quem esta mais perto. alvos = nomes internos a bater primeiro, na ordem (na equipe); sem eles, o mais perto. procura = nomes internos de quem seguir quando some da vista. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba. so = ninguem do lado dele: com a imunidade, o fogo vai tambem de perto"""
     espera = ['!GlobalTimerNotExpired("UVREZA","LOCALS")']
     marca = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
@@ -333,6 +338,8 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None,
         visivel = "!StateCheck(Myself,STATE_INVISIBLE)"
         out += bloco(["!" + vejo, visivel, '!GlobalTimerNotExpired("UVESCONDE","LOCALS")', *espera], ['SetGlobalTimer("UVESCONDE","LOCALS",ONE_ROUND)', "Hide()"])
         out += bloco([vejo, visivel, *([f'!HasItem("{bomba}",Myself)'] if bomba else []), f'HasItem("{some}",Myself)', '!GlobalTimerNotExpired("UVSOME","LOCALS")'], ['SetGlobalTimer("UVSOME","LOCALS",TWO_ROUNDS)', f'UseItem("{some}",Myself)'])
+        if costas:  # antes do poder e do ataque comum. 01/01/2027: de 56 golpes certeiros e escondidos, em todas as lutas do ladrao, so 4 foram apunhalada: ele batia de frente
+            out += bloco([vejo, "StateCheck(Myself,STATE_INVISIBLE)", '!GlobalTimerNotExpired("UVCOSTAS","LOCALS")'], ['SetGlobalTimer("UVCOSTAS","LOCALS",TWO_ROUNDS)', "SetInterrupt(FALSE)", f"BackStab({ele})", "SetInterrupt(TRUE)"])
     for i, m in de("luta"):
         out += bloco([f'HaveSpellRES("{m}")', vejo, *espera], [marca, *lanca(m, eu)])
     for q in mira:
@@ -563,6 +570,8 @@ def main(argv=None):
     ap.add_argument("--consumiveis", action="store_true", help="outra medida: com a protecao e as bombas de fogo que as lojas vendem (use outro DESTINO)")
     ap.add_argument("--dif-do-save", type=int, help="o GAMEDIFFICULTY gravado no save da prova (os saves dele no Legado trazem 7)")
     ap.add_argument("--mira-chefe", action="store_true", help="a magia de ataque vai primeiro no chefe, e nao em quem esta mais perto (use outro DESTINO)")
+    ap.add_argument("--gole-cortado", action="store_true", help="controle: o piloto de antes de 01/01/2027, em que outro bloco do roteiro podia cancelar a pocao")
+    ap.add_argument("--pelas-costas", action="store_true", help="o ladrao escondido usa a acao BackStab do jogo no lugar do ataque comum (em prova: use outro DESTINO)")
     ap.add_argument("--baixa-rm", action="store_true", help="com --mira-chefe: o adivinho leva e lanca primeiro o feitico que baixa a Resistencia a Magia do chefe, as vezes que a ficha dele pedir (use outro DESTINO)")
     ap.add_argument("--insano", action="store_true", help="dificuldade 5 da tela de opcoes, sem o Legado de Bhaal")
     ap.add_argument("--so-fichas", action="store_true")
@@ -615,7 +624,7 @@ def main(argv=None):
                 if a.listar:
                     print(f"{x} {c} nivel {f[0x234]}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)} | sem uso: {' '.join(dict.fromkeys(q for v in tabelas_da_ficha(f)[1] for q in (res(m[:8]) for m in v[4]) if not uso_da(q)))}", flush=True)
                     continue
-                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: pca.pergunta_dificuldade() + piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1], mira=nomes_de([postos[f"uvso{i:02d}0.cre"]]) if a.mira_chefe else ()))
+                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: pca.pergunta_dificuldade() + (str if a.gole_cortado else sem_corte)(piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1], mira=nomes_de([postos[f"uvso{i:02d}0.cre"]]) if a.mira_chefe else (), costas=a.pelas_costas)))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
                 prepara = min(114 if a.consumiveis else 96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):

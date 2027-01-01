@@ -195,7 +195,8 @@ def fases(area, postos, quem, folgas, rosto, nomes, falas, cliques=1):
                 (300, f"if not {dentro(q)} then uvModo = 'vem' " + um(q, "JoinParty()") + " end"),
                 (300, f"if uvAte({dentro(q)}, 40, 'entrar {passo}') then return end uvModo = 'vai' " + um(q, f'SetGlobal("KickedOut","LOCALS",{int(not folga)})')),
                 (300, f"if uvParado('{NOVATO}', function() {chama(NOVATO)} end) then return end"),
-                (800, um(NOVATO, "JoinParty()")),
+                # a Nalia dispensada ja puxa conversa ao chegar, e o "Sim" dela a poe na equipe: mandar entrar de novo pelo console deixava a janela sem Pronto (01/01/2027, anomen 1500 e cernd 3000)
+                (800, f"if uvAte(not Infinity_IsMenuOnStack('WORLD_DIALOG') and Infinity_GetClockTicks() - uvUltima > 900, 100, 'novato {passo}') then return end if not Infinity_IsMenuOnStack('WORLD_PICKPARTY') and not {dentro(NOVATO)} then " + um(NOVATO, "JoinParty()") + " end"),
                 (400, f"uvTira('{rosto[q]}', '{q}')"),
                 (100, f"if uvFecha('{q}') then return end"),
                 (200, f"if uvAte(uvUltima > uvSaiu, 60, 'despedida {passo}') then return end"),
@@ -217,6 +218,12 @@ ANDOU = "certo: seguiu para casa sem atender"
 SUMIU = "certo: ja tinha saido do mapa, nao da para clicar"
 
 
+def quem_fala(linha):
+    """nome de quem diz a fala do registro, em minusculas; "" = nao deu para ler. Fofoca de dois da equipe no meio da volta nao e a resposta de quem foi chamado (01/01/2027, Jan e Mazzy)"""
+    m = re.match(r"fala \w+ \d+ (?:\^0x[0-9a-f]{8})?([^^]*)\^-", linha)
+    return m[1].strip(" :").lower() if m else ""
+
+
 def julgar(linhas, quem, folgas, morreu=False):
     """[(passo, veredito)]; veredito = "certo" | ANDOU | "caiu" | "sem prova: ..."; morreu = o jogo acabou sozinho: a culpa e da ultima volta comecada, a nao ser que ja se preparasse a seguinte (ai as ordens eram da prova)"""
     out, z = [], set(linhas)
@@ -235,7 +242,7 @@ def julgar(linhas, quem, folgas, morreu=False):
             elif f"nao voltou {x}" in z:
                 i, f = (linhas.index(y) if y in z else -1 for y in (f"foi falar {x}", f"achada {x}"))
                 volta = linhas[i:f] if 0 <= i < f else []
-                if folga and f"desistiu volta {x}" in volta and f"nao parou {q}" not in volta and not any(y.startswith("fala vem ") for y in volta):
+                if folga and f"desistiu volta {x}" in volta and f"nao parou {q}" not in volta and not any(y.startswith("fala vem ") and quem_fala(y) in (q, "") for y in volta):
                     out.append((x, ANDOU))
                 else:
                     out.append((x, "sem prova: " + (next((y for y in linhas if y.startswith("desistiu") and y.endswith(x)), "nao foi alcancado"))))

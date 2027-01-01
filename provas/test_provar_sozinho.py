@@ -461,3 +461,23 @@ def test_resistencia_soma_a_do_item():
         struct.pack_into("<iI", it, 0x72 + 48 * k + 4, v, modo)
     l = type("L", (), {"ler": lambda self, n, x: bytes(it) if (n, x) == ("watcher", "itm") else None})()
     assert p.resistencia(l, bytes(cre)) == 96
+
+
+def test_o_gole_nao_e_cortado_por_outro_bloco():
+    b = p.piloto([("UVFI01", "cura")], "POTN52", ("POTN14", *p.FARTURA), bomba=p.BOMBA[0])
+    novo = p.sem_corte(b)
+    linhas = [x.strip() for x in novo.splitlines()]
+    usos = [i for i, x in enumerate(linhas) if x.startswith("UseItem(")]
+    assert len(usos) == b.count("UseItem(") == 6
+    assert all((linhas[i - 1], linhas[i + 1]) == ("SetInterrupt(FALSE)", "SetInterrupt(TRUE)") for i in usos)
+    assert [x for x in linhas if "SetInterrupt" not in x] == [x.strip() for x in b.splitlines()]
+
+
+def test_pelas_costas_vem_antes_do_poder_e_so_com_a_chave():
+    jeito = dict(some="POTN10", bomba=p.BOMBA[0])
+    b = p.piloto([("UVTH05D", "luta")], "POTN52", ("POTN14",), costas=True, **jeito)
+    bloco = next(x for x in b.split("END\n") if "BackStab(" in x)
+    assert "  StateCheck(Myself,STATE_INVISIBLE)" in bloco and "  See(" in bloco
+    assert b.index("BackStab(") < b.index('SpellRES("UVTH05D"') < b.index("AttackReevaluate")
+    assert "BackStab(" not in p.piloto([("UVTH05D", "luta")], "POTN52", ("POTN14",), **jeito)
+    assert "BackStab(" not in p.piloto([], "POTN52", ("POTN14",), costas=True)

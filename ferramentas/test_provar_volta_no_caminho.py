@@ -130,3 +130,11 @@ def test_o_bloco_do_clique_entra_na_frente_e_o_resto_fica_igual():
     novo = pv.com_clique(Path.home() / "Jogos/_prova-e", velho, ["cernd"])
     assert novo.startswith(b"SC\nCR\n") and novo.endswith(velho[3:]) and novo.count(b"SC\n") == 2
     assert novo.count(b"16587 ") == 2 and b"GLOBALUVCLICAcernd" in novo and novo.count(b'"cernd"') == 3
+
+
+def test_fofoca_de_outros_dois_no_meio_da_volta_nao_e_resposta():
+    nome = "fala vem {} ^0xff65b6fa{}^- ^0xffbed7d7Oi"
+    volta = lambda quem: ["andando cernd 300", "foi falar cernd 300", "clicou cernd 300", "fala vem 1 ^0xff0000ff: Dia 0, Hora 7^-", nome.format(2, quem), "desistiu volta cernd 300", "nao voltou cernd 300", "achada cernd 300"]
+    assert pv.julgar(volta("Mazzy"), ["cernd"], [300]) == [("cernd 300", pv.ANDOU)]
+    assert pv.julgar(volta("Cernd"), ["cernd"], [300]) == [("cernd 300", "sem prova: desistiu volta cernd 300")]
+    assert pv.quem_fala("fala vem 16 ") == ""

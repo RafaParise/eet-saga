@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- As 14 reprovam a função que devolve nada ou vazio
+- Provar_volta_no_caminho: a novata não entra duas vezes e fofoca de outros dois não conta como resposta (P166)
+- Fechar_zero.sh: a marca traz a linha que a bateria das regras espera
+- Trocar_final.py: figura que foi para pacote e copia que nos tiramos não travam a troca; save que usa o que saiu trava
+- Fechar_zero.sh: da montagem acabada até a marca zero-pronta, com teste; onde_demora.sh: pilhas do motor durante uma espera
 - Leituras da leva 21 lidas: motivo das três Furias Animais iguais
 - 2830: os degraus da Névoa barram com o 318, sem procurar nome que não tem (a queda da aura); a conferência aceita os dois (P391, P400)
 - Provas na area aberta sem o roteiro dela: os inimigos sorteados (P239) punham lobos na cena do gênio e do bardo (P391)

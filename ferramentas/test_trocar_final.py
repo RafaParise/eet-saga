@@ -1,6 +1,8 @@
 import os
+import struct
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 import pytest
@@ -30,7 +32,7 @@ def provas(c, faltam, saida=0):
 
 
 def roda(c, *a):
-    return t.main([*a, "--final", str(c / "eet"), "--projeto", str(c / "proj")])
+    return t.main([*a, "--final", str(c / "eet"), "--projeto", str(c / "proj"), "--saves", str(c / "saves")])
 
 
 def dono(c, n="eet"):
@@ -102,3 +104,34 @@ def test_a_lista_do_script_verdadeiro_so_tem_nome_de_prova(tmp_path, monkeypatch
     monkeypatch.setenv("Q", str(tmp_path / "q"))
     nomes = t.faltam_provas(j, Path(t.__file__).parent.parent)
     assert "convite" in nomes and not [n for n in nomes if ":" in n or "/" in n]
+
+
+def test_figura_que_foi_para_o_pacote_passa_e_a_que_sumiu_nao(cena, capsys):
+    (cena / "eet/univo_aparencia").mkdir()
+    (cena / "eet/univo_aparencia/fig.bam").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 2
+    key = b"KEY V1  " + struct.pack("<IIII", 0, 1, 24, 24) + b"FIG".ljust(8, b"\0") + struct.pack("<HI", 0x3e8, 0)
+    (cena / "eet-candidata/CHITIN.KEY").write_bytes(key)
+    assert roda(cena, str(cena / "eet-candidata")) == 0
+    (cena / "eet/univo_aparencia/fig2.bam").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 2 and "fig2.bam" in capsys.readouterr().out
+    (cena / "eet-candidata/override/FIG2.BAM").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 0
+
+
+def test_copia_que_nos_tiramos_passa_menos_se_um_save_a_usa(cena, capsys):
+    (cena / "eet/override/REPET.SPL").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 2
+    (cena / "eet-candidata/univo_eet/backup/2750").mkdir(parents=True)
+    (cena / "eet-candidata/univo_eet/backup/2750/repet.spl").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 0
+    s = cena / "saves/000001-teste"
+    s.mkdir(parents=True)
+    def sav(dado):
+        z = zlib.compress(dado)
+        return b"SAV V1.0" + struct.pack("<I", 9) + b"ar01.are\0" + struct.pack("<II", len(dado), len(z)) + z
+    (s / "BALDUR.SAV").write_bytes(sav(b"..REPETIR."))   # outro nome que so comeca igual
+    assert roda(cena, str(cena / "eet-candidata")) == 0
+    capsys.readouterr()
+    (s / "BALDUR.SAV").write_bytes(sav(b"nada") + sav(b"..REPET\0\0\0.")[8:])
+    assert roda(cena, str(cena / "eet-candidata")) == 2 and "000001-teste" in capsys.readouterr().out

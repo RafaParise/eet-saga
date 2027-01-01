@@ -8,13 +8,17 @@
 
 Recusa (saida 2) se: ha jogo aberto; a candidata nao e vizinha da final (a troca tem de ser so de nome); falta na candidata algum arquivo da final
 (sem contar maiusculas nem as copias de desinstalacao do WeiDU, MOD/backup/N/); ou alguma prova do provar_final.sh ainda nao vale para ela. Nunca apaga nada.
+Duas faltas sao aceitas, com prova (01/01/2027, a leva 21 seria recusada por 20054 arquivos sem nenhum problema): figura de mod que passou a morar num pacote
+(.bif, pelo chitin.key) ou no override; e recurso que um componente NOSSO tirou por ser copia (RETIRAM: esta no backup dele). Neste caso, save que ainda o cita recusa a troca.
 """
 import argparse
 import os
 import re
+import struct
 import subprocess
 import sys
 import time
+import zlib
 from pathlib import Path
 
 PROJETO = Path.home() / "Projetos-locais/Enhanced Edition Trilogy (EET)"
@@ -26,6 +30,53 @@ DESINSTALAR = re.compile(r"[^/]+/backup/\d+/")   # copia de desinstalacao do Wei
 
 def arquivos(raiz):
     return {x for d, _, fs in os.walk(raiz) for f in fs if not DESINSTALAR.match(x := os.path.relpath(os.path.join(d, f), raiz).lower())}
+
+
+RETIRAM = ("2750", "2770", "2780")   # univo_eet: um feitico so de cada, um item so de cada, efeito que nunca agia
+TIPOS = {".bam": 0x3e8, ".itm": 0x3ed, ".spl": 0x3ee}   # Infinity Engine Structures Description Project, tipos de recurso
+SAVES = Path.home() / ".local/share/Baldur's Gate - Enhanced Edition Trilogy/save"
+
+
+def do_pacote(raiz):
+    """nomes (com extensao) que o chitin.key da pasta entrega"""
+    k = next((p for p in raiz.iterdir() if p.name.lower() == "chitin.key"), None)
+    if not k:
+        return set()
+    b = k.read_bytes()
+    n, o = struct.unpack_from("<I", b, 12)[0], struct.unpack_from("<I", b, 20)[0]
+    ext = {v: e for e, v in TIPOS.items()}
+    return {b[i:i + 8].split(b"\0")[0].decode("latin-1").lower() + ext[t] for i in range(o, o + n * 14, 14) if (t := struct.unpack_from("<H", b, i + 8)[0]) in ext}
+
+
+def retirados(raiz):
+    """o que os componentes RETIRAM guardaram para poder desinstalar: se falta no override, foram eles que tiraram"""
+    return {x.lower() for n in RETIRAM if (d := raiz / "univo_eet/backup" / n).is_dir() for x in os.listdir(d)}
+
+
+def dentro_do_save(arq):
+    """os bytes de um .gam, ou de cada arquivo comprimido de um .sav"""
+    b = arq.read_bytes()
+    if arq.suffix.lower() != ".sav":
+        yield b
+        return
+    i = 8
+    while i + 4 <= len(b):
+        i += 4 + struct.unpack_from("<I", b, i)[0]
+        tam = struct.unpack_from("<I", b, i + 4)[0]
+        yield zlib.decompress(b[i + 8:i + 8 + tam])
+        i += 8 + tam
+
+
+def saves_que_citam(nomes, pasta):
+    """{save: nomes tirados que ele ainda usa}; o campo de recurso tem 8 bytes, completados com zero"""
+    campos = {n.rsplit(".", 1)[0].encode("latin-1").ljust(8, b"\0"): n for n in nomes if n.endswith((".spl", ".itm"))}
+    out = {}
+    for a in sorted(pasta.glob("*/*")) if pasta.is_dir() and campos else []:
+        if a.suffix.lower() in (".gam", ".sav"):
+            for b in dentro_do_save(a):
+                b = b.lower()
+                out.setdefault(a.parent.name, set()).update(n for c, n in campos.items() if c in b)
+    return {s: sorted(v) for s, v in out.items() if v}
 
 
 def abertos(pastas, proc=Path("/proc")):
@@ -51,7 +102,7 @@ def faltam_provas(candidata, projeto):
     return r.stdout.split()
 
 
-def impede(final, candidata, projeto, volta=False):
+def impede(final, candidata, projeto, volta=False, saves=SAVES):
     if not final.is_dir() or not (candidata / "WeiDU.log").is_file():
         return [f"falta a pasta {final if not final.is_dir() else candidata} (com WeiDU.log)"]
     if candidata.parent != final.parent or candidata == final:
@@ -61,6 +112,11 @@ def impede(final, candidata, projeto, volta=False):
         return m
     tem = arquivos(candidata)
     somem = sorted(x for x in arquivos(final) - tem if not (x.startswith(PREPARO) and "override/" + x[len(PREPARO):] in tem))
+    pacote, tirados = (do_pacote(candidata), retirados(candidata)) if somem else (set(), set())
+    nossos = [x for x in somem if x.startswith("override/") and x.split("/", 1)[1] in tirados]
+    somem = [x for x in somem if x not in set(nossos) and not (x.endswith(".bam") and not x.startswith("override/") and (os.path.basename(x) in pacote or "override/" + os.path.basename(x) in tem))]
+    for s, v in saves_que_citam([x.split("/", 1)[1] for x in nossos], saves).items():
+        m.append(f"o save '{s}' usa {len(v)} recurso(s) que a candidata tirou: {' '.join(v[:5])}")
     if somem:
         m.append(f"{len(somem)} arquivo(s) da final nao existem na candidata: {somem[:5]}")
     f = faltam_provas(candidata, projeto)
@@ -90,11 +146,12 @@ def main(argv=None):
     p.add_argument("--aplicar", action="store_true")
     p.add_argument("--final", type=Path, default=Path.home() / "Jogos/EET-iwd/eet")
     p.add_argument("--projeto", type=Path, default=PROJETO)
+    p.add_argument("--saves", type=Path, default=SAVES)
     a = p.parse_args(argv)
     if bool(a.candidata) == bool(a.desfazer):
         p.error("diga a CANDIDATA ou --desfazer PASTA_ANTES")
     final, nova = a.final.resolve(), (a.candidata or a.desfazer).resolve()
-    m = impede(final, nova, a.projeto, bool(a.desfazer))
+    m = impede(final, nova, a.projeto, bool(a.desfazer), a.saves)
     if m:
         print("RECUSADO\n" + "\n".join(m))
         return 2
