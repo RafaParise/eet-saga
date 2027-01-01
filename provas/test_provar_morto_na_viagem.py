@@ -92,7 +92,7 @@ def test_a_leitura_segue_o_caminho_do_jogador():
     assert lua.index("GiveItemCreate") < lua.index("SaveGame") < lua.index("OnLButtonPressed") < lua.index("uvLog('mira.')") < lua.rindex("SaveGame")
     assert "ReallyForceSpell" not in lua and "[456.402]" in lua
     # 01/01/2027: a cópia do save vinha antes do clique no retrato e o botão podia ser apertado com a equipe toda selecionada
-    assert ps.index(m.RETRATO) == ps.index("log:UVREF.retrato[.]") + 1 and "OnLButtonPressed(8)" in lua and "== '21'" not in lua
+    assert ps.index(m.RETRATO) == ps.index("log:UVREF.retrato[.]") + 1 and "OnLButtonPressed(8)" in lua and "if buttonArray:GetButtonEnabled(8) then" in lua and "~= '-1'" not in lua  # a 2ª partida: -1 é o tipo de todo botão de arma e de item
     assert ps.index(m.RETRATO) < ps.index("log:UVREF.mira[.]") < ps.index(m.CORPO) < ps.index("saves:viva,2")
 
 

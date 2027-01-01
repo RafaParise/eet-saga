@@ -8,16 +8,16 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**45,7% concluído: 147 de 321 pedidos**
+**45,6% concluído: 147 de 322 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 147 | 45,7% |
+| ✅ Concluído | 147 | 45,6% |
 | 🧪 Provado em cópia | 38 | 11,8% |
-| 🔨 Em andamento | 128 | 39,8% |
-| 📋 Na fila | 5 | 1,5% |
+| 🔨 Em andamento | 130 | 40,3% |
+| 📋 Na fila | 4 | 1,2% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 84 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 01/01 | 147 | 321 | 45,7% |
+| 01/01 | 147 | 322 | 45,6% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
@@ -523,7 +523,7 @@ Ainda sem lugar nas seções acima.
 - P398 🧪 Fúria Animal: a loucura volta como no Icewind Dale original (sorteio por rodada, ataca todos por 1 rodada)
 - P399 🧪 Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original
 - P400 🧪 Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original
-- P401 📋 Compensar, dentro das regras, o paladino ou o patrulheiro que cai por fazer coisa errada; dizer se há habilidades que só os caídos têm
+- P401 🔨 Compensar, dentro das regras, o paladino ou o patrulheiro que cai por fazer coisa errada; dizer se há habilidades que só os caídos têm
 - P402 💡 VERSÃO 2: o paladino ou patrulheiro caído pode se aliar a um deus neutro ou mau que aceite paladinos ou patrulheiros, ou a um demônio, com mais classes dentro das regras, dos livros e dos manuais dos jogos
 - P403 💡 VERSÃO 2: o caído pode seguir sem patrono e sem poderes, caído mesmo, como os livros dizem
 - P404 💡 VERSÃO 2: mais classes de paladino negro, e o paladino caído que vira Guarda Negro com os poderes do caído
@@ -531,6 +531,7 @@ Ainda sem lugar nas seções acima.
 - P406 💡 VERSÃO 2: magos malignos, de magia negra
 - P407 💡 VERSÃO 2: bruxo (warlock) e outras classes malignas
 - P408 💡 VERSÃO 2: as classes malignas abertas a todos os tipos de raça e de personagem em que couber
+- P409 🔨 Corte da versão 1 (opção A): lista fechada em 01/01/2027; visual provado fica, visual inacabado vai para a versão 2, regra sem fim entra como está e o resto vem em atualização; nada do que foi feito se perde
 - Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem
 - Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
 - Componente 2820: Três feitiços do Icewind Dale 2 com a duração do jogo original (Vigor Troll, Perdição, Invocação de Monstro III)
@@ -551,10 +552,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 408 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 409 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 240 componentes, um a um |
 
-Em números: 1394 programas em Python e 4297 testes automáticos.
+Em números: 1395 programas em Python e 4299 testes automáticos.
 
 ## Como o trabalho é conferido
 

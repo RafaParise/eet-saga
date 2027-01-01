@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 147 |
 | Provado em cópia | 38 |
-| Em andamento | 128 |
-| Na fila | 5 |
+| Em andamento | 130 |
+| Na fila | 4 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 84 |
 | Encerrado | 3 |
-| **Total** | **408** |
+| **Total** | **409** |
 
 ## ✅ Concluído (147)
 
@@ -208,7 +208,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P399 | Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original | Na EET final, a conferência contra o spwi030 comprado em 0, texto igual ao arquivo e dano visto em partida |
 | P400 | Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | Na EET final, a conferência contra o spwi812 comprado em 0, texto igual ao arquivo e dano visto em partida (Kieran ou Vaarglan) |
 
-## 🔨 Em andamento (128)
+## 🔨 Em andamento (130)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -340,8 +340,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P393 | Modelos de bonecos repetidos, quebrados ou pela metade: ver quem usa, juntar os repetidos, terminar os incompletos e descartar o que não dá | Na versão final, por programa com saída 0: lista de 100% das animações com quem usa, se está inteira e se repete outra por imagem; 0 repetida, quebrada ou incompleta sem decisão; as terminadas vistas em partida com foto; as listas do EEKeeper iguais ao que ficou |
 | P394 | Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item) | Na versão final, por programa com saída 0: 100% dos .itm com decisão, texto igual ao efeito, 0 repetido sem motivo e 0 efeito sem função; trocado em loja, baú, criatura e roteiro, com partida |
 | P397 | Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também | Pelo menos 6 frentes vivas no EET, cada uma com tarefa própria que não disputa o jogo aberto, e a entrega de cada uma conferida; o celular com tarefa do EET ou o motivo medido de não valer |
+| P401 | Compensar, dentro das regras, o paladino ou o patrulheiro que cai por fazer coisa errada; dizer se há habilidades que só os caídos têm | Docs com o que os livros e os jogos oficiais dão ao paladino caído e ao patrulheiro caído (livro e página ou link), o que cabe no motor e o que não cabe, com o motivo; o que couber e respeitar a lei do equilíbrio na versão final, visto em partida: cair, receber, gravar, carregar e recuperar o título; a resposta às duas perguntas dele dada em palavras simples |
+| P409 | Corte da versão 1 (opção A): lista fechada em 01/01/2027; visual provado fica, visual inacabado vai para a versão 2, regra sem fim entra como está e o resto vem em atualização; nada do que foi feito se perde | 100% dos pedidos não prontos separados por prova (visto em partida ou instalado fica; inacabado vira versão 2 com o ramo onde está guardado); critério da versão 1 escrito em cada regra sem fim, com o que virou atualização; lista do que ficou para depois lida por ele; nenhum ramo, componente, medida ou save apagado, conferido contra a cópia do PC e do SSD |
 
-## 📋 Na fila (5)
+## 📋 Na fila (4)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -349,7 +351,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
-| P401 | Compensar, dentro das regras, o paladino ou o patrulheiro que cai por fazer coisa errada; dizer se há habilidades que só os caídos têm | Docs com o que os livros e os jogos oficiais dão ao paladino caído e ao patrulheiro caído (livro e página ou link), o que cabe no motor e o que não cabe, com o motivo; o que couber e respeitar a lei do equilíbrio na versão final, visto em partida: cair, receber, gravar, carregar e recuperar o título; a resposta às duas perguntas dele dada em palavras simples |
 
 ## 💬 Aguarda decisão (3)
 

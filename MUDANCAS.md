@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P409: corte da versão 1, opção A (fala e4ac9b03); perguntas pendentes juntas
+- Cores_que_fecham: 18 mil efeitos de cor lidos, nenhum com lugar ou gradiente que fecha o jogo
 - P203 e P404 a P408: fala de 15h39 (qualquer classe, regras novas valem)
 - FALAS: registro em dia
 - Itens_sem_espaco: o que nenhum espaço aponta não cai do corpo, 0 de história; criação das racas diz NÃO MEDIDO em copia velha; P401 a P403 (caídos), queda do título aceita por ele

@@ -25,7 +25,7 @@ MORTA, CONTROLE, VIVO = "DYNAHEIR", "UVT3", "MINSC"  # a equipe da prova tem qua
 LEITOR, PERGAMINHO = "UVT2", "SCRL63"  # o sacerdote da equipe, quarto retrato; guerreiro, mago, ladrão e bardo não usam este pergaminho
 RETRATO = "clique:968,553"  # o quarto retrato, na tela de 1280 x 720
 CORPO = "clique:638,360"  # o pé da criatura com a câmera nela (CENTRO da provar_poderes_dados.py)
-ITEM_RAPIDO = 8  # a posição do primeiro item rápido na barra de um personagem só (foto de 01/01/2027); vazio responde -1. O tipo 21 a 23 era palpite e não existe
+ITEM_RAPIDO = 8  # a posição do primeiro item rápido na barra de um personagem só (foto de 01/01/2027). O tipo não serve para achá-lo: arma e item respondem -1, cheios ou vazios; lugar vazio vem apagado
 extras_dele = ida.extras
 
 
@@ -107,8 +107,8 @@ def lua_pergaminho(onde):
     """cada par = (quanto esperar DEPOIS, o que fazer)"""
     ev, (x, y) = ida.r.eval_, onde
     ve = ev(f"MoveViewPoint([{x}.{y}],INSTANT)")
-    aperta = ("uvT = {} for i = 0, 11 do uvT[#uvT + 1] = i .. '=' .. tostring(buttonArray:GetButtonSequence(i)) end uvLog('barra ' .. table.concat(uvT, ' ')) "
-              f"if tostring(buttonArray:GetButtonSequence({ITEM_RAPIDO})) ~= '-1' then buttonArray:OnLButtonPressed({ITEM_RAPIDO}) else uvLog('ERRO a barra não tem o item rápido') end")
+    aperta = ("uvT = {} for i = 0, 11 do uvT[#uvT + 1] = i .. '=' .. tostring(buttonArray:GetButtonSequence(i)) .. (buttonArray:GetButtonEnabled(i) and '' or '(apagado)') end uvLog('barra ' .. table.concat(uvT, ' ')) "
+              f"if buttonArray:GetButtonEnabled({ITEM_RAPIDO}) then buttonArray:OnLButtonPressed({ITEM_RAPIDO}) else uvLog('ERRO a barra não tem o item rápido') end")
     fs = [(1500, ev(f'ActionOverride("{LEITOR}",GiveItemCreate("{PERGAMINHO}",Myself,1,0,0))')), (1500, ev(f'ActionOverride("{LEITOR}",XEquipItem("{PERGAMINHO}",Myself,SLOT_MISC0,EQUIP))')),
           # quem está a menos de dois passos do corpo sai da frente do clique
           (2000, ev(f'ActionOverride("{LEITOR}",JumpToPoint([{x + 100}.{y + 90}]))') + " " + " ".join(ev(f'ActionOverride({q},JumpToPoint([{x - 110}.{y + 20}]))') for q in ("Player1", '"UVT0"', '"UVT1"'))),
