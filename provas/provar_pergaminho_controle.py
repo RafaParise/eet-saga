@@ -7,7 +7,7 @@ Uma partida, do mesmo save da chegada ao Vale, com QUATRO pergaminhos no lugar r
   ela         o mesmo, com clique no retrato da convidada; antes, a seta sobre o do MINSC, convidado vivo (ela-mira-vivo.png): retrato de convidado aceita alvo?
   corpo       o mesmo, com clique no corpo da convidada
 Com --equipe, a prova da versão final (componente 2900): só os seis, dentro do Vale, e no lugar das da convidada entra
-  magia       a sacerdote lança a SPPR504 pela barra (habilidades especiais, a magia) e clica no retrato dele; a magia é posta na ficha dela como poder nato, porque no nível 8 ela não tem o 5º círculo
+  magia       a sacerdote lança a SPPR504 pelo LIVRO (o botão das magias, a magia) e clica no retrato dele; a ficha dela sobe ao nível 9, o do 5º círculo, e só essa magia fica memorizada. Como poder nato não servia: feitiço de sacerdote nessa lista não ganha botão (ensaio de 01/01)
   Saída com --equipe: 0 = as três levantam; 1 = gastou e não levantou, ou nem a forçada levanta: defeito; 2 = sem prova
 O console do jogo executa a ordem na criatura que está sob o mouse: com ele parado no retrato de um morto da equipe, que não tem área, mover a câmera DERRUBA o jogo (17h29 de 01/01). Por isso o mouse sai dali depois de cada clique, e cada um morre por ordem própria (ActionOverride), não pelo Kill("NOME") solto de 01/01, 17h37, em que nem a magia forçada levantou o UVT3.
 Uso: python3 provar_pergaminho_controle.py COPIA DESTINO [--segunda] [--equipe] [--roteiro BCS] [--so-comparar]     ~3 min; DESTINO é o da viagem (tem partida/chegada); a partida fica em DESTINO-controle
@@ -23,7 +23,6 @@ from pathlib import Path
 
 import provar_levanta_onde as onde_
 import provar_morto_na_viagem as m
-import provar_poderes_dados as pd
 
 ida = m.ida
 UM_DOS_SEIS = "clique:1030,553"  # o quinto retrato, o UVT3
@@ -34,11 +33,34 @@ LONGE = "aponta:900,260"  # parede, longe de retrato e de criatura
 MEDIDAS = (("forca-seis", False, m.CONTROLE, ""), ("seis", True, m.CONTROLE, UM_DOS_SEIS), ("ela", True, m.MORTA, m.CONVIDADA), ("corpo", True, m.MORTA, m.CORPO))
 EQUIPE = (("forca-seis", False, m.CONTROLE, ""), ("magia", "magia", m.CONTROLE, UM_DOS_SEIS), ("seis", True, m.CONTROLE, UM_DOS_SEIS))
 MAGIA = "SPPR504"
+LIVRO = 6  # o botão das magias na barra da sacerdote (foto de 01/01/2027: máscaras, arma, item, caveira, duas magias rápidas, a lua)
 FOTOS = 4  # uma a cada 3 s depois do clique
 
 
+def com_livro(cre, magia, circulo=5, nivel=9, xp=225000):
+    """a ficha da sacerdote no nível 9 (clérigo: 225.000 XP), sabendo a magia e com ela sozinha memorizada: assim é o primeiro botão do livro"""
+    b = bytearray(cre)
+    ko, kn, io, n, _, _ = struct.unpack_from("<6I", b, 0x2A0)
+    nome = magia.encode().ljust(8, b"\0")
+    sabe = b[ko:ko + 12 * kn] + nome + struct.pack("<HH", circulo - 1, 0)
+    info = [list(struct.unpack_from("<HHHHII", b, io + 16 * k)) for k in range(n)]
+    if not any(x[0] == circulo - 1 and x[3] == 0 for x in info):
+        info.append([circulo - 1, 0, 0, 0, 0, 0])
+    linhas, onde = b"", 0
+    for x in info:
+        dela = x[0] == circulo - 1 and x[3] == 0
+        linhas += struct.pack("<HHHHII", x[0], *([max(v, 1) for v in x[1:3]] if dela else x[1:3]), x[3], onde, int(dela))
+        onde += int(dela)
+    b[0x234] = nivel
+    struct.pack_into("<I", b, 0x18, max(xp, struct.unpack_from("<I", b, 0x18)[0]))
+    for campo, dado, quantos in ((0x2A0, sabe, len(sabe) // 12), (0x2A8, linhas, len(info)), (0x2B0, nome + struct.pack("<I", 1), 1)):
+        struct.pack_into("<II", b, campo, len(b), quantos)
+        b += dado
+    return bytes(b)
+
+
 def com_magia(equipe, destino):
-    """cópia da pasta da equipe em que a sacerdote (o 3º criado, UVT2) tem a MAGIA como único poder nato pronto: assim ela é o primeiro botão"""
+    """cópia da pasta da equipe em que a sacerdote (o 3º criado, UVT2) tem a MAGIA no livro"""
     shutil.rmtree(destino, ignore_errors=True)
     shutil.copytree(equipe, destino)
     arq = ida.v.gam_de(destino)
@@ -46,14 +68,9 @@ def com_magia(equipe, destino):
     o, n = struct.unpack_from("<II", b, 0x20)
     q = [q for q in range(o, o + 352 * n, 352) if struct.unpack_from("<H", b, q + 2)[0] and ida.c.txt(b[q + 0xC0:q + 0xE0])][2]
     co, ct = struct.unpack_from("<II", b, q + 4)
-    f = bytearray(b[co:co + ct])
-    if f[0x273] != 3:
-        raise SystemExit(f"o 3º da equipe não é sacerdote: classe {f[0x273]}")
-    io, k = struct.unpack_from("<II", f, 0x2A8)
-    for z in range(io, io + 16 * k, 16):
-        if struct.unpack_from("<H", f, z + 6)[0] == 2:
-            struct.pack_into("<I", f, z + 12, 0)
-    nova = pd.com_poderes(bytes(f), [MAGIA])
+    if b[co + 0x273] != 3:
+        raise SystemExit(f"o 3º da equipe não é sacerdote: classe {b[co + 0x273]}")
+    nova = com_livro(b[co:co + ct], MAGIA)
     struct.pack_into("<II", b, q + 4, len(b), len(nova))
     arq.write_bytes(bytes(b) + nova)
     return destino
@@ -70,7 +87,7 @@ def lua(onde, medidas=MEDIDAS):
                else f"if buttonArray:GetButtonEnabled(0) then buttonArray:OnLButtonPressed(0) else uvLog('ERRO a barra não tem a magia na medida {n}') end" if le
                else ev(f'ActionOverride(Player1,ReallyForceSpellRES("SPPR504",{UM_DOS_SEIS_VAGA}))'))
         fs += [(3000, ev(f'ActionOverride("{quem}",Kill(Myself))')), (4500, ev("SaveGame(1)") + f" uvLog('morto{n}.')"), (3500, ve + f" uvLog('retrato{n}.')"),
-               *([(1500, f"if buttonArray:GetButtonEnabled({pd.md.ESPECIAIS}) then buttonArray:OnLButtonPressed({pd.md.ESPECIAIS}) else uvLog('ERRO sem o botão das habilidades especiais na medida {n}') end")] if le == "magia" else []),
+               *([(1500, f"if buttonArray:GetButtonEnabled({LIVRO}) then buttonArray:OnLButtonPressed({LIVRO}) else uvLog('ERRO sem o botão das magias na medida {n}') end")] if le == "magia" else []),
                (18000, age + f" uvLog('age{n}.')"),
                (5000, ev("SaveGame(1)") + f" uvLog('gravou{n}.')")]
     fs += [(1000, "uvLog('fim')")]

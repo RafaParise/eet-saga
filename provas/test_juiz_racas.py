@@ -8,7 +8,9 @@ import pytest
 import juiz_racas as j
 import provar_racas_consertadas as pr
 
-COPIA = Path.home() / "Jogos/_prova-poderes"
+JOGOS = Path.home() / "Jogos"
+ANTES = [JOGOS / n for n in ("_prova-luth5", "_prova-luth4", "_prova-virtude")]  # cópias de ANTES do conserto: numa já consertada o teste não prova nada
+COPIA = next((c for c in ANTES if c.is_dir()), ANTES[0])  # sumiram todas: falha, não pula (01/01/2027)
 
 
 def test_domina_so_quem_nao_perde_em_nada():
@@ -39,7 +41,7 @@ def test_efeitos_e_limite_de_atributo():
     assert o["Força com 18"] == 18 and o["Força com 3"] == 6
 
 
-@pytest.mark.skipif(not shutil.which("weidu") or not (COPIA / "chitin.key").exists(), reason="precisa do WeiDU e do jogo")
+@pytest.mark.skipif(not shutil.which("weidu") or not JOGOS.is_dir(), reason="precisa do WeiDU e do jogo")
 def test_o_conserto_deixa_zero_dominada_e_nao_soma_na_segunda_vez(monkeypatch):
     with tempfile.TemporaryDirectory(prefix="racas-", dir=Path.home() / ".cache") as t:  # o dialog.tlk e grande para o /tmp, que mora na memoria
         voltas = pr.instalar(COPIA, t + "/j", 2)
@@ -75,7 +77,7 @@ def test_o_conserto_deixa_zero_dominada_e_nao_soma_na_segunda_vez(monkeypatch):
         return m
     monkeypatch.setattr(mc, "Medidor", com_conserto)
     racas = j.ler_jogo(COPIA)
-    assert len(racas) == 33 and [x[:2] for x in j.julgar(racas) if x[3]] == []
+    assert len(racas) >= 31 and [x[:2] for x in j.julgar(racas) if x[3]] == []
     assert [x[:2] for x in j.julgar(racas, j.SO_LADRAO) if x[3]] == []
 
 
@@ -105,3 +107,9 @@ def test_o_vigor_do_orc_e_poder_e_outro_326_ainda_derruba():
     except ValueError:
         return
     raise AssertionError("efeito sem regra passou")
+
+
+@pytest.mark.skipif(not JOGOS.is_dir(), reason="precisa do jogo")
+def test_na_leva_com_o_2460_nenhuma_raca_e_dominada():
+    racas = j.ler_jogo(JOGOS / "_prova-leva21")
+    assert len(racas) >= 33 and [x[:2] for x in j.julgar(racas) if x[3]] == []

@@ -68,6 +68,22 @@ def globais(save):
     return {ida.c.txt(b[q:q + 32]): struct.unpack_from("<i", b, q + 0x28)[0] for q in range(o, o + 84 * n, 84)}
 
 
+def na_campanha(save, destino, campanha):
+    """cópia do save com outra campanha no cabeçalho: é ela que escolhe o roteiro do mundo (CAMPAIGN.2da). Na saga, a do Dragonspear é C#STSD (bdbaldur.bcs); a base-sod da nossa pasta dizia BG1 e corria o baldur.bcs (01/01/2027)"""
+    novo = destino.with_name(destino.name + "-campanha") / save.name
+    shutil.rmtree(novo, ignore_errors=True)
+    shutil.copytree(save, novo)
+    arq = ida.v.gam_de(novo)
+    b = bytearray(arq.read_bytes())
+    b[0x94:0x9C] = campanha.encode().ljust(8, b"\0")
+    arq.write_bytes(b)
+    return novo
+
+
+def campanha_de(save):
+    return ida.c.txt(ida.v.gam_de(save).read_bytes()[0x94:0x9C]).upper()
+
+
 def sem_convidados(save, destino):
     """cópia do save com os convidados (lista de familiares) virados gente comum, fora da equipe"""
     novo = destino.with_name(destino.name + "-base") / save.name  # fora do destino: a partida o apaga ao começar
@@ -160,9 +176,10 @@ def main(argv=None):
     ap.add_argument("--sem-convidados", action="store_true")
     ap.add_argument("--sem-bloco", type=int, help="tira este bloco do BALDUR.bcs durante a partida")
     ap.add_argument("--com-guarda", type=int, help="este bloco do BALDUR.bcs só corre sem morto na equipe")
-    ap.add_argument("--roteiro", type=Path, help="este baldur.bcs ou bdbaldur.bcs (vale o nome do arquivo) no lugar do da cópia durante a partida (o que um componente instalou)")
+    ap.add_argument("--roteiro", type=Path, help="este baldur.bcs, baldur25.bcs ou bdbaldur.bcs (vale o nome do arquivo) no lugar do da cópia durante a partida (o que um componente instalou)")
     ap.add_argument("--bodil", action="store_true", help="a vaga 2 recebe a marca da Bodil (UVSEIS 6), e a saída diz o SPECIFIC dela no fim: 236 = o Desafio da Tribo a poupa")
     ap.add_argument("--ja-mortos", action="store_true", help="a equipe é a do próprio SAVE, já morta: ninguém é morto de novo (save antigo aberto depois do conserto)")
+    ap.add_argument("--campanha", default="", help="a campanha gravada no save, que escolhe o roteiro do mundo: C#STSD = bdbaldur.bcs (Dragonspear), TOB = baldur25.bcs")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.copia.name.startswith("_prova"):
@@ -178,6 +195,8 @@ def main(argv=None):
             print(len(quer), "variáveis globais trocadas:", *(k for k, _ in quer[:60]))
         if a.sem_convidados:
             base = sem_convidados(a.save, a.destino)
+        if a.campanha:
+            base = na_campanha(base, a.destino, a.campanha)
         muda = (lambda b: sem_bloco(b, a.sem_bloco)) if a.sem_bloco else (lambda b: com_guarda(b, a.com_guarda)) if a.com_guarda else (lambda b: a.roteiro.read_bytes()) if a.roteiro else None
         try:
             with roteiro_trocado(a.copia, muda, a.roteiro.name.lower() if a.roteiro else "baldur.bcs"):
@@ -191,7 +210,10 @@ def main(argv=None):
         return 2
     saida, linhas = julgar(*map(equipe, s))
     onde = {area_do_primeiro(x) for x in s}
-    print("área:", *sorted(onde))
+    print("área:", *sorted(onde), "campanha:", *sorted({campanha_de(x) for x in s}))
+    if a.campanha and {campanha_de(x) for x in s} != {a.campanha.upper()}:
+        print("SEM PROVA: a partida não ficou na campanha pedida")
+        return 2
     if a.area and onde != {a.area.split(",")[0].upper()}:
         print("SEM PROVA: a viagem não aconteceu")
         return 2

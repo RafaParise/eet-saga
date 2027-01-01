@@ -121,16 +121,17 @@ def test_conserto_instala_duas_vezes_igual_e_so_mexe_na_barra(tmp_path):
         assert a == b
 
 
-COPIA = p.Path.home() / "Jogos/_prova-poderes"
+JOGOS = p.Path.home() / "Jogos"
+ANTES = [JOGOS / n for n in ("_prova-luth5", "_prova-luth4", "_prova-virtude")]  # cópias de ANTES do conserto: numa já consertada o teste não prova nada
+COPIA = next((c for c in ANTES if c.is_dir()), ANTES[0])  # sumiram todas: falha, não pula (01/01/2027)
 
 
-@pytest.mark.skipif(not shutil.which("weidu") or not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
+@pytest.mark.skipif(not shutil.which("weidu") or not JOGOS.is_dir(), reason="precisa do jogo")
 def test_os_poderes_de_verdade_ficam_todos_com_botao_e_icone(tmp_path):
     from types import SimpleNamespace
     J, poderes, ruins, _ = p.medir(COPIA)
     alvo = [n for n, z in ruins.items() if {"BOTAO", "ICONE", "TIPO"} & z.keys()]
-    if not alvo:
-        return  # copia ja com o conserto
+    assert alvo, "cópia já com o conserto: o teste não prova nada nela"
     t = tmp_path
     for d in ("override", "lang/pt_BR", "m"):
         (t / d).mkdir(parents=True)

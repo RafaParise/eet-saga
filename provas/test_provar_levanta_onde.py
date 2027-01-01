@@ -79,3 +79,13 @@ def test_troca_o_roteiro_do_dragonspear_sem_tocar_no_outro(tmp_path):
     with q.roteiro_trocado(tmp_path, lambda b: b"velho", "bdbaldur.bcs"):
         assert (tmp_path / "override/bdbaldur.bcs").read_bytes() == b"velho" and (tmp_path / "override/baldur.bcs").read_bytes() == BCS
     assert (tmp_path / "override/bdbaldur.bcs").read_bytes() == BCS
+
+
+def test_a_campanha_muda_so_o_nome_dela_e_na_copia(tmp_path):
+    save = tmp_path / "s"
+    save.mkdir()
+    gam = bytes(range(256)) * 2
+    (save / "BALDUR.gam").write_bytes(gam)
+    novo = (q.na_campanha(save, tmp_path / "d", "C#STSD") / "BALDUR.gam").read_bytes()
+    assert novo[0x94:0x9C] == b"C#STSD\0\0" and novo[:0x94] + novo[0x9C:] == gam[:0x94] + gam[0x9C:]
+    assert (save / "BALDUR.gam").read_bytes() == gam

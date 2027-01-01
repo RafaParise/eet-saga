@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Test_poderes_de_criaturas numa copia de antes do conserto: na congelada era pulado
+- Testes sem a _prova-poderes
 - 11 GB livres
 - Ele aprovou: Cadeia de Raios pelo livro e os rascunhos do PC Linux; rascunhos conferidos, com saves dentro
 - P411: fala do Oswald aprovada pelo Rafael

@@ -7,7 +7,7 @@ from pathlib import Path
 import linhas_fixas as lf
 import pytest
 
-WEIDU = next((x for c in ("_prova-poderes", "_prova-final-r") if (x := Path.home() / "Jogos" / c / "weidu").exists()), None)
+WEIDU = next((x for c in ("_prova-final-r", "_prova-zero") if (x := Path.home() / "Jogos" / c / "weidu").exists()), None)
 CABECA = "2DA V1.0\n0xffff\n STAT VALUE RELATION\n"
 FIXO = "// gerado\nAPPEND ~splprot.2da~ ~3_UV_A 34 -1 3~\nAPPEND ~splprot.2da~ ~4_UV_B 34 -1 0~\n"
 

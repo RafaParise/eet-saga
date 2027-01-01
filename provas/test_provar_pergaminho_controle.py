@@ -37,16 +37,15 @@ def test_equipe_a_sacerdote_ganha_so_a_magia_e_a_equipe_original_fica_igual(tmp_
     velhos, novos = c.ida.v.criados(antes), c.ida.v.criados(novo)
     assert [a == b for a, b in zip(velhos, novos)][:4] == [True, True, False, True]
     f = novos[2][1]
-    io, n = struct.unpack_from("<II", f, 0x2A8)
-    so = struct.unpack_from("<I", f, 0x2B0)[0]
-    natos = [x for x in (struct.unpack_from("<HHHHII", f, io + 16 * k) for k in range(n)) if x[3] == 2]
-    prontas = [f[so + 12 * (x[4] + k):so + 12 * (x[4] + k) + 8].rstrip(b"\0") for x in natos for k in range(x[5])]
-    assert prontas and set(prontas) == {b"SPPR504"}
+    io, n, so, prontas = struct.unpack_from("<IIII", f, 0x2A8)
+    info = [struct.unpack_from("<HHHHII", f, io + 16 * k) for k in range(n)]
+    assert prontas == 1 and f[so:so + 12] == b"SPPR504\0" + struct.pack("<I", 1)
+    assert [(x[0], x[3]) for x in info if x[5]] == [(4, 0)] and f[0x234] == 9  # só ela pronta, no 5º círculo dos sacerdotes
 
 
 def test_equipe_lanca_le_e_clica_no_retrato_dele():
     t, p = c.lua((400, 400), c.EQUIPE), " ".join(c.passos(c.EQUIPE))
-    assert t.count("Kill(Myself)") == 3 and "DYNAHEIR" not in t.upper() and t.index(f"OnLButtonPressed({c.pd.md.ESPECIAIS})") < t.index("OnLButtonPressed(0)")
+    assert t.count("Kill(Myself)") == 3 and "DYNAHEIR" not in t.upper() and t.index(f"OnLButtonPressed({c.LIVRO})") < t.index("OnLButtonPressed(0)")
     assert p.count(c.UM_DOS_SEIS) == 2 and "magia-mira" in p and "ela-mira" not in p
 
 

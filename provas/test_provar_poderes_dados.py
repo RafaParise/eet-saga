@@ -8,7 +8,9 @@ import pytest
 
 import provar_poderes_dados as d
 
-COPIA = Path.home() / "Jogos/_prova-poderes"
+JOGOS = Path.home() / "Jogos"
+ANTES = [JOGOS / n for n in ("_prova-luth5", "_prova-luth4", "_prova-virtude")]  # cópias de ANTES do conserto: numa já consertada o teste não prova nada
+COPIA = next((c for c in ANTES if c.is_dir()), ANTES[0])  # sumiram todas: falha, não pula (01/01/2027)
 
 
 def ficha(vida, *efs):
@@ -63,7 +65,7 @@ def test_ficha_sem_a_linha_dos_natos_ganha_uma():
     assert struct.unpack_from("<HHHHII", f, struct.unpack_from("<I", f, 0x2A8)[0]) == (0, 2, 2, 2, 0, 2)
 
 
-@pytest.mark.skipif(not shutil.which("weidu") or not (COPIA / "chitin.key").exists(), reason="precisa do WeiDU e do jogo")
+@pytest.mark.skipif(not shutil.which("weidu") or not JOGOS.is_dir(), reason="precisa do WeiDU e do jogo")
 def test_todos_os_da_prova_tinham_defeito():
     with tempfile.TemporaryDirectory(prefix="poderes-", dir=Path.home() / ".cache") as z:
         n = d.consertados(COPIA, z + "/j")

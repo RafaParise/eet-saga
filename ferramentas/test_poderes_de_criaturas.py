@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import poderes_de_criaturas as p  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
-COPIA = next((c for n in ("_prova-poderes", "_prova-congelada") if (c := Path.home() / "Jogos" / n).is_dir()), Path("/nada"))
+COPIA = next((c for n in ("_prova-virtude", "_prova-luth5", "_prova-luth4") if (c := Path.home() / "Jogos" / n).is_dir()), Path("/nada"))
 MOD = Path(__file__).resolve().parents[1] / "mods/univo_eet"
 TPH = (MOD / "lib/poderes_de_criaturas.tph").read_text(encoding="utf-8")
 DURA = {n: (de, para) for n, de, para in [("bdpanic", 20, 18), ("bgdgbrht", 10, 12), ("bpgiaqke", 8, 6), ("iwin990", 45, 48), ("spin575", 45, 48), ("spin977", 45, 48), ("spin983", 45, 48), ("spin985", 45, 48),
