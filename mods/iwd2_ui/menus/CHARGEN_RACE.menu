@@ -115,7 +115,7 @@ menu
 	text
 	{
 		area 730 196 266 417
-		text lua "SubRaceOrGeneralHelp(currChargenSubrace)"
+		text lua "SubRaceOrGeneralHelp(sbSubraceData[currChargenSubrace or 0] and currChargenSubrace or nil)"
 		text style "normal"
 		text align left top
 		pad 0 0 16 0

@@ -41,11 +41,11 @@ def passos():
 
 
 def ler(save):
-    """{equipe: [(nome, vaga)] na ordem em que entraram; bichos: {uvfam<n>: vezes}; heroi: familiares do protagonista; ocupadas: as vagas com UVFOC<n> ligada}"""
+    """{equipe: [(nome, vaga)] na ordem em que entraram; bichos: {uvfam<n>: vezes}; heroi: familiares do protagonista; ocupadas: as vagas com UVFOC<n> ligada; presos: donos com UVFDONO<n> ligada}"""
     g = pp.v.gam_de(save).read_bytes()
     o, n = struct.unpack_from("<II", g, 0x38)
     ligadas = {pp.c.txt(g[i:i + 32]).upper() for i in range(o, o + 84 * n, 84) if struct.unpack_from("<i", g, i + 0x28)[0] == 1}
-    x = {"equipe": [], "bichos": {}, "heroi": 0, "ocupadas": [n for n in range(1, 9) if f"UVFOC{n}" in ligadas]}
+    x = {"equipe": [], "bichos": {}, "heroi": 0, "ocupadas": [n for n in range(1, 9) if f"UVFOC{n}" in ligadas], "presos": [n for n in range(1, 6) if f"UVFDONO{n}" in ligadas]}
     for dentro, desloc in ((True, 0x20), (False, 0x30)):
         o, n = struct.unpack_from("<II", g, desloc)
         for p in range(o, o + 352 * n, 352):
@@ -67,7 +67,8 @@ def comparar(antes, depois, todos=False):
     if not any(v for _, v in depois["equipe"]) and depois["heroi"] == antes["heroi"]:
         return [f"SEM PROVA: ninguem chamou familiar: {depois}"]
     vagas = sorted(v for _, v in depois["equipe"][1:])
-    ruim = [] if vagas == [1, 2, 3, 4, 5] else [f"as vagas dos cinco sao {vagas}, e tinham de ser uma para cada um"]
+    ruim = [f"marca de feitico no ar presa nos donos {depois['presos']}"] if depois["presos"] else []
+    ruim += [] if vagas == [1, 2, 3, 4, 5] else [f"as vagas dos cinco sao {vagas}, e tinham de ser uma para cada um"]
     ruim += [f"{b} esta gravado {depois['bichos'].get(b, 0)} vezes" for b in (f"uvfam{n}" for n in range(1, 6)) if depois["bichos"].get(b) != 1]
     if depois["equipe"][0][1]:
         ruim.append("o protagonista ocupou uma vaga dos outros")
@@ -84,6 +85,8 @@ def comparar_vagas(antes, depois, vivos):
     if not donos:
         return [f"SEM PROVA: ninguem chamou familiar: {depois}"]
     ruim = [f"a pessoa {p} esta viva e sem familiar" for p in vivos if not depois["equipe"][p - 1][1]]
+    if depois["presos"]:
+        ruim.append(f"marca de feitico no ar presa nos donos {depois['presos']}")
     if depois["ocupadas"] != donos:
         ruim.append(f"vagas ocupadas {depois['ocupadas']}, e as dos donos sao {donos}")
     if depois["bichos"] != {f"uvfam{n}": 1 for n in donos}:

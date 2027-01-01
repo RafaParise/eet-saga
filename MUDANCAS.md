@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Mago, gênio e Bodhi certos em partida; ajuda da sub-raca sem erro de Lua
 - P391: provar_estados.py com alvo que o mago aceita petrificar, ataques contados em névoa, Bodhi a vista e sonda do roteiro do Eldoth
 - P391: provar_estados.py e 13 estados a mais no medir_estados.py (partidas na fila, sem resultado ainda)
 - Cedilha em Retratos das raças novas

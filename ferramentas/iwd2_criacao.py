@@ -150,7 +150,7 @@ def raca():
     s += escolhe("sbSubraceData", "currChargenSubrace", "Infinity_FetchString(sbSubraceData[rowNumber][1])",
                  "local x = sbSubraceData[currChargenSubrace or 0]\nif x then\n\tcurrSubrace = x[3]\nelse\n\tcurrChargenSubrace, currSubrace = nil, 10\nend", 'enabled "getSubrace == 1"')
     s += explica('lua "SubRaceAndRaceOrGeneralHelp(currSubrace)"', 'enabled "getSubrace == 0"')
-    s += explica('lua "SubRaceOrGeneralHelp(currChargenSubrace)"', 'enabled "getSubrace == 1"')
+    s += explica('lua "SubRaceOrGeneralHelp(sbSubraceData[currChargenSubrace or 0] and currChargenSubrace or nil)"', 'enabled "getSubrace == 1"')
     s += botao('lua "uvSubNome()"', 22, 427, "createSubraceTable(chargen.races[currentChargenRace].id)\ngetSubrace = 1\ncurrChargenSubrace = 1",
                'enabled "getSubrace == 0"', 'clickable lua "zzSubrClaickable()"', em=EM, arte="UI2GRA", ciclo=1)
     s += fecho("uvSubPronto()", "uvSubVolta()", f"{SOLTO} and currentChargenRace")

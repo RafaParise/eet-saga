@@ -112,6 +112,7 @@ def montar(copia):
         arq[f"{n}.cre"] = ficha(d, n, NEUTRO, vida=(20, 183), scripts=())
     bardo = bytearray(ficha(l.ler("eldoth", "cre"), "uvqeld", NEUTRO, vida=(400, 400), scripts=()))
     bardo[0x52] = 256 - 20
+    struct.pack_into("<h", bardo, struct.unpack_from("<I", bardo, 0x2B8)[0] + 4, -1)  # de escudo nao se puxa o arco (31/12: preso no lugar com a espada, 0 golpe)
     arq["uvqeld.cre"] = bytes(bardo)
     arq["uvmagov.bcs"] = guardado(copia, "dw#mg149.bcs")
     arq["uvgeniov.bcs"] = l.ler("bddjinno", "bcs").replace(b"BDGASFOR", b"UVGASFOR")

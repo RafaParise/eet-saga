@@ -84,8 +84,13 @@ def test_a_cancao_poe_o_estado_em_quem_canta():
     lenta = bytearray(ef(54, dur=100))
     lenta[12] = 10
     novo = e.canta([ef(321), bytes(lenta)], 85)
-    assert e.poe(novo[-1]) == 85 and novo[-1][2] == 1 and struct.unpack_from("<I", novo[-1], 14)[0] == 7 and e.canta(novo, 85) == novo
-    assert struct.unpack_from("<I", e.canta([ef(54, dur=19)], 85)[-1], 14)[0] == 19 and e.canta([ef(321)], 85) == [ef(321)]
+    assert (e.op(novo[-1]), e.numero(novo[-1]), novo[-1][2], novo[-1][12], novo[-1][20:28]) == (326, 0, 1, 1, b"UV085007") and e.canta(novo, 85) == novo
+    assert all(e.poe(x) is None for x in novo)  # dentro da propria cancao o 321 da onda o apagaria
+    assert e.canta([ef(54, dur=19)], 85)[-1][20:28] == b"UV085019" and e.canta([ef(321)], 85) == [ef(321)]
+    nome, d = e.portador(85, 7)
+    efs = [d[i:i + 48] for i in range(len(d) - 96, len(d), 48)]
+    assert nome == "uv085007" and e.op(efs[0]) == 321 and efs[0][20:28] == b"UV085007" and efs[0][2] == efs[1][2] == 1
+    assert e.poe(efs[1]) == 85 and struct.unpack_from("<I", efs[1], 14)[0] == 7
 
 
 def test_o_segundo_anel_igual_sai_e_o_resto_da_ficha_anda_junto():

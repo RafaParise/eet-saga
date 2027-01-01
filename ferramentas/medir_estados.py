@@ -62,7 +62,16 @@ def cobaias(molde):
     return out
 
 
-EM_SI = ("spwi522", "spwi701", "spwi902")  # quem age em si mesmo: lancado pela propria cobaia, porque pelo console o "em si" pode ser o heroi
+def sem_a_prisao(d):
+    """o Aprisionamento sem o 211: preso, o alvo sai do mapa e a sonda nao o alcanca"""
+    b, (fo,) = bytearray(d), struct.unpack_from("<I", d, 0x6A)
+    for z in range(fo, len(b) - 47, 48):
+        if struct.unpack_from("<H", b, z)[0] == 211:
+            struct.pack_into("<H", b, z, 142)
+    return bytes(b)
+
+
+EM_SI = ("spwi522", "spwi701", "spwi902", "spcl238", "bdgasfor", "spcl101", "uvqcl1")  # quem age em si mesmo: lancado pela propria cobaia, porque pelo console o "em si" pode ser o heroi
 
 
 def fases(casos):
@@ -74,7 +83,7 @@ def fases(casos):
         aplica = lambda r, i=i: E(f'ApplySpellRES("{r}","uvzc{i:02d}")')  # noqa: E731
         out.append((1000, E(f'ActionOverride(Player1,CreateCreatureObjectOffset("uvzc{i:02d}",Player1,[60.40]))')))
         if n in POSTOS:
-            usa = [(300, eu(f'CreateItem("{n}",1,0,0)')), (2500, eu(f'UseItem("{n}",Myself)'))] if n[:4] in ("potn", "dw#p") else [(1500, aplica(n))]
+            usa = [(300, eu(f'CreateItem("{n}",1,0,0)')), (2500, eu(f'UseItem("{n}",Myself)'))] if n[:4] in ("potn", "dw#p") else [(2500, eu(f'ReallyForceSpellRES("{n}",Myself)'))] if n in EM_SI else [(1500, aplica(n))]
             out += [*usa, (1500, aplica("uvzsonda")), (500, le(n)), (300, eu("DestroySelf()"))]
             continue
         out += [(ESPERA, aplica(f"uvze{i:02d}"))] if n in EFEITOS else [(300, aplica(f"uvzm{i - len(EFEITOS):02d}")), (6000, E(f'ActionOverride("uvzc{i:02d}",ReallyForceSpellRES("{n}",Myself))')) if n in EM_SI else (ESPERA, aplica(n))]
@@ -83,7 +92,7 @@ def fases(casos):
 
 
 def ler(linhas):
-    return {m[1]: [int(x) for x in m[2].split()] for x in linhas if (m := re.search(r"estados (\w+)((?: \d+)*)\.", x))}
+    return {m[1]: [int(x) for x in m[2].split()] for x in linhas if (m := re.search(r"estados (\S+)((?: \d+)*)\.", x))}
 
 
 def main(argv=None):
@@ -109,6 +118,7 @@ def main(argv=None):
     gam.write_bytes(q.mm.forte(gam.read_bytes()))
     postos = {a.copia / "override" / n: d for n, d in feiticos(num, min(ec.linhas_do_estado(ec.linhas(b))), nova).items()} | {a.copia / "override/splprot.2da": tab.encode("latin1")}
     postos |= {a.copia / "override" / n: d for n, d in cobaias(q.mm.alvo(q.mm.gm.Leitor(a.copia), "a")).items()}
+    postos[a.copia / "override/spin788.spl"] = sem_a_prisao(b.l.ler("spin788", "spl"))
     partes = {"p1": casos[::2], "p2": casos[1::2]}
     saiu = q.p.rodar(a.copia, a.destino, {k: fases(x) for k, x in partes.items()}, {k: " ".join(f"log:UVREF.estados.{n}" for n in x) + " log:UVREF.fim" for k, x in partes.items()}, base=base, juntos=2, postos=postos)
     v = {k: x for y in saiu.values() for k, x in ler(y).items()}

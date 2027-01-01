@@ -4,7 +4,7 @@
   1. estado perdido na juncao dos jogos (venceu o arquivo do BG2 de mesmo nome) ou no SCS volta ao feitico e ao item: docs/estados-fontes.json, "volta". Vale tambem para o irmao: mesmo nome na tela e o mesmo efeito
   2. a marca "ja vi que este alvo e imune" (X_IMMUNITY_SEEN), que o SCS poe DEPOIS da barreira 324: a barreira corta o resto do feitico, o imune nunca era marcado e o inimigo repetia o feitico para sempre. Vai para antes dela
   3. o roteiro que pergunta pelo estado que so existe como ESTATISTICA (preso, teia, graxa, emaranhado, santuario: o motor guarda na STATS.IDS) pergunta pela estatistica, como os outros roteiros do jogo
-  4. cada cancao poe o estado dela, como a do escaldo e a do bufao ja punham; e o bardo de Dragonspear deixa de so atacar o terceiro inimigo mais perto
+  4. cada cancao poe o estado dela em quem canta, por um feitico a parte (uv + estado + duracao), como a do escaldo e a do bufao ja punham; e o bardo de Dragonspear deixa de so atacar o terceiro inimigo mais perto
   5. quem lanca petrificacao pergunta antes, na forma do SCS para as outras imunidades: OR(2) ainda nao vi que e imune, ou nao e imune
   6. a ficha que veste duas vezes o mesmo anel de regeneracao, porque o SCS deu um a quem ja tinha o seu, fica com um
 Uso: python3 ferramentas/estados_certos.py montar JOGO PASTA      PASTA/override, PASTA/enxuga.tph e PASTA/enxuga.json
@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classes_do_livro as cl  # noqa: E402
 import efeitos_certos as ec  # noqa: E402
 import enxuga as ex  # noqa: E402
 import itens_repetidos as ir  # noqa: E402
@@ -111,15 +112,26 @@ def marca_no_comeco(efs, seen):
 
 
 def canta(efs, n):
-    """o estado n em quem canta, no fim da cancao (o 321 do comeco limpa o que veio antes), pelo tempo que ela dura: a forma da cancao do bufao"""
-    if any(poe(e) == n for e in efs):
+    """o estado n em quem canta, pelo tempo que a cancao dura, posto por um feitico a parte: a onda da cancao pega tambem quem canta, chega DEPOIS do efeito em si
+    mesmo, e o 321 dela limpa tudo o que veio deste feitico (31/12, em partida: o Eldoth cantando, 0 de 6 perguntas). A do bufao nao sofre disso porque a onda dela so vai a inimigo"""
+    if any(poe(e) == n or op(e) == 326 and e[20:28].startswith(b"UV%03d" % n) for e in efs):
         return efs
     tempo = [struct.unpack_from("<I", e, 14)[0] for e in efs if e[12] == 0] + [-(-struct.unpack_from("<I", e, 14)[0] // 15) for e in efs if e[12] == 10]
     if not max(tempo, default=0):
         return efs
-    e = bytearray(estado(efs[-1], n, duracao=max(tempo), certo=True))
-    e[2] = 1
+    e = bytearray(estado(efs[-1], 0, certo=True))  # linha 0 da SPLPROT: qualquer criatura
+    struct.pack_into("<H", e, 0, 326)
+    struct.pack_into("<I", e, 14, 0)
+    struct.pack_into("<I", e, 44, 0)
+    e[2], e[12], e[20:28] = 1, 1, portador(n, max(tempo))[0].upper().encode()
     return [*efs, bytes(e)]
+
+
+def portador(n, tempo):
+    """(nome, bytes) do feitico que so poe o estado n em quem o recebe; de novo antes do fim, recomeca a conta"""
+    nome = f"uv{n:03d}{tempo:03d}"
+    limpa = struct.pack("<HBBiiBBIBB8siiIiI", 321, 1, 0, 0, 0, 1, 0, 0, 100, 0, nome.upper().encode(), 0, 0, 0, 0, 0)
+    return nome, cl.cabeca([(1, limpa + estado(limpa, n, duracao=tempo, certo=True))])
 
 
 # --- os roteiros ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -245,8 +257,12 @@ def planejar(b, vivos, dados, fichas=()):
         for n in r["arquivos"]:
             if n in vivos:
                 muda(n, "spl", 0x28, lambda efs, x=x: canta(efs, num[x]))
-                if struct.pack("<i", num[x]) not in novos.get(f"{n}.spl", b.l.ler(n, "spl")):
+                achou = re.search(rb"UV%03d(\d{3})" % num[x], novos.get(f"{n}.spl") or b.l.ler(n, "spl"))
+                if not achou:
                     raise ex.NaoSei(f"cancao sem duracao: {n}")
+                nome, d = portador(num[x], int(achou[1]))
+                if b.l.ler(nome, "spl") != d:
+                    novos[f"{nome}.spl"] = d
     faz = {x: {n for n in b.spl if n in vivos and (ns := b.magia[n]["niveis"]) and all(any(e["op"] == r["efeito"] for e in es) for *_, es in ns)} for x, r in dados["pergunta_antes"].items()}
     for n, d in fichas:
         for item in dados["um_so"]:

@@ -11,7 +11,7 @@ GENTE = ["heroi", "a", "b", "c", "d", "e"]
 
 
 def x(vagas, bichos, heroi=0, ocupadas=None):
-    return {"equipe": list(zip(GENTE, vagas)), "bichos": {f"uvfam{n}": 1 for n in bichos}, "heroi": heroi, "ocupadas": sorted(bichos if ocupadas is None else ocupadas)}
+    return {"equipe": list(zip(GENTE, vagas)), "bichos": {f"uvfam{n}": 1 for n in bichos}, "heroi": heroi, "ocupadas": sorted(bichos if ocupadas is None else ocupadas), "presos": []}
 
 
 ANTES = x([0] * 6, [])
@@ -57,6 +57,8 @@ def test_vaga_presa_reprova():
     assert p.comparar_vagas(ANTES, x([0, 1, 0, 0, 0, 2], [1, 2, 3]), vivos)  # familiar sem dono
     assert p.comparar_vagas(ANTES, x([0, 1, 0, 0, 0, 0], [1]), vivos)  # vivo sem familiar
     assert p.comparar_vagas(ANTES, ANTES, vivos)[0].startswith("SEM PROVA")
+    assert p.comparar_vagas(ANTES, x([0, 1, 0, 0, 0, 2], [1, 2]) | {"presos": [3]}, vivos)  # esse dono nunca mais chamaria familiar
+    assert p.comparar(ANTES, x([0, 3, 1, 2, 5, 4], range(1, 6)) | {"presos": [1]})
 
 
 def test_morrem_e_lancam_na_mesma_fase():
@@ -93,7 +95,9 @@ def test_o_remendo_compila_e_repetir_nao_muda(tmp_path):
     blocos = [b.split(b"RS\n", 1) for b in um.split(b"CR\nCR\n")]
     assert not [c for c, *_ in blocos if b"K#FAMPRO" in c]  # ninguem mais decide pela global
     voltam = [a[0] for _, *a in blocos if a and re.search(rb'OB\n0 [-\d ]*"GLOBALUVFOC\d"', a[0])]
-    assert len(voltam) == 8  # cada vaga reservada e sem uso volta
+    assert len(voltam) == 8 and all(b'"LOCALSUVVAGA"' in a for a in voltam)  # cada vaga reservada e sem uso volta, e sai pela porta que apaga a marca do dono
+    marcam, soltam = ([a[0] for _, *a in blocos if a and re.search(rb'OB\n%d [-\d ]*"GLOBALUVFDONO\d"' % k, a[0])] for k in (1, 0))
+    assert len(marcam) == len(soltam) == 5 and um.count(b'AddFamiliar') == velho.count(b'AddFamiliar')
 
 
 def ordem(b):
@@ -101,6 +105,6 @@ def ordem(b):
     out = []
     for bloco in b.split(b"CR\nCR\n"):
         acao = bloco.split(b"RS\n", 1)[-1]
-        if b'"LOCALSUVVAGA"' in acao:
+        if re.search(rb'OB\n[1-8] [-\d ]*"LOCALSUVVAGA"', acao):  # 9 e a saida, nao uma escolha
             out += [(m[2].decode(), int(m[3] or m[1])) for m in re.finditer(rb'OB\n(\d+) [-\d ]*"(?:GLOBAL|LOCALS)(UVFOC|UVVAGA)(\d?)"', acao)]
     return out
