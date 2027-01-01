@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P84: a montagem do zero não para mais nos arcos das racas que o 1070 ja pôs (são nossos)
 - Queda do controle da prova da quedas.so fechada
 - P89: componente 2850 (carregar ou continuar outro jogo esquece o que ficou por entregar), provado em partida; P154: Invocação de Animal I diz 1 ou 2
 - Provas: o convidado so obedece com o roteiro automatico ligado (convite-tela) e o bardo para de atirar antes do save; mapa dos pedidos em dia, P390 com 387 grupos por juntar

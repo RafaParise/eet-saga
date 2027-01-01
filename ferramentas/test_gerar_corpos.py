@@ -150,3 +150,13 @@ def test_nenhuma_raca_nova_veste_a_figura_original_so_com_outra_cabeca():
     for nome, (base, roupa, sx, sy, *_) in c.FIGURAS.items():
         if base in ("CHM", "CHF"):  # quem usa o corpo do humano quase do tamanho dele muda de roupa
             assert all(roupa[k] != k for k in "FCT"), nome
+
+
+def test_arco_que_o_1070_ja_pos_para_as_racas_nao_para_a_montagem_do_zero(tmp_path):
+    """01/01/2027: a _prova-zero parou na aparencia porque os arcos com flecha das racas novas ja estavam na override, postos por nos"""
+    from types import SimpleNamespace as N
+    (tmp_path / "univo_eet/flecha").mkdir(parents=True)
+    (tmp_path / "univo_eet/flecha/WGSBSSA.BAM").touch()
+    (tmp_path / "WeiDU.log").touch()
+    feito = dict(c.tarefas(N(k=N(r={(n, c.BAM): 0 for n in ("WQLBSSA", "WGSBSSA")}, ov={}, j=tmp_path))))
+    assert "WGSBSSA" in feito

@@ -524,8 +524,9 @@ def conferir(jogo):
 
 
 def nossos(jogo):
-    """os desenhos que o pacote ja posto na pasta diz que sao nossos: tirado o mod, a municao (que vem por cima) ainda guarda na override os corpos que copiou dele (30/12)"""
-    return {p.stem.upper() for p in Path(jogo).glob("univo_aparencia/dados/bam*/*")} if jogo else set()
+    """os desenhos que o pacote ja posto na pasta diz que sao nossos: tirado o mod, a municao (que vem por cima) ainda guarda na override os corpos que copiou dele (30/12).
+    E os arcos do 1070 (univo_eet/flecha): do zero ele vem antes e ja poe os das racas novas, com o mesmo desenho daqui (01/01/2027)"""
+    return {p.stem.upper() for d in ("univo_aparencia/dados/bam*/*", "univo_eet/flecha/*") for p in Path(jogo).glob(d)} if jogo else set()
 
 
 def da_casa(jogo, ext):
