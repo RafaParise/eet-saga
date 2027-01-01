@@ -70,10 +70,10 @@ DEFINE_ACTION_FUNCTION uv_degrau INT_VAR acido = 0 barra1 = 0 linha1 = 0 barra2 
     WRITE_BYTE 0x72 1
     WRITE_BYTE (0x72 + 0xc) 1
     WRITE_SHORT (0x72 + 0x26) 1
-    LPF ADD_SPELL_EFFECT INT_VAR opcode = 324 target = 2 power = 6 parameter1 = barra1 parameter2 = linha1 resist_dispel = 2 insert_point = 0 STR_VAR resource = EVAL ~%nome%~ END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 318 target = 2 power = 6 parameter1 = barra1 parameter2 = linha1 resist_dispel = 2 insert_point = 0 STR_VAR resource = EVAL ~%nome%~ END
     uv_onde = 1
     PATCH_IF barra2 > 0 BEGIN
-      LPF ADD_SPELL_EFFECT INT_VAR opcode = 324 target = 2 power = 6 parameter1 = barra2 parameter2 = linha2 resist_dispel = 2 insert_point = 1 STR_VAR resource = EVAL ~%nome%~ END
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 318 target = 2 power = 6 parameter1 = barra2 parameter2 = linha2 resist_dispel = 2 insert_point = 1 STR_VAR resource = EVAL ~%nome%~ END
       uv_onde = 2
     END
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 12 target = 2 power = 6 parameter1 = acido parameter2 = 65536 timing = 1 resist_dispel = 1 savingthrow = 0x1000000 insert_point = uv_onde END

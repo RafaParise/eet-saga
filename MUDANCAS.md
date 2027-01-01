@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Leituras da leva 21 lidas: motivo das três Furias Animais iguais
+- 2830: os degraus da Névoa barram com o 318, sem procurar nome que não tem (a queda da aura); a conferência aceita os dois (P391, P400)
 - Provas na area aberta sem o roteiro dela: os inimigos sorteados (P239) punham lobos na cena do gênio e do bardo (P391)
 - Queda da lista de sons diagnosticada (motor)
 - Junta trab-tel-visao: carregar esquece o que ficou por entregar, filtro dos talentos, recusas de recrutável (P35, P151)

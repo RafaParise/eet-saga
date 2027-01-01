@@ -46,7 +46,7 @@ def projetil(l, b):
 
 
 def pulsos(l, n=15, sai=()):
-    """[acido de cada pulso], seguindo os efeitos dos tres degraus como o motor: 324 barra o proprio feitico, 328 poe o estado. sai = pulsos em que a criatura esta fora"""
+    """[acido de cada pulso], seguindo os efeitos dos tres degraus como o motor: 318 (ou 324, a mesma funcao com aviso) barra o proprio feitico, 328 poe o estado. sai = pulsos em que a criatura esta fora"""
     ordem = [e["res"] for e in efeitos(l.ler(AQUI["nevoa"], "spl")) if e["op"] == 146]
     estado, out = {}, []
     for k in range(n):
@@ -54,7 +54,7 @@ def pulsos(l, n=15, sai=()):
         for nome in () if k in sai else ordem:
             for e in efeitos(l.ler(nome, "spl")):
                 tem = estado.get(e["p1"], -1) > agora
-                if e["op"] == 324 and e["res"] == nome and tem == {110: True, 111: False}[e["p2"]]:
+                if e["op"] in (318, 324) and e["res"] == nome and tem == {110: True, 111: False}[e["p2"]]:
                     break
                 if e["op"] == 12 and e["p2"] == ACIDO:
                     soma += e["p1"]

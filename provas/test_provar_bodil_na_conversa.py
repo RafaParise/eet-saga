@@ -46,3 +46,21 @@ def test_so_mata_na_partida_dela_em_sexto():
     f = {p: " ".join(x for _, x in P.fases(lambda a: f"[{a}]", p)) for p in P.MOMENTOS}
     assert "Kill(" in f["sexta"] and "Kill(" not in f["heroi"] + f["sem"]
     assert f["sexta"].index("viva c") < f["sexta"].index("Kill(") < f["sexta"].index("morta a")
+
+
+def test_longe_leva_a_bodil_ao_canto_e_depois_para_fora():
+    f = " ".join(x for _, x in P.fases(lambda a: f"[{a}]", "longe"))
+    assert f.index("JumpToPoint(") < f.index("canto a") < f.index("MoveBetweenAreas(") < f.index("fora a") and "Kill(" not in f
+    assert P.julgar(tudo(longe_fora_a=1))[1] == 1
+
+
+def test_rodada_parcial_julga_so_a_partida_dela():
+    so = {"longe": tudo()["longe"]}
+    assert P.julgar(so)[1] == 2 and P.julgar(so, ("longe",))[1] == 0
+
+
+def test_posto_a_posto_pergunta_pelos_seis_e_so_exige_dela():
+    linhas = P.CONDICOES["a"].split("\r\n")
+    assert linhas[0] == "OR(6)" and linhas[1:7] == [f"Specifics(Player{i},236)" for i in range(1, 7)]
+    assert linhas[7:10] == ["OR(2)", "!Specifics(Player1,236)", "IsValidForPartyDialogue(Player1)"] and linhas.count("OR(2)") == 6 and len(linhas) == 25
+    assert "[PC" not in P.CONDICOES["a"]

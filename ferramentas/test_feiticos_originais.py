@@ -104,3 +104,10 @@ def test_os_estados_do_acido_sao_so_nossos(jogo):
     l = Leitor(COPIA)
     donos = {n for ext in ("spl", "itm") for n in l.nomes(ext) if len(b := l.ler(n, ext) or b"") >= 0x72 for op, _, p2, *_ in fu.efeitos(b) if op == 328 and p2 in (253, 254)}
     assert donos <= {"uvnevo1", "uvnevo2", "uvnevo3"}
+
+
+def test_degrau_sem_nome_barra_calado(jogo):
+    """01/01/2027: os degraus nao tem nome, e o 324 procura o nome de quem barra (queda da aura, 29/12); o 2250 passa antes do 2830 e nao os alcanca"""
+    import barreira_muda
+    ruim = [x for x in barreira_muda.achar(jogo[0])[0] if x[0].lower().startswith("uvnevo")]
+    assert not ruim
