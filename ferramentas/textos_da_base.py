@@ -3,7 +3,7 @@
 
 Repor componente de baixo da pilha pode devolver descricao em ingles ou sem o remendo de outro componente (28/12: 10 kits do 970). So compara as posicoes de antes dos nossos mods (--ate 306370).
 Sem --voltar: lista (saida 1 se houver diferenca; "ingles" vem primeiro). --sem-os-de-cima: compara com o texto que a BASE tinha logo depois do 970, antes do 975 em diante (o WeiDU guarda, em UNSETSTR.N.TEXT, o texto que cada componente achou). E o que serve para retomar uma montagem parada nesse ponto.
---voltar POSICOES|todas --aplicar: escreve nelas o texto da BASE, no dialog.tlk e no dialogf.tlk; so numa _prova-*.
+--voltar POSICOES|todas|ingles --aplicar: escreve nelas o texto da BASE, no dialog.tlk e no dialogf.tlk; so numa _prova-*.
 """
 import argparse
 import difflib
@@ -22,6 +22,12 @@ def texto(e):
 
 def ingles(t):
     return bool(re.search(r"\b(the|and|with|you|of)\b", t)) and not re.search(r"\b(que|uma?|dos?|para|com)\b", t)
+
+
+def sobrou_ingles(t):
+    """texto em ingles mesmo com nome proprio ja em portugues no meio ("wyverns infest the caves of Olho do Dragao"): 46 do Icewind Dale 2 na montagem do zero de 01/01/2027, que o ingles() nao via"""
+    en = len(re.findall(r"\b(the|and|of|with|your|you|is|this|was|STATISTICS|Weight|Damage)\b", t))
+    return en >= 3 and en > 2 * len(re.findall(r"\b(de|que|uma?|do|da|para|com|não|você|os|as|em)\b", t))
 
 
 def norma(t):
@@ -60,7 +66,7 @@ def main(argv=None):
                 b[i] = (b[i][0], par[nome == "dialogf.tlk"].encode("utf-8", "surrogateescape"))
         dif = [i for i in range(min(a.ate, len(b), len(c))) if norma(texto(b[i])) != norma(texto(c[i]))]
         if a.voltar:
-            quais = dif if a.voltar == "todas" else [i for i in map(int, a.voltar.split(",")) if i in set(dif)]
+            quais = dif if a.voltar == "todas" else [i for i in dif if sobrou_ingles(texto(c[i])) and not sobrou_ingles(texto(b[i]))] if a.voltar == "ingles" else [i for i in map(int, a.voltar.split(",")) if i in set(dif)]
             for i in quais:
                 c[i] = b[i]
             print(nome, len(quais), "voltam ao texto da base")

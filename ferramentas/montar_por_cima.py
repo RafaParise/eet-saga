@@ -11,6 +11,7 @@ No fim: textos, guia, depois_da_leva.sh (todas as leituras), ordem contra a leva
 
 Uso: python3 montar_por_cima.py COPIA --leva LEVA [--base BASE] [--aplicar] [--ate PASSO]
   sem --aplicar   so mostra os passos e quais ja estao feitos
+  --mais N [N...] componente do univo_eet que a leva ainda nao tem (tem de estar na ORDEM do instalar_na_prova.sh)
   --espera "ARQ|TEXTO"   so comeca quando ARQ tiver uma linha com TEXTO ("PAROU" ou "FIM saida" diferente de 0 desiste)
 Cada passo feito deixa a marca em COPIA/.montagem/PASSO; rodar de novo retoma dali. O registro de cada um fica em ~/.cache/eet-por-cima/PASSO.txt.
 So em _prova-*. Desfazer: apagar a copia. Rodar em systemd-run (horas). Saida 0 = pronta para as partidas; 1 = parou, e diz onde; 2 = nao comecou.
@@ -65,6 +66,16 @@ def alvo(lista, ordem):
     return r
 
 
+def com_mais(lista, ordem, mais):
+    """componente nosso feito depois da leva, no lugar dele na ORDEM: posto no fim, tiraria o 1690, desfaria a grafia e as leituras teriam de ser refeitas (2840, 01/01/2027)"""
+    r = list(lista)
+    for n in sorted(set(mais), key=ordem.index):
+        if (NOSSO, n) not in r:
+            antes = set(ordem[:ordem.index(n)])
+            r.insert(max(i for i, (m, k) in enumerate(r) if m == NOSSO and (k in antes or k == 970)) + 1, (NOSSO, n))
+    return r
+
+
 def blocos(lista):
     """[(mod, [numeros])], juntando os vizinhos do mesmo mod"""
     r = []
@@ -84,10 +95,11 @@ def py(nome, *resto, pasta=AQUI):
     return [sys.executable, str(pasta / f"{nome}.py"), *map(str, resto)]
 
 
-def passos(c, leva, ordem):
+def passos(c, leva, ordem, pasta_leva=None):
     """[(nome, [comandos], componentes que tem de estar no log depois)]"""
     pacote = REGISTROS / "pacote"
     p = [("textos-convertidos", [py("textos_convertidos", c), py("acentos_dobrados", c, "--aplicar")], []),
+         *([("ingles", [py("textos_da_base", pasta_leva, c, "--sem-os-de-cima", "--voltar", "ingles", "--aplicar")], [])] if pasta_leva else []),  # 46 textos do Icewind Dale 2 em ingles: o 1020 parou num deles (01/01/2027)
          ("menu", [py("menu_campanhas", c, "--aplicar")], []),
          ("shaders", [py("consertar_shaders", c, "--aplicar")], []),
          ("equipe", [py("equipe_padrao", c), py("equipe_padrao", c, "--aplicar")], []),
@@ -134,9 +146,23 @@ def repetidos(c):
     return r
 
 
+def torto(registro):
+    """numero do componente que o instalar_na_prova.sh deixou posto com defeito (aviso do WeiDU, acao mal escrita, textos perdidos), ou None. Ele para no primeiro, entao e o ultimo do registro"""
+    fins = list(re.finditer(r"^weidu (\d+) \(.*-(\d+)\.log\)$", registro, re.M))
+    if not fins:
+        return None
+    u = fins[-1]
+    return int(u.group(2)) if u.group(1) != "0" or re.search("mal escrita|perdeu os textos", registro[u.end():]) else None
+
+
 def rodar(nome, cmds, quer, c):
     """0 = os comandos sairam 0 e os componentes estao no log, sem aviso do WeiDU nosso"""
     reg = REGISTROS / f"{nome}.txt"
+    refazer = Path(c) / ".montagem" / f"refazer-{nome}"  # 01/01/2027: o 985 parou com aviso, ficou no WeiDU.log, e a retomada o pulou com o defeito dentro
+    if refazer.exists():
+        n = refazer.read_text().strip()
+        cmds = [cmds[0][:-1] + [n]] + cmds if (NOSSO, int(n)) in componentes(c) else cmds
+        diz(f"  refaz o {n}, que parou com defeito da outra vez")
     with reg.open("w", encoding="utf-8") as f:
         for cmd in cmds:
             if cmd[-1] == "FALTAM":  # retomada: pedir um ja posto o tiraria, com todos os de cima
@@ -148,7 +174,11 @@ def rodar(nome, cmds, quer, c):
             f.flush()
             s = subprocess.run(cmd, cwd=c if cmd[0] == "./weidu" else AQUI.parent, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT).returncode
             if s:
+                n = torto(reg.read_text(encoding="utf-8", errors="replace")) if cmd[:2] == ["bash", str(AQUI / "instalar_na_prova.sh")] else None
+                if n and (NOSSO, n) in componentes(c):
+                    refazer.write_text(f"{n}\n")
                 return s
+    refazer.unlink(missing_ok=True)
     ja = set(componentes(c))
     falta = [x for x in quer if x not in ja]
     if falta:
@@ -183,6 +213,7 @@ def main(argv=None):
     ap.add_argument("--base", type=Path, default=Path.home() / "Jogos/EET-zero/eet")
     ap.add_argument("--aplicar", action="store_true")
     ap.add_argument("--ate")
+    ap.add_argument("--mais", type=int, nargs="+", default=[])
     ap.add_argument("--espera")
     a = ap.parse_args(argv)
     c = a.copia.expanduser().absolute()
@@ -194,8 +225,11 @@ def main(argv=None):
         diz("PAROU: a base nao acabou certa")
         return 2
     ordem = ordem_do_instalador()
-    lista = componentes(a.leva)  # lido depois da espera: a leva pode estar terminando
-    plano = passos(c, lista, ordem)
+    if set(a.mais) - set(ordem):
+        print("fora da ORDEM do instalar_na_prova.sh:", sorted(set(a.mais) - set(ordem)))
+        return 2
+    lista = com_mais(componentes(a.leva), ordem, a.mais)  # lido depois da espera: a leva pode estar terminando
+    plano = passos(c, lista, ordem, a.leva)
     if a.ate and a.ate not in [n for n, *_ in plano]:
         print("passo desconhecido:", a.ate)
         return 2

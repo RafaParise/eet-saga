@@ -68,6 +68,47 @@ def test_rodar(leva, tmp_path, monkeypatch):
     assert m.rodar("e", [["true"]], [], leva) == 1 and m.repetidos(leva) == ["override/berses.bmp"]
 
 
+def test_com_mais(leva):
+    lista, ordem = m.componentes(leva), m.ordem_do_instalador()
+    r = m.com_mais(lista, ordem, [2840, 975])
+    assert [x for x in r if x[1] not in (2840, 975)] == [x for x in lista if x[1] not in (2840, 975)]
+    eet = [n for mod, n in m.alvo(r, ordem) if mod == "univo_eet"]
+    assert eet == sorted(eet, key=ordem.index) and eet[-2:] == [2840, 1690] and eet[0] == 975
+    assert m.com_mais(r, ordem, [2840]) == r  # ja esta: nao repete
+    copia = str(m.Path.home() / "Jogos/_prova-nao-existe")
+    assert [m.main([copia, "--leva", str(leva), "--mais", n]) for n in ("2840", "9999")] == [0, 2]
+
+
+def test_torto():
+    bom = "1:SUCCESSFULLY INSTALLED x\nweidu 0 (/r/weidu-_prova-zero-980.log)\n0 texto(s) sumidos\n"
+    assert m.torto("") is None and m.torto(bom) is None
+    assert m.torto(bom + "gerador caiu\n") is None  # o que falhou nem entrou: o 980 esta certo
+    assert m.torto(bom + "9:INSTALLED WITH WARNINGS y\nweidu 3 (/r/weidu-_prova-zero-985.log)\n") == 985
+    assert m.torto(bom + "weidu 0 (/r/weidu-_prova-zero-1430.log)\nroteiro ou conversa mal escrita: ver /r\n") == 1430
+
+
+def test_retomada_refaz_o_torto(leva, tmp_path, monkeypatch):
+    """o que parou com aviso fica no WeiDU.log; a retomada tem de o refazer antes de pedir os que faltam"""
+    monkeypatch.setattr(m, "REGISTROS", tmp_path)
+    monkeypatch.setattr(m, "AQUI", tmp_path)
+    (leva / ".montagem").mkdir()
+    falso = tmp_path / "instalar_na_prova.sh"
+    falso.write_text('''C=$1; shift; echo "$*" >> "$C/pedidos"
+for n in "$@"; do
+  grep -q "#$n " "$C/WeiDU.log" || echo "~UNIVO_EET/UNIVO_EET.TP2~ #0 #$n // x" >> "$C/WeiDU.log"
+  [ $n = 985 ] && [ ! -e "$C/consertado" ] && { echo "weidu 3 (/r/weidu-x-985.log)"; exit 3; }
+  echo "weidu 0 (/r/weidu-x-$n.log)"
+done
+exit 0
+''')
+    passo = ("p", [["bash", str(falso), str(leva), "FALTAM"]], [("univo_eet", n) for n in (980, 985, 990)], leva)
+    assert m.rodar(*passo) == 3 and m.rodar(*passo) == 3  # fonte ainda errado: para outra vez no mesmo
+    (leva / "consertado").touch()
+    assert m.rodar(*passo) == 0
+    assert (leva / "pedidos").read_text().split("\n")[:-1] == ["980 985 990", "985", "985", "990"]
+    assert not list((leva / ".montagem").glob("refazer-*"))
+
+
 def test_recusa(tmp_path, leva):
     assert m.main([str(tmp_path / "eet"), "--leva", str(leva), "--aplicar"]) == 2
     assert not (tmp_path / "eet").exists()

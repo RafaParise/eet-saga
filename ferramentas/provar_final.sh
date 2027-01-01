@@ -63,6 +63,7 @@ leitura)
   tem 2430 && { r vender-o-resto python3 $F/vender_o_resto.py "$JOGO" & }
   tem 2450 && { r poderes-atribuiveis python3 $E/poderes_atribuiveis.py "$JOGO" & }
   tem 2460 && { r racas-dominadas python3 $F/juiz_racas.py "$JOGO" & }
+  tem 2460 && { r sub-racas-texto python3 $F/auditar_subracas.py "$JOGO" & }  # 01/01/2027: estava fora das leituras, e a leva 21 reprovava sem ninguem ver
   tem 2460 && { r racas-tracos python3 $F/racas_tracos.py "$JOGO" & }
   tem 2470 && { r preconceito python3 $F/preconceito.py "$JOGO" --conferir & }
   tem 2480 && { r gesto-deslocado python3 $F/animacoes_originais.py "$JOGO" --gesto & }

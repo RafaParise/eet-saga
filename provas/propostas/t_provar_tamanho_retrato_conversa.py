@@ -23,9 +23,9 @@ assert r[56:60] == (0).to_bytes(4, "little")
 assert r[60:64] == (1).to_bytes(4, "little")
 assert r[64:68] == (0).to_bytes(4, "little")
 # Verifica os 5 uint32 + 8s + uint32
-# 8, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, 8s (zeros), 0
-assert r[68:72] == (8).to_bytes(4, "little")
-assert r[72:76] == (0xFFFFFFFF).to_bytes(4, "little", signed=False)
+# 1|8 (tem texto e encerra), a propria fala como resposta, 0xFFFFFFFF, 0, 0, 8s (zeros), 0
+assert r[68:72] == (9).to_bytes(4, "little")
+assert r[72:76] == (220543).to_bytes(4, "little")
 assert r[76:80] == (0xFFFFFFFF).to_bytes(4, "little", signed=False)
 assert r[80:84] == (0).to_bytes(4, "little")
 assert r[84:88] == (0).to_bytes(4, "little")

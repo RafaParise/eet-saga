@@ -4,6 +4,14 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P84/P19: 46 textos do Icewind Dale 2 em ingles na montagem do zero voltam ao português da leva (passo ingles do montar_por_cima)
+- P154/P19: Esfera Cromática, Emocoes (2,5 m) e Lâmina da Lua: o texto diz o que o arquivo faz
+- P19/P362: junta pc-fontes-clero: 23 trocas, nomes do clero em português
+- P19, P362, P385, P387: nomes do clero em português (67 textos da leva 21), Talos volta a ser deus na fala 290441, kit dos Alquebrados com um nome so
+- P84: a bateria das regras espera também a montagem do zero
+- P84: montar_por_cima.py --mais: componente novo entra no lugar dele, antes das leituras
+- P154/P191: sub-racas na leitura final; poder com código da juncao vale pelo nome; linha repetida reprova
+- P84: a retomada da montagem refaz o componente que parou com aviso, em vez de o pular
 - FALAS: fala das 10h29 registrada
 - P391/P154: junta trab-tel-visao: Visão de Longa Distância e raio do Guardião provados em partida, texto do Escaldo e da Mortalha de Fogo
 - P82: componente 2840, três missões repetidas do arestorationp saem do diario e a anotação volta a missão do jogo; missoes_gemeas.py nas leituras finais

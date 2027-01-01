@@ -133,3 +133,13 @@ def test_mod_e_correcao_dizem_o_mesmo():
 def test_a_copia_so_vigia_a_propria_pasta(tmp_path):
     assert X.onde_vigiar(tmp_path / "Jogos/_prova-x") == (tmp_path / "Jogos/_prova-x").resolve()
     assert X.onde_vigiar(tmp_path / "EET/eet") == (tmp_path / "EET").resolve()
+
+
+def test_clero_em_portugues_e_na_ordem_certa():
+    """01/01/2027: o plural e a frase inteira vem antes do nome solto, senao sobra 'Mestre do Terrors' ou 'As armas Lamina'."""
+    falas = {"Os Dreadmasters e um Dreadmaster": "Os Mestres do Terror e um Mestre do Terror", "aos Stormlords de Talos": "aos Senhores das Tempestades de Talos",
+             "As armas Moonblade de Selune brilham": "As Lâminas da Lua de Selûne brilham", "Emma Moonblade": "Emma Moonblade",
+             "Minha deusa é a *mãe* de Auril.": "Meu deus é o *mestre* de Auril.", "Os Silverstars de Selune": "Os Estrelas de Prata de Selûne",
+             "Eu também sou membro do Battleguard da Tempus.": "Eu também sou um Guarda de Batalha de Tempus."}
+    novas, _ = X.corrigir([("x", a.encode()) for a in falas], X.trocas())
+    assert [b.decode() for _, b in novas] == list(falas.values())

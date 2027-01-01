@@ -3,6 +3,7 @@
 
   python3 ferramentas/auditar_subracas.py JOGO        saida 0 = todo efeito esta no texto e toda linha do texto tem efeito
 """
+import collections
 import re
 import struct
 import sys
@@ -29,7 +30,7 @@ INIMIGO = {143: "orcs", 161: "goblins", 111: "hobgoblins", 165: "bugbears", 112:
 PARALISIA = {109, 175, 185}  # os tres efeitos que paralisam; bloquear um so (101) nao e imunidade
 
 
-def esperado(lista):
+def esperado(lista, nomes=()):
     """[regex que uma linha do texto tem de casar] para os efeitos da magia"""
     soma, saida, inatas, imunes = {}, [], {}, set()
     for op, p1, p2, res, esp in lista:
@@ -59,16 +60,23 @@ def esperado(lista):
     if imunes:
         saida.append(r"Imun\w+ a paralisia" if imunes == PARALISIA else f"SEM REGRA imunidade so a {sorted(imunes)}: paralisia pede {sorted(PARALISIA)}")
     saida += [rf"{v:+d} {ATRIBUTO[o]}|{ATRIBUTO[o]}: {v:+d}".replace("+", r"\+") for o, v in soma.items()]
-    saida += [rf"{INATA.get(r, 'SEM REGRA ' + r)}.*" + ("" if r == "SRBLIND" else rf"{n}/dia") for r, n in inatas.items()]
+    # a juncao das magias iguais troca o codigo (SRSVMIM por OHBWI212, leva 21): vale o nome que o jogo mostra
+    saida += [rf"{INATA.get(r) or (re.escape(nomes[r]) if r in nomes else 'SEM REGRA ' + r)}.*" + ("" if r == "SRBLIND" else rf"{n}/dia") for r, n in inatas.items()]
     return list(dict.fromkeys(saida))
 
 
-def comparar(lista, texto):
+def comparar(lista, texto, nomes=()):
+    """nomes: {codigo da magia: nome na tela}, para o poder inato que nao esta na INATA"""
     linhas = [x.strip() for x in re.split(r"[\n;]", re.split(r"Vantagens:", texto, maxsplit=1)[1])] if "Vantagens:" in texto else []
     linhas = [x for x in linhas if x and not re.match(r"(Desvantagens:|nenhuma$)", x)]
-    quer = esperado(lista)
+    quer = esperado(lista, nomes)
     falta = [f"o arquivo faz e o texto nao diz: {q}" for q in quer if not any(re.search(q, x, re.I) for x in linhas)]
     return falta + [f"o texto diz e o arquivo nao faz: {x}" for x in linhas if not any(re.search(q, x, re.I) for q in [*quer, *SABIDO])]
+
+
+def repetidas(texto):
+    """linha escrita duas vezes: em 01/01/2027 o acertos_textos.tpa somava a Reputacao ao texto que ja a trazia"""
+    return [f"linha repetida: {x}" for x, q in collections.Counter(y.strip() for y in texto.splitlines() if y.strip()).items() if q > 1]
 
 
 def main(argv=None):
@@ -81,11 +89,19 @@ def main(argv=None):
         a, n = struct.unpack_from("<II", tlk, 18 + 26 * r + 18)
         return tlk[base + a:base + a + n].decode("utf-8", "replace")
 
+    def nomes(lista):
+        d = {}
+        for x in {x[3] for x in lista if x[0] == 171 and x[3].lower() + ".spl" in ov}:
+            s = fala(max(0, struct.unpack_from("<i", ov[x.lower() + ".spl"].read_bytes(), 8)[0])).strip()
+            d.update({x: s} if s else {})
+        return d
+
     tabela = {int(a): int(b) for a, b in re.findall(r"'\] = \{(\d+), (\d+)\}", ov["m_zzsubr.lua"].read_text("utf-8", "replace"))}
     ruim = [f"sub-raca {n} da tela sem magia conhecida" for n in tabela if n not in ARQ] + [f"sub-raca {n} fora da tela" for n in ARQ if n not in tabela]
     for n in sorted(tabela.keys() & ARQ.keys()):
         nome = ("sr_" if n < 12 else "uvs_") + ARQ[n]
-        ruim += [f"{nome}: {x}" for x in comparar(list(efeitos(ov[nome + ".spl"].read_bytes())), fala(tabela[n]))]
+        lista = list(efeitos(ov[nome + ".spl"].read_bytes()))
+        ruim += [f"{nome}: {x}" for x in comparar(lista, fala(tabela[n]), nomes(lista)) + repetidas(fala(tabela[n]))]
     print(*ruim, f"{len(tabela)} sub-racas, {len(ruim)} diferencas", sep="\n")
     return int(bool(ruim))
 

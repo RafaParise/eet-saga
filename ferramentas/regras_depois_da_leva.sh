@@ -4,7 +4,9 @@
 set -u
 T=${1:?tudo.txt da leva}; C=${2:?copia}; N=${3:?nome do clone}; cd "$(dirname "$0")/.." || exit 2
 [[ $(basename "$C") == _prova* && $(basename "$N") == _prova* && ! -e $N ]] || { echo "as duas se chamam _prova*, e o clone nao pode existir"; exit 2; }
-until grep -q '^ACABOU' "$T"; do sleep 2; done
+# a montagem do zero (montar_por_cima.py, largar*.sh) acaba com "FIM saida N"; parada no meio so diz "PAROU" ou "montagem saida N". O FIM com a hora na frente e dos passos de dentro: nao vale (01/01/2027)
+until grep -qE '^(ACABOU|FIM saida)|PAROU|(FIM|montagem) saida [1-9]' "$T" 2>/dev/null; do sleep 2; done
+grep -qE 'PAROU|(FIM|montagem) saida [1-9]' "$T" && { echo "$(date +%T) a montagem parou no meio: sem clone"; exit 3; }
 grep -q ' parou em ' "$T" && { echo "$(date +%T) a leva parou no meio: sem clone"; exit 3; }
 jogando() { for p in $(pgrep -x BaldursGateII); do [ "$(readlink -f "/proc/$p/cwd")" = "$(readlink -f "$C")" ] && return 0; done; return 1; }
 jogando && { echo "$(date +%T) ja havia partida na copia"; exit 4; }

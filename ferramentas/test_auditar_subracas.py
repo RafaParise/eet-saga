@@ -48,3 +48,17 @@ def test_passo_ligeiro_do_meio_elfo_do_bosque():
     texto = "Vantagens:\n Passo Ligeiro 1/dia\n +5 Mover-se em Silêncio\n"
     efeitos = [(171, 0, 0, "UVPASSO", 0), (59, 5, 0, "", 0)]
     assert a.comparar(efeitos, texto) == [] and len(a.comparar(efeitos[1:], texto)) == 1
+
+
+def test_linha_repetida():
+    import auditar_subracas as a
+    assert a.repetidas("Vantagens:\n- x\n\n\n- y") == []
+    assert a.repetidas("- Reputação: -2\n- y\n  - Reputação: -2\n") == ["linha repetida: - Reputação: -2"]
+
+
+def test_poder_com_codigo_novo_vale_pelo_nome():
+    """leva 21: a juncao das magias iguais trocou SRSVMIM por OHBWI212"""
+    import auditar_subracas as a
+    poder, texto = [(171, 0, 0, "OHBWI212", 0)], "Vantagens:\n- Imagem de Espelho 1/dia"
+    assert a.comparar(poder, texto, {"OHBWI212": "Imagem de Espelho"}) == []
+    assert a.comparar(poder, texto, {"OHBWI212": "Desfoque"}) and "SEM REGRA" in a.comparar(poder, texto)[0]

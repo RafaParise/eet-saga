@@ -37,8 +37,8 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 | Magia | O que há | Situação |
 |---|---|---|
 | Mortalha de Fogo (3 textos) | "podagras de fogo saem do corpo": podagra é a doença gota | CORRIGIDO em `correcoes_tlk.json` e no `consertos_textos`: "jatos de fogo" |
-| Esfera Cromática `spwi118` | no nível 7 o texto diz paralisa; o efeito é atordoar (45) por 2 turnos. Os níveis 2 e 6 não dizem a duração (10 s e 1 turno) | POR FAZER: texto, pelo `consertos_textos.py` |
-| Emoção: Coragem e Esperança `spwi426`, `spwi427` | os textos dizem 3 m e 2 m; as duas usam o mesmo projétil, raio 128 (o da Emoção: Medo, 2,5 m) | POR FAZER: 2,5 m nos dois textos |
+| Esfera Cromática `spwi118` | no nível 7 o texto diz paralisa; o efeito é atordoar (45) por 2 turnos. Os níveis 2 e 6 não dizem a duração (10 s e 1 turno) | CORRIGIDO em `correcoes_tlk.json`, com os dois prazos |
+| Emoção: Coragem e Esperança `spwi426`, `spwi427` | os textos dizem 3 m e 2 m; as duas usam o mesmo projétil, raio 128 (o da Emoção: Medo, 2,5 m) | CORRIGIDO em `correcoes_tlk.json`: 2,5 m nos dois (128 pontos = 2,25 m pela escala das outras magias) |
 | Invocação de Animal I `sppr402` | o texto diz 2 ou 3; a wiki diz que vêm 1 ou 2. O arquivo pede 14 níveis, de lobo (4) e cão (2) | SUSPEITA: uma partida, contar os animais |
 
 **PROVA-DA-SAGA (P176).** Lidos os relatos que tocam o que está instalado:
@@ -46,9 +46,45 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 | Relato | Na leva 21 |
 |---|---|
 | A1, Dorn recusado volta com a fala do BG2 | não se aplica: a recusa grava `DORNP_`, a fala do BG1 |
-| A2, EET 210, postura do Defensor Anão | já no `BUGS-CONHECIDOS.md`; não conferido aqui |
+| A2, EET 210, postura do Defensor Anão | consertado: `consertos_relatos.tph`, e o `bugs_conhecidos.py` confere (eet-210) |
 | A8, Imoen some no fim do SoD com "ToB-Style NPCs" | O COMPONENTE ESTÁ INSTALADO (cdtweaks 4020). Ele exclui 4 fichas da Imoen; falta ler o epílogo ou passar por ele em partida |
 | A12 e A13, textos 31809 e 262086 | certos: `BPENDA` usa 231809 e `MOVIDESC` usa 62086 |
 | A14 e A15, o Plano de Bolso some ao recarregar | há conserto: o `baldur25` devolve o `SPIN649` a quem não o tem; falta a partida |
 | A17, Minsc ou Dynaheir morto no acampamento | certo na `BD1000`: as condições do conserto estão lá |
 | B6, rakshasas cedo demais (SCS 8050, instalado) | certo: o roteiro pede capítulo maior que 17, já na conta da EET |
+
+## Três fontes sobre nomes, deuses e companheiros, contra a leva 21 (01/01/2027, só por leitura)
+
+Nada do que muda enredo entrou. As trocas de texto estão em `traducao/correcoes_tlk.json` e valem na próxima vez que o `corrigir_textos.py` rodar; em memória, sobre a leva 21, elas mudam 67 textos e não sobra nenhum.
+
+**FONTES-DEUSES-E-TITULOS.** A fonte dá o nome de cada clero. No jogo, os textos do Icewind Dale 2 traduziam metade deles e deixavam a outra em inglês.
+
+| Achado | Pedido | Situação |
+|---|---|---|
+| Dreadmaster, Stormlord, Morninglord e Painbearer em inglês, com a tradução já usada em outra fala | P19 | CORRIGIDO: Mestre do Terror (67900), Senhor das Tempestades (286958), Senhor da Manhã (287625), Portador da Dor (297123) |
+| Silverstar e Battleguard em inglês, sem tradução em lugar nenhum | P19 | CORRIGIDO com tradução nossa: Estrela de Prata, Guarda de Batalha |
+| Fala 290441: "Minha deusa é a *mãe* de Auril", dita por um sacerdote de Talos | P19 | CORRIGIDO: o original diz "My god is the *master* of Auril" |
+| Ilmater, Mask e Tempus tratados no feminino; "Demarca de Máscara" | P19 | CORRIGIDO: são deuses, e Mask é nome |
+| Kit `BROKEN_ONES`: o nome diz "Monge dos Que Estão Quebrados", a descrição diz "Alquebrados" | P19, P316 | CORRIGIDO: Monge dos Alquebrados |
+| Selune sem acento (19 textos contra 386), Myrkulyte, Moonblade, "Moça da Lua", Guardiões do Conhecimento | P19 | CORRIGIDO pela forma que o jogo mais usa. "Emma Moonblade" é sobrenome e fica. O texto 284405 também, por trechos só dele |
+| O título da Astrid, "Vigília de Helm", é também o nome de um poder do kit Sacerdote de Helm (305861) | P385 | DECISÃO DO RAFAEL: ele aprovou o título. A terceira opção da lista, "Vigilante de Helm", é o nome que o jogo já dá a esse clero (287627) e não repete poder |
+| "Clériga da Guerra" (Branwen) e "Vigilante de Helm" | P385, P387 | CONFERE: Warpriest e Watcher são postos do livro |
+| Bane e Bhaal estão mortos na época do Baldur's Gate, e o kit Sacerdote de Bane se escolhe lá | P322 | nada: o kit vem do Icewind Dale 2, que se passa antes; mudar seria enredo |
+| Arma favorecida | P308 | nada: só existe na 3ª edição; o jogo segue a 2ª, que não tem esse campo |
+
+**FONTES-NOMES-DOS-REINOS.**
+
+| Achado | Pedido | Situação |
+|---|---|---|
+| Nomes das seis biografias que estão nas listas desta fonte: Lureene, Evendur Amblecrown, Malark Greycastle, Ielenia, Meliamne, Murithi Ankhalab, Underbough, Andry, Merric, Corrin Thorngage, Krusk, Shautha, Dench, Feng, Gell, Ront, Thokk, Hornraven, Eberk Ungart | P362, P364 | CONFERE: povo e sexo certos em todos |
+| Nomes svirfneblin, duergar e drow, e Thamior, Silaqui e Vadania | P364 | a fonte não os traz; continua valendo a do `BIOGRAFIAS.md` |
+| **Luth Hornraven e Bodil Hornraven têm o mesmo sobrenome**, e nenhum texto explica | P362, P286 | DECISÃO DO RAFAEL: parentesco é enredo, e ele aprovou os dois. Dá para deixar (a lista illuskana só tem 6 ou 7 sobrenomes) ou trocar um. O do Luth está em falas e diário já provados; o da Bodil, na ficha, na biografia e no escudo-torre (310777) |
+
+**FONTES-COMPANHEIROS-PELOS-LIVROS.** Tendência e classe dos recrutáveis que a fonte descreve, lidas nas fichas.
+
+| Achado | Pedido | Situação |
+|---|---|---|
+| Jaheira Neutra e Boa nas 11 fichas; a fonte diz Neutra | P387 | não é defeito: é o componente 4050 do Tweaks Anthology, já escrito em `fichas-wiki-motivos.json` |
+| Os outros | P387 | CONFERE: tendência e classe iguais às da fonte |
+| Romances, quadrinhos e 5ª edição: mortes, traições, Jaheira de Mielikki, Yoshimo de Kozakura, Xzar e Montaron a serviço de Sarevok | nenhum | fora: contradizem o jogo e mudam enredo |
+| Fichas da Dragon 262 (Jaheira e Sarevok) | P386 | a fonte não achou os números; nada a usar |
