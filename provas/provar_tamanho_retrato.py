@@ -60,7 +60,8 @@ def cores(foto):
     return out
 
 
-FALA = """C:Eval('ActionOverride(Player1,StartDialogOverride("GORION3",Player1))')"""  # a 1a fala dela nao tem condicao
+# a 1a fala da GORION3 nao tem condicao. Falar consigo mesmo por StartDialogOverride nao abre nada (ensaio de 31/12)
+FALA = """C:Eval('ActionOverride(Player1,SetDialog("GORION3"))') C:Eval('ActionOverride(Player1,StartDialogNoSet(Player1))')"""
 
 
 def julgar_conversa(c):

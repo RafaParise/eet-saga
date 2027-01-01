@@ -15,8 +15,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 147 | 46,3% |
-| 🧪 Provado em cópia | 34 | 10,7% |
-| 🔨 Em andamento | 128 | 40,3% |
+| 🧪 Provado em cópia | 35 | 11,0% |
+| 🔨 Em andamento | 127 | 40,0% |
 | 📋 Na fila | 5 | 1,5% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
@@ -53,13 +53,13 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
+| 01/01 | 147 | 317 | 46,3% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
 | 26/12 | 105 | 207 | 50,7% |
-| 25/12 | 106 | 179 | 59,2% |
 
 </details>
 
@@ -517,7 +517,7 @@ Ainda sem lugar nas seções acima.
 - P386 🔨 Sarevok chefe e Sarevok jogável são a mesma pessoa na ficha: a mesma classe (Deathbringer) nos dois, mudando só atributos, nível e aparência
 - P387 🔨 Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico
 - P390 🔨 Pacotes de resistência, imunidade e traço (exemplos dele: as várias resistências ao frio e o de 50% de resistência à magia do mod de sub-raças) reestruturados e separados por tipo, como já se fez com os feitiços naturais, arcanos e divinos
-- P395 🔨 Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar
+- P395 🧪 Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar
 - P396 🧪 Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz
 - P397 🔨 Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também
 - Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem

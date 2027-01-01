@@ -100,10 +100,10 @@ def no_bau(k, bau):
 
 
 def ultimo(pasta):
-    """com o jogo pausado os saves empatam no relogio: vence o de numero maior (27/12: `-2` lido no lugar do `-3`)"""
+    """o save de numero maior. O relogio nao serve: empata com o jogo pausado (27/12) e ate recua 1 ponto (31/12, leva 19: o `-3` com 2110 e o `-2` com 2111)"""
     ps = [p for p in Path(pasta).glob("000000001-*") if p.is_dir()]
     num = lambda p: int(m[1]) if (m := re.search(r"-(\d+)$", p.name)) else 1  # noqa: E731
-    return max(ps, key=lambda p: (struct.unpack_from("<I", v.gam_de(p).read_bytes(), 8)[0], num(p))) if ps else None
+    return max(ps, key=num) if ps else None
 
 
 def ler(save):

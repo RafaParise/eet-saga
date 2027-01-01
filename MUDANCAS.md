@@ -2,6 +2,10 @@
 
 Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
 
+## 01/01/2027
+
+- P395: monstro montado so pelo guia, visto em partida
+
 ## 31/12/2026
 
 - Leva 21 pronta, espera o sim do Rafael

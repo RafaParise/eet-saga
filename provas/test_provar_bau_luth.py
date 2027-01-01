@@ -19,11 +19,11 @@ def test_pilha_no_estoque():
     assert p.da_loja(loja(("AROW02", 1, 0, 40), ("WAND02", 3, 0, 1))) == {("AROW02", 40, 0, 0, 0): 1, ("WAND02", 3, 0, 0, 0): 1}
 
 
-def test_empate_fica_com_o_maior(tmp_path, monkeypatch):
-    for n in ("000000001-X", "000000001-X-2", "000000001-X-3", "000000001-X-10"):
+@pytest.mark.parametrize("relogios", [(5, 5, 5, 5), (2100, 2106, 2111, 2110)])  # empate; e o relogio que recuou 1 (leva 19)
+def test_vence_o_numero_e_nao_o_relogio(tmp_path, relogios):
+    for n, r in zip(("000000001-X", "000000001-X-2", "000000001-X-3", "000000001-X-10"), relogios):
         (tmp_path / n).mkdir()
-        (tmp_path / n / "BALDUR.gam").write_bytes(struct.pack("<8sI", b"GAMEV2.0", 5))
-    monkeypatch.setattr(p.v, "gam_de", lambda s: s / "BALDUR.gam")
+        (tmp_path / n / "BALDUR.gam").write_bytes(struct.pack("<8sI", b"GAMEV2.0", r))
     assert p.ultimo(tmp_path).name == "000000001-X-10"
 
 
