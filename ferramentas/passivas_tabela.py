@@ -103,7 +103,7 @@ def diz(e):
 
 
 def niveis(ns):
-    if len(ns) > 2 and len({b - a for a, b in zip(ns, ns[1:])}) == 1:
+    if len(ns) > 2 and ns[1] != ns[0] and len({b - a for a, b in zip(ns, ns[1:])}) == 1:
         p = ns[1] - ns[0]
         return f"{ns[0]} a {ns[-1]}, {'todo nível' if p == 1 else f'a cada {p}'}"
     c = collections.Counter(ns)

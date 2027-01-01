@@ -89,6 +89,7 @@ def test_a_forma_do_nivel_mais_alto_aparece():
 
 
 def test_niveis_e_motivo():
+    assert p.niveis([2, 2, 2]) == "2 (3 vezes)"  # saia "2 a 2, a cada 0"
     assert p.niveis([1, 5, 9]) == "1 a 9, a cada 4" and p.niveis([14] * 14 + [15, 16]) == "14 a 16, todo nível; 14 vezes no 14"
     assert p.motivo({"* x vazia": "a"}, "K", "x", "vazia") == "a" and p.motivo({"J x vazia": "a"}, "K", "x", "vazia") is None
 

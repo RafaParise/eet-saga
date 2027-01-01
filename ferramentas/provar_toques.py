@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path.home() / "Projetos/univo-core/entregas-eet"))
 
 import toques_na_ficha as tf  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 ETAPAS = {"bicho": (4, 0), "mulher": (2, -1), "homem": (1, 1)}  # sexo do alvo, bonus certo
 SEM = "ladrao"  # a pessoa de comparacao, sem os efeitos
@@ -113,12 +114,12 @@ def main(argv=None):
     golpes = [(etapa, classe, d.get("Special Bonus", 0)) for etapa, classe, _c, _a, d in mc.registro(arq.read_text(encoding="utf-8", errors="replace"), nomes) if d and etapa in ETAPAS]
     presos = []
     for n in ("s0", "s1"):
-        saves = [x.read_bytes() for x in (a.destino / "partida" / n).rglob("*") if x.name.lower() == "baldur.gam"]
+        saves = sr.em_ordem(x.parent for x in (a.destino / "partida" / n).rglob("*") if x.name.lower() == "baldur.gam")
         if not saves:
             print(f"SEM PROVA: a partida nao gravou {n}")
             return 2
         presos.append({})
-        for _, c in equipe(max(saves, key=lambda b: struct.unpack_from("<I", b, 8)[0])):
+        for _, c in equipe(sr.gam_de(saves[-1]).read_bytes()):
             o, k = struct.unpack_from("<II", c, 0x2C4)
             presos[-1][c[0x280:0x2A0].split(b"\0")[0].decode("latin-1").upper()] = {struct.unpack_from("<I", c, p + 8)[0] for p in range(o, o + 264 * k, 264)} & PRENDE
     linhas, ruim, falta = (x + y for x, y in zip(julgar_golpes(golpes), julgar_presos(*presos)))

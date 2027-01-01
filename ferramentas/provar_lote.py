@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comparar_personagem as c  # noqa: E402
 import foto_jogo as f  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 FICHAS = {"Kivan": "kivan6", "Coran": "coran5", "Safana": "safana7", "Ajantis": "ajanti6", "Branwen": "branwe5", "Yeslick": "yeslic5",
           "Alora": "alora6", "Xan": "xan6", "Faldorn": "faldor5", "Kagain": "kagain6", "Sharteel": "sharte6", "Eldoth": "eldoth5",
@@ -143,11 +144,9 @@ def so_vaga_de_item(a, d, ler_item):
 
 
 def save(pasta):
-    """O save rapido mais avancado no relogio do jogo (a data do arquivo se perde na copia)"""
-    gams = [p.read_bytes() for p in Path(pasta).rglob("*") if p.name.lower() == "baldur.gam" and p.parent.name.startswith("000000001-")]
-    if not gams:
-        return {}
-    return ler(max(gams, key=lambda g: struct.unpack_from("<I", g, 8)[0]))
+    """O save rapido mais novo (a data do arquivo se perde na copia)"""
+    s = sr.mais_novo(p.parent for p in Path(pasta).rglob("*") if p.name.lower() == "baldur.gam" and p.parent.name.startswith("000000001-"))
+    return ler(sr.gam_de(s).read_bytes()) if s else {}
 
 
 def partida(copia, destino, i, dispensados):

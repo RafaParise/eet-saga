@@ -21,6 +21,7 @@ import conferir_magias_que_valem as c  # noqa: E402
 import lugar_aberto as la  # noqa: E402
 import provar_invocados as pi  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 q, E = pi.q, pi.E
 DRUIDA = 11  # de mago, a magia de sacerdote saia no nivel 1: seis segundos (29/12/2026)
@@ -54,11 +55,10 @@ def fases():
 
 def ler(pasta, nomes):
     """[Counter {(criatura, da equipe?): quantas}] por save, na ordem do relogio do jogo"""
-    out = {struct.unpack_from("<I", q.v.gam_de(s).read_bytes(), 8)[0]: s for s in Path(pasta).glob("s*/000000001-*")}
     tudo = []
-    for t in sorted(out):
+    for s in sr.da_partida(pasta):
         k = collections.Counter()
-        for f in pi.gente(out[t])[1]:
+        for f in pi.gente(s)[1]:
             x = nomes.get((struct.unpack_from("<I", f, 0x28)[0], struct.unpack_from("<H", f, 0x26)[0]))
             if x and struct.unpack_from("<H", f, 0x24)[0]:
                 k[x, f[0x270] < 31] += 1

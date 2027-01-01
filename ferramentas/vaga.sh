@@ -3,6 +3,7 @@
 # Reserva de verdade (25/12: a versao que so contava deixou 5 entrarem juntas): 3 lugares por flock e uma porta unica, que so abre para o
 # proximo quando a partida de quem entrou ja aparece. Quem abre o jogo sem passar por aqui continua contado pelo pgrep. Sem vaga em 3 h (EET_VAGA_ESPERA, em segundos): saida 3, a prova NAO aconteceu (31/12: com 8 na fila, 50 min era pouco).
 # Prova que ja esta dentro de uma vaga (EET_VAGA_DENTRO) nao pede outra: roda direto.
+case "${1:-}" in ""|-*) echo "uso: vaga.sh COMANDO...   ('${1:-}' nao e comando; nada entrou na fila)"; exit 2;; esac
 [ -z "${EET_VAGA_DENTRO:-}" ] || exec "$@"
 export EET_VAGA_DENTRO=1
 L=${EET_VAGA_DIR:-$HOME/.cache/eet-vaga}; J=${EET_VAGA_JOGO:-BaldursGateII}; P=${EET_VAGA_PAUSA:-5}; mkdir -p "$L"; T=${EET_VAGA_ESPERA:-10800}; fim=$((SECONDS+T))

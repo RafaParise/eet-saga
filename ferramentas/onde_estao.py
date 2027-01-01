@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provar_detectar as d  # noqa: E402
 import provar_resistencias as q  # noqa: E402
 import provar_risco as r  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 
 def onde(save, prefixo="uvq"):
@@ -24,6 +25,6 @@ def onde(save, prefixo="uvq"):
 
 
 if __name__ == "__main__":
-    ss = {struct.unpack_from("<I", q.v.gam_de(s).read_bytes(), 8)[0]: s for x in ("s1", "s0") for s in Path(sys.argv[1]).glob(f"{x}/000000001-*")}
-    for t in sorted(ss):
-        print(t - min(ss), *(f"{n}:{v[1]}.{v[2]}{'*' if v[3] else ''}" for n, v in sorted(onde(ss[t], *sys.argv[2:3]).items())))
+    ss = sr.da_partida(sys.argv[1], "s[01]")
+    for s in ss:
+        print(sr.relogio(s) - sr.relogio(ss[0]), *(f"{n}:{v[1]}.{v[2]}{'*' if v[3] else ''}" for n, v in sorted(onde(s, *sys.argv[2:3]).items())))

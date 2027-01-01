@@ -22,6 +22,7 @@ import provar_dupla as d  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_tela_dupla as t  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 MULTI = {7: "FIGHTER_MAGE", 8: "FIGHTER_CLERIC", 9: "FIGHTER_THIEF", 10: "FIGHTER_MAGE_THIEF", 13: "MAGE_THIEF", 14: "CLERIC_MAGE", 15: "CLERIC_THIEF",
          16: "FIGHTER_DRUID", 17: "FIGHTER_MAGE_CLERIC", 18: "CLERIC_RANGER"}
@@ -267,7 +268,7 @@ def main(argv=None):
         p.rodar(o.copia, o.destino, {f"g{n}": fases(x, grupos[n]) for n in quais}, passos, base=bases, ganchos=GANCHOS, extra=extra)
     ruim = falta = 0
     for n in quais:
-        saves = sorted((o.destino / f"g{n}" / "save").glob("000000001-*"), key=lambda q: struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0])
+        saves = sr.em_ordem((o.destino / f"g{n}" / "save").glob("000000001-*"))
         if len(saves) != len(NIVEIS):
             print(f"SEM PROVA: grupo {n} com {len(saves)} de {len(NIVEIS)} saves")
             falta = 1

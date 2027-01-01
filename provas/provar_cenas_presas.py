@@ -23,6 +23,7 @@ import foto_jogo as f  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_boo  # noqa: E402
 import provar_reforma as r  # noqa: E402
+import saves_rapidos  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 E = r.eval_
@@ -78,9 +79,14 @@ def passos(caso):
     return "log:UVREF.chegou espera:3 foto:chegou espera:20 foto:cena " + "log:UVREF.livre " * 4 + "foto:livre log:UVREF.fim saves:s0,1 foto:fim"
 
 
+def mais_nova(pasta):
+    """a gravacao rapida mais nova. Nem a data nem o numero servem: o motor guarda 4 e a 5a entra por cima da 1a, com o nome sem numero"""
+    return saves_rapidos.mais_novo(x for x in Path(pasta).glob("000000001-*") if (x / "BALDUR.gam").is_file())
+
+
 def neera_na_historia(pasta):
     """a cena da Ponte foi ate o fim? (OHN_NEERA_RENC, que a ultima parte dela escreve); None sem save"""
-    x = max((x for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), key=lambda x: (len(x.name), x.name), default=None)  # a mais nova, pelo nome
+    x = mais_nova(pasta)
     g = x and x / "BALDUR.gam"
     return None if not g else {k.lower(): v for k, v in provar_boo.variaveis(g.read_bytes()).items()}.get("ohn_neera_renc", 0) == 1
 

@@ -15,6 +15,7 @@ from pathlib import Path
 
 import provar_poderes_classe as pc
 import provar_risco as r_risco
+import saves_rapidos as sr
 
 t, p, v, mm, r, E = pc.t, pc.p, pc.v, pc.mm, pc.r, pc.E
 vida = pc.vida
@@ -126,7 +127,7 @@ def main(argv=None):
     if len(ss) != 2:
         print(f"SEM PROVA: {len(ss)} saves de 2")
         return 2
-    ultimo = max((o.destino / "vazios/s0").glob("000000001-*"), key=lambda s: struct.unpack_from("<I", v.gam_de(s).read_bytes(), 8)[0])
+    ultimo = sr.mais_novo((o.destino / "vazios/s0").glob("000000001-*"))
     js = julgar(*ss, lugares(ultimo))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRO':9} {z}" for ok, z in js), sep="\n")
     return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))

@@ -18,6 +18,7 @@ import provar_progressao as g  # noqa: E402
 import provar_volta as v  # noqa: E402
 import ver_ficha_raca as ver  # noqa: E402
 from provar_reforma import eval_  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 # nome: (raca com que nasce, o que recebe, bonus no comeco, % do gravado que a ficha mostra no fim, efeitos de experiencia no fim)
 GENTE = {"humano": (1, (), 110, 110, [110]), "aasimar": (1, ('SetGlobal("SUBRACE","LOCALS",1)', 'ApplySpellRES("SR_AASIM",Myself)'), 110, 95, [95]), "elfo": (2, (), None, 100, []),
@@ -71,7 +72,7 @@ def main(argv=None):
             erros = [x for x in linhas if x.startswith("ERRO") and "attributeItems" not in x and "argument #1 to 'ipairs'" not in x]
             ruins += len(erros)
             print(*erros, sep="\n", end="")
-    ps = sorted((a.destino / "xp/save").glob("000000001-*"), key=lambda q: (struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0], len(q.name)))
+    ps = sr.em_ordem((a.destino / "xp/save").glob("000000001-*"))
     if len(ps) < 2:
         print(f"{len(ps)} save(s), faltou")
         return 2

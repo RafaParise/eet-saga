@@ -21,6 +21,7 @@ import provar_progressao as g  # noqa: E402
 import provar_tela_dupla as t  # noqa: E402
 import provar_volta as v  # noqa: E402
 from provar_reforma import eval_  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 NIVEIS = (5, 10)
 CLASSE = {"guerreiro": "FIGHTER", "patrulheiro": "RANGER", "clerigo": "CLERIC", "mago": "MAGE", "ladrao": "THIEF", "xama": "SHAMAN"}
@@ -98,7 +99,7 @@ def main(argv=None):
         gam.write_bytes(v.montar(b, equipe, marca=False))  # o nome interno fica None: com outro nome o jogo os toma por recrutas e da os poderes do nivel 1 de novo (30/12)
         p.rodar(o.copia, o.destino, {"sobe": fases(x, o.so)}, {"sobe": "log:UVREF.fim " * 2 + f"foto:fim saves:save,{len(NIVEIS)}"}, base={"sobe": base},
                 ganchos=g.GANCHOS, extra=d.GASTA + t.AJUDA + pc.AJUDA)
-    saves = sorted((o.destino / "sobe/save").glob("000000001-*"), key=lambda q: struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0])
+    saves = sr.em_ordem((o.destino / "sobe/save").glob("000000001-*"))
     if len(saves) != len(NIVEIS):
         print(f"SEM PROVA: {len(saves)} de {len(NIVEIS)} saves")
         return 2

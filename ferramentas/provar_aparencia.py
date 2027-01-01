@@ -153,7 +153,7 @@ def main(argv=None):
                 p.unlink(missing_ok=True)
     ruim = 0
     for nome in casos:
-        fichas = [aparencia(q.protagonista(g)) for g in sorted(q.lidos(a.destino / nome), key=lambda g: struct.unpack_from("<I", g, 8)[0])]
+        fichas = [aparencia(q.protagonista(g)) for g in q.lidos(a.destino / nome)]
         print(nome, f"(pedido 0x{CASOS[nome][0]:04X} {CORES}):", *(fichas or ["SEM SAVE"]), sep="\n   ")
         ruim |= not fichas
     return int(ruim)

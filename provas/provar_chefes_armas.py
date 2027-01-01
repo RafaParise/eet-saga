@@ -461,7 +461,7 @@ def da_classe(so, classe, f, tem, ler, alvo, momento, ca, travas, efeito, alvos,
     def nota(d):
         enc, = struct.unpack_from("<I", d, 0x60)
         return (so.dano(d) - enc + 9) * chance(tac0 - enc - 4, ca) if so.dano(d) else 0
-    f, roupa, magias, antes, cura, _, rapidos, efs = so.montar_pessoa(classe, f, tem, ler, alvo, momento, *travas, efeito, nota=nota, fora=(*so.EXPLODE, "SPWI503"), bebidas=(*ANTES, *seca))
+    f, roupa, magias, antes, cura, _, rapidos, efs = so.montar_pessoa(classe, f, tem, ler, alvo, momento, *travas, efeito, nota=nota, fora=(*so.EXPLODE, "SPWI503", "SPWI217"), bebidas=(*ANTES, *seca))
     f = bytearray(so.com_itens(f, [*((q, n, 0) for q, n in roupa), *((q, n, 1 + veloz) if n == ANTES[0] else (q, n, k) for q, n, k in rapidos), *((RAPIDO + len(rapidos) + i, q, 1) for i, q in enumerate(forca))], efs))
     f[0x248:0x270] = vez.encode().ljust(8, b"\0") + b"None\0\0\0\0" * 4
     todas = [so.res(m[:8]) for v in so.tabelas_da_ficha(f)[1] for m in v[4]]

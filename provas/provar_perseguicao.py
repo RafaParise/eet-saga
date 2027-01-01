@@ -61,14 +61,14 @@ def segundo_morto(g):
 
 
 def ultimo_gam(pasta):
-    s = max((x for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), key=lambda x: (len(x.name), x.name), default=None)
+    s = c.mais_nova(pasta)
     return (s / "BALDUR.gam").read_bytes() if s else None
 
 
 def lugares(pasta):
     """(onde esta o 1o da equipe, [posicao] dos goblins do roteiro, vida dele, tempo de jogo)"""
-    # a mais nova pelo NOME ("-2" no fim): as duas chegam copiadas na mesma hora, e pela data saia a primeira (26/12/2026: dei "ninguem veio" com o heroi morto por eles)
-    s = max((x for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), key=lambda x: (len(x.name), x.name), default=None)
+    # nunca pela data: as duas chegam copiadas na mesma hora, e saia a primeira (26/12/2026: dei "ninguem veio" com o heroi morto por eles)
+    s = c.mais_nova(pasta)
     if not s:
         return None
     g = (s / "BALDUR.gam").read_bytes()

@@ -25,6 +25,7 @@ import lugar_aberto as la  # noqa: E402
 import medir_estados as me  # noqa: E402
 import provar_invocados as pi  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 q, E = pi.q, pi.E
 EQUIPE, NEUTRO, INIMIGO, VIDA = 2, 128, 255, 3000
@@ -163,8 +164,7 @@ def vida(f):
 
 
 def ler(destino, caso):
-    out = {struct.unpack_from("<I", q.v.gam_de(s).read_bytes(), 8)[0]: s for s in (destino / caso / "s0").glob("000000001-*")}
-    return [(t, {n: f for n, (_, _, f) in pi.gente(out[t])[0].items()}) for t in sorted(out)]
+    return [(sr.relogio(s), {n: f for n, (_, _, f) in pi.gente(s)[0].items()}) for s in sr.em_ordem((destino / caso / "s0").glob("000000001-*"))]
 
 
 def numero(linhas, nome):

@@ -220,7 +220,7 @@ def main(argv=None):
     x = auditar_feiticos.Feiticos(o.copia)
     notas = {}
     for n in quais:
-        saves = sorted((z for z in q.lidos(o.destino / f"s{n}")), key=lambda z: struct.unpack_from("<I", z, 8)[0])[1:]
+        saves = q.lidos(o.destino / f"s{n}")[1:]
         if len(saves) != 4:
             print(f"SEM PROVA: grupo {n} com {len(saves)} de 4 saves")
             falta = 1

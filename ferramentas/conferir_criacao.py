@@ -25,7 +25,7 @@ def main(argv=None):
     raiz = Path((argv or sys.argv[1:] or [Path.home() / "Jogos/_fotos-provas"])[0])
     ruim = 0
     for nome, quer in QUER.items():
-        saves = sorted(lidos(raiz / f"final-cria-{nome}"), key=lambda g: struct.unpack_from("<I", g, 8)[0])
+        saves = lidos(raiz / f"final-cria-{nome}")
         if not saves:
             print(f"{nome}: sem save")
             return 2

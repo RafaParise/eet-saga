@@ -23,6 +23,7 @@ import provar_progressao as g  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_tela_dupla as t  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 VELHA, EMPATA, VOLTA = 5, 5, 7
 JUNTA = {frozenset(n.split("_")): c for c, n in g.MULTI.items() if n.count("_") == 1}
@@ -172,7 +173,7 @@ def main(argv=None):
                 ganchos=GANCHOS, extra=d.GASTA + t.AJUDA + pc.AJUDA + INIMIGO)
     ruim = falta = 0
     for n in quais:
-        saves = sorted((o.destino / f"d{n}" / "save").glob("000000001-*"), key=lambda q: struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0])
+        saves = sr.em_ordem((o.destino / f"d{n}" / "save").glob("000000001-*"))
         if len(saves) != 3:
             print(f"SEM PROVA: grupo {n} com {len(saves)} de 3 saves")
             falta = 1

@@ -19,6 +19,7 @@ import comparar_personagem as c  # noqa: E402
 import equipe_padrao as q  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import prova_rapida as rapida  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 LUGAR = {n: i for i, n in enumerate("OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER".split(), 1)}  # .chr: linha na lista; os seis vem no alto (P97)
 # nome do campo: (onde, tamanho) na ficha CRE V1.0
@@ -82,7 +83,8 @@ def nome_do_save(pasta):
 
 
 def lidos(pasta):
-    return [p.read_bytes() for p in (pasta / "save").glob("*/*") if p.name.lower() == "baldur.gam"]
+    """os saves da pasta, do mais velho para o mais novo (a partida de origem vem antes)"""
+    return [sr.gam_de(s).read_bytes() for s in sr.em_ordem(p.parent for p in (pasta / "save").glob("*/*") if p.name.lower() == "baldur.gam")]
 
 
 def uma(jogo, destino, nome):
@@ -117,7 +119,7 @@ def main(argv=None):
             ruim = 2
             continue
         pronto = (a.jogo / "characters" / f"{n}.chr").read_bytes()
-        cre = protagonista(max(gams, key=lambda g: struct.unpack_from("<I", g, 8)[0]))  # o mais avancado
+        cre = protagonista(gams[-1])
         ref = struct.unpack_from("<i", cre, BIO)[0]
         bio = a.jogo / "characters" / f"{n}.bio"
         texto = tlk[ref][1] if 0 <= ref < len(tlk) else None

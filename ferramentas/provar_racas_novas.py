@@ -19,6 +19,7 @@ import provar_progressao as g  # noqa: E402
 import provar_volta as v  # noqa: E402
 import ver_ficha_raca as ver  # noqa: E402
 from provar_reforma import eval_  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 CASOS = {"a": [("orc", 1), ("goblin", 1), ("hobgoblin", 1), ("kobold", 1), ("gnoll", 1)],
          "b": [("bugbear", 1), ("meio-ogro", 1), ("ogro", 1), ("ogro mago", 5), ("humano", 5)],
@@ -112,7 +113,7 @@ def main(argv=None):
             ruins += len(erros)
             print(*erros, sep="\n")
     for caso, gente in casos.items():
-        ps = sorted((a.destino / caso / "save").glob("000000001-*"), key=lambda q: (struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0], len(q.name)))
+        ps = sr.em_ordem((a.destino / caso / "save").glob("000000001-*"))
         if len(ps) < 2:
             print(f"{caso}: {len(ps)} save(s), faltou")
             ruins += 1

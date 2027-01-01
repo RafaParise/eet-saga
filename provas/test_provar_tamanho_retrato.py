@@ -38,7 +38,7 @@ def test_a_conversa_sai_dos_passos_da_eet_sem_esperar_save(monkeypatch, tmp_path
 
 def test_quem_fala_e_um_morador_com_o_retrato_e_ele_sai_no_fim(monkeypatch, tmp_path):
     b = P.morador(bytes(0x2D4), "BERSES")
-    assert (b[0x34:0x3C], b[0x270], b[0x280:0x287], b[0x2CC:0x2D4]) == (b"BERSES\0\0", 128, b"uvretr\0", b"GORION3\0")
+    assert (b[0x34:0x3C], b[0x270], b[0x280:0x287], b[0x2CC:0x2D4]) == (b"BERSES\0\0", 128, b"uvretr\0", b"uvretr\0\0")
     assert 'CreateCreatureObjectOffset("uvretr"' in P.CHAMA and '"uvretr",StartDialogNoSet(Player1)' in P.FALA
     o = tmp_path / "_prova-x/override"
     o.mkdir(parents=True)
@@ -50,10 +50,22 @@ def test_quem_fala_e_um_morador_com_o_retrato_e_ele_sai_no_fim(monkeypatch, tmp_
         (o / f"{nome}.chr").write_bytes(bytes(0x28) + (0x2C).to_bytes(4, "little") + bytes(0x100))
     (o / "BEORNEN.cre").write_bytes(bytes(0x2D4))
     vistos = []
-    monkeypatch.setattr(P, "conversar", lambda j, d, n: vistos.append((o / "uvretr.cre").is_file()) or d / "nada.png")
+    monkeypatch.setattr(P, "conversar", lambda j, d, n: vistos.append((o / "uvretr.cre").is_file() and (o / "uvretr.dlg").is_file()) or d / "nada.png")
     monkeypatch.setattr(P.sys, "argv", ["x", "--conversa", str(tmp_path / "_prova-x"), str(tmp_path / "d")])
     assert P.main() == 2
-    assert vistos == [True] and not (o / "uvretr.cre").exists() and (o / "BERSES.bmp").read_bytes() == b"velho"
+    assert vistos == [True] and not list(o.glob("uvretr.*")) and (o / "BERSES.bmp").read_bytes() == b"velho"
+
+
+def test_a_conversa_comeca_por_um_estado_com_condicao():
+    """sem condicao (gatilho -1) o motor nao comeca a conversa: a GORION3 deu 4 ensaios sem medida"""
+    import struct
+    b = P.conversa(7)
+    n, estado, saidas, saida, gatilhos, quantos = struct.unpack_from("<6I", b, 8)
+    fala, primeira, tem, gatilho = struct.unpack_from("<3Ii", b, estado)
+    onde, tam = struct.unpack_from("<2I", b, gatilhos + 8 * gatilho)
+    assert (n, saidas, quantos, fala, primeira, tem, gatilho) == (1, 1, 1, 7, 0, 1, 0)
+    assert b[onde:onde + tam].strip() == b"True()" and onde + tam == len(b)
+    assert struct.unpack_from("<I", b, saida)[0] == 8
 
 
 def test_trocar_nao_mexe_na_copia_que_partilha_o_arquivo(tmp_path):

@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import provar_talentos as t
+import saves_rapidos as sr
 
 p, v, mm, r, E, pr = t.p, t.v, t.mm, t.r, t.E, t.pr
 PALADINO, DRUIDA = 6, 11
@@ -87,8 +88,7 @@ def sopros(f):
 
 
 def dos_saves(pasta):
-    out = {struct.unpack_from("<I", v.gam_de(s).read_bytes(), 8)[0]: s for s in Path(pasta).glob("s0/000000001-*")}
-    return [pr.por_nome(out[z]) for z in sorted(out)]
+    return [pr.por_nome(s) for s in sr.em_ordem(Path(pasta).glob("s0/000000001-*"))]
 
 
 def julgar(ss, castigo, formas, sala):

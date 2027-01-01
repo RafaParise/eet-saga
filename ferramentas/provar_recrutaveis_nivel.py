@@ -23,6 +23,7 @@ import provar_cancoes as can  # noqa: E402
 import provar_pericias as pp  # noqa: E402
 import provar_progressao as g  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 MORTO, PEDRA = 0xF40, 0x80  # estados de morte; petrificada (Branwen) se cura no jogo e sobe
 SUBRACA = dict.fromkeys(("SR_VCBA", "SR_HAER"), "regra do mod Subrace, que da bonus em troca; sai com o P84")  # efeito 104
@@ -379,7 +380,7 @@ def main(argv=None):
     altos, ruim, falta, bons = de_alto_nivel(x), 0, [], 0
     for n, grupo in grupos.items():
         # o jogo so guarda quatro gravacoes rapidas: a da entrada e copiada antes de a quinta passar por cima
-        ordem = lambda onde: sorted((o.destino / n / onde).glob("000000001-*"), key=lambda y: struct.unpack_from("<I", g.v.gam_de(y).read_bytes(), 8)[0])  # noqa: E731
+        ordem = lambda onde: sr.em_ordem((o.destino / n / onde).glob("000000001-*"))  # noqa: E731
         saves = ordem("antes")[:1] + ordem("save")
         if len(saves) != len(PARADAS) + 1:
             print(f"SEM PROVA: {n} com {len(saves)} de {len(PARADAS) + 1} saves ({', '.join(q.nome for q in grupo)})")

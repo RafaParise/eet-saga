@@ -22,6 +22,7 @@ import provar_cancoes as can  # noqa: E402
 import provar_passagem as pas  # noqa: E402
 import provar_volta as v  # noqa: E402
 from lojas_itens import Leitor, res  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E = p.r.eval_
 AREA = "BG2600"
@@ -243,7 +244,7 @@ def novo_em(depois, antes):
     def jogo(x):
         return next((y.read_bytes() for y in sorted(x.iterdir()) if y.name.lower() == "baldur.gam"), b"")
     tinha = {x.name: jogo(x) for x in antes.glob("000000001-*")} if antes else {}
-    novos = [x for x in sorted(depois.glob("000000001-*")) if tinha.get(x.name) != jogo(x)]
+    novos = [x for x in sr.em_ordem(depois.glob("000000001-*")) if tinha.get(x.name) != jogo(x)]
     return novos[-1] if novos else None
 
 

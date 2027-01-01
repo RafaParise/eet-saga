@@ -25,6 +25,7 @@ import prova_rapida as p  # noqa: E402
 import provar_criaturas_iwd as pi  # noqa: E402
 import provar_magias_novas as mm  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E, NIVEL, LANCA = p.r.eval_, mm.NIVEL, mm.LANCA
 EFF, TDA = 0x3F8, 0x3F4
@@ -180,13 +181,11 @@ def vivos(save):
 
 def lidos(pasta):
     """[(relogio, equipe por nome, criaturas)] na ordem do relogio do jogo"""
-    out = {}
-    for s in pasta.glob("s*/000000001-*"):
+    out = []
+    for s in sr.da_partida(pasta):
         gam = v.gam_de(s).read_bytes()
-        t, = struct.unpack_from("<I", gam, 8)
-        if t not in out:
-            out[t] = (t, {v.c.txt(f[0x280:0x2A0]): f for _, f in v.criados(gam)}, vivos(s))
-    return [out[t] for t in sorted(out)]
+        out.append((sr.relogio(s), {v.c.txt(f[0x280:0x2A0]): f for _, f in v.criados(gam)}, vivos(s)))
+    return out
 
 
 def some_em(f, agora):

@@ -31,6 +31,7 @@ TODAS = {
     "listas": ("P165", False, "listas_sem_guarda.py", ["{C}"]),  # clique fora das linhas
     "chefes": ("P169", False, "provas_da_telemetria.py", ["chefes", "{C}"]),  # so reprova nome fora de CHEFES_LIDOS
     "livros": ("P233", False, E / "livros_da_saga.py", ["{C}", "--conferir"]),
+    "anuncio": ("P322", False, E / "anuncio_repetido.py", ["{C}"]),  # a Evasao dita 42 vezes; a foto do fim nao serve, a recarga limpa o registro
     "prisao": ("P175", True, "provar_prisao_candlekeep.py", ["{C}", "{D}"]),
     "livros-tela": ("P233", True, E / "provar_livros.py", ["{C}", "{D}"]),
     "viagem": ("P233 P232", True, E / "provar_viagem.py", ["{C}", "{D}", *SAGA]),

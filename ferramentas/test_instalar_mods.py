@@ -37,13 +37,13 @@ def montar(raiz):
     for nome, zipname, pasta, tp2, _ in M.PASSOS:
         if zipname is None:
             continue
-        # o Subrace vem de zip de TAG (uma pasta a mais no meio) e tem o russo como idioma 0
-        prefixo = "Subrace-mod-0.3.1/" if nome == "subrace" else ""
-        langs = "LANGUAGE ~Russian~ ~ru_RU~\nLANGUAGE ~English~ ~en_US~\n" if nome == "subrace" else "LANGUAGE ~English~\n"
+        # um mod de zip de TAG (uma pasta a mais no meio) e com o russo como idioma 0, como era o Subrace
+        prefixo = "hgo-5.3/" if nome == "hgo" else ""
+        langs = "LANGUAGE ~Russian~ ~ru_RU~\nLANGUAGE ~English~ ~en_US~\n" if nome == "hgo" else "LANGUAGE ~English~\n"
         with zipfile.ZipFile(dl / zipname, "w") as z:
             # O nome do tp2 (caminho completo) deve estar dentro da pasta do mod
-            z.writestr(f"{pasta}/{Path(tp2).name}", langs)
-            z.writestr(f"{pasta}/setup-{pasta}", "weidu de Windows/Linux que nao usamos")
+            z.writestr(f"{prefixo}{pasta}/{Path(tp2).name}", langs)
+            z.writestr(f"{prefixo}{pasta}/setup-{pasta}", "weidu de Windows/Linux que nao usamos")
             if nome == "scs":
                 # o zip publicado traz o texto com CRLF (o git do autor tem LF); binario com bytes CRLF nao se toca
                 z.writestr(f"{pasta}/ai/mago.ssl", "IF\r\n  True()\r\nTHEN\r\n")
@@ -61,6 +61,9 @@ def weidu_falso(chamadas, falhar_em=None, pular=(), saida=0):
     def executar(cmd, cwd, log):
         chamadas.append(cmd)
         tp2 = cmd[-1]
+        if tp2 == "--aplicar":  # o passo do mapa chama o mapa.py, nao o weidu
+            cmd = ["--force-install", "0", "bp-bgt-worldmap/setup-bp-bgt-worldmap.tp2"]
+            tp2 = cmd[-1]
         if falhar_em and falhar_em in tp2:
             return 1
         comps = [int(cmd[i + 1]) for i, a in enumerate(cmd) if a == "--force-install"]
@@ -125,13 +128,24 @@ class Testes(unittest.TestCase):
         self.assertFalse({110, 171, 190} & set(M.CDTWEAKS))  # icones: valem os classicos do Nostalgia 50
         self.assertEqual(next(p[4] for p in M.PASSOS if p[0] == "iwd-menu"), [100])  # nada de XP e criatura de campanha avulsa
         n = M.NOMES.index
-        self.assertEqual(M.NOMES[-24:], ["eet-end", "univo-espera", "itens-iwd", "continuidade", "univo-fichas", "univo-pericias", "univo-classes", "univo-classe-dupla", "party-banter", "banterpack", "a7-banter", "vozes-iwd2", "univo-magias-iwd2", "univo-ocultos", "univo-dominios", "univo-textos", "univo-alto-nivel", "univo-golpes", "univo-estalagem", "univo-figuras", "univo-dificuldade", "univo-gigantes", "univo-tintas", "univo-saga"])
+        self.assertEqual(M.NOMES[-30:], ["eet-end", "univo-espera", "itens-iwd", "continuidade", "univo-fichas", "univo-pericias", "univo-classes", "univo-classe-dupla", "continuidade-5", "univo-dupla-2", "mapa", "univo-dupla-3", "party-banter", "banterpack", "a7-banter", "univo-920", "vozes-iwd2", "univo-950", "univo-magias-iwd2", "univo-ocultos", "univo-dominios", "univo-textos", "univo-alto-nivel", "univo-golpes", "univo-estalagem", "univo-figuras", "univo-dificuldade", "univo-gigantes", "univo-tintas", "univo-saga"])
         self.assertGreater(n("continuidade"), n("iwd-fim"))  # esvazia as listas que o iwd_eet_end cria
         for antes, depois in (("ub", "almateria"), ("almateria", "bggo"), ("hammers", "cdtweaks"), ("iwdification", "scs"),
-                              ("cdtweaks", "scs"), ("subrace", "univo-eet"), ("msfm", "univo-eet"),
-                              ("bggo", "iwd1"), ("iwd1", "iwd2"), ("iwd2", "leui"), ("leui", "iwdification"), ("leui", "subrace"), ("leui", "vozes-iwd"), ("vozes-iwd", "eet-end"), ("scs", "iwd-fim"), ("iwd-fim", "iwd-menu"),
+                              ("cdtweaks", "scs"), ("univo-subracas", "univo-eet"), ("msfm", "univo-eet"),
+                              ("bggo", "iwd1"), ("iwd1", "iwd2"), ("iwd2", "leui"), ("leui", "iwdification"), ("leui", "univo-subracas"), ("leui", "vozes-iwd"), ("vozes-iwd", "eet-end"), ("scs", "iwd-fim"), ("iwd-fim", "iwd-menu"),
                               ("cdtweaks", "nostalgia"), ("nostalgia", "eet-end")):
             self.assertLess(n(antes), n(depois))
+        self.assertNotIn("subrace", M.NOMES)  # P84: fora do WeiDU.log
+        self.assertFalse({740, 750} & {c for p in M.PASSOS if p[2] == "univo_eet" for c in p[4]})  # consertos dele, ja dentro do nosso
+
+    def test_sem_teste_nao_abre_o_jogo_e_nao_grava_teste(self):
+        M.aplicar(self.base, self.dl, M.ler_registro(self.base), "ub", weidu_falso([]), None)
+        feito = M.ler_registro(self.base)["feitos"]["ub"]
+        self.assertEqual((feito["weidu"], "teste" in feito), (0, False))
+
+    def test_texto_em_portugues_antes_do_970(self):
+        self.assertTrue(M.TRADUZ <= set(M.NOMES))
+        self.assertLess(M.NOMES.index("a7-banter"), M.NOMES.index("univo-950"))
 
     def test_leui_no_motor_27(self):
         f = self.raiz / "LeUI/copy/UI.menu"
@@ -313,9 +327,9 @@ class Testes(unittest.TestCase):
         for passo in M.PASSOS:
             self.assertEqual(M.faltam(eet, passo), [], passo[0])
         # pasta do mod direto na raiz do jogo, mesmo vindo de zip de tag
-        self.assertTrue((eet / "subrace/subrace.tp2").is_file())
-        self.assertFalse((eet / "Subrace-mod-0.3.1").exists())
-        sub = next(c for c in chamadas if c[-1].endswith("subrace.tp2"))
+        self.assertTrue((eet / "HiddenGameplayOptions/HiddenGameplayOptions.tp2").is_file())
+        self.assertFalse((eet / "hgo-5.3").exists())
+        sub = next(c for c in chamadas if c[-1].endswith("HiddenGameplayOptions.tp2"))
         self.assertEqual(sub[sub.index("--language") + 1], "1")
         cdt = next(c for c in chamadas if "cdtweaks" in c[-1])
         self.assertEqual(cdt.count("--force-install"), 50)
@@ -474,7 +488,7 @@ class Testes(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             M.aplicar(self.base, self.dl, M.ler_registro(self.base), "scs", executar=weidu_falso(chamadas),
                       teste=jogo_abre, idioma="pt_BR", acrescentar=acrescentar)
-        self.assertEqual(acrescentados, ["classic-movies", "ub", "iwd1", "iwd2", "rupert", "msfm", "hammers", "iwdification", "subrace", "cdtweaks",
+        self.assertEqual(acrescentados, ["classic-movies", "ub", "iwd1", "iwd2", "rupert", "msfm", "hammers", "iwdification", "cdtweaks",
                                          "scs"])
         scs = next(c for c in chamadas if "stratagems" in c[-1])
         self.assertEqual(scs[scs.index("--language") + 1], "1")

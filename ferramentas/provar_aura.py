@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prova_rapida as p  # noqa: E402
 import provar_classes as pc  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E = p.r.eval_
 BOM, MAU, INVOCADO = 0x11, 0x33, 6
@@ -98,7 +99,7 @@ def main(argv=None):
         novo, (x, y) = preparar(gam.read_bytes(), v.gam_de(a.equipe).read_bytes())
         gam.write_bytes(novo)
         p.rodar(a.copia, a.destino, {"aura": fases(x, y)}, {"aura": "log:UVREF.perto foto:perto log:UVREF.fim saves:fim,2 foto:fim"}, base={"aura": pasta})
-    saves = sorted((a.destino / "aura/fim").glob("000000001-*"), key=lambda s: struct.unpack_from("<I", v.gam_de(s).read_bytes(), 8)[0])
+    saves = sr.em_ordem((a.destino / "aura/fim").glob("000000001-*"))
     if len(saves) < 2:
         print(f"SEM PROVA: {len(saves)} save(s)")
         return 2

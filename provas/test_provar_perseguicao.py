@@ -43,6 +43,15 @@ def test_le_a_gravacao_mais_nova_e_nao_a_primeira(monkeypatch, tmp_path):
     assert p.lugares(tmp_path) == ((7, 0), [], 9, 0)
 
 
+def test_a_quinta_gravacao_fica_no_lugar_da_primeira(tmp_path):
+    import struct
+    for n, hora in (("", 50), ("-2", 20), ("-3", 30), ("-4", 40)):
+        (tmp_path / f"000000001-(Abdel)-R{n}").mkdir()
+        (tmp_path / f"000000001-(Abdel)-R{n}/BALDUR.gam").write_bytes(struct.pack("<8sI", b"GAMEV2.0", hora))
+    assert c.mais_nova(tmp_path).name == "000000001-(Abdel)-R" and struct.unpack_from("<I", p.ultimo_gam(tmp_path), 8)[0] == 50
+    assert c.mais_nova(tmp_path / "vazia") is None
+
+
 def test_no_iwd2_o_torak_sai_antes_do_alerta(monkeypatch):
     junto = lambda: " ".join(x for _, x in p.fases("visivel-velho"))
     assert "Torak1" not in junto()

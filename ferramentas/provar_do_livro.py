@@ -21,6 +21,7 @@ import conferir_magias_que_valem as c  # noqa: E402
 import lugar_aberto as la  # noqa: E402
 import provar_invocados as pi  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 q, E = pi.q, pi.E
 VIDA, MAGO, CLERIGO, NEUTRO, AMIGO, MAU = 3000, 1, 3, 128, pi.ALIADO, pi.INIMIGO
@@ -92,12 +93,12 @@ def efeitos(f):
 
 def ler(pasta):
     """[(segundo, {nome: ficha}, ficha do protagonista)] na ordem do relogio"""
-    out = {}
-    for s in Path(pasta).glob("s*/000000001-*"):
+    out = []
+    for s in sr.da_partida(pasta):
         g = q.v.gam_de(s).read_bytes()
         o, t = struct.unpack_from("<II", g, struct.unpack_from("<I", g, 0x20)[0] + 4)
-        out[struct.unpack_from("<I", g, 8)[0]] = ({n: f for n, (_, _, f) in pi.gente(s)[0].items()}, g[o:o + t])
-    return [(t, *out[t]) for t in sorted(out)]
+        out.append((sr.relogio(s), {n: f for n, (_, _, f) in pi.gente(s)[0].items()}, g[o:o + t]))
+    return out
 
 
 def julgar(saves):

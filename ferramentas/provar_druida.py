@@ -18,6 +18,7 @@ import provar_kits_livro as k  # noqa: E402
 import provar_volta as v  # noqa: E402
 from fontes_classes import poderes  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 DRUIDA, XP, NIVEIS = 11, (35001, 3450001, 4700001), (7, 18, 24)
 TIPOS = (("clabdr01", 0), ("clabdr02", 0x4010), ("clabdr03", 0x4011), ("clabdr04", 0x4012))
@@ -30,11 +31,6 @@ def armas(ficha):
     """as garras de forma que a ficha do save carrega"""
     o, n = struct.unpack_from("<II", ficha, 0x2BC)
     return sorted({x for i in range(n) if (x := v.c.txt(ficha[o + 20 * i:o + 20 * i + 8]).upper()) in GARRAS})
-
-
-def em_ordem(gams):
-    """um save por passo, pelo relogio do jogo: com o PC cheio a copia do passo 5 ja trazia o save do 6 (26/12)"""
-    return [g for _, g in sorted({struct.unpack_from("<I", g, 8)[0]: g for g in gams}.items())]
 
 
 def fases_formas():
@@ -77,7 +73,7 @@ def formas(a):
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, pc.nua(ficha, DRUIDA, 0, (24, 1)))]))
         passos = " ".join(f"log:UVREF.virou.{m} espera:2 foto:{i}-{m.lower()} saves:s{i},{i}" for i, m in enumerate([m for m, _ in FORMAS] + [VOLTA], 1))
         p.rodar(a.copia, destino, {"formas": fases_formas()}, {"formas": passos + " log:UVREF.fim"}, base={"formas": pasta})
-    saves = em_ordem(v.gam_de(x).read_bytes() for x in (destino / "formas").glob("s[0-9]*/000000001-*"))
+    saves = [v.gam_de(x).read_bytes() for x in sr.da_partida(destino / "formas", "s[0-9]*")]  # com o PC cheio a copia do passo 5 ja trazia o save do 6 (26/12)
     if len(saves) != len(FORMAS) + 1:
         print(f"SEM PROVA: {len(saves)} saves diferentes, esperava {len(FORMAS) + 1}")
         return 2

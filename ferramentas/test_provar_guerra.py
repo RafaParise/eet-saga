@@ -249,15 +249,13 @@ def test_o_julgamento_soma_os_caidos():
 def test_o_quinto_save_rapido_vai_por_cima_do_primeiro(tmp_path):
     from provar_estresse_itens import novo_em
 
-    def etapa(nome, **saves):
-        for n, x in saves.items():
-            d = tmp_path / nome / f"000000001-(Abdel)-{n}"
+    def etapa(nome, *relogios):
+        for n, x in enumerate(relogios, 1):
+            d = tmp_path / nome / ("000000001-(Abdel)-R" + (f"-{n}" if n > 1 else ""))
             d.mkdir(parents=True)
-            (d / "BALDUR.gam").write_bytes(x)
+            (d / "BALDUR.gam").write_bytes(b"GAMEV2.0" + x.to_bytes(4, "little"))
         return tmp_path / nome
-    a = etapa("a", R=b"1", R2=b"2", R3=b"3")
-    b = etapa("b", R=b"1", R2=b"2", R3=b"3", R4=b"4")
-    c = etapa("c", R=b"5", R2=b"2", R3=b"3", R4=b"4")
-    assert novo_em(a, None).name.endswith("R3")
-    assert novo_em(b, a).name.endswith("R4") and novo_em(c, b).name.endswith("-R")
+    a, b, c = etapa("a", 10, 20, 30), etapa("b", 10, 20, 30, 40), etapa("c", 50, 20, 30, 40)
+    assert novo_em(a, None).name.endswith("R-3")
+    assert novo_em(b, a).name.endswith("R-4") and novo_em(c, b).name.endswith("-R")
     assert novo_em(c, c) is None

@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import provar_risco as r
+import saves_rapidos as sr
 
 a, af, p, v, mm, E = r.a, r.af, r.p, r.v, r.mm, r.E
 VIDA, CHEIA, GOLPE, VEZES, NAT = 150, 400, 100, 100, 20
@@ -195,8 +196,7 @@ def por_nome(save):
 
 
 def dos_saves(pasta):
-    out = {struct.unpack_from("<I", v.gam_de(s).read_bytes(), 8)[0]: s for s in Path(pasta).glob("s0/000000001-*")}
-    return [por_nome(out[t]) for t in sorted(out)]
+    return [por_nome(s) for s in sr.em_ordem(Path(pasta).glob("s0/000000001-*"))]
 
 
 def tem(f, op):

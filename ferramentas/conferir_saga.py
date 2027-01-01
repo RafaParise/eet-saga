@@ -21,7 +21,7 @@ import instalar_mods as im
 
 # passo -> chaves do traduzir_mods.py
 TEXTOS = {"classic-movies": ["classic-movies"], "ub": ["ub"], "rupert": ["rupert"], "msfm": ["msfm"], "hammers": ["hammers"],
-          "iwdification": ["iwdification", "iwdification-magias"], "subrace": ["subrace"], "cdtweaks": ["cdtweaks"],
+          "iwdification": ["iwdification", "iwdification-magias"], "cdtweaks": ["cdtweaks"],
           "scs": ["scs", "scs-som"]}
 TELBGT = "override/K#TELBGT.bcs"
 ITEM, UMA_PASSADA = b"\n16432 ", 35     # UMA passada do EET_end soma 35 PartyHasItem (a foto de antes nao tem nenhum; os bytes nao servem: o 1650 tambem escreve ali, 26/12/2026)

@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prova_rapida as p  # noqa: E402
 import provar_cancoes as can  # noqa: E402
-import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E = p.r.eval_
 VIDA = (18, 120, 2)
@@ -88,7 +88,7 @@ def main(argv=None):
     if not a.so_comparar:
         r = p.rodar(a.copia, a.destino, {"usa": fases()}, {"usa": "log:UVREF.fim saves:fim,2 clique:LEFT_SIDEBAR/16307 espera:3 foto:mochila clique:479,428 espera:1.5 clique:867,296 espera:1.5 foto:rapido"}, base=a.base)
         print(*(x for x in r["usa"] if x.startswith("ERRO")), sep="\n", end="")
-    saves = sorted((a.destino / "usa/fim").glob("000000001-*"), key=lambda x: struct.unpack_from("<I", v.gam_de(x).read_bytes(), 8)[0])
+    saves = sr.em_ordem((a.destino / "usa/fim").glob("000000001-*"))
     if len(saves) < 2:
         print(f"SEM PROVA: {len(saves)} save(s)")
         return 2

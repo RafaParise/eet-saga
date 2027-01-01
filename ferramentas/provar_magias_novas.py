@@ -28,6 +28,7 @@ import provar_criaturas_iwd as pi  # noqa: E402
 import provar_equipe as q  # noqa: E402
 import provar_progressao as g  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E = p.r.eval_
 NIVEL, VIDA = 20, 400
@@ -187,13 +188,11 @@ def do_arquivo(d, nivel=NIVEL):
 
 def lidos(pasta):
     """[(relogio, fichas da equipe por nome, criaturas vivas das areas)] de todos os saves copiados, na ordem do relogio do jogo"""
-    out = {}
-    for s in pasta.glob("s*/000000001-*"):
+    out = []
+    for s in sr.da_partida(pasta):
         gam = v.gam_de(s).read_bytes()
-        t = struct.unpack_from("<I", gam, 8)[0]
-        if t not in out:
-            out[t] = (t, {v.c.txt(f[0x280:0x2A0]): f for _, f in v.criados(gam)}, bichos(s))
-    return [out[t] for t in sorted(out)]
+        out.append((sr.relogio(s), {v.c.txt(f[0x280:0x2A0]): f for _, f in v.criados(gam)}, bichos(s)))
+    return out
 
 
 def bichos(save):

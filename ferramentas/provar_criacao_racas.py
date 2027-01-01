@@ -21,6 +21,7 @@ import gerar_aparencias as ga  # noqa: E402
 import gerar_racas as gr  # noqa: E402
 import provar_volta as v  # noqa: E402
 import ver_ficha_raca as ver  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 FOTOS = Path.home() / "Jogos/_fotos-provas"
 LETRA = {"guerreiro": "g", "clerigo": "c", "ladrao": "l", "mago": "m", "xama": "x", "patrulheiro": "p"}
@@ -77,7 +78,7 @@ def corpo(raca, classe, sexo):
 
 def ficha(pasta):
     """a pessoa da gravacao rapida mais nova, pelo relogio do jogo (a data do arquivo e a da copia, nao serve)"""
-    ps = sorted((pasta / "save").glob("000000001-*"), key=lambda q: struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0])
+    ps = sr.em_ordem((pasta / "save").glob("000000001-*"))
     return next(iter(ver.pessoas(v.gam_de(ps[-1]).read_bytes())))[1] if ps else None
 
 

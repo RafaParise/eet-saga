@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lugar_aberto as la  # noqa: E402
 import provar_invocados as pi  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 q, E = pi.q, pi.E
 VIDA, MAGO, CLERIGO = 3000, 1, 3
@@ -56,10 +57,9 @@ def fases():
 
 def ler(pasta):
     """{alvo: [perda em cada save, na ordem do relogio]}"""
-    saves = {struct.unpack_from("<I", q.v.gam_de(s).read_bytes(), 8)[0]: s for s in Path(pasta).glob("s*/000000001-*")}
     out = {}
-    for t in sorted(saves):
-        for n, (_, _, f) in pi.gente(saves[t])[0].items():
+    for s in sr.da_partida(pasta):
+        for n, (_, _, f) in pi.gente(s)[0].items():
             if n.startswith("uvqt"):
                 out.setdefault(n, []).append(VIDA - struct.unpack_from("<h", f, 0x24)[0])
     return out

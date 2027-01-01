@@ -17,10 +17,6 @@ class Formas(unittest.TestCase):
         self.assertIn("CDIDRPB", d.conferir_formas([CERTO[0], ["BRBRP", "CDIA481"], *CERTO[2:]])[0])
         self.assertIn("SPCL611", d.conferir_formas([[], *CERTO[1:]])[0])
 
-    def test_ordem_pelo_relogio(self):
-        g = [b"GAMEV2.0" + n.to_bytes(4, "little") for n in (30, 10, 20, 30)]
-        self.assertEqual(d.em_ordem(g), [g[1], g[2], g[0]])
-
 
 if __name__ == "__main__":
     unittest.main()

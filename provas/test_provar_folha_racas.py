@@ -25,3 +25,20 @@ def test_nomes_nao_se_repetem_e_cabem_no_arquivo():
 
 def test_gnomo_ao_lado_do_anao_e_todas_as_racas():
     assert sorted(f.ORDEM) == list(range(15)) and abs(f.ORDEM.index(2) - f.ORDEM.index(4)) == 1
+
+
+def casas(n):
+    """as casas da 1a linha da foto, na ordem"""
+    import re
+    return [int(x) for x in re.findall(r"CreateCreature\(.*?\[(\d+)\.", next(c for _, c in f.fases(1, 0, n) if "CreateCreature" in c))]
+
+
+def test_quinze_racas_ficam_onde_sempre_ficaram():
+    assert casas(15) == [f.MEIO[0] + 50 * (c - 7) for c in range(15)]
+
+
+def test_poucas_racas_ficam_largas_centradas_e_dentro_do_corte():
+    for n in (1, 2, 7, 8):
+        x = casas(n)
+        assert len(x) == n and abs(sum(x) / n - f.MEIO[0]) <= 1 and max(x) - min(x) <= 700
+        assert all(b - a >= 99 for a, b in zip(x, x[1:]))

@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lugar_aberto as la  # noqa: E402
 import provar_invocados as pi  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 q, E = pi.q, pi.E
 MOLDE, PASSADAS = "bg5201", 3
@@ -75,8 +76,7 @@ def heroi(gam):
 
 
 def ler(pasta):
-    gs = {struct.unpack_from("<I", g, 8)[0]: g for s in Path(pasta).glob("s*/000000001-*") for g in [q.v.gam_de(s).read_bytes()]}
-    return [heroi(gs[t]) for t in sorted(gs)]
+    return [heroi(q.v.gam_de(s).read_bytes()) for s in sr.da_partida(pasta)]
 
 
 def julgar(v):

@@ -17,6 +17,7 @@ import conferir_cancoes as c  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_paladino as pal  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E = p.r.eval_
 BASE = Path.home() / ".cache/eet-prova-volta/base"
@@ -79,7 +80,7 @@ def main(argv=None):
     if not a.so_comparar:
         r = p.rodar(a.copia, a.destino, {"canta": roteiro}, {"canta": "log:UVREF.alta foto:alta log:UVREF.propria foto:propria log:UVREF.fim saves:fim,3"}, base=a.base)
         print(*(x for x in r["canta"] if x.startswith("ERRO")), sep="\n", end="")
-    saves = sorted((a.destino / "canta/fim").glob("000000001-*"), key=lambda x: struct.unpack_from("<I", v.gam_de(x).read_bytes(), 8)[0])
+    saves = sr.em_ordem((a.destino / "canta/fim").glob("000000001-*"))
     if len(saves) < 3:
         print(f"SEM PROVA: {len(saves)} save(s)")
         return 2

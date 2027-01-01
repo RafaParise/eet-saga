@@ -22,6 +22,7 @@ import prova_rapida as p  # noqa: E402
 import provar_magias_novas as pn  # noqa: E402
 import provar_ocultos as po  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E, EU = pn.E, pn.LANCA
 AREA, PORTA, ESPADA = "id8009", "AR8009Trap1", (919, 1390)
@@ -115,7 +116,7 @@ def main(argv=None):
     ruim = falta = 0
     for n in casos:
         onde = [x[EU] for _, x in sorted(po.lugares(a.destino / n).items()) if EU in x]
-        savs = sorted((a.destino / n).glob("s*/000000001-*"), key=lambda s: struct.unpack_from("<I", v.gam_de(s).read_bytes(), 8)[0])
+        savs = sr.da_partida(a.destino / n)
         ares = [do_sav(next(x for x in s.iterdir() if x.name.lower() == "baldur.sav"), AREA + ".are") for s in savs]
         if len(onde) != 3 or None in ares:
             print(f"{n}: SEM PROVA ({len(onde)} saves de 3)")

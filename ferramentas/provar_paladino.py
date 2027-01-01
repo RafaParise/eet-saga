@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prova_rapida as p  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 MAGIA, QUEM, ALVO = "SPCL213", f"{v.MARCA}0", f"{v.MARCA}1"
 E = p.r.eval_
@@ -49,7 +50,7 @@ def main(argv=None):
         gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes())[:2]))
         r = p.rodar(a.copia, a.destino, {"toque": FASES}, {"toque": "log:UVREF.magia foto:magia log:UVREF.meio log:UVREF.espera log:UVREF.fim saves:fim,2 foto:fim"}, base={"toque": pasta})
         print(*(x for x in r["toque"] if x.startswith("ERRO")), sep="\n", end="")
-    saves = sorted((a.destino / "toque/fim").glob("000000001-*"), key=lambda x: struct.unpack_from("<I", v.gam_de(x).read_bytes(), 8)[0])
+    saves = sr.em_ordem((a.destino / "toque/fim").glob("000000001-*"))
     if len(saves) < 2:
         print(f"SEM PROVA: {len(saves)} save(s)")
         return 2

@@ -189,7 +189,7 @@ def main(argv=None):
             ruim = 2
     if "jogo" in partes:
         gams = q.lidos(a.destino / f"parte{PARTES}")
-        memo = c.ler_cre(q.protagonista(max(gams, key=lambda g: struct.unpack_from("<I", g, 8)[0])))["memo"] if gams else {}
+        memo = c.ler_cre(q.protagonista(gams[-1]))["memo"] if gams else {}
         print("Ilmater nivel 1 no jogo:", f"{memo[MENU1]} vez(es) por dia" if memo.get(MENU1) else "SEM o dominio" if gams else "SEM SAVE")
         ruim = 2 if not gams else ruim or int(memo.get(MENU1) != 1)
     if "nivel" in partes:

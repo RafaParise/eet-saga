@@ -14,7 +14,6 @@ Uso: python3 ferramentas/provar_volta.py COPIA_DO_JOGO DESTINO --base SAVE_DO_EE
 """
 import argparse
 import concurrent.futures
-import re
 import shutil
 import struct
 import sys
@@ -24,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comparar_personagem as c  # noqa: E402
 import foto_jogo as f  # noqa: E402
 from provar_lote import CHAMA  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 LUA = "M_UVVOLT.lua"  # ate 8 letras: com 9 o motor ignora o arquivo sem avisar
 MARCA = "UVT"  # nome interno de prova (UVT0 a UVT4): no jogo todos os criados se chamam None e o console nao os distingue
@@ -155,9 +155,8 @@ def partida(copia, pasta, save, funcao, roteiro, extras=()):
 
 
 def ultimo(pasta):
-    """a pasta do save rapido mais avancado no relogio do jogo; no empate (jogo pausado) vence o numero maior do fim do nome (recado 0223)"""
-    ps = [p for p in Path(pasta).glob("000000001-*")]
-    return max(ps, key=lambda p: (struct.unpack_from("<I", gam_de(p).read_bytes(), 8)[0], int((re.search(r"-(\d+)$", p.name) or [0, 1])[1]))) if ps else None
+    """a pasta do save rapido mais novo, ou None (recado 0223)"""
+    return sr.mais_novo(Path(pasta).glob("000000001-*"))
 
 
 def fichas(save):

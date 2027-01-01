@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Evasão: conferência do anuncio repetido no jogo instalado (a foto do fim vinha depois da recarga e não provava nada)
+- P84: base da montagem do zero (sem Subrace) na ordem provada pela leva 20, com o mapa que faltava na receita
+- P84: a montagem do zero põe as nossas sub-racas no lugar do mod Subrace (740 e 750 saem)
+- Provas: a ordem dos saves rapidos num modulo so (anel de 4), nem relógio nem número; leva 21 lançada e respostas do Rafael
 - P395: monstro montado so pelo guia, visto em partida
 
 ## 31/12/2026

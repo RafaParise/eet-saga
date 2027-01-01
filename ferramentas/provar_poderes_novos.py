@@ -31,6 +31,7 @@ import provar_equilibrio as eq  # noqa: E402
 import provar_recrutas_do_livro as rl  # noqa: E402
 import provar_volta as v  # noqa: E402
 from lojas_itens import Leitor, res  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 q, pi, E, VIDA = dl.q, dl.pi, dl.E, dl.VIDA
 PALADINO, PATRULHEIRO, GUERREIRO, FEITICEIRO = 6, 12, 2, 19
@@ -109,15 +110,15 @@ def globais(g):
 
 def ler_luta(pasta):
     """[{hora, acertos {n: x}, perdeu {n: x}, ganchos {n: [(248 ou 249, segundos que faltam)]}}] na ordem do relogio"""
-    out = {}
-    for s in Path(pasta).glob("s*/000000001-*"):
+    out = []
+    for s in sr.da_partida(pasta):
         g = v.gam_de(s).read_bytes()
         hora, var_, gente = struct.unpack_from("<I", g, 8)[0], globais(g), {n: f for n, (_, _, f) in pi.gente(s)[0].items()}
         if not all(f"uvq{x}{n}" in gente for n in LUTA for x in "ab"):
             continue
-        out[hora] = {"hora": hora, "acertos": {n: var_.get(var(n), 0) for n in LUTA}, "perdeu": {n: VIDA - struct.unpack_from("<h", gente[f"uvqa{n}"], 0x24)[0] for n in LUTA},
-                     "ganchos": {n: sorted((o, round(z - hora)) for o, z, r in dl.efeitos(gente[f"uvqb{n}"]) if o in (248, 249) and r.startswith("uv")) for n in LUTA}}
-    return [out[t] for t in sorted(out)]
+        out.append({"hora": hora, "acertos": {n: var_.get(var(n), 0) for n in LUTA}, "perdeu": {n: VIDA - struct.unpack_from("<h", gente[f"uvqa{n}"], 0x24)[0] for n in LUTA},
+                     "ganchos": {n: sorted((o, round(z - hora)) for o, z, r in dl.efeitos(gente[f"uvqb{n}"]) if o in (248, 249) and r.startswith("uv")) for n in LUTA}})
+    return out
 
 
 def julgar_luta(s):

@@ -101,7 +101,7 @@ def main(argv=None):
             print(f"{nome}: SEM SAVE")
             ruim = 2
             continue
-        falta = julgar(q.protagonista(max(gams, key=lambda g: struct.unpack_from("<I", g, 8)[0])), sub, pacote, poderes)
+        falta = julgar(q.protagonista(gams[-1]), sub, pacote, poderes)
         ruim = ruim or int(bool(falta))
         print(f"{nome}: " + ("; ".join(falta) or "sub-raca e poderes no jogo"))
     return ruim

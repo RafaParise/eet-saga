@@ -339,3 +339,23 @@ def test_item_de_dono_e_armadura_que_cala_a_magia_ficam_fora():
     assert [c for c in todas if p.pode(com(319, 1, 202, 5), c)] == ["DIVINER"] and [c for c in todas if not p.pode(com(319, 0, 4, 5), c)] == ["THIEF"]
     assert p.pode(com(319, 1, 1, 4), "FIGHTER") and not p.pode(com(319, 1, 2, 4), "FIGHTER")
     assert [c for c in todas if not p.pode(com(145, 0, 0, 0), c)] == ["DIVINER"] and p.pode(com(145, 0, 0, 1), "DIVINER")
+
+
+def test_sozinho_e_imune_o_fogo_vai_de_perto_e_na_equipe_nao():
+    """01/01: cercado por cinco orcs, imune ao fogo, morreu com seis bolas de fogo no livro"""
+    m = [("SPWI712", "ele"), ("SPWI313", "ele"), ("SPWI112", "ele")]
+    de = lambda b, n: next(x for x in b.split("END\n") if f'SpellRES("{n}"' in x)  # noqa: E731
+    sozinho, equipe = p.piloto(m, "POTN08", (), perto=False, so=True), p.piloto(m, "POTN08", (), perto=False)
+    assert f"OR(2)\n  {p.LONGE}\n  {p.IMUNE}\n" in de(sozinho, "SPWI712")
+    assert p.IMUNE not in de(sozinho, "SPWI313")  # a caveira nao e fogo
+    assert p.IMUNE not in equipe and p.LONGE in de(equipe, "SPWI712")
+    arma = sozinho.split("END\n")[-2]
+    assert f'OR(2)\n  !HaveSpellRES("SPWI712")\n  !{p.IMUNE}\n' in arma and f"!{p.IMUNE}" not in equipe  # com fogo que ainda da para lancar, nao vai de cajado
+    assert arma.count("OR(2)") == 3
+
+
+def test_vaga_que_sobra_leva_a_que_fere():
+    assert p.na_memoria(["SPWI114", "SPWI112"])[:5] == ["SPWI114"] + ["SPWI112"] * 4
+    assert p.na_memoria(["SPWI305", "SPWI304", "SPWI313"])[:5] == ["SPWI305", "SPWI304", "SPWI313", "SPWI304", "SPWI313"]
+    assert p.na_memoria(["SPWI408", "SPWI412"]) == ["SPWI408", "SPWI412"]  # a Maldicao Maior nao fere: repete as duas, como antes
+    assert set(p.FERE) <= set(p.CONTRA) and set(p.FOGO) <= set(p.EXPLODE)

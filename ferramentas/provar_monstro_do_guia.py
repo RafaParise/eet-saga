@@ -20,6 +20,7 @@ import medir_estados as me  # noqa: E402
 import provar_estados as pe  # noqa: E402
 import provar_invocados as pi  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 q, E = pi.q, pi.E
 MONSTRO, BASE, PODER = "ghoul", "khalid", "spin746"
@@ -69,11 +70,11 @@ def fases():
 
 def ler(destino):
     """[{nome: ficha}] de cada save, na ordem do tempo de jogo; quem entrou na equipe sai do .gam"""
-    out = {}
-    for s in (destino / "m/s0").glob("000000001-*"):
+    out = []
+    for s in sr.em_ordem((destino / "m/s0").glob("000000001-*")):
         gam = q.v.gam_de(s).read_bytes()
-        out[struct.unpack_from("<I", gam, 8)[0]] = {n: f for n, (_, _, f) in pi.gente(s)[0].items()} | na_equipe(gam)
-    return [out[t] for t in sorted(out)]
+        out.append({n: f for n, (_, _, f) in pi.gente(s)[0].items()} | na_equipe(gam))
+    return out
 
 
 def julgar(saves):

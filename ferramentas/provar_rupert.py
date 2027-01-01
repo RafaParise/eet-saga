@@ -95,7 +95,7 @@ def conferir(nome, linhas, destino):
     if nome.startswith("fala"):
         out += [] if ouro.get("fechou") == tem else [f"ouro: {ouro}, esperado {tem}"]
         return out + ([] if "fala achada" in linhas else ["a fala nova nao apareceu"])
-    saves = sorted(q.lidos(destino / nome), key=lambda g: struct.unpack_from("<I", g, 8)[0])
+    saves = q.lidos(destino / nome)
     n = {"pinta": 1, "troca": 1, "leva": 2, "pobre": 1}[nome]
     if len(saves) != n + 1:  # a partida de onde se partiu tambem esta na pasta
         return out + [f"{len(saves) - 1} saves"]

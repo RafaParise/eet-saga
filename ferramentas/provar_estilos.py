@@ -24,6 +24,7 @@ sys.path.insert(1, str(Path.home() / "Projetos/univo-core/entregas-eet"))
 import estilos_conta as conta  # noqa: E402
 from estilos_do_livro import CERTO  # noqa: E402
 from forca_duas_maos import a_mais  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 # na ordem de conta.MAOS: (arma, pericia, na outra mao, pericia dela, pericia do estilo)
 ARMAS = {"arma unica (longa)": ("SW1H04", 90, "", 0, 113), "escudo (longa)": ("SW1H04", 90, "SHLD05", 0, 112), "duas maos (montante)": ("SW2H01", 93, "", 0, 111), "duas maos (alabarda)": ("HALB01", 99, "", 0, 111),
@@ -239,7 +240,7 @@ def main(argv=None):
             linhas.append((None, f"nivel {nivel}: sem partida"))
             continue
         nomes = {i: tuple(g.nome_na_tela(a.copia, x[i]) for x in (GENTE, INIMIGOS)) for i in range(len(casos(nivel)))}
-        hora = {k: max((struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0] for s in aqui.glob(f"{k}/000000001-*")), default=0) for k in ("s1", "s2")}  # s2 guarda tambem o save anterior
+        hora = {k: sr.relogio(s) if (s := sr.mais_novo(aqui.glob(f"{k}/000000001-*"))) else 0 for k in ("s1", "s2")}  # s2 guarda tambem o save anterior
         rodadas = (hora["s2"] - hora["s1"]) / 6 if all(hora.values()) else 0
         log = (aqui / "jogo.log").read_text(encoding="utf-8", errors="replace")
         golpes = mc.registro(limpo(log), {q: q for par in nomes.values() for q in par})

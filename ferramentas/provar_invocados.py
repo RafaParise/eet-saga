@@ -22,6 +22,7 @@ import lugar_aberto as la  # noqa: E402
 import provar_detectar as d  # noqa: E402
 import provar_resistencias as q  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E, VIDA, CHAO, AREA = q.E, 3000, 960, "bg5600.are"
 EQUIPE, ALIADO, NEUTRO, INIMIGO = 2, 4, 128, 255
@@ -99,8 +100,7 @@ def gente(save):
 
 
 def ler(pasta):
-    out = {struct.unpack_from("<I", q.v.gam_de(s).read_bytes(), 8)[0]: s for s in Path(pasta).glob("s0/000000001-*")}
-    return [gente(out[t]) for t in sorted(out)]
+    return [gente(s) for s in sr.em_ordem(Path(pasta).glob("s0/000000001-*"))]
 
 
 def tipo(f):

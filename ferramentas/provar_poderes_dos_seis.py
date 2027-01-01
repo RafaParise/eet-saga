@@ -21,6 +21,7 @@ import gerar_itens_da_equipe as g  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_monte_da_equipe as pe  # noqa: E402
 import provar_talentos as t  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E, mm = t.E, t.mm
 NOMES = "Rafael", "Elowen", "Valkyrja", "Astrid", "Kaira", "Bodil"
@@ -124,15 +125,11 @@ def vida_na_tela(x, tabela):
     return x["vida"] + int(linha[2 if x["classe"] in (2, 6, 12) else 1]) * x["nivel"]
 
 
-def hora(save):
-    return struct.unpack_from("<I", next(f for f in save.iterdir() if f.name.lower() == "baldur.gam").read_bytes(), 8)[0]
-
-
 def saves(pasta):
     """[{"equipe": [6 leituras], "area": {nome: leitura}}], do primeiro save ao ultimo"""
     out = []
     for s in sorted(pasta.glob("s[0-9]"), key=lambda z: int(z.name[1:])):  # cada pasta tem tambem os saves de antes: vale o mais novo
-        for z in sorted(s.glob("000000001-*"), key=hora)[-1:]:
+        for z in sr.em_ordem(s.glob("000000001-*"))[-1:]:
             gam = next(f for f in z.iterdir() if f.name.lower() == "baldur.gam").read_bytes()
             o, n = struct.unpack_from("<II", gam, 0x20)
             onde = [struct.unpack_from("<II", gam, o + 0x160 * i + 4) for i in range(n)]
@@ -213,7 +210,7 @@ def main(argv=None):
             passos = {"nivel1": f"{grava('nivel1')} {p.FIM}", "poderes": f"{grava('entrega', 'poderes', 'feiticos', 'resiste', 'quase')} {p.FIM}", "olhos": f"{grava('cega')} log:UVREF.CAIXA foto:luta {p.FIM}"}
             joga = lambda casos, de: p.rodar(o.copia, o.destino, {c: fases(c) for c in casos}, {c: passos[c] for c in casos}, base=de, juntos=2, extra=MEDE, postos={o.copia / "override" / n: b for n, b in postos.items()})  # noqa: E731
             r = joga(("nivel1", "olhos"), base)
-            um = max((o.destino / "nivel1/s0").glob("000000001-*"), key=hora, default=None)
+            um = sr.mais_novo((o.destino / "nivel1/s0").glob("000000001-*"))
             if um:
                 tres = Path(tmp) / "tres/000000007-Prova"
                 shutil.copytree(um, tres)

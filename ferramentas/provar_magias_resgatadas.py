@@ -20,6 +20,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(Path.home() / "Projetos/univo-core/entregas-eet")]
 import provar_risco as r  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 mm, v, p, E, LANCA = r.mm, r.v, r.p, r.E, r.LANCA
 VIDA, DUVIDA = mm.VIDA, "SEM PROVA"
@@ -163,13 +164,11 @@ def bichos(save):
 
 def lidos(pasta):
     """[(relogio em s, ficha do lancador, bichos)] na ordem do relogio do jogo"""
-    out = {}
-    for s in pasta.glob("s*/000000001-*"):
+    out = []
+    for s in sr.da_partida(pasta):
         gam = v.gam_de(s).read_bytes()
-        t = struct.unpack_from("<I", gam, 8)[0]
-        if t not in out:
-            out[t] = (t, {v.c.txt(f[0x280:0x2A0]): f for _, f in v.criados(gam)}.get(LANCA), bichos(s))
-    return [out[t] for t in sorted(out)]
+        out.append((sr.relogio(s), {v.c.txt(f[0x280:0x2A0]): f for _, f in v.criados(gam)}.get(LANCA), bichos(s)))
+    return out
 
 
 vida = lambda f: struct.unpack_from("<H", f, 0x24)[0]  # noqa: E731

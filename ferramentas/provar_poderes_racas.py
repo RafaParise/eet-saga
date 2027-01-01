@@ -30,6 +30,7 @@ import provar_poderes_novos as pn  # noqa: E402
 import provar_progressao as g  # noqa: E402
 import provar_volta as v  # noqa: E402
 import ver_ficha_raca as ver  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 dl, q, pi, E, VIDA = pn.dl, pn.q, pn.pi, pn.E, pn.VIDA
 SALVA = E("SaveGame(1)")
@@ -133,11 +134,11 @@ def fases_corpo():
 
 def ler(pasta):
     """[(hora, {nome: (x, y, ficha)}, variaveis)] na ordem do relogio"""
-    out = {}
-    for s in Path(pasta).glob("s*/000000001-*"):
+    out = []
+    for s in sr.da_partida(pasta):
         b = v.gam_de(s).read_bytes()
-        out[struct.unpack_from("<I", b, 8)[0]] = (pi.gente(s)[0], pn.globais(b))
-    return [(t, *out[t]) for t in sorted(out)]
+        out.append((sr.relogio(s), pi.gente(s)[0], pn.globais(b)))
+    return out
 
 
 def valores(f, op):
@@ -215,11 +216,11 @@ def fases_equipe():
 
 
 def ler_equipe(pasta):
-    out = {}
-    for s in Path(pasta).glob("s*/000000001-*"):
+    out = []
+    for s in sr.da_partida(pasta):
         b = v.gam_de(s).read_bytes()
-        out[struct.unpack_from("<I", b, 8)[0]] = [ver.resumo(f) for _, f in list(ver.pessoas(b))[1:]]
-    return [out[t] for t in sorted(out)]
+        out.append([ver.resumo(f) for _, f in list(ver.pessoas(b))[1:]])
+    return out
 
 
 def julgar_equipe(ss):

@@ -45,6 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from refazer_eet import TEXTO, normalizar_texto  # noqa: E402
 import consertar_shaders
+import mapa
 import musica_etiquetas
 import musica_voltas
 import traduzir_mods
@@ -108,7 +109,8 @@ PASSOS = [
      # sem 160 e 170: o CDTweaks 2391 e 2401 (progressao de magia da versao do Rafael) recusa entrar com eles (22/12/2026)
      [30, 40, 50, 60, 70, 90, 100, 110, 120, 130, 150]),
     ("ppe", "PPE-1.01-54c94e7.zip", "PPE", "PPE/setup-PPE.tp2", [0, 10, 100]),
-    ("subrace", "Subrace-mod-v0.3.1.zip", "subrace", "subrace/subrace.tp2", [200]),
+    # P84, passo B (01/01/2027): as nossas sub-racas no lugar do mod Subrace. Ja trazem o que o 740 e o 750 consertavam nele: os dois ficam fora da lista la embaixo.
+    ("univo-subracas", None, "univo_subracas", "univo_subracas/univo_subracas.tp2", [0]),
     ("cdtweaks", "lin-cdtweaks-v18.zip", "cdtweaks", "cdtweaks/setup-cdtweaks.tp2", CDTWEAKS),
     ("scs", "lin-stratagems-35.21.zip", "stratagems", "stratagems/setup-stratagems.tp2", SCS),
     ("hgo", "lin-A7-HiddenGameplayOptions-v5.3.zip", "HiddenGameplayOptions",
@@ -125,22 +127,30 @@ PASSOS = [
     # 23/12/2026: entraram na lista com a EET-iwd ja no SCS; so acrescentam a arquivos prontos, por isso podem vir depois do EET_end.
     # itens-iwd: o que a conversao do IWD1 perdeu (itens_iwd.py --aplicar monta). continuidade: mochila, ouro e recrutaveis entre os jogos (P50, P51, P56 e P57)
     ("itens-iwd", None, "itens_iwd", "itens_iwd/itens_iwd.tp2", [0]),
-    ("continuidade", None, "univo_continuidade", "univo_continuidade/univo_continuidade.tp2", [0, 1, 2, 3, 4, 5]),
+    ("continuidade", None, "univo_continuidade", "univo_continuidade/univo_continuidade.tp2", [0, 1, 2, 3, 4]),
     # P58 a P60 (gerar_fichas.py): so toca em ficha que ainda esta como na medicao, por isso depois de todo mod de criatura
-    ("univo-fichas", None, "univo_eet", "univo_eet/univo_eet.tp2", [650, 660, 690]),
+    ("univo-fichas", None, "univo_eet", "univo_eet/univo_eet.tp2", [650, 660, 690, 830, 850, 910]),  # a ordem daqui ate o 970 e a da leva 20 (01/01/2027; receita_contra_leva)
     # P67: muda o ui.menu e o script de mundo de cada campanha, por isso depois de toda interface e do iwd-menu
     ("univo-pericias", None, "univo_eet", "univo_eet/univo_eet.tp2", [630]),
     # P70 (680): toda raca em toda classe, depois de todo mod que traz kit
     # P66: escreve nas tabelas de habilidade e nas descricoes, que a tela da classe dupla (640) le depois
     ("univo-classes", None, "univo_eet", "univo_eet/univo_eet.tp2", [670, 680]),
     # P68 e P69: le as tabelas, os itens e as magias de 1o nivel ja prontos, por isso e o ultimo
-    ("univo-classe-dupla", None, "univo_eet", "univo_eet/univo_eet.tp2", [640, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790, 800, 810, 820, 830, 840, 850, 860, 870, 880, 890, 900, 910, 920, 930, 940, 950, 960, 970]),
+    ("univo-classe-dupla", None, "univo_eet", "univo_eet/univo_eet.tp2", [640]),
+    ("continuidade-5", None, "univo_continuidade", "univo_continuidade/univo_continuidade.tp2", [5]),
+    ("univo-dupla-2", None, "univo_eet", "univo_eet/univo_eet.tp2", [700, 710, 720, 730]),
+    # P8: o mapa grande entra pelo mapa.py, que devolve os nomes, o Bosque e as ligacoes que o mod derruba. Faltava aqui ate 01/01/2027
+    ("mapa", None, "bp-bgt-worldmap", "bp-bgt-worldmap/setup-bp-bgt-worldmap.tp2", [0]),
+    ("univo-dupla-3", None, "univo_eet", "univo_eet/univo_eet.tp2", [760, 770, 780, 790, 800, 810, 820, 840, 860, 870, 880, 890, 900]),
     # P11: falas dos companheiros. So acrescentam a conversas prontas (CHAIN e INTERJECT), por isso entram depois do EET_end
     ("party-banter", "iwd_eet-party-banter-53532c2-nosso.zip", "iwd_eet-party-banter", "iwd_eet-party-banter/Setup-iwd_eet-party-banter.tp2", [0]),
     ("banterpack", "Banter_Pack-v18-be29a62-minusculas.zip", "banterpack", "banterpack/Setup-banterpack.tp2", [0, 2]),
     ("a7-banter", "A7-BanterAccelerator-v1.6-8d36f41.zip", "A7-BanterAccelerator", "A7-BanterAccelerator/A7-BanterAccelerator.tp2", [21]),
+    ("univo-920", None, "univo_eet", "univo_eet/univo_eet.tp2", [920, 930, 940]),
     # P10: 12 vozes de jogador do IWD2 e as falas a mais das 30 do IWD1 (vozes_iwd2.py --aplicar monta); exige o vozes-iwd
     ("vozes-iwd2", None, "vozes_iwd2", "vozes_iwd2/vozes_iwd2.tp2", [0]),
+    # fim da BASE: o montar_do_zero.sh para aqui; do 975 em diante quem manda e o ORDEM do instalar_na_prova.sh
+    ("univo-950", None, "univo_eet", "univo_eet/univo_eet.tp2", [950, 960, 970]),
     # P96: magias de dominio dos clerigos do IWD2. Sempre o ultimo: poe a protecao da copia em tudo o que protege da original
     ("univo-magias-iwd2", None, "univo_eet", "univo_eet/univo_eet.tp2", [975]),
     ("univo-ocultos", None, "univo_eet", "univo_eet/univo_eet.tp2", [977]),
@@ -168,12 +178,16 @@ NOSSOS = AQUI.parent / "mods"
 _DELE = Path.home() / "Jogos/EET/_instaladores"
 PASTAS = {"rupert": _DELE / "rupert", "msfm": _DELE / "msfm", "hammers": _DELE / "hammers",
           "vozes-iwd": _DELE / "vozes-iwd", "vozes-iwd2": _DELE / "vozes-iwd2",
-          "itens-iwd": _DELE / "itens-iwd", "continuidade": NOSSOS,
+          "itens-iwd": _DELE / "itens-iwd", "continuidade": NOSSOS, "continuidade-5": NOSSOS,
+          "univo-dupla-2": NOSSOS, "univo-dupla-3": NOSSOS, "univo-920": NOSSOS, "univo-950": NOSSOS,
+          "univo-subracas": Path.home() / "Projetos/univo-core/entregas-eet",
           "univo-eet": NOSSOS, "univo-espera": NOSSOS,
           "univo-fichas": NOSSOS,
           "univo-pericias": NOSSOS, "univo-classes": NOSSOS,
           "univo-classe-dupla": NOSSOS, "univo-magias-iwd2": NOSSOS, "univo-ocultos": NOSSOS, "univo-dominios": NOSSOS, "univo-textos": NOSSOS, "univo-alto-nivel": NOSSOS, "univo-golpes": NOSSOS, "univo-estalagem": NOSSOS, "univo-figuras": NOSSOS, "univo-dificuldade": NOSSOS, "univo-gigantes": NOSSOS, "univo-tintas": NOSSOS, "univo-saga": NOSSOS}
 NOMES = [p[0] for p in PASSOS]
+# onde o texto dos mods vai para o portugues: o 970 procura em portugues descricoes que o EET_end deixa em ingles
+TRADUZ = {"univo-espera", "a7-banter", "univo-950", NOMES[-1]}
 
 
 def hora():
@@ -375,6 +389,9 @@ def conferir(base, downloads, minimo_gb, ate, idioma="en_US"):
         if nome in PASTAS:
             if not (PASTAS[nome] / pasta).is_dir():
                 erros.append(f"{nome}: falta {PASTAS[nome] / pasta}")
+        elif nome == "mapa":
+            if not mapa.ZIP.is_file():
+                erros.append(f"mapa: falta {mapa.ZIP}")
         elif zipname is None:
             if not (eet / pasta).is_dir():
                 erros.append(f"{nome}: falta {eet / pasta}")
@@ -587,6 +604,15 @@ def aplicar(base, downloads, reg, ate, executar=rodar, teste=testar, idioma="en_
             subprocess.run(["cp", "-a", "--reflink=always", str(eet), str(foto)], check=True)
         reg["feitos"][nome] = {"foto": str(foto), "hora": h}
         gravar_registro(base, reg)
+        if nome == "mapa":
+            cod = executar([sys.executable, str(AQUI / "mapa.py"), str(eet), "--aplicar"], eet, base / f"weidu-mods-{nome}-{h}.log")
+            sobrou = faltam(eet, passo)
+            reg["feitos"][nome].update({"weidu": cod, "faltaram": sobrou})
+            gravar_registro(base, reg)
+            if cod != 0 or sobrou:
+                raise SystemExit(f"mapa: mapa.py saiu {cod}, faltaram {sobrou}; veja {base}/weidu-mods-{nome}-{h}.log. --desfazer volta a foto.")
+            print("   ok: mapa instalado e conferido")
+            continue
         if not (eet / pasta).is_dir():
             destino = (copiar_lf(inst, PASTAS[nome], pasta, nome) if nome in PASTAS
                        else extrair_lf(inst, downloads / zipname, nome))
@@ -652,6 +678,9 @@ def aplicar(base, downloads, reg, ate, executar=rodar, teste=testar, idioma="en_
             print(f"   {mudou} final(is) de musica voltam a abrir")
         if (eet / "override").is_dir():
             consertar_shaders.main([str(eet), "--aplicar"])  # LightingPack: sem isto o jogo abre todo preto no Mesa
+        if teste is None:
+            print(f"   ok: {nome} instalado (sem abrir o jogo)", flush=True)
+            continue
         tcod = teste(eet, base / f"teste-mods-{nome}-{h}.log")
         reg["feitos"][nome]["teste"] = tcod
         gravar_registro(base, reg)
@@ -695,6 +724,7 @@ def main(argv=None):
     ap.add_argument("--ate", choices=NOMES, default=NOMES[-1])
     ap.add_argument("--passo", choices=NOMES)
     ap.add_argument("--idioma", choices=["en_US", "pt_BR"], default="en_US")
+    ap.add_argument("--sem-teste", action="store_true", help="nao abre o jogo a cada passo (a ordem ja provada; quem chama abre no fim, pela vaga)")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--aplicar", action="store_true")
     g.add_argument("--desfazer", action="store_true")
@@ -728,8 +758,8 @@ def executar_pedido(a):
         print(f"  livre: {shutil.disk_usage(a.base).free / 1e9:.1f} GB. Para fazer: --aplicar [--ate PASSO]")
         return 0
     try:
-        saida = aplicar(a.base, a.downloads, reg, a.ate, idioma=a.idioma, minimo_gb=a.minimo_gb)
-        if saida == 0 and a.idioma == "pt_BR" and a.ate == NOMES[-1]:
+        saida = aplicar(a.base, a.downloads, reg, a.ate, idioma=a.idioma, minimo_gb=a.minimo_gb, **({"teste": None} if a.sem_teste else {}))
+        if saida == 0 and a.idioma == "pt_BR" and a.ate in TRADUZ:
             import traduzir_tlk  # aqui dentro: ele tambem importa este arquivo
             import corrigir_textos
             import traduzir_local

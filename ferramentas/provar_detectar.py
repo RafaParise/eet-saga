@@ -23,6 +23,7 @@ import conferir_magias_que_valem as c  # noqa: E402
 import posicoes_livres as pl  # noqa: E402
 import provar_resistencias as q  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E, A = q.E, "spwi203"
 EQUIPE, ALIADO, INIMIGO = {0x270: 2}, {0x270: 4}, {0x270: 255}
@@ -107,8 +108,7 @@ def marcado(f, m):
 
 def ler_saves(pasta):
     """[(segundos de jogo, {nome: ficha})] na ordem"""
-    out = {struct.unpack_from("<I", q.v.gam_de(s).read_bytes(), 8)[0]: s for x in ("s1", "s0") for s in Path(pasta).glob(f"{x}/000000001-*")}  # o jogo so guarda 4 saves rapidos: s1 e a copia do meio
-    return [(t, q.por_nome(out[t])) for t in sorted(out)]
+    return [(sr.relogio(s), q.por_nome(s)) for s in sr.da_partida(pasta, "s[01]")]  # o jogo so guarda 4 saves rapidos: s1 e a copia do meio
 
 
 def julgar(saves):

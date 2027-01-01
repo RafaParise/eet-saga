@@ -12,6 +12,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI), str(Path.home() / "Projetos/univo-core/entregas-eet")]
 import provar_risco as r  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 mm, v, p, E, LANCA = r.mm, r.v, r.p, r.E, r.LANCA
 PONTO = mm.LONGE  # na estrada; o BEM_LONGE do provar_risco cai em cima da muralha e a magia nao alcanca ninguem (25/12)
@@ -31,8 +32,7 @@ def fases(magia, acao):
 
 def vidas(pasta):
     """[(relogio do save, vida de cada ogro)] em ordem"""
-    out = [(struct.unpack_from("<I", v.gam_de(s).read_bytes(), 8)[0], sorted(struct.unpack_from("<H", f, 0x24)[0] for c, f in r.vivos(s) if c == "VMALVA")) for s in pasta.glob("s*/000000001-*")]
-    return sorted(out)
+    return [(sr.relogio(s), sorted(struct.unpack_from("<H", f, 0x24)[0] for c, f in r.vivos(s) if c == "VMALVA")) for s in sr.da_partida(pasta)]
 
 
 def julga(lista):

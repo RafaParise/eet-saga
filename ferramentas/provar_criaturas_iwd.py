@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prova_rapida as p  # noqa: E402
 import provar_volta as v  # noqa: E402
+import saves_rapidos as sr  # noqa: E402
 
 E = p.r.eval_
 # experiencia, vida, CA, TAC0, ataques (codigo): original + vida maxima (cdtweaks 3010) + SCS 5900
@@ -85,7 +86,7 @@ def main(argv=None):
             print(*(f"{n}: {q}" for q in x if q.startswith(("ERRO", "nao"))), sep="\n", end="")
     ruim = 0
     for cre, quer in CASOS.items():
-        saves = sorted((a.destino / cre / "fim").glob("000000001-*"), key=lambda x: struct.unpack_from("<I", v.gam_de(x).read_bytes(), 8)[0])
+        saves = sr.em_ordem((a.destino / cre / "fim").glob("000000001-*"))
         if len(saves) < 2:
             print(f"{cre}: SEM PROVA, {len(saves)} save(s)")
             ruim = max(ruim, 2)

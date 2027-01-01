@@ -60,18 +60,30 @@ def cores(foto):
     return out
 
 
-# o rosto da conversa e o de quem FALA, e ninguem fala consigo mesmo: nem por StartDialogOverride (31/12) nem por SetDialog + StartDialogNoSet (01/01). Quem fala e um morador feito aqui
+# o rosto da conversa e o de quem FALA, e ninguem fala consigo mesmo: nem por StartDialogOverride (31/12) nem por SetDialog + StartDialogNoSet (01/01). Quem fala e um morador feito aqui,
+# com a conversa feita aqui: o motor so comeca por um estado COM condicao verdadeira, e as falas da GORION3 nao tem nenhuma (gatilho -1; 01/01, a conversa nao abria)
 MORADOR, MOLDE = "uvretr", "beornen.cre"
 CHAMA = f"""C:Eval('ActionOverride(Player1,CreateCreatureObjectOffset("{MORADOR}",Myself,[40.30]))')"""
 FALA = f"""C:Eval('ActionOverride("{MORADOR}",StartDialogNoSet(Player1))')"""
 
 
-def morador(molde, retrato, conversa="GORION3"):
-    """a ficha do molde sem roteiro, neutra, com esse retrato pequeno e essa conversa (a 1a fala da GORION3 nao tem condicao)"""
+def conversa(fala=220543):
+    """um .dlg de uma fala so (um texto que o jogo ja tem), com a condicao True() e a saida que encerra"""
+    se = b"True()\r\n"
+    estado, saida = 0x34, 0x44
+    gatilho = saida + 32
+    texto = gatilho + 8
+    b = b"DLG V1.0" + struct.pack("<11I", 1, estado, 1, saida, gatilho, 1, texto, 0, texto, 0, 0)
+    b += struct.pack("<4I", fala, 0, 1, 0) + struct.pack("<5I8sI", 8, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, b"", 0)
+    return b + struct.pack("<2I", texto, len(se)) + se
+
+
+def morador(molde, retrato):
+    """a ficha do molde sem roteiro, neutra, com esse retrato pequeno e a conversa() daqui"""
     b = bytearray(molde)
     oito = lambda z: z.encode().ljust(8, b"\0")  # noqa: E731
     b[0x34:0x3C], b[0x248:0x270], b[0x270] = oito(retrato), bytes(40), 128
-    b[0x280:0x2A0], b[0x2CC:0x2D4] = MORADOR.encode().ljust(32, b"\0"), oito(conversa)
+    b[0x280:0x2A0], b[0x2CC:0x2D4] = MORADOR.encode().ljust(32, b"\0"), oito(MORADOR)
     return bytes(b)
 
 
@@ -170,12 +182,14 @@ def main():
         muda[ficha] = bytes(d)
     destino.mkdir(parents=True, exist_ok=True)
     if modo == "--conversa":
-        novo = jogo / "override" / f"{MORADOR}.cre"
-        novo.write_bytes(morador(arqs[MOLDE].read_bytes(), "BERSES"))
+        novos = {jogo / "override" / f"{MORADOR}.cre": morador(arqs[MOLDE].read_bytes(), "BERSES"), jogo / "override" / f"{MORADOR}.dlg": conversa()}
         try:
+            for p, b in novos.items():
+                p.write_bytes(b)
             return medir_conversa(jogo, destino, muda)
         finally:
-            novo.unlink()
+            for p in novos:
+                p.unlink(missing_ok=True)
     guarda = guardar(destino, muda)
     try:
         for p, b in muda.items():
@@ -191,4 +205,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import trancada
+    sys.exit(trancada.rodar(main))
