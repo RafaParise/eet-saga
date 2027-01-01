@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Provas na area aberta sem o roteiro dela: os inimigos sorteados (P239) punham lobos na cena do gênio e do bardo (P391)
+- Queda da lista de sons diagnosticada (motor)
 - Junta trab-tel-visao: carregar esquece o que ficou por entregar, filtro dos talentos, recusas de recrutável (P35, P151)
 - FONTES-SEM-USO: páginas da morte ja aplicadas
 - P35, P151: recusas_de_recrutavel.py diz quem some quando leva um não no convite; prova da Aerie recusada no circo

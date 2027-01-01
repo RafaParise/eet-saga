@@ -73,3 +73,18 @@ def test_as_cobaias_usam_uma_arma_que_existe():
             return l.ler({"uvargol": "b1-20m4", "uvaggol": "b1-20m4", "uvdjin1": "djinnisu"}.get(n, "elairsu2" if n.startswith(("uvair", "uvagu")) else n), ext).replace(b"B1-20M4\0", b"UVARGOL\0").replace(b"b1-20m4\0", b"UVARGOL\0")
     arq = p.montar(Falso(), l.ler("ogre01", "cre"))
     assert {arma + ".itm" for _, arma, *_ in p.LUTA.values() if arma} == {n for n in arq if n.endswith(".itm")}
+
+
+def test_area_da_prova_sem_bicho_sorteado():
+    """01/01/2027: o roteiro da area punha lobos na cena; some o roteiro, libera o salvar e nada mais muda"""
+    original = bytearray(range(256)) * 2
+    original[0x14] = 0xFF
+    original[0x94:0x9C] = b"BG5600\0\0"
+    nova = p.area_da_prova(type("L", (), {"ler": lambda self, n, e: bytes(original)})())
+    assert nova[0x94:0x9C] == bytes(8) and nova[0x14] == 0xFE
+    assert [i for i, (a, b) in enumerate(zip(original, nova)) if a != b] == [0x14, *range(0x94, 0x9A)]
+
+
+def test_nenhuma_prova_le_a_area_crua():
+    cruas = [x.name for x in Path(p.__file__).parent.glob("provar_*.py") if x.name != "provar_invocados.py" and 'ler("bg5600", "are")' in x.read_text()]
+    assert not cruas

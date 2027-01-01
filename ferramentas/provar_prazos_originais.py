@@ -56,9 +56,7 @@ def montar(copia, novos):
         arq[f"{c}.cre"] = bytes(f)
         arq[f"{spl(c)}.spl"] = (antes if qual == "antes" else novo)[n]
     arq |= {f"{a}.cre": pe.ficha(molde, a, pe.INIMIGO, vida=VIDA, scripts=()) for a in ALVO.values()}
-    are = bytearray(l.ler("bg5600", "are"))
-    are[0x14] &= 0xFE
-    return arq | {pi.AREA: bytes(are)}
+    return arq | {pi.AREA: pi.area_da_prova(l)}
 
 
 def fases():

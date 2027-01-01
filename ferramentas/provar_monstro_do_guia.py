@@ -52,9 +52,7 @@ def montar(copia, guia):
     um = lambda *es: pe.cl.cabeca([(1, b"".join(es))], alvo=5, alcance=1)  # noqa: E731
     arq["uvqven.spl"] = um(me.ef(25, 1, 2, 0, 15))
     arq["uvqpar.spl"] = um(me.ef(109, 0, 3, 0, 60))
-    are = bytearray(l.ler("bg5600", "are"))
-    are[0x14] &= 0xFE
-    return arq | {pi.AREA: bytes(are)}
+    return arq | {pi.AREA: pi.area_da_prova(l)}
 
 
 def fases():

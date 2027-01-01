@@ -111,9 +111,7 @@ def main(argv=None):
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
         molde = q.mm.alvo(q.mm.gm.Leitor(a.copia), "a")
         arq = {f"{n}.cre": bytes(q.bicho(molde, n, {0x270: 128, 0x234: NIVEL, 0x273: DRUIDA})) for n in NEUTROS}
-        are = bytearray(l.ler("bg5600", "are"))
-        are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        arq |= {pi.AREA: bytes(are)} | ({f"{m}.spl": (a.magias / f"{m}.spl").read_bytes() for m in ORDEM} if a.magias else {})
+        arq |= {pi.AREA: pi.area_da_prova(l)} | ({f"{m}.spl": (a.magias / f"{m}.spl").read_bytes() for m in ORDEM} if a.magias else {})
         vigia = la.VAZIA + "".join(f" log:UVREF.vez{k}" + RECOLHE.get(k, "") for k in range(VEZES)) + " foto:sorteio" + "".join(f" log:UVREF.espera{k}" for k in range(5)) + " log:UVREF.salvo[.] foto:equipe saves:s2,0 log:UVREF.fim"
         for y in q.p.rodar(a.copia, a.destino, {"ali": fases()}, {"ali": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["ali"]:
             if y.startswith(("ERRO", "nao")):

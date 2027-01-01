@@ -153,9 +153,7 @@ def main(argv=None):
         g[o + 0x234], g[o + 0x273] = 20, MAGO  # no nivel 1 o prazo do livro empata com o de antes
         gam.write_bytes(g)
         arq = montar(q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
-        are = bytearray(l.ler("bg5600", "are"))
-        are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        arq |= {pi.AREA: bytes(are)} | {x.name.lower(): x.read_bytes() for x in (a.arquivos.iterdir() if a.arquivos else ()) if x.read_bytes() != l.ler(*x.name.lower().split("."))}
+        arq |= {pi.AREA: pi.area_da_prova(l)} | {x.name.lower(): x.read_bytes() for x in (a.arquivos.iterdir() if a.arquivos else ()) if x.read_bytes() != l.ler(*x.name.lower().split("."))}
         vigia = la.VAZIA + " log:UVREF.meio foto:muro" + "".join(f" log:UVREF.corre{j}" for j in range(4)) + " log:UVREF.lotea log:UVREF.jato foto:jato log:UVREF.loteb log:UVREF.bate0 foto:luta log:UVREF.bate1 log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
         for y in q.p.rodar(a.copia, a.destino, {"livro": fases()}, {"livro": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["livro"]:
             if y.startswith(("ERRO", "nao")):

@@ -40,6 +40,15 @@ MAGAS = {"uvqm1": (EQUIPE, "spwi621", 1080, 60), "uvqm2": (EQUIPE, "spwi633", 10
 SAVES = ("andou", "luta", "acabou", "fim")
 
 
+def area_da_prova(l):
+    """a area aberta com salvar liberado e sem o roteiro dela: o componente dos inimigos sorteados (P239) poe ali, as vezes, dois lobos, que
+    mordem quem esta na cena e puxam o golpe de quem devia bater no alvo (01/01/2027: genio e bardo do provar_estados.py)"""
+    are = bytearray(l.ler("bg5600", "are"))
+    are[0x14] &= 0xFE
+    are[0x94:0x9C] = bytes(8)
+    return bytes(are)
+
+
 def boneco(l, nome, de, arma, ataques):
     """a criatura do componente, sem roteiro, do lado da equipe, que acerta sempre"""
     b = bytearray(l.ler(de, "cre"))
@@ -176,9 +185,7 @@ def main(argv=None):
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
         arq = montar(l, q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
-        are = bytearray(l.ler("bg5600", "are"))
-        are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        arq[AREA] = bytes(are)
+        arq[AREA] = area_da_prova(l)
         vigia = la.VAZIA + " log:UVREF.corre foto:corre log:UVREF.meio foto:luta log:UVREF.gira foto:gira log:UVREF.gira log:UVREF.depois log:UVREF.salvo[.] foto:invocados saves:s0,0 log:UVREF.fim"
         for y in q.p.rodar(a.copia, a.destino, {"inv": fases()}, {"inv": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["inv"]:
             if y.startswith(("ERRO", "nao")):

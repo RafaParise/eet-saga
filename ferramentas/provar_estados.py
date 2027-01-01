@@ -153,9 +153,7 @@ def montar(copia):
     arq |= {"uvconta.bcs": baf(CONTADOR), "uvsclas.bcs": baf(SONDA % "UVSCLAS"), "uvsdef.bcs": baf(SONDA % "UVSDEF")}
     arq["uvqfirme.spl"] = um(me.ef(101, 0, 134, 0, 600))
     arq["uvqpreso.spl"] = um(me.ef(126, 0, 1, 0, 600))
-    are = bytearray(l.ler("bg5600", "are"))
-    are[0x14] &= 0xFE
-    return arq | {pi.AREA: bytes(are)}
+    return arq | {pi.AREA: pi.area_da_prova(l)}
 
 
 TIRO = 50000  # ele leva uns 15 s ate a 1a flecha: com 20 s o velho so comecava a mirar o 3o e saia 0, 0, 0 (01/01/2027, duas vezes)

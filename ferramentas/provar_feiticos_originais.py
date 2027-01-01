@@ -61,9 +61,7 @@ def montar(copia):
     seca = l.ler("idwi805", "spl").replace(b"IDWI805\0", b"UVZSEC1\0").replace(b"idwi805\0", b"uvzsec1\0")
     arq |= {"uvznev0.spl": velho["idwi019"], "uvznev1.spl": l.ler("idwi019", "spl"), "uvzsec0.spl": velho["idwi805"], "uvzsec1.spl": seca,
             "uvzfur0.spl": velho["iwpr517"], "uvzfur1.spl": l.ler("iwpr517", "spl"), "uvzfur1b.spl": bytes(filho + marca)}
-    are = bytearray(l.ler("bg5600", "are"))
-    are[0x14] &= 0xFE
-    return arq | {pi.AREA: bytes(are)}
+    return arq | {pi.AREA: pi.area_da_prova(l)}
 
 
 def nasce(n, x, y):

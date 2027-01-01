@@ -95,9 +95,7 @@ def main(argv=None):
         shutil.copytree(q.p.BASE, base)
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
-        are = bytearray(l.ler(la.AREA, "are"))
-        are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        arq = {pi.AREA: bytes(are)} | fichas(l)
+        arq = {pi.AREA: pi.area_da_prova(l)} | fichas(l)
         vigia = la.VAZIA + " log:UVREF.meio foto:meio log:UVREF.salvo[.] foto:fim saves:s,0 log:UVREF.fim"
         for y in q.p.rodar(a.copia, a.destino, {"f": fases()}, {"f": vigia}, base=base, juntos=1, postos={a.copia / "override" / n: b for n, b in arq.items()})["f"]:
             if y.startswith(("ERRO", "nao")):

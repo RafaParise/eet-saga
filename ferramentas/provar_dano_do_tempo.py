@@ -95,9 +95,7 @@ def main(argv=None):
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
         arq = montar(q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
-        are = bytearray(l.ler("bg5600", "are"))
-        are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        arq[pi.AREA] = bytes(are)
+        arq[pi.AREA] = pi.area_da_prova(l)
         vigia = la.VAZIA + " log:UVREF.meio foto:meio" + "".join("".join(f" log:UVREF.corre{i}x{j}[.]" for j in range(-(-LOTES[i][0] // 12))) + f" log:UVREF.lote{i}" + (" foto:lote1 saves:s0,3" if i == 1 else "") for i in range(len(LOTES))) + " log:UVREF.salvo[.] saves:s1,0 log:UVREF.fim"
         for y in q.p.rodar(a.copia, a.destino, {"dano": fases()}, {"dano": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["dano"]:
             if y.startswith(("ERRO", "nao")):

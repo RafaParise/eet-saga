@@ -308,9 +308,7 @@ def main(argv=None):
                 shutil.copytree(p.BASE, base)
                 gam = v.gam_de(base)
                 gam.write_bytes(q.mm.forte(gam.read_bytes()))
-                are = bytearray(l.ler("bg5600", "are"))
-                are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-                arq |= {pi.AREA: bytes(are)} | montar_luta(l, q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
+                arq |= {pi.AREA: pi.area_da_prova(l)} | montar_luta(l, q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
                 fs, ganchos, ajuda = fases_luta(feitico), None, ""
                 passos = la.VAZIA + " log:UVREF.bate0 foto:luta" + "".join(f" log:UVREF.bate{k}" for k in range(1, 6)) + " log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
             else:

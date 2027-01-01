@@ -293,9 +293,7 @@ def main(argv=None):
         if not la.conferir(l):
             sys.exit("o lugar aberto da prova mudou: rode lugar_aberto.py e escolha outro")
         molde = q.mm.alvo(q.mm.gm.Leitor(a.copia), "a")
-        are = bytearray(l.ler("bg5600", "are"))
-        are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        arq, bases = {pi.AREA: bytes(are)} | montar_dano(l, molde) | montar_corpo(l, molde), {}
+        arq, bases = {pi.AREA: pi.area_da_prova(l)} | montar_dano(l, molde) | montar_corpo(l, molde), {}
         arq |= emprestados(l, a.copia) if a.por else {}
         assert all(len(n) <= 12 for n in arq), "nome com mais de 8 letras derruba o jogo"
         for c in casos:

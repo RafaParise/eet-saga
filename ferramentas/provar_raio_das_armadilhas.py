@@ -42,7 +42,6 @@ def com_armadilha(are, molde):
     o, n = struct.unpack_from("<I", molde, 0x5C)[0], struct.unpack_from("<H", molde, 0x5A)[0]
     r = next(bytearray(molde[o + 196 * i:o + 196 * (i + 1)]) for i in range(n) if molde[o + 196 * i + 0x7C:o + 196 * i + 0x84].split(b"\0")[0].lower() == b"gtlb")
     b = bytearray(are)
-    b[0x14] &= 0xFE  # a area aberta proibe salvar
     n, (o,) = struct.unpack_from("<H", b, 0x5A)[0], struct.unpack_from("<I", b, 0x5C)
     vo, vn = struct.unpack_from("<IH", b, 0x7C)
     x1, y1, x2, y2 = CX - MEIA[0], CY - MEIA[1], CX + MEIA[0], CY + MEIA[1]
@@ -119,7 +118,7 @@ def main(argv=None):
         shutil.copytree(q.p.BASE, base)
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
-        arq = {over / pi.AREA: com_armadilha(l.ler("bg5600", "are"), l.ler(MOLDE, "are"))}
+        arq = {over / pi.AREA: com_armadilha(pi.area_da_prova(l), l.ler(MOLDE, "are"))}
         if a.consertado:
             arq[over / "gtlb.bcs"] = compilar(a.copia)
         vigia = la.VAZIA + " log:UVREF.antes[.]" + "".join(f" log:UVREF.passa{i}[.] foto:passa{i} log:UVREF.passou{i}[.]" for i in range(PASSADAS)) + " log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
