@@ -3,7 +3,9 @@
 
 Olha todo feitico que se aprende ou se ganha (classe, kit, dominio, alto nivel, raca). Campos: nivel, alcance, duracao, area, quem a area pega, teste de resistencia,
 dano e cura, bonus e estados (sono, medo, cegueira...). Onde os dois lados nao batem sai uma linha; texto_efeito_motivos.json diz o destino de cada uma.
-Uso: python3 texto_efeito.py [--jogo PASTA] [--md TEXTO-CONTRA-EFEITO.md] [--ver ARQUIVO]      saida 1 = ha linha sem destino, ou por corrigir
+--todos CASOS.json: TODO .spl com texto (31/12/2026: o poder de criatura ficava de fora, e a Rajada Psionica passou errada). Compara duracao, teste, ajuste e resistencia a magia
+em tudo o que alguem le na tela (o de cima e o catalogo_poderes.py); o texto que nao aparece em tela nenhuma so e contado. Os destinos vem do CASOS.json.
+Uso: python3 texto_efeito.py [--jogo PASTA] [--md TEXTO-CONTRA-EFEITO.md] [--ver ARQUIVO] [--todos CASOS.json]      saida 1 = ha linha sem destino, ou por corrigir
 """
 import argparse
 import json
@@ -137,7 +139,7 @@ def efeitos(l, nome, nv, _cache={}):  # noqa: B006
                 e["alvo"] = pai.get("alvo", e.get("alvo"))
                 e["atraso"] = pai.get("atraso", 0)
             if e["op"] == 333 and e["p1"] > 1:
-                e["quando"], e["dur"] = 0, e["p1"] * RODADA
+                e["quando"], e["dur"] = 0, e["p1"] * (e["esp"] or RODADA)  # o intervalo entre as vezes e o campo special; 0 = uma rodada
             if pai and pai["op"] in (146, 148, 326, 232, 333):
                 e["feitico"] = pai["res"]
             out.append(e)
@@ -219,9 +221,15 @@ def ve_duracao(cab, corpo_, l, nome, projetil, niveis):
         " (outro efeito dura o que o texto diz)" if ruins[-1][4] else "") + f" [efeito {', '.join(map(str, ruins[-1][3]))}]"
 
 
+def ao_lancar(d):
+    """prazos dos efeitos que valem ja ao lancar (feature blocks do cabecalho, fora das formas): quem lanca fica imune ao proprio grito, por exemplo"""
+    fx, i, q = struct.unpack_from("<I", d, 0x6A)[0], *struct.unpack_from("<HH", d, 0x6E)
+    return {struct.unpack_from("<I", d, p + 14)[0] for p in range(fx + 48 * i, min(fx + 48 * (i + q), len(d) - 47), 48)}
+
+
 def ve_tempo(t, l, nome, projetil, niveis):
     """tempo fixo escrito na explicacao que nenhum efeito tem, em nivel nenhum"""
-    c, faz = raso(corpo(t)), set()
+    c, faz, antes = raso(corpo(t)), set(), ao_lancar(l.ler(nome, "spl"))
     for nv in range(1, 31):
         pro = projetil(nv)
         chao = no_chao(pro, nv, True)
@@ -229,7 +237,7 @@ def ve_tempo(t, l, nome, projetil, niveis):
         for e in efeitos(l, nome, nv):
             faz |= {e["dur"] / (15 if e["quando"] == 10 else 1), e.get("atraso", 0) + e["dur"], e.get("atraso", 0) + RODADA if e.get("atraso") else 0}
     falta = sorted({x.group(0) for x in re.finditer(r"\b(?:por|durante|dura|duram|ate|apos|depois de|em) (?:ate )?(\d+|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|doze) (rodada|turno|hora|dia|segundo|minuto)s?\b(?!\s*(?:/|por|a cada|para cada|apos|\+|mais))", c)
-                    if not any(abs((int(x[1]) if x[1].isdigit() else PALAVRA[x[1]]) * UNID[x[2]] - y) <= max(1.5, 0.05 * y) for y in faz)})
+                    if not any(abs((int(x[1]) if x[1].isdigit() else PALAVRA[x[1]]) * UNID[x[2]] - y) <= max(1.5, 0.05 * y) for y in faz | antes)})
     return (", ".join(falta), "tempos do arquivo: " + (", ".join(escreve(y) for y in sorted({round(y) for y in faz if 3 <= y < DIA * 2})) or "nenhum")) if falta else None
 
 
@@ -275,6 +283,10 @@ def ve_quem(t, pro):
 CONTRA = {"contra magia": r"feitic|magia|encant", "contra sopro": r"sopro", "contra morte": r"morte|paralis|venen", "contra varinha": r"varinh|cajad|bast", "contra petrificação": r"petrific|polimorf|metamorf"}
 
 
+# a linha "Jogada de Salvamento: Sopro anula" diz contra o que e sem a palavra "contra"
+NA_LINHA = {"contra magia": r"feitic|magia", "contra sopro": r"sopro", "contra morte": r"morte|paralis|venen", "contra varinha": r"varinh|cajad|bast", "contra petrificação": r"petrific|polimorf|metamorf"}
+
+
 def ve_teste(cab, t, m):
     s, c = raso(cab.get("jogada de salvamento", "")), raso(corpo(t))
     tem, aqui = m["resiste"], g.resiste(m)
@@ -286,22 +298,47 @@ def ve_teste(cab, t, m):
             return cab["jogada de salvamento"], aqui
         if re.match(r"(1/2|metade)|.*metade", s) and tem and not m["metade"]:
             return cab["jogada de salvamento"], aqui
+        linha = {n for n, er in NA_LINHA.items() if re.match(rf"(?:contra )?(?:{er})", s)}
+        if linha and not linha <= tem:
+            return cab["jogada de salvamento"], aqui
     c = " ".join(x for x in re.split(r"(?<=[.;\n])", c) if not re.search(r"nao ha|sem direito|(bonus|penalidade|\+\s*\d+)[^.]{0,40}(jogadas?|testes?|salvamentos?)|salvamentos? contra[^.]{0,40}(aument|recebe|ganha|melhor)|jogadas de", x))
     ditos = {n for n, er in CONTRA.items() if re.search(rf"salvamento[^.]{{0,25}}contra (?:\w+ )?(?:{er})", s + ". " + c)}
     if ditos and ditos != tem:
         return "; ".join(sorted(ditos)), aqui
-    if tem and not s and not re.search(r"salvamento|resist", c):
+    if tem and not s and not re.search(r"salvamento|salvaguarda|resist", c):
         return "não fala em teste", aqui
     return None
 
 
 def ve_ajuste(t, fx):
     v = {e["sb"] for e in fx if e["sv"] and e["sb"] and e["op"] not in f.ENFEITE}
-    c, falta = numeros(raso(t)), []
+    # so vale o numero da frase que fala do teste: o "4" de "4 rodadas" nao e o ajuste
+    c, falta = numeros(" ".join(x for x in re.split(r"(?<=[.;\n])", raso(t)) if re.search(r"salva|teste|resist|penalidade|bonus|redutor", x))), []
     for x in sorted(v):
         if abs(x) not in c and abs(x) < 20:
             falta.append(x)
     return ("não diz", "ajuste no teste: " + ", ".join(f"{x:+d}" for x in falta)) if falta else None
+
+
+# ---------------------------------------------------------------- resistencia a magia
+RM = r"resistencia (?:a|contra) magia"
+RM_NAO = re.compile(RM + r"[^.]{0,40}(nao (?:interfere|afeta|o para|impede|vale|protege|barra)|(?:e|sao) ignorad)|(?:ignora|nao (?:ha|permite))[^.]{0,20}" + RM)
+RM_SIM = re.compile(RM + r"[^.]{0,20}(pode (?:deter|impedir|anular|barrar)|vale contra)|afetad\w+ por " + RM)
+
+
+def ve_rm(t, d, b):
+    """o texto diz que a resistencia a magia barra (ou nao) o feitico; no arquivo, o byte 13 de cada efeito: bit 0 ligado = barra"""
+    c = raso(corpo(t))
+    nao, sim = RM_NAO.search(c), RM_SIM.search(c)
+    if bool(nao) == bool(sim):
+        return None
+    q, i = struct.unpack_from("<HH", d, b + 0x1E)
+    fx = struct.unpack_from("<I", d, 0x6A)[0]
+    es = [d[p:p + 48] for p in range(fx + 48 * i, fx + 48 * (i + q), 48)]
+    barra = {bool(e[13] & 1) for e in es if e[2] != 1 and struct.unpack_from("<H", e)[0] not in f.ENFEITE}
+    if not barra or bool(sim) in barra:
+        return None
+    return (nao or sim)[0], "a resistência à magia " + ("barra" if nao else "não barra")
 
 
 # ---------------------------------------------------------------- numeros
@@ -484,7 +521,7 @@ def ve_nivel(cab, d, m, nome):
     return None if int(s) == n else (s, str(n))
 
 
-CAMPOS = ("nível", "alcance", "duração", "tempo na explicação", "forma", "área", "quem pega", "teste", "ajuste do teste", "dano e cura", "bônus", "estado", "promessa")
+CAMPOS = ("nível", "alcance", "duração", "tempo na explicação", "forma", "área", "quem pega", "teste", "ajuste do teste", "resistência à magia", "dano e cura", "bônus", "estado", "promessa")
 
 
 def projetil_de(l, ids, d, nv):
@@ -507,12 +544,14 @@ def comparar(l, ids, nome, texto):
     projetil = lambda x: projetil_de(l, ids, d, x)  # noqa: E731
     b, m, cab = g.habilidade(d, 20), g.medir(l.ler, "saga", nome, 20), cabecalho(texto)
     fx = efeitos(l, nome, 20)
+    golpe = [e for e in fx if e["op"] == 12 and e["p2"] & 0xFFFF == 0]
+    m["metade"] |= any(e["sv"] for e in golpe) and any(not e["sv"] for e in golpe)  # metade a moda antiga: um golpe que nao se evita e outro, igual, que o teste anula
     pro = projetil(20)
     dentro = [q for x in sorted({e["feitico"] for e in fx if e.get("feitico")}) if len(q := projetil_de(l, ids, l.ler(x, "spl"), 20)) >= 0x226 and struct.unpack_from("<H", q, 8)[0] == 3]
     if not (len(pro) >= 0x226 and struct.unpack_from("<H", pro, 8)[0] == 3) and dentro:
         pro = max(dentro, key=lambda x: struct.unpack_from("<H", x, 0x206)[0])
     v = {"nível": ve_nivel(cab, d, m, nome), "alcance": ve_alcance(cab, m), "duração": ve_duracao(cab, raso(corpo(texto)), l, nome, projetil, niveis), "tempo na explicação": ve_tempo(texto, l, nome, projetil, niveis), "forma": ve_forma(texto, l, nome), "área": ve_area(cab, texto, fx, pro),
-         "quem pega": ve_quem(texto, pro), "teste": ve_teste(cab, texto, m), "ajuste do teste": ve_ajuste(texto, fx), "dano e cura": ve_dado(texto, l, nome, niveis),
+         "quem pega": ve_quem(texto, pro), "teste": ve_teste(cab, texto, m), "ajuste do teste": ve_ajuste(texto, fx), "resistência à magia": ve_rm(texto, d, b), "dano e cura": ve_dado(texto, l, nome, niveis),
          "bônus": ve_bonus(texto, l, nome, niveis), "estado": ve_estado(texto, l, nome, niveis), "promessa": ve_promessa(texto, l, nome, niveis)}
     return {k: x for k, x in v.items() if x}
 
@@ -527,6 +566,34 @@ def alvos(l, m, tem, esconde):
             out[n] = (nome, t, n in livre)
     c2 = f.citados(l, "2da", set(out))
     return {n: x for n, x in out.items() if x[2] or set(c2.get(n, [])) - {"hidespl", "wildmag", "speldesc", "splautos"}}
+
+
+DE_TODOS = ("duração", "tempo na explicação", "teste", "ajuste do teste", "resistência à magia")
+
+
+def so_entrega(fx):
+    """botao de escolha (o livro do bruxo, o segredo do bardo): abre a lista, da ou gasta um feitico e mais nada; o texto e o do feitico dado, comparado la"""
+    ops = {e["op"] for e in fx if e["op"] not in f.ENFEITE}
+    return bool(ops) and ops <= {171, 172, 214}
+
+
+def de_todos(l, jogo, lidos):
+    """{feitico: (nome, texto, aprende?)} de todo .spl com texto que aparece em alguma tela, e a conta dos outros"""
+    import catalogo_poderes as cp
+    import poderes_textos as pt
+    visto = {x[0] for x in cp.montar(pt.ler(jogo))[0]} | set(lidos)
+    out, conta = {}, Counter()
+    for n in l.nomes("spl"):
+        d = l.ler(n, "spl")
+        if len(d) <= 0x72 or len(t := g.descricao(l, n)) <= 20:
+            conta["sem texto"] += 1
+        elif n not in visto:
+            conta["texto que não aparece em tela nenhuma"] += 1
+        elif so_entrega(efeitos(l, n, 20)):
+            conta["botão que só entrega outro feitiço"] += 1
+        else:
+            out[n] = (l.txt(struct.unpack_from("<i", d, 8)[0]), t, n in lidos)
+    return out, conta
 
 
 class Original:
@@ -564,15 +631,20 @@ class Original:
         return pior
 
 
-def levantar(jogo, so=None):
-    """[(campo, nome, texto, arquivo, [feiticos], juiz)] e quantos feiticos foram olhados"""
+def levantar(jogo, so=None, tudo=None):
+    """[(campo, nome, texto, arquivo, [feiticos], juiz)] e quantos feiticos foram olhados; tudo = um Counter: olha todo .spl com texto e anota nele os que ficaram de fora"""
     l, m, tem, esconde, _lojas, _onde = f.carregar(jogo)
     ids, vistos = f.projeteis(l), defaultdict(list)
     todos, o = alvos(l, m, tem, esconde), Original()
+    if tudo is not None:
+        todos, conta = de_todos(l, jogo, todos)
+        tudo.update(conta)
     for n, (nome, t, _ap) in sorted(todos.items()):
         if so and n != so:
             continue
         for k, x in (comparar(l, ids, n, t) or {}).items():
+            if tudo is not None and k not in DE_TODOS:
+                continue
             vistos[k, nome, *x].append(n)
     return [(*k, ns, o.julgar(ns[0], k[1], k[0], k[2:])) for k, ns in sorted(vistos.items(), key=lambda z: (CAMPOS.index(z[0][0]), z[0]))], len(todos)
 
@@ -627,9 +699,14 @@ def main(argv=None):
     ap.add_argument("--jogo", type=Path, default=Path.home() / "Jogos/_prova-iwd2ui")
     ap.add_argument("--md", type=Path)
     ap.add_argument("--ver")
+    ap.add_argument("--todos", type=Path, metavar="CASOS.json")
     a = ap.parse_args(argv)
-    linhas, total = levantar(a.jogo, a.ver)
-    pares = com_destino(linhas, json.loads(MOTIVOS.read_text(encoding="utf-8")))
+    fora = Counter() if a.todos else None
+    linhas, total = levantar(a.jogo, a.ver, fora)
+    casos = json.loads(MOTIVOS.read_text(encoding="utf-8")) + (json.loads(a.todos.read_text(encoding="utf-8")) if a.todos and a.todos.exists() else [])
+    pares = com_destino(linhas, casos)
+    if fora:
+        print("fora da conta:", dict(fora))
     n = Counter(c["destino"] if c else "sem destino" for _k, c in pares)
     print(total, "feitiços,", len(linhas), "diferenças:", dict(n))
     for k, c in pares:

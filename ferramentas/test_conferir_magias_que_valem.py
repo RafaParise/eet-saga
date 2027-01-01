@@ -300,7 +300,7 @@ def test_aliados_o_conferidor_acusa_cada_quebra(jogo):
 
 
 def test_do_livro_o_inimigo_recebe_e_lanca_o_de_antes(jogo):
-    """o que cai em quem nao e inimigo, e a mao de quem nao e da equipe, em todo nivel: igual ao jogo de antes (dificuldade nao se mexe)"""
+    """o que cai em quem nao e inimigo, e a mao de quem nao e da equipe, em todo nivel: igual ao jogo de antes (criterio nosso: o P336 e para a magia que ele lanca)"""
     t, (antes, uma, _), _ = jogo
     a, d = falso(t)(antes | {"splprot.2da": uma["splprot.2da"]}), falso(t)(uma)
     for n in (1, 7, 9, 12, 20, 40):

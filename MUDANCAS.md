@@ -4,6 +4,15 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P336: três comentarios citavam ordem que o Rafael nunca deu; o motivo passa a ser o nosso
+- P336: três comentarios citavam ordem que o Rafael não deu; motivo verdadeiro no lugar, efeito nenhum muda
+- P154: a citacao de 26/12 era conclusão nossa, não ordem do Rafael; corrigida
+- P154: a citacao do Rafael de 26/12 era sobre igualar ao livro, não sobre dificuldade em geral; so comentário e doc
+- P154: régua dos textos no portão; três prazos errados esperam o Rafael
+- P154: junta 158 textos que passam a dizer o que o arquivo faz (2800) e os prazos contra os jogos comprados
+- P154: prazos contra os jogos comprados; 3 arquivos errados esperam o Rafael
+- Seis são defeito do arquivo e voltam para ela
+- P154: 158 textos passam a dizer a duração e o salvamento que o arquivo faz, 51 ficam com motivo (2800, consertos_textos.tph)
 - Familiar com 3 partidas a fazer
 - Motivo das nove canções do 2790
 - P373: cada tamanho de retrato dos seis com o seu enquadramento, ligado na montagem e no portão; P383 conferido na copia

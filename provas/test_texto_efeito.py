@@ -48,6 +48,23 @@ def test_todo_caso_tem_destino_motivo_e_correcao():
         assert (c["destino"] == "texto") == bool(c.get("novo") or c.get("troca") or c.get("junta")), c
 
 
+def test_os_buracos_de_31_12():
+    """a Rajada Psionica e o Prender a Alma passaram: o teste sem a palavra contra, o ajuste achado em outro numero, a resistencia a magia e o botao de escolha"""
+    m = {"resiste": {"contra morte"}, "metade": False}
+    assert t.ve_teste({"jogada de salvamento": "Sopro anula"}, "x", m) and not t.ve_teste({"jogada de salvamento": "Morte com -5 anula"}, "x", m)
+    fx = [{"op": 45, "sv": 1, "sb": -4}]
+    assert t.ve_ajuste("Fica atordoado por 4 rodadas.", fx) and not t.ve_ajuste("Jogada de Salvamento: Feitiço com -4 anula", fx)
+    d = bytearray(0x72 + 40 + 48)
+    struct.pack_into("<I", d, 0x6A, 0x72 + 40)
+    struct.pack_into("<HH", d, 0x72 + 0x1E, 1, 0)
+    struct.pack_into("<HB", d, 0x72 + 40, 45, 2)
+    diz = "A resistência à magia não afeta este feitiço."
+    assert t.ve_rm(diz, d, 0x72) is None
+    d[0x72 + 40 + 13] = 1
+    assert t.ve_rm(diz, d, 0x72) and t.ve_rm("A resistência à magia pode deter o feitiço.", d, 0x72) is None and t.ve_rm("Causa dano.", d, 0x72) is None
+    assert t.so_entrega([{"op": 171}, {"op": 214}, {"op": 50}]) and not t.so_entrega([{"op": 171}, {"op": 12}])
+
+
 @com_jogo
 def test_a_correcao_do_texto_fecha_a_diferenca():
     """aplica na memoria todas as correcoes de cada feitico e compara de novo: a linha tem de sumir"""

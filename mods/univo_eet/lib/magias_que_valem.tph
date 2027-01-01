@@ -331,7 +331,7 @@ END
 //   A magia segue como era e, lancada por alguem da equipe (326 com a condicao 102, EA = 2), poe nele o uvdinvs: 5 rodadas por nivel com
 //     um pulso por rodada (272 + uvdinve, o jeito do idin155) que lanca o uvdinvp = a mesma revelacao; o projetil dos dois so pega inimigo de quem lanca;
 //     193: enxergar quem continuar invisivel (Nao Deteccao barra a revelacao, como antes); e o icone.
-//   A do INIMIGO fica no instante de sempre: 195 roteiros a lancam, e em Legado de Bhaal ela derrubaria a invisibilidade da equipe por minutos. O Rafael decidiu (26/12/2026) que dificuldade nao se mexe.
+//   A do INIMIGO fica no instante de sempre: 195 roteiros a lancam, e em Legado de Bhaal ela derrubaria a invisibilidade da equipe por minutos. Criterio nosso, nao fala do Rafael: o P336 e para valer a pena a magia que ELE lanca; fortalecer a do inimigo nao foi pedido nem medido em partida.
 //   uvw203 = a do segredo magico do bardo; uvil03 = o poder nato do illithid. Os itens lancam a propria spwi203, no nivel que ja tinham. Niveis 1 a 40: a saga passa do 20.
 OUTER_SET uv_feita7 = 0
 COPY_EXISTING ~spwi203.spl~ ~override~
@@ -610,7 +610,7 @@ END
 //     leva mais 1d8+4 (3d8 + 1d8+4 = 4d8+4) e por 1 rodada nao anda e tem -4 no acerto e na armadura (o -4 e conversao nossa).
 //   Djinn: "Once per day ... 2d6 points of damage per round of contact"; menos de 2 Dados: salvaguarda contra sopro ou morre. Comeca ao ver inimigo, dura 1 turno (o livro diz "as long as the djinni
 //     concentrates": o turno e conversao nossa), e a trava (206) fica nele: uma vez so. O +4 contra gas ja existe como imunidade (dw#djinn barra Nuvem Fetida e Nevoa Mortal).
-//   O INIMIGO segue invocando os de sempre: 29 criaturas decoram a do Ar, 14 a da Agua e 17 o Djinn, e o Rafael decidiu (26/12/2026) que dificuldade nao se mexe.
+//   O INIMIGO segue invocando os de sempre: 29 criaturas decoram a do Ar, 14 a da Agua e 17 o Djinn. Criterio nosso, nao fala do Rafael: o P336 e para valer a pena a magia que ELE lanca; dar redemoinho e engolfar aos do inimigo nao foi pedido nem medido em partida.
 //     O 177 pergunta de que lado esta quem lanca: 30 = da equipe e aliados (GOODCUTOFF), 31 = os outros (NOTGOOD). dwaw621 e uvw* = as copias dos magos inimigos e do segredo magico do bardo.
 // um efeito permanente na ficha. A ADD_CRE_EFFECT do WeiDU nao serve: nestas fichas ela apagou os efeitos de 264 bytes que ja havia (29/12/2026)
 DEFINE_PATCH_FUNCTION UV_NA_FICHA INT_VAR opcode = 0 parameter1 = 0 parameter2 = 0 special = 0 STR_VAR resource = ~~ BEGIN
@@ -886,7 +886,7 @@ ACTION_PHP_EACH uv_conta10 AS uv_mag => uv_frase BEGIN
 END
 
 // 11. Seis magias que ficavam atras das irmas porque faltava nelas algo do livro (P336, lista "a decidir", lida em 29/12/2026), e as duas Muralhas de Fogo, que batiam uma vez em vez de cinco rodadas.
-//   Do INIMIGO nada muda (o Rafael, 26/12/2026: dificuldade nao se mexe): 166 criaturas usam o Incinerador, 179 a Lamina, 21 o Toque, 20 o Jato e 20 a Causar Ferimentos. As que ferem perguntam em quem bateram
+//   Do INIMIGO nada muda (criterio nosso, nao fala do Rafael: o P336 e para valer a pena a magia que ELE lanca; mais dano na equipe nao foi pedido nem medido em partida): 166 criaturas usam o Incinerador, 179 a Lamina, 21 o Toque, 20 o Jato e 20 a Causar Ferimentos. As que ferem perguntam em quem bateram
 //     (splprot 102 e 112, EA 255 = inimigo): quem nao e inimigo leva a de antes, inteira, por um subfeitico, e o 318 barra o resto. A que se poe em si pergunta quem lancou (EA 2 = da equipe).
 //   Incinerador de Agannazar: Wizard's Spell Compendium: "3-18 points of damage in the first round and 3-18 points the following round". O alcance fica: e um numero so da magia, e mudaria o do inimigo.
 //   Toque Macabro: Player's Handbook, p. 172: "3 rds. + 1 rd./level"; morto-vivo: "save vs. spell or flee for 1d4 rounds + 1 round per level". O turno de hoje e o piso: pelo livro ela encurtaria ate o 6o nivel.

@@ -86,10 +86,19 @@ def levantar(jogo):
     return [c for c in r if c["velha"] != c["nova"] or c["linha"] and c["linha"][0] != c["linha"][1]]
 
 
+# copia que o enxugamento da EET (2745) tirou de proposito: ninguem mais a tem nem a lanca
+TIRADAS = {"idpr415"}
+
+
 def conferir(ler, texto, casos):
     erros = []
     for c in casos:
         b = ler(c["arq"], "spl")
+        if not b and c["arq"] in TIRADAS:
+            continue
+        if not b:
+            erros.append(f"{c['arq']}: a magia nao esta no jogo")
+            continue
         x, r = struct.unpack_from("<I", b, 0x1E)[0], struct.unpack_from("<i", b, 0x50)[0]
         if b[0x25] != c["nova"]:
             erros.append(f"{c['arq']}: escola {b[0x25]}, devia ser {c['nova']}")

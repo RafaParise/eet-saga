@@ -54,6 +54,7 @@ def test_so_o_conserto_muda_e_duas_vezes_da_no_mesmo(tmp_path):
     antes = {p.name: p.read_bytes() for p in (t / "override").iterdir()}
     assert main(t)
     shutil.copy(LIB, t / "univo_eet/lib")
+    shutil.copy(LIB.with_name("consertos_textos.tph"), t / "univo_eet/lib")
     inc = "INCLUDE ~univo_eet/lib/consertos_guia.tph~\n"
     (t / "m.tp2").write_text("BACKUP ~univo_eet/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
     (t / "WeiDU.log").touch()

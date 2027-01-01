@@ -3,7 +3,7 @@
 //     O demonio das sombras vem assim do BG2 comprado; no resto, o iwd2_eet multiplicou por 5 e passou do byte. Valor e fonte de cada um: docs/pacotes-motivos.json, "estouro".
 //     ANTES do 2390 (baixa o projetil ate a perfuracao) e do 2570 (copia fichas). Depois deles tambem serve: a tabela traz as duas que eles estragaram. So troca o que esta abaixo de -100.
 // (2) Dois textos que nao diziam o que o arquivo faz. Explosao Psionica: 60 segundos = 10 rodadas, igual nos dois jogos comprados (o livro da 3d4 rodadas). Prender a Alma: o SCS da
-//     salvamento contra Morte com -5 de proposito (demilich.tpa; readme, "Spellcasting Demiliches"). O arquivo fica: mudar mexeria na dificuldade (Rafael, 26/12).
+//     salvamento contra Morte com -5 de proposito (demilich.tpa; readme, "Spellcasting Demiliches"). O arquivo fica: e escolha do SCS, e mudar mexeria na luta (criterio nosso, nao fala do Rafael).
 //     O texto do Prender a Alma e o mesmo numero do Aprisionamento (SPWI910), que esta certo: por isso ganha um numero proprio.
 // Confere: consertos_guia.py JOGO sai 0. Teste: test_consertos_guia.py. Rodar duas vezes da no mesmo.
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_guia_resiste BEGIN
@@ -60,3 +60,6 @@ ACTION_IF FILE_EXISTS_IN_GAME ~spin788.spl~ BEGIN
     PATCH_IF NOT (~%uv_guia_novo%~ STRING_EQUAL ~%uv_guia_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_guia_novo%~ END
   BUT_ONLY
 END
+
+// (3) O mesmo em todo texto que alguem le na tela (31/12/2026)
+INCLUDE ~univo_eet/lib/consertos_textos.tph~
