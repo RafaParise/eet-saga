@@ -6,13 +6,13 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 
 | Grupo | Pedidos |
 |---|---|
-| Feito e instalado: entra na versão 1 | 125 |
+| Feito e instalado: entra na versão 1 | 129 |
 | Feito num ramo: entra na versão 1 com a junção final | 7 |
 | Regra sem fim: entra como está, o resto vira atualização | 24 |
-| O mago Luth e as viagens: entram se passarem nas provas | 10 |
+| O mago Luth e as viagens: entram se passarem nas provas | 12 |
 | Espera só o Rafael | 2 |
 | Inteiro para depois da versão 1 | 1 |
-| Organização do trabalho, não é coisa do jogo | 6 |
+| Organização do trabalho, não é coisa do jogo | 7 |
 
 ## O que fica para depois
 
@@ -29,11 +29,11 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P220:** as legendas dos 36 sons que ele não ouvir antes do fechamento.
 - **P225:** Planescape: Torment, Neverwinter Nights 2 e Dark Alliance II (ordem dele: só depois do EET).
 - **P276:** regra do livro que ainda não tem componente.
-- **P282, P284, P286, P287, P288, P290, P291, P292, P293, P294:** a cena do Luth com a Bodil (docs/CENA-LUTH-BODIL.md), enquanto ele não ler o texto.
 - **P304, P320, P324, P341:** ajuste fino de força por classe, com as partidas dele como medida.
 - **P306, P307:** mudar uma das 53 frases finais, se ele pedir.
-- **P309, P321:** os ajustes de docs/ARMAS-PROPOSTA-P309.md que esperam o sim dele.
+- **P309:** armas do Baldur's Gate 2 e do Trono de Bhaal, para as quais ainda não há proposta.
 - **P314:** cada chefe vencido em partida com cada arma fraca.
+- **P321:** os ajustes de docs/ARMAS-PROPOSTA-P309.md que esperam o sim dele.
 - **P332:** a saga inteira jogada com herói mau e reputação 1.
 - **P333, P401:** as classes só de caído (Quebrador de Juramento, Guarda Negro): P408.
 - **P336, P337:** melhorar magia que não perde em tudo, mas que ninguém escolhe.
@@ -168,6 +168,10 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P398** Fúria Animal: a loucura volta como no Icewind Dale original (sorteio por rodada, ataca todos por 1 rodada) | onde: 2830
 - **P399** Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original | onde: 2830
 - **P400** Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | onde: 2830
+- **P412** Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos... | onde: 2690 | versão 1: os nomes com fonte trocados no 2690; o que não tiver fonte fica como está e é dito a ele
+- **P413** Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | onde: 2690 | versão 1: com fonte, a linha e o poder entram; sem fonte, o texto dele fica
+- **P414** Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | onde: 2740 | versão 1: a canção nova se ficar pronta e provada antes do fechamento; senão a atual sai da folha dele só na atualização
+- **P415** Olhos acesos mais brilhantes e evidentes, como os da Caelar, nos seis e em qualquer personagem que tenha | onde: 2700
 
 ## Feito num ramo: entra na versão 1 com a junção final
 
@@ -194,7 +198,7 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P199** Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões... | onde: 1280, 2190 | versão 1: 60 fichas de 60 com fonte e 0 defeito, subida do 1 ao 30 provada
 - **P276** Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o... | onde: 1840, 1850, 1860, 1870, 1880, 1890, 1900 | versão 1: as regras já trocadas funcionando e o livro de regras com o motivo de cada diferença
 - **P304** Equilibrar todas as classes e raças sem fugir das regras: nenhuma classe melhor que as outras nem obrigatória | onde: 2190, 2460 | versão 1: nenhuma raça, classe ou kit obrigatório ou morto na conta (juiz_racas, juiz_classes, equipe_de_seis) e a série da equipe vencida no Legado de Bhaal
-- **P309** Itens mágicos equilibrados por tipo de arma: 5 pontos em qualquer perícia (clava, lança, bastarda, maça, alabarda são exemplos) tem de valer a pena... | onde: 2420, 2670 | versão 1: itens_dominados e equipe_de_itens em 0 ou com motivo
+- **P309** Itens mágicos equilibrados por tipo de arma: 5 pontos em qualquer perícia (clava, lança, bastarda, maça, alabarda são exemplos) tem de valer a pena... | onde: 2420, 2670 | versão 1: itens_dominados e equipe_de_itens em 0 ou com motivo; as armas aprovadas em 01/01/2027 à venda
 - **P314** Montar a equipe do jeito que quiser: com qualquer classe e qualquer arma dá para vencer a saga | onde: 2070 | versão 1: arma_que_fere.py em 0: toda dupla de classe e perícia fere todo inimigo obrigatório
 - **P320** Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira | onde: 2190, 2460 | versão 1: nenhuma raça, classe ou kit obrigatório ou morto na conta (juiz_racas, juiz_classes, equipe_de_seis) e a série da equipe vencida no Legado de Bhaal
 - **P321** Nenhum item, arma ou estilo de luta melhor que todos os outros | onde: 2420, 2670 | versão 1: itens_dominados e equipe_de_itens em 0 ou com motivo
@@ -218,6 +222,8 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P292** Consequencia BEM PESADA por matar Luth Hornraven em qualquer epoca: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar... | onde: 1750, 1810 | versão 1: a série do Luth em 0 na versão final; travando, o mod dele fica fora da 1 e as viagens seguem como hoje
 - **P293** A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas ate ela voltar; vencer nao... | onde: 1750, 1810 | versão 1: a série do Luth em 0 na versão final; travando, o mod dele fica fora da 1 e as viagens seguem como hoje
 - **P294** A vitoria do Icewind Dale 1 leva a equipe a casa do xama Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um... | onde: 1750, 1810 | versão 1: a série do Luth em 0 na versão final; travando, o mod dele fica fora da 1 e as viagens seguem como hoje
+- **P410** Cena do Luth com a Bodil no jogo, com o texto como o Rafael deixou (uma resposta da Bodil por vez, sem as réplicas 6, 8 e 10 do Luth)
+- **P411** Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar
 
 ## Espera só o Rafael
 
@@ -236,6 +242,7 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P396** Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz
 - **P397** Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também
 - **P409** Corte da versão 1 (opção A): lista fechada em 01/01/2027; visual provado fica, visual inacabado vai para a versão 2, regra sem fim entra como está e...
+- **P417** Comando terminais com o visual do painel de telemetria do celular (barrinhas, elementos do Univo) e os dados dele gravados no banco da telemetria
 
 ## Guardado
 

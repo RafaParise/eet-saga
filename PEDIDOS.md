@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 147 |
 | Provado em cópia | 37 |
-| Em andamento | 131 |
+| Em andamento | 136 |
 | Na fila | 4 |
-| Aguarda decisão | 3 |
-| Guardado para a versão 2 | 84 |
-| Encerrado | 3 |
-| **Total** | **409** |
+| Aguarda decisão | 4 |
+| Guardado para a versão 2 | 85 |
+| Encerrado | 4 |
+| **Total** | **417** |
 
 ## ✅ Concluído (147)
 
@@ -207,7 +207,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P399 | Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original | Na EET final, a conferência contra o spwi030 comprado em 0, texto igual ao arquivo e dano visto em partida |
 | P400 | Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | Na EET final, a conferência contra o spwi812 comprado em 0, texto igual ao arquivo e dano visto em partida (Kieran ou Vaarglan) |
 
-## 🔨 Em andamento (131)
+## 🔨 Em andamento (136)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -342,6 +342,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P397 | Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também | Pelo menos 6 frentes vivas no EET, cada uma com tarefa própria que não disputa o jogo aberto, e a entrega de cada uma conferida; o celular com tarefa do EET ou o motivo medido de não valer |
 | P401 | Compensar, dentro das regras, o paladino ou o patrulheiro que cai por fazer coisa errada; dizer se há habilidades que só os caídos têm | Docs com o que os livros e os jogos oficiais dão ao paladino caído e ao patrulheiro caído (livro e página ou link), o que cabe no motor e o que não cabe, com o motivo; o que couber e respeitar a lei do equilíbrio na versão final, visto em partida: cair, receber, gravar, carregar e recuperar o título; a resposta às duas perguntas dele dada em palavras simples |
 | P409 | Corte da versão 1 (opção A): lista fechada em 01/01/2027; visual provado fica, visual inacabado vai para a versão 2, regra sem fim entra como está e o resto vem em atualização; nada do que foi feito se perde | 100% dos pedidos não prontos separados por prova (visto em partida ou instalado fica; inacabado vira versão 2 com o ramo onde está guardado); critério da versão 1 escrito em cada regra sem fim, com o que virou atualização; lista do que ficou para depois lida por ele; nenhum ramo, componente, medida ou save apagado, conferido contra a cópia do PC e do SSD |
+| P410 | Cena do Luth com a Bodil no jogo, com o texto como o Rafael deixou (uma resposta da Bodil por vez, sem as réplicas 6, 8 e 10 do Luth) / resposta 3 de 01/01/2027, memoria/RESPOSTAS-2027-01-01.md | Na versão final, em partida: depois da volta do Icewind Dale 1, falar de novo com o velho Luth com a Bodil viva na equipe abre a cena uma vez só; sem ela, morta ou noutra área não abre; cada fala igual, letra por letra, ao texto aprovado (só a pontuação que faltava); fotos da cena; nada mais do Luth muda |
+| P411 | Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar / resposta 4 de 01/01/2027 | O texto entregue a ele e o sim dele por escrito ANTES de instalar; na versão final, em partida: vencida a campanha, o Oswald leva aos três lugares e volta; antes da vitória nada muda |
+| P412 | Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos e cabem no lugar e na história / resposta 5 de 01/01/2027 | Cada nome novo com livro e página ou jogo, e por que cabe; trocado na biografia, na ficha, nas cenas, nos itens e nos arquivos da equipe, por programa com 0 sobra do nome velho; biografias.py em 0; o nome sem substituto de fonte dito a ele |
+| P414 | Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow / resposta 9 de 01/01/2027 | Canção com fonte (livro, manual ou jogo) e conta da conversão; texto lido por ele; vista em partida; dentro da lei do equilíbrio; os outros 17 poderes aprovados sem mudança nenhuma |
+| P415 | Olhos acesos mais brilhantes e evidentes, como os da Caelar, nos seis e em qualquer personagem que tenha / resposta 11, foto A, de 01/01/2027 | Na versão final: programa lista 100% dos personagens com olho aceso (os seis, Caelar e os demais) e todos usam o brilho novo; foto antes e depois no mapa, de dia e de noite, e no inventário; ele diz que ficou bom |
 
 ## 📋 Na fila (4)
 
@@ -352,15 +357,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
 
-## 💬 Aguarda decisão (3)
+## 💬 Aguarda decisão (4)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
+| P413 | Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual / resposta 7 de 01/01/2027 | A fonte com página que dá (ou nega) o poder ao druida espiritual, dita a ele; se dá: a linha volta à folha da Elowen e o poder existe no kit com o número do livro, visto em partida, dentro da lei do equilíbrio; se nenhuma dá: fica fora, com o motivo |
 
-## 💡 Guardado para a versão 2 (84)
+## 💡 Guardado para a versão 2 (85)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -448,11 +454,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P406 | VERSÃO 2: magos malignos, de magia negra | Na versão 2: lista com livro e página de cada mago do mal ou de magia negra, com a decisão; cada um que entra criado em partida, com as magias dele; gravar, carregar e subir ao nível máximo em 0 erro; nada sem livro ou jogo oficial como fonte; lei do equilíbrio respeitada |
 | P407 | VERSÃO 2: bruxo (warlock) e outras classes malignas | Na versão 2: lista com livro e página do bruxo, dos patronos dele e das outras classes malignas, com a decisão; cada uma que entra criada em partida; gravar, carregar e subir ao nível máximo em 0 erro; nada sem livro ou jogo oficial como fonte; lei do equilíbrio respeitada |
 | P408 | VERSÃO 2: as classes malignas abertas a todos os tipos de raça e de personagem em que couber | Na versão 2: tabela por programa de 100% das classes malignas por raça, com sim ou não e a fonte escrita: livro ou manual oficial de qualquer edição, ou jogo oficial, Baldur's Gate 3 incluído; a criação do personagem oferece o que a tabela diz, conferido por programa em 0; gravar, carregar e subir ao nível máximo em 0 erro; nada sem livro ou jogo oficial como fonte; lei do equilíbrio respeitada |
+| P416 | VERSÃO 2: modelo único para cada um dos seis, parecido com o retrato (Valkyrja com o nariz e as sardas dela; Bodil com presas e dreads de fios vermelhos; Elowen com o galho na cabeça; roupas do retrato), em opções por classe (guerreiro, mago, clérigo, ladrão, bardo para o Rafael e assim por diante) para ele escolher / resposta 11 de 01/01/2027 | Na versão 2: para cada um dos seis, um modelo por classe, só dele, no mapa e no inventário, ao lado do retrato, cada traço da lista conferido; ele escolhe um por um; o escolhido instalado e visto em partida |
 
-## ➖ Encerrado (3)
+## ➖ Encerrado (4)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P42 | A mesma versão no celular | EET abre no A12 |
 | P44 | Travou numa cena: aparece /reta e não dá para fechar | Causa achada e a cena passa |
 | P150 | Lista da EET congelada: pedido novo vai para a versão 2; na final só conserto de defeito | Memoria/VERSAO-2.md existe, e na troca da versão final nenhum item entrou no jogo sem pedido até P149 ou defeito |
+| P417 | Comando terminais com o visual do painel de telemetria do celular (barrinhas, elementos do Univo) e os dados dele gravados no banco da telemetria / resposta 12 de 01/01/2027 | O painel com o visual novo e os dados de cada frente no banco, lidos de lá; ele viu e aprovou |

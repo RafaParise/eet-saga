@@ -1,6 +1,6 @@
 # Luth e Bodil Hornraven: a cena do parentesco (P286, P362)
 
-Parentesco aprovado pelo Rafael em 01/01/2027: Bodil é sobrinha-bisneta do Luth. **TEXTO ABAIXO: ESPERA A LEITURA DELE. Nada disto está no jogo.**
+Parentesco aprovado pelo Rafael em 01/01/2027: Bodil é sobrinha-bisneta do Luth. **TEXTO APROVADO por ele em 01/01/2027, 18h07, com os cortes que ele fez (P410, `memoria/RESPOSTAS-2027-01-01.md`): uma resposta da Bodil por vez. Falta montar; nada disto está no jogo.**
 
 ## O que a cena é
 - Opcional. Só com a Bodil viva na equipe, depois da volta do Icewind Dale 1, quando o jogador fala DE NOVO com o velho Luth junto ao fogo. Acontece uma vez.
@@ -8,22 +8,20 @@ Parentesco aprovado pelo Rafael em 01/01/2027: Bodil é sobrinha-bisneta do Luth
 - O diário aprovado já termina com "ele ainda olhava para o fogo, como quem não disse tudo". A cena é o que faltava dizer.
 
 ## A cena
+Só a pontuação das respostas da Bodil foi completada ("lá." e a vírgula de "humana, mas"). Nenhuma outra palavra muda.
 1. *Luth não olha para você. Olha para a mulher de pele vermelha atrás de você.* Guardei as coisas de vocês atrás da lareira. O elmo com os chifres eu guardei por último. Fiquei muito tempo com ele nas mãos.
-   - (Bodil) É um elmo. Fui eu que fiz. / (Bodil) Não mexa no que é meu. / (Bodil) *Não responder.*
+   - (Bodil) ...
 2. Meu irmão ficou no Norte quando eu parti. Teve um filho, e o filho teve uma filha. Deram a ela o nome de Gunnhild. Gunnhild Hornraven.
-   - (Bodil) Era o nome da minha mãe. / (Bodil) Cale a boca, velho.
+   - (Bodil) Era o nome da minha mãe...
 3. Eu andava longe, à procura de um ano. Quando a notícia me alcançou, já era velha. Diziam só que os orcs tinham descido, e que ela não estava entre os mortos. Subi a serra. A neve já tinha coberto tudo.
-   - (Bodil) Ela morreu no dia em que eu nasci. / (Bodil) Ela não esperou você.
+   - (Bodil) Ela morreu no dia em que eu nasci.
 4. *O fogo estala. Ele demora a falar.* Fiquei para guardar uma cidade, e ela caiu. Saí para procurar vocês, e perdi os meus. Não lhe peço nada. Só achei que alguém devia lhe dizer que ela foi procurada.
-   - (Bodil) Você sabia disto antes de nos mandar para lá. / (Bodil) Chegou tarde.
-5. (sabia antes) Soube quando vi os chifres e ouvi o sobrenome. Calei porque você podia ficar por minha causa, ou ir por minha causa. Tinha de ser por eles.
-6. (chegou tarde) Cheguei. É o que eu faço.
-7. Não sei como se chama o que somos um do outro. A palavra é comprida, e eu não a mereço.
-   - (Bodil) Então não use. / (Bodil) Hornraven serve. / (Bodil) Não sou humana, velho. Não me chame assim.
-8. (então não use) Está bem.
-9. (Hornraven serve) Serve. *Pela primeira vez, ele quase sorri.*
-10. (não sou humana) Não chamei. Chamei de Hornraven.
-11. (fim, sempre) *Bodil põe mais lenha no fogo e se senta. Nenhum dos dois diz mais nada, e nenhum dos dois se levanta.*
+   - (Bodil) Você sabia disto antes de nos mandar para lá.
+5. Soube quando vi os chifres e ouvi o sobrenome. Calei porque você podia ficar por minha causa, ou ir por minha causa. Tinha de ser por eles.
+6. Não sei como se chama o que somos um do outro. A palavra é comprida, e eu não a mereço.
+   - (Bodil) Não sou humana, mas Hornraven serve.
+7. Serve. *Pela primeira vez, ele quase sorri.*
+8. *Bodil põe mais lenha no fogo e se senta. Nenhum dos dois diz mais nada, e nenhum dos dois se levanta.*
 
 ## As datas
 | Quem | Nasceu por volta de | De onde vem |
