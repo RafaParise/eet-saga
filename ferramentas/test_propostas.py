@@ -20,6 +20,17 @@ def alvo(nome):
     return None, None
 
 
+@pytest.fixture(autouse=True)
+def modulos_de_cada_uma():
+    """o armas_de_longe daqui e o de entregas-eet tem o mesmo nome: quem entrava primeiro ficava, e a prova seguinte achava o errado (31/12)"""
+    antes, caminho = set(sys.modules), sys.path[:]
+    yield
+    sys.path[:] = caminho
+    for n in set(sys.modules) - antes:
+        if str(getattr(sys.modules[n], "__file__", None) or "").startswith((str(AQUI), str(Path.home() / "Projetos/univo-core"), str((Path.home() / "Projetos/univo-core").resolve()))):
+            del sys.modules[n]
+
+
 @pytest.mark.parametrize("arq", sorted((AQUI / "propostas").glob("t_*.py")), ids=lambda x: x.stem)
 def test_proposta(arq, monkeypatch):
     mod, _ = alvo(arq.stem)

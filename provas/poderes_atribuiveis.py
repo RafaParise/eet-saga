@@ -11,7 +11,7 @@ A criatura lanca por ordem do roteiro, que nao olha botao, alvo nem icone; a pes
   NIVEL   a primeira forma pede mais que o 1o nivel: antes dele, nada acontece (dito, nao reprova)
   CONTRA  a invocacao usa o lado da ficha chamada, que e inimiga, ou se alinha contra o alvo: a criatura vem contra quem lancou
   DONO    tudo o que o poder faz depende de quem lanca ser de certa raca, classe, tipo ou lado (efeito 326 em si mesmo; 318 e 324 sao imunidade, nao contam)
-  VAZIO   so som, desenho, texto ou variavel: sem o roteiro do dono, nao faz nada
+  VAZIO   so som, desenho, texto ou variavel: sem o roteiro do dono, nao faz nada. Estado (328) que algum feitico consulta conta como efeito
 Peca de cena, sem nome ou sem texto, nao se da a ninguem: fica de fora (quem julga e o poderes_textos.py).
 Nome, texto e icone do livro sao do componente 2230 (poderes_com_texto.py). Aqui nao se prova em partida.
 Uso: python3 poderes_atribuiveis.py JOGO [--md ARQ] [--json ARQ] [--consertos ARQ.tph]     (~40 s)
@@ -51,6 +51,7 @@ END
 CLICA = {1, 3, 4, 5, 7}
 PEDE_ALGUEM = {102: "lado", 104: "raca", 105: "classe", 106: "especifico", 107: "sexo"}
 CRIA = 67
+ESTADO = 110  # linha da splprot: tem o estado p1?
 TIRA_FEITICO = {220, 221}  # para o texto sao "so imagem"; aqui sao o efeito de Detectar Ilusoes
 
 
@@ -84,8 +85,15 @@ def soltos(J, s):
             yield J["E"][e.r]
 
 
-def vivo(e):
-    return e.op not in pt.MUDO or e.op in TIRA_FEITICO
+def consultados(J):
+    """os estados (efeito 328) que algum feitico do jogo pergunta se a pessoa tem: 318, 324 e 326 com a linha ESTADO da splprot"""
+    if "consultados" not in J:
+        J["consultados"] = {e.p1 for s in J["S"].values() for e in pt.todos(s) if e.op in (318, 324, 326) and e.p2 == ESTADO}
+    return J["consultados"]
+
+
+def vivo(J, e):
+    return e.op not in pt.MUDO or e.op in TIRA_FEITICO or e.op == 328 and e.p2 in consultados(J)
 
 
 def lado(J, n):
@@ -111,11 +119,11 @@ def julgar(J, n, bams):
     contra = sorted({e.r for e in soltos(J, s) if e.op == CRIA and (e.p2 == 5 or e.p2 not in (0, 1, 3) and (lado(J, e.r) or 0) >= 200)})
     if contra:
         out["CONTRA"] = "chama contra quem lanca: " + ", ".join(contra)
-    vivos = [e for e in pt.todos(s) if vivo(e) and e.op not in (318, 324)]
+    vivos = [e for e in pt.todos(s) if vivo(J, e) and e.op not in (318, 324)]
     dono = sorted({f"{PEDE_ALGUEM[e.p2]} {e.p1}" for e in vivos if e.op == 326 and e.p2 in PEDE_ALGUEM and e.t in (1, 9)})
     if dono and all(e.op == 326 and e.p2 in PEDE_ALGUEM and e.t in (1, 9) for e in vivos):
         out["DONO"] = "em si mesmo, so se for " + ", ".join(dono)
-    if not any(vivo(e) for e in pt.todos(s)):
+    if not any(vivo(J, e) for e in pt.todos(s)):
         out["VAZIO"] = "so som, desenho, texto ou variavel"
     return out
 

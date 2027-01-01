@@ -63,3 +63,12 @@ def test_eff_sem_dono(tmp_path):
     over = {f"{n}.eff": None for n in ("solto", "citado", "usado", "nosave")} | {"t.2da": tmp_path / "t.2da"}
     b = SimpleNamespace(eff=dict.fromkeys(("solto", "citado", "usado", "nosave", "dobif")), l=SimpleNamespace(over=over))
     assert x.orfaos(b, {"usado"}, {"nosave"}) == {"solto"}
+
+
+def test_o_eff_que_so_o_183_chama_tem_dono():
+    """31/12, leva 19: o 2780 apagou o UVQ71M, que da +1 de acerto com arma leve na mao, porque o 183 nao contava como quem chama .eff"""
+    import feiticos_repetidos as fr
+    import itens_repetidos as ir
+    import poderes_vazios as pv
+    chamam = {op for op, x in pv.QUE_CITAM.items() if x == "eff"}
+    assert 183 in chamam and chamam <= fr.POR_EFF and all(ir.RECURSO.get(op) == ("eff",) for op in chamam)

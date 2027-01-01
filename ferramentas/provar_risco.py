@@ -6,7 +6,7 @@
   copiaN   Enganar, Projetar Imagem, Simulacro e Gemeo das Sombras (efeito 236): o clone aparece, some, e a ficha de quem lancou volta igual
 A lista sai do programa (--listar). Ficam de fora, com o motivo: as que o provar_magias_novas.py ja prova, o familiar e as que abrem conversa.
 Lanca um clerigo/mago 20/20. Um caso por vez: sao partidas de ~2 min.
-Uso: python3 provar_risco.py COPIA DESTINO --base SAVE --equipe SAVE [--casos chama0,copia0] [--so-comparar] [--listar] [--juntos 1]
+Uso: python3 provar_risco.py COPIA DESTINO --base SAVE --equipe SAVE [--casos chama0,copia0] [--so-comparar] [--listar] [--so UVBG05,UVPH04] [--por-cima PASTA] [--juntos 1]
 Saida 0 = tudo certo; 1 = algo diferente; 2 = falta prova.
 """
 import argparse
@@ -108,10 +108,17 @@ def copia_imagem(x, n):
     return any(e[0] == 236 for e in efeitos(x.k.pega(n, a.SPL), NIVEL))
 
 
+def das_escolhas(x, ns):
+    """as magias que um poder oferece numa janela de escolha (efeito 214): o jogador lanca a da lista, e a prova nao as via (Companheiro animal, 31/12)"""
+    tabs = {e[5] for n in ns if x.tem(n, a.SPL) for e in efeitos(x.k.pega(n, a.SPL), NIVEL) if e[0] == 214 and x.tem(e[5], TDA)}
+    return {c.upper() for t in tabs for _, w in x.tab(t).lin for c in w if x.tem(c.upper(), a.SPL)}
+
+
 def casos(x):
     """({caso: [magia]}, {magia: motivo de ficar fora})"""
     fora, bichos, copias = {}, [], []
-    for n in sorted(x.do_jogador()):
+    dele = x.do_jogador()
+    for n in sorted(dele | das_escolhas(x, dele)):
         if not x.tem(n, a.SPL):
             continue
         quem = chama(x, n)
@@ -119,7 +126,7 @@ def casos(x):
             copias.append(n)
         elif quem and n in FORA:
             fora[n] = FORA[n]
-        elif quem and all(c.startswith("UVM") for c in quem):
+        elif quem and all(c.startswith("UVM") for c in quem) and not n.startswith("UVMA"):  # UVMA e poder do kit de Mask: a Duplicata ficava fora das duas provas
             fora[n] = "provar_magias_novas.py"
         elif quem:
             bichos.append(n)
@@ -271,12 +278,16 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path, help="padrao: a mesma do provar_final.sh")
     ap.add_argument("--casos")
     ap.add_argument("--juntos", type=int, default=1)
+    ap.add_argument("--so", help="so estas magias, num caso chamado so")
+    ap.add_argument("--por-cima", type=Path, help="os .spl desta pasta entram na copia so durante a prova: testar um conserto sem instalar")
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--listar", action="store_true")
     o = ap.parse_args(argv)
     o.copia = o.copia.resolve()
     x = af.Feiticos(o.copia)
     todos, fora = casos(x)
+    if o.so:
+        todos = {f"so{i}": z for i, z in enumerate(mm.partes(o.so.upper().split(","), POR_PARTIDA))}
     if o.listar:
         for c, ns in todos.items():
             for n in ns:
@@ -292,7 +303,7 @@ def main(argv=None):
         shutil.copytree(o.base, pasta)
         gam = v.gam_de(pasta)
         gam.write_bytes(mm.forte(v.montar(gam.read_bytes(), [(reg, mm.ficha(molde, 14, (NIVEL, NIVEL))), (reg, mm.ficha(molde, 2, (NIVEL, 0)))])))
-        for n, z in p.rodar(o.copia, o.destino, {c: fases(x, todos[c]) for c in quais}, {c: passos(todos[c]) for c in quais}, base=pasta, juntos=o.juntos, postos=p.quieto(o.copia)).items():
+        for n, z in p.rodar(o.copia, o.destino, {c: fases(x, todos[c]) for c in quais}, {c: passos(todos[c]) for c in quais}, base=pasta, juntos=o.juntos, postos=p.quieto(o.copia) | {o.copia / "override" / f.name.lower(): f.read_bytes() for f in (o.por_cima.iterdir() if o.por_cima else ())}).items():
             print(*(f"{n}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     conta = collections.Counter()
     for c in quais:

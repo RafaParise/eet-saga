@@ -7,6 +7,7 @@
   4. cada cancao poe o estado dela em quem canta, por um feitico a parte (uv + estado + duracao), como a do escaldo e a do bufao ja punham; e o bardo de Dragonspear deixa de so atacar o terceiro inimigo mais perto
   5. quem lanca petrificacao pergunta antes, na forma do SCS para as outras imunidades: OR(2) ainda nao vi que e imune, ou nao e imune
   6. a ficha que veste duas vezes o mesmo anel de regeneracao, porque o SCS deu um a quem ja tinha o seu, fica com um
+  7. o feitico lancado num ponto do chao, sem projetil de area, traz a criatura: o efeito que a chama vai em quem lanca, como nos 69 do jogo; no alvo escolhido, que ali nao existe, ninguem vinha
 Uso: python3 ferramentas/estados_certos.py montar JOGO PASTA      PASTA/override, PASTA/enxuga.tph e PASTA/enxuga.json
      python3 ferramentas/estados_certos.py conferir JOGO          0 = nada a por, e todo estado sem par tem motivo escrito em docs/estados-fontes.json, "fica"
 Depois do 2780, antes do 1690.
@@ -32,6 +33,7 @@ ESTADO, BARREIRA, PERGUNTA = 328, (318, 324), (318, 324, 326)
 DO_BIT = {0: 12, 1: 13, 2: 14, 3: 15, 4: 48, 5: 49, 6: 50, 7: 51, 8: 52, 9: 53, 10: 54, 11: 39, 12: 35, 13: 33, 14: 40, 15: 255, 16: 37, 17: 38, 18: 41, 19: 42, 20: 43, 21: 44, 22: 34, 23: 45, 24: 46, 25: 47, 26: 116, 27: 36}
 DO_MOTOR = {78: "DISEASED", 80: "DEAFENED"}  # o proprio efeito mantem o estado: medido em partida (medir_estados.py)
 IGUAL_ESTADO = "0x112"
+INVOCA = (67, 127, 331)
 MARCA = 144  # 24 rodadas, como o SCS
 VAZIO, EU = b'0 0 0 0 0 0 0 0 0 0 0 0 ""OB', b'0 0 0 0 0 0 0 1 0 0 0 0 ""OB'
 ACAO = re.compile(rb'AC\n\d+OB\n[^\n]*OB\nOB\n([^\n]*OB)\nOB\n[^\n]*OB\n(-?\d+) [^"\n]*"([^"\n]*)" "[^"\n]*" ?AC')  # quem, em quem, onde, numero, texto
@@ -217,6 +219,19 @@ def na_tela(b, d):
     return re.sub(r" \(lançado anteriormente\)$", "", b.l.txt(struct.unpack_from("<i", d, 8)[0])) if len(d) >= 0x72 else ""
 
 
+def no_chao(d):
+    """as invocacoes de um .spl lancado no chao (alvo 4) sem projetil (0 ou 1): o efeito de alvo 2 passa para quem lanca"""
+    x = bytearray(d)
+    heads, n, efs = struct.unpack_from("<IHI", d, 0x64)
+    for h in range(heads, heads + 0x28 * n, 0x28):
+        if d[h + 0x0C] == 4 and struct.unpack_from("<H", d, h + 0x26)[0] <= 1:
+            q, j = struct.unpack_from("<HH", d, h + 0x1E)
+            for z in range(efs + 48 * j, efs + 48 * (j + q), 48):
+                if op(d[z:z + 48]) in INVOCA and d[z + 2] == 2:
+                    x[z + 2] = 1
+    return bytes(x)
+
+
 def arquivos(b, vivos):
     yield from ((n, "spl", 0x28) for n in b.spl if n in vivos)
     yield from ((n, "itm", 0x38) for n in b.itm)
@@ -263,6 +278,10 @@ def planejar(b, vivos, dados, fichas=()):
                 nome, d = portador(num[x], int(achou[1]))
                 if b.l.ler(nome, "spl") != d:
                     novos[f"{nome}.spl"] = d
+    for n in b.spl:
+        d = novos.get(f"{n}.spl") or b.l.ler(n, "spl")
+        if len(d) >= 0x72 and (x := no_chao(d)) != d:
+            novos[f"{n}.spl"] = x
     faz = {x: {n for n in b.spl if n in vivos and (ns := b.magia[n]["niveis"]) and all(any(e["op"] == r["efeito"] for e in es) for *_, es in ns)} for x, r in dados["pergunta_antes"].items()}
     for n, d in fichas:
         for item in dados["um_so"]:

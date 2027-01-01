@@ -27,7 +27,7 @@ def efeitos(b, tipo):
         if oa + tam * (a + 1) <= len(b):
             q, i = struct.unpack_from("<HH", b, oa + tam * a + 0x1E)
             onde += [oe + 48 * (i + k) for k in range(q)]
-    return [(struct.unpack_from("<H", b, o)[0], *struct.unpack_from("<iiI", b, o + 0x1C)) for o in onde if o + 48 <= len(b)]
+    return [(struct.unpack_from("<H", b, o)[0], *struct.unpack_from("<iiI", b, o + 0x1C)) for o in onde if o + 48 <= len(b) and b[o + 0x14:o + 0x1C].strip(b"\0").upper() != b"UVRPORM"]  # o 2460 poe embaixo do que mata a morte do orc que o vigor segurava
 
 
 def desvio(b):

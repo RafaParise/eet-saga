@@ -318,7 +318,7 @@ class Montagem:
             return
         degraus, ultimo = [], None
         for n in range(1, MAXIMO + 1):
-            corpo = b"".join(y for e in forma(n) for y in self.efeito(e, eu, irmaos, (), base))
+            corpo = b"".join(y for e in forma(n) for y in self.efeito(no_chao(e) if p.projetil == 1 and (p.alvo if alvo is None else alvo) == pl.PONTO else e, eu, irmaos, (), base))
             if corpo != ultimo:
                 degraus.append((n, corpo))
                 ultimo = corpo
@@ -857,6 +857,7 @@ def por_cabeca(b):
 FOGO_E_FRIO = {b"sppr210", b"sppr223", b"spwi232", b"sppr749", b"spwi731", b"sppr306", b"spwi319", b"spwi320"}
 DESENHO_DEPOIS = {140, 141, 215}  # o que os componentes seguintes mudam no desenho. Outro nome de proposito: chamado DESENHO, apagava o de cima, e a Evasao anunciava "Ganhou Habilidade Passiva" a cada nivel (30/12)
 SO_CITA_OU_MOSTRA = DESENHO | DESENHO_DEPOIS | {172, 206, 318, 321, 324}  # dois feiticos juntados pelo 2750 podem diferir no aviso e em quem citam
+DO_ORC = b"uvrporm"  # o 2460 o poe embaixo de cada efeito que mata: derruba o orc que o vigor segurava (poderes_racas.MATA_ORC)
 DO_2290 = {28, 30, 84, 85, 206, 321, 326}
 
 
@@ -880,6 +881,16 @@ def como_era(l, jogo, componente=2190):
                 if nome in guardados:
                     antes.over[nome] = guardados[nome]
     return antes
+
+
+def sem_o_posto_depois(efs, postos):
+    """sem o que os componentes seguintes poem nos feiticos: o que chama um feitico de `postos`, e o desenho"""
+    return [e for e in efs if e[20:28].split(b"\0")[0].lower() not in postos and int.from_bytes(e[:2], "little") not in DESENHO_DEPOIS]
+
+
+def no_chao(e):
+    """lancado num ponto do chao e sem projetil de area, nao ha alvo escolhido: o efeito de alvo 2 nunca age (31/12, em partida: o Servo do abismo e mais tres nao traziam ninguem). Como nas invocacoes do jogo, vai em quem lanca, e a criatura nasce no ponto"""
+    return e._replace(alvo=1) if e.alvo == 2 else e
 
 
 class DepoisDoEnxuga:
@@ -931,11 +942,11 @@ def conferir(l, jogo=None):
             ruim.append(f"{kit}: a descricao nao tem os poderes dos livros")
         if any(re.search(velho, l.txt(t[kit][1])) for velho, _ in pl.SAI_DO_TEXTO.get(kit, ())):
             ruim.append(f"{kit}: a descricao ainda diz os numeros velhos")
-    postos = {eu.encode() for _, eu, _ in m.cantos}
+    postos = {eu.encode() for _, eu, _ in m.cantos} | {DO_ORC}
 
     def limpos(b):
         """sem o efeito que o componente poe nas magias do jogo: a copia de uma delas foi feita antes de ele entrar. O 324 e o 318 contam como um: o 2250, que vem depois, cala o que a aura repete. Desenho nao conta: o 2320 e o 2340, que vem depois, trocam o das magias copiadas e tem conferidor proprio"""
-        efs = [b"\x3e\1" + e[2:] if e[:2] == b"\x44\1" else e for e in so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos and int.from_bytes(e[:2], "little") not in DESENHO_DEPOIS]
+        efs = [b"\x3e\1" + e[2:] if e[:2] == b"\x44\1" else e for e in sem_o_posto_depois(so_efeitos(b), postos)]
         return [e for e in efs if int.from_bytes(e[:2], "little") not in DO_2290] if any(e[:2] == b"\x41\1" and e[20:28].split(b"\0")[0].lower() in FOGO_E_FRIO for e in efs) else efs
     for n in m.spl:
         if n in enx.tirados and n not in enx.troca:  # ninguem usava: saiu de vez

@@ -527,3 +527,26 @@ def test_a_conta_e_a_do_jogo_da_instalacao(tmp_path):
     antes = c.como_era(l, tmp_path)
     assert {n: p.read_text() for n, p in antes.over.items()} == {"spwi101.spl": "de antes", "antigo.spl": "antigo"} and len(l.over) == 3
     assert c.como_era(l, tmp_path, 9999) is l
+
+
+@PRECISA
+def test_lancado_no_chao_age_em_quem_lanca():
+    """31/12, em partida: sem projetil de area nem alvo escolhido, o efeito de alvo 2 nunca age, e a invocacao nao trazia ninguem"""
+    m, ruim, vistos = c.montar(Leitor(COPIA)), set(), 0
+    de_area = {eu for eu, pro in m.areas if pro not in m.projetil}  # o projetil deles entra na instalacao: aqui o numero ainda e 1
+    for n, (b, _) in m.spl.items():
+        if n in de_area:
+            continue
+        for h in range(0x72, 0x72 + 40 * struct.unpack_from("<H", b, 0x68)[0], 40):
+            q, j = struct.unpack_from("<HH", b, h + 0x1E)
+            if b[h + 0xC] == 4 and struct.unpack_from("<H", b, h + 0x26)[0] == 1:
+                o, vistos = struct.unpack_from("<I", b, 0x6A)[0], vistos + 1
+                ruim |= {n for z in range(o + 48 * j, o + 48 * (j + q), 48) if b[z + 2] == 2}
+    assert not ruim and vistos > 100
+
+
+def test_a_morte_do_orc_posta_pelo_2460_nao_conta():
+    """31/12, leva 19: 161 feiticos que matam levam embaixo o 326 do UVRPORM, e so ele se desconta"""
+    mata, orc, outro = ((op, r) for op, r in ((55, ""), (326, "UVRPORM"), (326, "UVOUTRO")))
+    le = lambda *e: c.sem_o_posto_depois(c.so_efeitos(_magia(*e)), {c.DO_ORC})  # noqa: E731
+    assert le(mata, orc) == le(mata) != le(mata, outro)

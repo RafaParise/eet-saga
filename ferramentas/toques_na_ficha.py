@@ -28,7 +28,6 @@ TOQUES = {
     "skie": [(59, 10, 0, 0), (91, -10, 0, 0)],
     "xzar": [(37, 1, 0, 0), (33, -1, 0, 0)],
 }
-JA_TINHA = {"coran": [(59, 10, 0, 0), (275, 10, 0, 0)]}  # o traco de elfo dele, que o 600 ja punha na ficha (nao nas copias de cena): soma com o toque
 PODER = {"aerie": "uvtaer", "montaron": "spcl423"}
 KIT = "UVMONT"
 COMO_GUERREIRO_E_LADRAO = "abclasrq", "abclsmod", "alignmnt", "clasweap", "clsrcreq", "clswpbon", "dualclas", "hpclass", "luabbr", "numwslot", "thiefskl"
@@ -46,11 +45,11 @@ def poderes(d):
     return [d[p:p + 8].split(b"\0")[0].decode("latin-1").lower() for p in range(o, o + 12 * n, 12)]
 
 
-def falta(nome, d, kit, copia=False):
+def falta(nome, d, kit):
     """[o que esta errado] numa ficha"""
     tem, out = efeitos(d), []
     for e in TOQUES[nome]:
-        if tem.count(e) != 1 + (0 if copia else JA_TINHA.get(nome, []).count(e)):
+        if tem.count(e) != 1:  # o +10 que o 600 dava ao Coran saiu no 2460 (racas_livro.tph, sub-raca 11): sobra so o toque
             out.append(f"efeito {e}: {tem.count(e)} vez(es)")
     p = PODER.get(nome)
     if p and poderes(d).count(p) != 1:
@@ -126,7 +125,7 @@ def main(argv=None):
     for nome, arq, _, _ in m.fichas(j.l):
         if nome in TOQUES:
             vistos[nome] = vistos.get(nome, 0) + 1
-            ruim += [f"{arq}: {x}" for x in falta(nome, j.l.ler(arq, "cre"), n, bool(t.COPIA.fullmatch(arq)))]
+            ruim += [f"{arq}: {x}" for x in falta(nome, j.l.ler(arq, "cre"), n)]
     com_toque = {q for q, x in t_dados()["recrutaveis"].items() if x["toque"]}
     ruim += [f"{q}: toque aprovado sem lugar no componente" for q in com_toque ^ set(TOQUES)] + [f"{q}: nenhuma ficha" for q in set(TOQUES) - set(vistos)]
     if "--subida" in argv:

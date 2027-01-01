@@ -67,7 +67,7 @@ class Jogo(K):
 
 def frases(t):
     """'Global("X","GLOBAL",1) !Dead("y")' vira lista de comandos sem espaço nem caixa, para comparar"""
-    t = re.sub(r"//[^\n]*", "", t)
+    t = re.sub(r'("[^"]*")|//[^\n]*', lambda m: m[1] or "", t)  # // dentro de aspas e texto, nao comentario
     out, atual, aspas, fundo = [], "", False, 0
     for c in t:
         if c == '"':

@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P391 com as 14 invocações no chão e o efeito 183
+- Leva 19, leituras tratadas: o efeito 183 chama .eff (o 2780 apagava o UVQ71M do talento das armas leves); Luz de Prata diz o limite; FFACTOR2 entra no preconceito; reguas seguem o Montaron, o título, a morte do orc e a arma junta dos elementais
+- P391: a invocação lançada no chão vai em quem lança (14 poderes não traziam ninguém; gerador e regra geral no 2790), provar_risco ve as das janelas de escolha; reguas das classes, dos toques e dos repetidos em dia com o 2460 e o enxugamento
 - Mago, gênio e Bodhi certos em partida; ajuda da sub-raca sem erro de Lua
 - P391: provar_estados.py com alvo que o mago aceita petrificar, ataques contados em névoa, Bodhi a vista e sonda do roteiro do Eldoth
 - P391: provar_estados.py e 13 estados a mais no medir_estados.py (partidas na fila, sem resultado ainda)

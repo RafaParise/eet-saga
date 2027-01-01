@@ -55,6 +55,16 @@ def test_alvo_icone_e_vazio():
     assert "VAZIO" not in p.julgar(jogo(4, 1, spl(4, 1, 4, b"a"), [ef(220)]), "x", set())
 
 
+def test_estado_que_outro_feitico_consulta_nao_e_vazio():
+    """31/12: o Asas sem Jaula da Aerie (dois efeitos 328, imunidade a Teia e a Emaranhar) saia VAZIO"""
+    def com(*da_teia):
+        j = jogo(4, 1, spl(4, 1, 4, b"a"), [ef(328, 132)])
+        j["S"]["teia"] = {"tipo": 1, "nivel": 2, "g": [], "h": [{"nivel": 1, "ef": list(da_teia)}]}
+        return "VAZIO" in p.julgar(j, "x", set())
+    assert not any(com(ef(op, 110, "teia", p1=132)) for op in (318, 324, 326))
+    assert com() and com(ef(324, 110, "teia", p1=133)) and com(ef(324, 63, "teia", p1=132)) and com(ef(12, 110, p1=132))  # ninguem consulta, outro estado, outra pergunta, outro efeito
+
+
 def test_quem_vem_contra_quem_chama():
     cre = bytearray(0x300)
     cre[:8], cre[0x270] = b"CRE V1.0", 255

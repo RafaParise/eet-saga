@@ -461,10 +461,11 @@ def sem_pintura(menu):
 
 
 def sem_as_cores(menu):
-    """o menu sem as opcoes que o univo_eet poe de proposito em Todas as Opcoes: a cor das falas (2240) e as duas do alinhamento (2200)"""
+    """o menu sem as opcoes que o univo_eet poe de proposito em Todas as Opcoes: a cor das falas (2240) e as duas do alinhamento (2200); nem o titulo no lugar da classe (2720)"""
     for nome in ("Cores nas Respostas", "Alinhamento Pelos Atos", "Queda do Paladino e do Patrulheiro"):
         menu = re.sub(rf"\n\t\{{'{nome}', [^\n]*'Univo Fala'[^\n]*, [01]\}},(?=\n)", "", menu, count=1)
-    return menu
+    # o 2720 (P385) troca a classe pelo titulo de cada um na ficha e no inventario: titulos_na_ficha.py confere as tres linhas
+    return re.sub(r"uvTitulo\((characters\[\w+\])\)", r"\1.class", menu)
 
 
 NOMES_DE_ANTES = "{'Rafael Parise', 'Elowen Aster', 'Valkyrja Hilde', 'Astrid Siefried', 'Kaira Solveig', 'Boddil Gunnhildr',\n\t\t\t"

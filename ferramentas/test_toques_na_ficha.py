@@ -35,6 +35,10 @@ class Toques(unittest.TestCase):
         self.assertEqual(len(tf.falta("khalid", ficha(tf.TOQUES["khalid"] * 2), 0)), 2)
         self.assertEqual(len(tf.falta("skie", ficha([]), 0)), 2)
 
+    def test_coran_so_com_o_toque(self):  # leva 19: o 2460 tira o +10 de elfo que o 600 dava
+        self.assertEqual(tf.falta("coran", ficha(tf.TOQUES["coran"]), 0), [])
+        self.assertEqual(len(tf.falta("coran", ficha([(59, 10, 0, 0), (275, 10, 0, 0), *tf.TOQUES["coran"]]), 0)), 2)
+
     def test_montaron_com_o_kit_do_jogo(self):
         self.assertEqual(len(tf.falta("montaron", ficha(tf.TOQUES["montaron"], ("SPCL423",), (4, 0)), 0x4034)), 1)
 

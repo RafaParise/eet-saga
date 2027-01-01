@@ -111,3 +111,18 @@ def test_os_dados_tem_fonte_e_motivo():
     assert all(len(r["fonte"]) > 30 and r["estados"] and r["tipo"] in ("spl", "itm") for r in d["volta"])
     assert all(len(r["fonte"]) > 30 for r in (d["estatistica"], *d["canta"].values(), *d["roteiro"], *d["pergunta_antes"].values()))
     assert all(len(m) > 20 for x in d["fica"].values() for m in x.values())
+
+
+def test_invocacao_lancada_no_chao_vai_em_quem_lanca():
+    """31/12: 14 poderes nossos (Servo do abismo, Companheiro animal, Duplicata...) nao traziam ninguem quando o jogador apontava o chao"""
+    def spl(lugar, projetil, *efs):
+        b = bytearray(0x72 + 0x28)
+        struct.pack_into("<IHI", b, 0x64, 0x72, 1, 0x9A)
+        b[0x72 + 0x0C] = lugar
+        struct.pack_into("<HH", b, 0x72 + 0x1E, len(efs), 0)
+        struct.pack_into("<H", b, 0x72 + 0x26, projetil)
+        return bytes(b) + b"".join(efs)
+    chama, certa, luz = ef(67, rec="BICHO"), ef(67, alvo=1, rec="BICHO"), ef(141)
+    assert e.no_chao(spl(4, 1, luz, chama)) == spl(4, 1, luz, certa) == e.no_chao(spl(4, 1, luz, certa))
+    for lugar, projetil in ((1, 1), (5, 1), (4, 94)):  # em criatura, em si e com projetil de area ha alvo
+        assert e.no_chao(spl(lugar, projetil, chama)) == spl(lugar, projetil, chama)

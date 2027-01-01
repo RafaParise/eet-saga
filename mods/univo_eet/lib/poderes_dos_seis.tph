@@ -47,7 +47,7 @@ Duração: 5 rodadas
 Área de Efeito: 1 aliado
 Jogada de Salvamento: Nenhuma
 
-A claridade de prata que vela por Rafael volta um instante antes do perigo, e ele a empresta a um aliado. Durante 5 rodadas, esse aliado age 2 pontos mais cedo com a arma e ao conjurar.
+A claridade de prata que vela por Rafael volta um instante antes do perigo, e ele a empresta a um aliado. Durante 5 rodadas, esse aliado age 2 pontos mais cedo com a arma e ao conjurar. O limite de tudo somado é 1 nos feitiços de tempo 2 a 5 e 2 nos de 6 ou mais.
 
 Pode ser usada uma vez por dia.~ END
 LAF uv_ps_efeito INT_VAR op = 190 a = 2 dura = 30 STR_VAR arq = ~uvs1h~ END

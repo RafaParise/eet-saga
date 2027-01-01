@@ -313,6 +313,9 @@ def efeitos_da_ficha(b):
 
 def invocados(l):
     """[falta] dos elementais e do Djinn da equipe"""
+    from classes_do_livro import DepoisDoEnxuga
+    jogo = getattr(getattr(l, "jogo", None), "pasta", None)
+    garra = DepoisDoEnxuga(jogo).itens.get("b1-20m4", "b1-20m4")  # o 2770 juntou a arma dos elementais noutra igual (elair)
     ruins = []
     perg = [x.split()[1:4] for x in l.ler("splprot", "2da").decode("latin-1").splitlines()[3:] if x.split()]
     if ["34", "-1", "0"] not in perg:
@@ -366,9 +369,9 @@ def invocados(l):
         mais = [(struct.unpack_from("<I", x, 8)[0], *struct.unpack_from("<ii", x, 0x14), struct.unpack_from("<I", x, 0x1C)[0], x[0x28:0x30].split(b"\0")[0].lower().decode()) for x in so]
         certo = {"uvair": [(126, 12, 1, 9, "")], "uvagu": [], "uvdjin": [(232, 0, 1, 9, "uvredds")]}[n[:-1]]
         itens = lambda x: [x[struct.unpack_from("<I", x, 0x2BC)[0] + 20 * k:][:8].split(b"\0")[0].lower().decode() for k in range(struct.unpack_from("<I", x, 0x2C0)[0])]  # noqa: E731
-        arma = {"uvair": "uvargol", "uvagu": "uvaggol"}.get(n[:-1], "b1-20m4")
+        arma = {"uvair": "uvargol", "uvagu": "uvaggol"}.get(n[:-1], garra)
         muda = {0x59, 0x5C, 0x5E} if n[:-1] == "uvagu" else set()
-        if mais != certo or itens(b) != [arma if x == "b1-20m4" else x for x in itens(a)] or {k for k in range(0x2A0) if a[k] != b[k]} != muda or any(b[k] != 50 for k in muda):
+        if mais != certo or itens(b) != [arma if x == garra else x for x in itens(a)] or {k for k in range(0x2A0) if a[k] != b[k]} != muda or any(b[k] != 50 for k in muda):
             ruins.append(f"{n}.cre: {mais} {itens(b)}")
         if n == "uvdjin1" and any(struct.unpack_from("<I", x, 0x40)[0] != 4 for x in so):
             ruins.append("uvdjin1.cre: o disparo acaba ou aparece na tela")

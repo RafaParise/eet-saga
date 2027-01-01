@@ -56,7 +56,7 @@ VAZIOS = {110, 113, 118, 121, *range(347, 360), 364}  # IESDP: "This opcode has 
 SOMA = {1, 6, 10, 15, 19, 21, 22, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 44, 49, 54, 59, 73, 84, 85, 86, 87, 88, 89, 90, 91, 92, 95, 97, 126, 166, 167, 176, 262, 275,
         276, 277, 278, 284, 285, 286, 288, 289, 305, 306, 325}  # IESDP: tipo 0 = soma o valor; valor 0 nao muda nada (o 23, moral, fica fora: com 0 e 0 ele devolve a moral a 10)
 RECURSO = {**dict.fromkeys((146, 148, 326, 171, 232, 147, 361), ("spl",)), **dict.fromkeys((111, 122, 143, 255), ("itm",)), **dict.fromkeys((135, 151, 67), ("cre",)),
-           **dict.fromkeys((177, 272, 248, 249, 283), ("eff",))}  # sem o recurso, nada acontece
+           **dict.fromkeys((177, 183, 272, 248, 249, 283), ("eff",))}  # sem o recurso, nada acontece
 PROTEGE = {206, 318, 321, 324, 172, 112, 123, 180}  # contra algo pelo nome: se o nome nao existe em lugar nenhum, nao ha de que proteger nem o que tirar
 MESMO = {101, 102, 206, 267, 296, 169, 318, 324, 142, 83, 180, 319}  # sim ou nao: a segunda copia igual nao soma
 POR_IDS = {177: ("p1", "p2"), 178: ("p1", "p2"), 179: ("p1", "p2"), 219: ("p1", "p2"), 100: ("p1", "p2"), 283: ("p1", "p2"), 344: ("p1", "p2")}

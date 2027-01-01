@@ -61,7 +61,8 @@
   "sr_emoon,uvs_mlua": "só o ícone do retrato muda, e ele diz de qual sub-raça vem a luz (o roteiro lança um ou outro pelo número da sub-raça)",
   "dw#p730a,dw#w403a,dw#w418a,dw#w519a": "cada aura barra e tira a si mesma: são quatro magias diferentes de proteção, e com um nome só uma tiraria a outra",
   "dw#p730b,dw#w403b,dw#w418b,dw#w519b": "a peça que desfaz a aura cita a aura dela",
-  "spinhums,spinhumw": "peças sem nome da volta à forma humana, que o jogador não vê e que a SPINHUMR chama uma depois da outra; só ficaram iguais porque o 2780 tirou de cada uma a proteção que nunca agia (mirava *PINHUMS e *PINHUMW, que não existem), depois do enxugamento"
+  "spinhums,spinhumw": "peças sem nome da volta à forma humana, que o jogador não vê e que a SPINHUMR chama uma depois da outra; só ficaram iguais porque o 2780 tirou de cada uma a proteção que nunca agia (mirava *PINHUMS e *PINHUMW, que não existem), depois do enxugamento",
+  "uvtgno,uvtmin": "traço de ladrão de duas raças que dá os mesmos números hoje; a tela da raça monta o nome do feitiço pela raça, e cada uma tem a sua fonte"
  },
  "juntar": [
   [
@@ -1022,7 +1023,9 @@
   "wvdeath": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
   "wvhith": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
   "xvartil": "sai: peça sem nome; nenhuma ficha, item, tabela, roteiro, conversa, tela ou biblioteca chega nela",
-  "dw#ms2b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso"
+  "dw#ms2b": "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso",
+  "rgwhatts": "sai: cópia sem uso de Parar o Tempo; em uso ficam spwi909, spwish17, ohdcut02",
+  "uvd075": "sai: cópia sem uso de Dormir; em uso ficam spwi116, uvw116, spin892"
  },
  "a_criar": {
   "tremor de 1º círculo": "o Terremoto spogre01 está no 1º círculo de mago só para o ogro lançar; o do jogador vira o Tremor de Terra da 5ª edição (Elemental Evil Player's Companion, pág. 155: 10 pés em volta, Destreza ou 1d6 e caído), P392"

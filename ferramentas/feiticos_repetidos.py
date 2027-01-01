@@ -27,7 +27,7 @@ from origem_override import TIPOS  # noqa: E402
 RAIZ = Path(__file__).resolve().parents[1]
 MOTIVOS = RAIZ / "docs/repetidos-motivos.json"
 VISUAL = h.VISUAL
-POR_EFF = {177, 272, 248, 249, 283}
+POR_EFF = {177, 183, 272, 248, 249, 283}  # 183 (com esta arma na mao, vale o .eff): faltava, e o 2780 apagou o UVQ71M do talento das armas leves (leva 19)
 BARRA = {172, 206, 318, 321, 324}  # citam o nome para tirar ou impedir
 NAO_FEITICO = VISUAL | {42, 60, 62, 67, 82, 111, 112, 122, 123, 134, 135, 143, 151, 187, 238, 255, 265, 309, 319}  # o recurso destes e item, criatura, roteiro ou variavel
 # sem recurso escrito, o motor chama o nome do proprio feitico com uma letra no fim (IESDP, bgee.htm); o sequenciador (257) da o par "D" ou "P". 31/12: o OHPMYS6D quase saiu por parecer sem uso
@@ -320,7 +320,7 @@ def decisao(grupo, m, b, usa):
 
 def ja_juntou(grupo, usa):
     """True = so um do grupo ainda tem quem o use. Os outros ficaram porque moram no .bif comprado ou um save os cita (enxuga.py conferir diz se algum devia ter saido)"""
-    return sum(any(t not in ("tela", "motor", "numero") and dono not in grupo for t, dono in usa.get(n, ())) for n in grupo) < 2
+    return sum(any(t not in ("tela", "motor", "numero", "barra") and dono not in grupo for t, dono in usa.get(n, ())) for n in grupo) < 2
 
 
 def relatorio(r, m):
@@ -370,6 +370,11 @@ def main(argv=None):
     dec = collections.Counter("no .bif comprado" if n in bif and motivos.get("soltos", {}).get(n, "").startswith("sai") else (motivos.get("soltos", {}).get(n) or "falta decidir").split(":")[0] for n in com_nome)
     print(f"soltos com nome: {dict(dec)}")
     falta = ds["junta"] + ds["falta decidir"] + len(sem) + dec["sai"] + dec["reaproveitar"]
+    for g in r["gemeos"] + r["visual"]:
+        d = decisao(g, motivos, b, usa) or "falta decidir"
+        if d == "falta decidir" or d.startswith("junta") and not ja_juntou(g, usa):
+            print(f"  {d}: {' '.join(f'{n} ({b.nome(n)})' for n in g)}")
+    print(*(f"  solto: {n} ({b.nome(n)}) {motivos.get('soltos', {}).get(n, 'falta decidir')}" for n in com_nome if n in sem or n not in bif and motivos["soltos"][n].startswith(("sai", "reaproveitar"))), sep="\n")
     return int(bool(falta))
 
 

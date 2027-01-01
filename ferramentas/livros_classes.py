@@ -24,6 +24,9 @@ CLASSES = {"MAGE", "FIGHTER", "CLERIC", "THIEF", "BARD", "PALADIN", "DRUID", "RA
 COMO = {"tabela": "tem", "texto": "tem", "motor": "tem, do próprio jogo", "fora": "não cabe", "versao2": "versão 2"}
 
 
+SO_NOSSOS = {"UVMONT"}  # kit que o Rafael aprovou (P387, 2730): a parte de ladrao e a do Assassino, e fontes_classes.py confere poderes e niveis
+
+
 def conferir(classes, poderes, textos):
     """[(classe, caracteristica, motivo)]; poderes = {tabela: {AP_x: niveis}}; textos = {classe: descricao}"""
     out = [(c, "", "classe sem linha no docs/classes-livros.json") for c in sorted(CLASSES - set(classes))]
@@ -118,7 +121,7 @@ def main(argv=None):
         novos = [p for p in pod[tabs[k]] if not any(p in d.get(tabs[k], {}) for d in dados.values()) and not p[3:].startswith(fc.DO_IWD2) and p in fontes and "interno" not in fontes[p]]
         extras[k] = "; ".join(f"{fontes[p]['o_que']} ({fontes[p].get('livro') or fontes[p].get('original') or 'igual ao ' + fontes[p]['igual'][0]})" for p in novos)
     tem, fora_do_nivel = niveis(classes, pod, dados, fontes)
-    ruim = conferir(classes, pod, descricoes(a.jogo, l)) + fora_do_nivel + [(k, "", "kit que nenhum jogo comprado traz") for k, js in kits.items() if not js]
+    ruim = conferir(classes, pod, descricoes(a.jogo, l)) + fora_do_nivel + [(k, "", "kit que nenhum jogo comprado traz") for k, js in kits.items() if not js and k not in SO_NOSSOS]
     n = [x["como"] for d in classes.values() for x in d["linhas"]]
     print(f"{len(classes)} classes, {len(kits)} kits, {len(n)} caracteristicas de livro: " + ", ".join(f"{n.count(c)} {c}" for c in COMO) + f"; {len(ruim)} falta(s)")
     for x in ruim:

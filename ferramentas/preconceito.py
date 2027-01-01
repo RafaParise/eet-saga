@@ -219,7 +219,7 @@ def pessoas(j):
             continue
         anim = struct.unpack_from("<I", b, 0x28)[0]
         motivo = ("nao e humanoide" if ger != 1 else "drow, ou gente dos lugares drow" if DROW.match(f) or DROW.match(d) and raca != 163 else
-                  "elfo de corpo drow ou de estatua" if raca == 2 and (anim & 0xF00F) != 0x6001 and not 0xC000 <= anim < 0xD000 else
+                  "elfo de corpo drow ou de estatua" if raca == 2 and (anim & 0xF00F) not in (0x5001, 0x6001) and not 0xC000 <= anim < 0xD000 else
                   "crianca" if CRIANCA.search(f) else "Candlekeep, onde o protagonista cresceu" if f in casa else "recrutavel ou companheiro" if d in recrutas(j) else None)
         livre = next((k for k, o in LUGARES if txt(b, o) in ("", "NONE", "UVPREC") and k not in usados[f]), None)
         motivo = motivo or (None if livre else "nenhum lugar de roteiro vazio")
