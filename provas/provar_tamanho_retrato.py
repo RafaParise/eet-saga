@@ -88,8 +88,8 @@ def morador(molde, retrato):
 
 
 def julgar_conversa(c):
-    """(saida, texto) do cores() da foto da conversa: o retrato grande da tela tem de sair do M. Menos de 2000 pontos nao e o retrato (90x141 = 12690): a conversa nao abriu"""
-    c = {t: n for t, (n, _) in c.items() if n >= 2000}
+    """(saida, texto) do cores() da foto da conversa: o retrato grande da tela tem de sair do M. Menos de 6000 pontos nao e o retrato dela (90x141 = 12690), e o da barra (1970, medido em 01/01): a conversa nao abriu"""
+    c = {t: n for t, (n, _) in c.items() if n >= 6000}
     if not c:
         return 2, "a conversa nao abriu, ou o retrato nao apareceu"
     return int(set(c) != {"M"}), "a conversa desenha " + " e ".join(f"{t} ({n} pontos)" for t, n in sorted(c.items()))
@@ -101,7 +101,7 @@ def conversar(jogo, destino, nome):
     import prova_rapida as rapida
     import provar_equipe as q
     passos = [*q.passos(nome)[:-1], "tecla:i", "espera:2", "console:1", "espera:1.5", "tecla:Escape", "espera:3",
-              "console:2", "espera:1.5", "tecla:Escape", "espera:4", "foto:conversa"]  # sem o ultimo, que espera o save; o Escape fecha o console, que segura o jogo parado (ensaio de 31/12)
+              "console:2", "espera:4", "foto:conversa", "tecla:Escape", "espera:4", "foto:depois"]  # sem o ultimo, que espera o save. A conversa que abre ja fecha o console, e o Escape a cobre com as Opcoes (ensaio de 01/01): a foto vem antes dele; a de depois serve se o console ainda segurava o jogo
     try:
         rapida.jogar([sys.executable, f.__file__, str(jogo), str(destino), "--sem-depuracao", "--console", CHAMA, "--console", FALA, *passos], 280)
     except subprocess.TimeoutExpired:  # sem foto = nao mediu (2), nunca "tamanho errado" (1)
@@ -146,7 +146,10 @@ def medir_conversa(jogo, destino, muda):
     finally:
         for p in muda:
             trocar(p, (guarda / p.name).read_bytes())
-    s, texto = julgar_conversa(cores(foto)) if foto.is_file() else (2, "sem a foto da conversa com as cores")
+    s, texto = 2, "sem a foto da conversa com as cores"
+    for p in (foto, foto.with_name("depois.png")):
+        if s == 2 and p.is_file():
+            s, texto = julgar_conversa(cores(p))
     print(texto)
     return s
 

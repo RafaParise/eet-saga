@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P84: montagem do zero, parte 2 (do 975 em diante, com os scripts que receita nenhuma chamava)
+- Test_vaga: editar o vaga.sh com prova na fila (vermelho no 2b08c71, verde no 77bd417)
+- Vaga.sh: corpo entre chaves, editar com gente na fila não a estraga
+- Biografia na tela: equipe incompleta sai 2 (sem prova), não 1
 - Evasão: conferência do anuncio repetido no jogo instalado (a foto do fim vinha depois da recarga e não provava nada)
 - P84: base da montagem do zero (sem Subrace) na ordem provada pela leva 20, com o mapa que faltava na receita
 - P84: a montagem do zero põe as nossas sub-racas no lugar do mod Subrace (740 e 750 saem)

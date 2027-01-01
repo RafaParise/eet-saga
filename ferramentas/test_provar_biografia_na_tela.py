@@ -12,6 +12,12 @@ def test_diz_de_quem_e_o_texto_trocado_e_quem_falta():
     assert p.julgar(CERTO, [("Ana", 0xF0000D, "vida da Bia")], str) == ["Ana: tem a de Bia", "Bia: NAO ESTA NA EQUIPE"]
 
 
+def test_equipe_incompleta_e_sem_prova_e_texto_errado_pesa_mais():
+    assert p.veredito([]) == 0
+    assert p.veredito(["Bia: NAO ESTA NA EQUIPE"]) == 2
+    assert p.veredito(["Ana: tem a de Bia", "Bia: NAO ESTA NA EQUIPE"]) == 1
+
+
 def test_os_seis_passam_pela_tela_de_criar_equipe():
     for c in p.CAMPANHAS:
         t = " ".join(p.passos(c))

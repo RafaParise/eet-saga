@@ -16,7 +16,7 @@ def test_sem_barra_nao_muda():
 
 
 def test_conversa_certa_e_o_m_e_so_ele():
-    m, s, pouco = (12690, (0, 0, 90, 141)), (12000, (0, 0, 90, 141)), (900, (0, 0, 30, 30))
+    m, s, pouco = (12690, (0, 0, 90, 141)), (12000, (0, 0, 90, 141)), (2100, (770, 527, 815, 576))
     assert P.julgar_conversa({"M": m})[0] == 0
     assert P.julgar_conversa({"M": m, "S": pouco})[0] == 0
     assert P.julgar_conversa({"S": s})[0] == 1
@@ -31,7 +31,7 @@ def test_a_conversa_sai_dos_passos_da_eet_sem_esperar_save(monkeypatch, tmp_path
     monkeypatch.setattr(prova_rapida, "jogar", lambda cmd, prazo: vistos.append(cmd))
     assert P.conversar(tmp_path, tmp_path / "d", "OGBERSER") == tmp_path / "d/conversa.png"
     passos = vistos[0][vistos[0].index(P.FALA) + 1:]
-    assert passos[-9:] == ["console:1", "espera:1.5", "tecla:Escape", "espera:3", "console:2", "espera:1.5", "tecla:Escape", "espera:4", "foto:conversa"] and not [x for x in passos if x.startswith("saves:")]
+    assert passos[-10:] == ["console:1", "espera:1.5", "tecla:Escape", "espera:3", "console:2", "espera:4", "foto:conversa", "tecla:Escape", "espera:4", "foto:depois"] and not [x for x in passos if x.startswith("saves:")]
     for x in passos:
         foto_jogo.ler_passo(x)
 
@@ -86,3 +86,19 @@ def test_prazo_estourado_e_sem_medida_e_nao_reprova(monkeypatch, tmp_path):
         raise subprocess.TimeoutExpired(cmd, prazo)
     monkeypatch.setattr(prova_rapida, "jogar", estoura)
     assert not P.conversar(tmp_path, tmp_path / "d", "OGBERSER").is_file()
+
+
+def test_a_foto_de_antes_do_escape_vale_e_a_de_depois_e_a_reserva(monkeypatch, tmp_path):
+    def medir(antes, depois):
+        def joga(jogo, d, nome):
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "conversa.png").write_bytes(b"")
+            (d / "depois.png").write_bytes(b"")
+            return d / "conversa.png"
+        monkeypatch.setattr(P, "conversar", joga)
+        monkeypatch.setattr(P, "cores", lambda p: {"conversa": antes, "depois": depois}[p.stem])
+        destino = tmp_path / str(len(list(tmp_path.iterdir())))
+        destino.mkdir()
+        return P.medir_conversa(tmp_path, destino, {})
+    m, s = {"M": (12690, None)}, {"S": (12690, None)}
+    assert (medir(m, {}), medir({}, m), medir(s, m), medir({}, {})) == (0, 0, 1, 2)

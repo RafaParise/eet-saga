@@ -1,8 +1,10 @@
 """vaga.sh com memoria e partidas de mentira: quantas entram com a troca folgada, cheia e sem troca."""
+import fcntl
 import os
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -34,6 +36,25 @@ class Vaga(unittest.TestCase):
                 j.kill()
                 j.wait()
         return (self.t / "entrou").exists()
+
+    def test_editar_o_arquivo_com_prova_na_fila_nao_muda_a_que_espera(self):
+        """01/01/2027: o bash le o script aos pedacos; editado no lugar, a prova da fila executou um pedaco do comentario ("as outras sessoes")"""
+        v = self.t / "vaga.sh"
+        shutil.copy2(VAGA, v)
+        (self.t / "mem").write_text("MemAvailable: 4000000 kB\nSwapTotal: 6000000 kB\nSwapFree: 4000000 kB\n")
+        (self.t / "v").mkdir()
+        amb = {k: x for k, x in os.environ.items() if k != "EET_VAGA_DENTRO"}
+        amb |= {"EET_VAGA_DIR": str(self.t / "v"), "EET_VAGA_JOGO": "uvjogofalso", "EET_VAGA_WEIDU": "uvweidufalso", "EET_VAGA_PAUSA": "0", "EET_VAGA_REDE": str(self.t / "rede"), "EET_VAGA_MEMINFO": str(self.t / "mem")}
+        with open(self.t / "v/porta", "w") as porta:
+            fcntl.flock(porta, fcntl.LOCK_EX)  # alguem na frente: a prova espera
+            p = subprocess.Popen(["bash", v, "touch", self.t / "entrou"], env=amb, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            time.sleep(1)
+            texto = v.read_text(encoding="utf-8").splitlines(keepends=True)
+            v.write_text("".join([texto[0], "#" * 200 + "\n", f"touch {self.t}/errado\n" * 200, *texto[1:]]), encoding="utf-8")
+        saida, _ = p.communicate(timeout=20)
+        self.assertTrue((self.t / "entrou").exists(), saida)
+        self.assertFalse((self.t / "errado").exists(), saida)
+        self.assertEqual(p.returncode, 0, saida)
 
     def test_troca_folgada_deixa_a_terceira(self):
         self.assertTrue(self.entra(2, 2000000))

@@ -3,6 +3,8 @@
 # Reserva de verdade (25/12: a versao que so contava deixou 5 entrarem juntas): 3 lugares por flock e uma porta unica, que so abre para o
 # proximo quando a partida de quem entrou ja aparece. Quem abre o jogo sem passar por aqui continua contado pelo pgrep. Sem vaga em 3 h (EET_VAGA_ESPERA, em segundos): saida 3, a prova NAO aconteceu (31/12: com 8 na fila, 50 min era pouco).
 # Prova que ja esta dentro de uma vaga (EET_VAGA_DENTRO) nao pede outra: roda direto.
+# O corpo fica entre chaves: o bash le tudo antes de comecar, e editar com gente na fila nao a estraga (01/01/2027: tres esperas rodaram um pedaco de comentario). Mesmo assim, gravar em arquivo novo e trocar com mv.
+{
 case "${1:-}" in ""|-*) echo "uso: vaga.sh COMANDO...   ('${1:-}' nao e comando; nada entrou na fila)"; exit 2;; esac
 [ -z "${EET_VAGA_DENTRO:-}" ] || exec "$@"
 export EET_VAGA_DENTRO=1
@@ -32,3 +34,4 @@ trap 'kill $f 2>/dev/null' TERM INT
 for _ in $(seq 12); do [ "$(partidas)" -gt "$antes" ] && break; kill -0 $f 2>/dev/null || break; sleep "$P"; done
 flock -u 8; exec 8>&-
 wait $f; s=$?; echo "saida $s as $(date +%T)"; exit $s
+}

@@ -76,6 +76,11 @@ def julgar(certo, gente, tlk):
     return [f"{n}: " + ("NAO ESTA NA EQUIPE" if n not in tem else f"tem a de {dono[tem[n]]}" if tem[n] in dono else f"tem {tem[n][:60]!r}") for n, t in certo.items() if tem.get(n) != limpo(t)]
 
 
+def veredito(ruins):
+    """0 certo; 1 alguem com texto errado; 2 so faltou gente: a equipe nao se formou (clique perdido), e isso nao prova nada"""
+    return 0 if not ruins else 2 if all(r.endswith("NAO ESTA NA EQUIPE") for r in ruins) else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
@@ -98,17 +103,17 @@ def main(argv=None):
             list(fila.map(lambda k: jogar([sys.executable, f.__file__, str(a.copia), str(a.destino / k), *passos(k, a.misto), *(["--perfil", str(perfil)] if a.misto else []), "--console", "C:Eval('SaveGame(1)')"], env=env, prazo=560), quais))
     falas = q.ler_tlk(a.copia / "lang/pt_BR/dialog.tlk")[1]
     tlk = lambda r: falas[r][1].decode("utf-8", "replace") if 0 <= r < len(falas) else ""  # noqa: E731
-    fim = 0
+    fins = []
     for k in quais:
         saves = [x.parent for x in (a.destino / k / "save").rglob("*") if x.name.lower() == "baldur.gam"]
         if not saves:
             print(f"{k}: SEM PROVA, nao salvou (veja {a.destino / k})")
-            fim = 2
+            fins.append(2)
             continue
         ruins = julgar(certo, b.ler(max(saves, key=lambda x: x.stat().st_mtime)), tlk)
-        print(f"{k}: {'certo, os seis com a sua' if not ruins else 'ERRADO'}", *ruins, sep="\n   ")
-        fim = fim or int(bool(ruins))
-    return fim
+        fins.append(veredito(ruins))
+        print(f"{k}: {('certo, os seis com a sua', 'ERRADO', 'SEM PROVA, a equipe nao se formou inteira')[fins[-1]]}", *ruins, sep="\n   ")
+    return 1 if 1 in fins else max(fins)
 
 
 if __name__ == "__main__":

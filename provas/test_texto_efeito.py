@@ -92,3 +92,30 @@ def test_a_correcao_do_texto_fecha_a_diferenca():
 def test_nenhuma_linha_sem_destino():
     linhas, total = t.levantar(JOGO)
     assert total > 700 and not [k[:5] for k, c in t.com_destino(linhas, CASOS) if c is None]
+
+
+@pytest.mark.parametrize("s,certo", [("sofre 24d10+12 de dano de frio", {(24, 10, 12)}), ("1d4+1 pontos", {(1, 4, 1)}), ("3d6+1d4 de fogo", {(3, 6, 0), (1, 4, 0)}), ("1d8+1 por nivel", {(1, 8, 0)}),
+                                     ("2d8 + 12 rodadas", {(2, 8, 0)}), ("recupera de 1 a 10 pontos de vida", {(1, 10, 0)})])
+def test_dados(s, certo):
+    """01/01/2027: o "d" de "de dano" passava por dado, e o +12 sumia"""
+    assert t.dados(s) == certo
+
+
+def efeito(op, p1=0, dados=0, lados=0, **k):
+    return {"op": op, "p1": p1, "p2": 0, "dados": dados, "lados": lados, "em": "spl", "quando": 1, **k}
+
+
+@pytest.mark.parametrize("texto,fx,bate", [("1d6 de ácido mais metade do nível num inimigo.", [efeito(12, 10, 1, 6)], True), ("1d6 de ácido num inimigo.", [efeito(12, 10, 1, 6)], False),
+                                           ("Invoca um lobo.", [efeito(67, 0, 2, 6)], True), ("Causa 8d6 de dano.", [efeito(12, 0, 10, 6)], False)])
+def test_dado(monkeypatch, texto, fx, bate):
+    monkeypatch.setattr(t, "efeitos", lambda *_: fx)
+    assert (t.ve_dado("Nome\n\n" + texto, None, "x", [20]) is None) == bate
+
+
+def test_texto_de_outro_feitico():
+    todos = {"a": ("Batida de Asas", "Não Detecção\n(Abjuração)\n...", False), "b": ("Não Detecção", "Não Detecção\n...", True), "c": ("Raio", "GOLPE\nsem dono", False), "d": ("", "", False)}
+    assert t.de_outro(todos) == {"a": "Não Detecção"}
+
+
+def test_luta_fica_fora_do_portao_ate_a_triagem_acabar():
+    assert not set(t.LUTA) & set(t.DE_TODOS) and set(t.LUTA) <= set(t.CAMPOS)

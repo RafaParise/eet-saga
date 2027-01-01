@@ -5,7 +5,7 @@ Olha todo feitico que se aprende ou se ganha (classe, kit, dominio, alto nivel, 
 dano e cura, bonus e estados (sono, medo, cegueira...). Onde os dois lados nao batem sai uma linha; texto_efeito_motivos.json diz o destino de cada uma.
 --todos CASOS.json: TODO .spl com texto (31/12/2026: o poder de criatura ficava de fora, e a Rajada Psionica passou errada). Compara duracao, teste, ajuste e resistencia a magia
 em tudo o que alguem le na tela (o de cima e o catalogo_poderes.py); o texto que nao aparece em tela nenhuma so e contado. Os destinos vem do CASOS.json.
-Uso: python3 texto_efeito.py [--jogo PASTA] [--md TEXTO-CONTRA-EFEITO.md] [--ver ARQUIVO] [--todos CASOS.json]      saida 1 = ha linha sem destino, ou por corrigir
+Uso: python3 texto_efeito.py [--jogo PASTA] [--md TEXTO-CONTRA-EFEITO.md] [--ver ARQUIVO] [--todos CASOS.json [--luta]]      saida 1 = ha linha sem destino, ou por corrigir
 """
 import argparse
 import json
@@ -349,8 +349,9 @@ def numeros(t):
 
 def dados(t):
     out = set()
-    for n, d, k in re.findall(r"\b(\d+)\s*d\s*(\d+)(?:\s*([+-]\s*\d+)(?!\s*(?:d|por|/|rodada|turno))\b)?", t):
+    for n, d, k in re.findall(r"\b(\d+)\s*d\s*(\d+)(?:\s*([+-]\s*\d+)(?!\s*(?:d\s*\d|por|/|rodada|turno))\b)?", t):  # "+12 de dano": o d de "de" nao e dado (01/01/2027, 35 linhas falsas)
         out.add((int(n), int(d), int(re.sub(r"\s", "", k)) if k else 0))
+    out |= {(1, int(n), 0) for n in re.findall(r"\bde 1 a (\d+) pontos", t)}
     return out
 
 
@@ -360,7 +361,7 @@ def golpes(l, nome, niveis):
     for nv in niveis:
         v = set()
         for e in efeitos(l, nome, nv):
-            if e["op"] == 12 and e["p2"] & 0xFFFF in (0, 3) or e["op"] in (17, 18, "arma", 25, 331, 127, 67) or e["op"] in (0, 44, 10, 15, 19, 49, 6, 54, 278, 98, 23, 119, 218, 73, 216):
+            if e["op"] == 12 and e["p2"] & 0xFFFF in (0, 3) or e["op"] in (17, 18, "arma", 25, 331, 127) or e["op"] in (0, 44, 10, 15, 19, 49, 6, 54, 278, 98, 23, 119, 218, 73, 216):
                 if e["dados"] and e["lados"]:
                     v.add((e["dados"], e["lados"], e["p1"] if e["op"] in (12, 17, 18, "arma") else 0))
                 elif e["op"] in (12, 17, 18, "arma") and e["p1"] and not (e["op"] == 17 and e["p1"] >= 100) and e.get("chance", (0, 100)) == (0, 100):
@@ -373,10 +374,10 @@ def ve_dado(t, l, nome, niveis):
     """dado escrito que o arquivo nao rola em nivel nenhum; dado do arquivo que o texto nao diz"""
     c = raso(corpo(t))
     diz, faz = dados(c), golpes(l, nome, range(1, 31))
-    por_nivel = re.search(POR_NIVEL, c)
+    por_nivel = re.search(POR_NIVEL + "|metade do nivel|igua(?:l|is) ao nivel", c)
     todos = set().union(*faz.values())
     lados = {(d, k) for _n, d, k in todos}
-    c2 = re.sub(r"\d+\s*d\s*\d+\s*(?:\+\s*\d+\s*)?(rodada|turno|hora|dia|segundo|criatura|mort|verme|dado|dv|inimig|pessoa|alvo|animal|animais|imagen|ponto\w* de (?:forca|destreza|carisma))\w*", lambda x: "" if not x[1].startswith("ponto") else x[0], c)
+    c2 = re.sub(r"\d+\s*d\s*\d+\s*(?:\+\s*\d+\s*)?(rodada|turno|hora|dia|segundo|criatura|mort|verme|dado|dv|inimig|pessoa|monstro|rato|lobo|sombra|alvo|animal|animais|imagen|ponto\w* de (?:forca|destreza|carisma))\w*", lambda x: "" if not x[1].startswith("ponto") else x[0], c)
     diz, ditos = dados(c2), dados(c)
     sorteio = defaultdict(set)
     for nv in niveis:
@@ -436,8 +437,8 @@ ESTADO = {"sono": ((39,), (2,), r"inconscien|dorm|durm|parad[oa]|sono|desmai|des
           "cegueira": ((74,), (75,), r"ceg"), "surdez": ((80,), (81,), r"surd|ensurdec"), "silêncio": ((38,), (48,), r"silen|mud|falar|\bfala"),
           "paralisia": ((109, 175, 185), (162,), r"paralis|imobil|prend|pres[oa]|congel|segur|imove"), "petrificação": ((134,), (43,), r"petrif|pedra"), "morte": ((13, 55, 209, 238), (), r"mort|mata|morr|destru|desinteg|anquil|aniquil|elimin"),
           "confusão": ((128,), (242,), r"confus|confund|aleator"), "invisibilidade": ((20,), (116, 136, 47), r"invis|desaparec|esconde|sombras"), "teia": ((157,), (), r"teia|pres|grud|prend"),
-          "emaranhar": ((154,), (), r"emaranh|enred|prend|pres|imobil|raiz|vinha"), "labirinto": ((213,), (), r"labirint"), "aprisionamento": ((211,), (212,), r"aprision|pres"),
-          "veneno": ((25,), (11,), r"venen|toxic|peconh"), "doença": ((78,), (79,), r"doen|enferm|prag|infect|apodrec|infest"), "drenar nível": ((216,), (224,), r"nive|dren"),
+          "emaranhar": ((154,), (), r"emaranh|enred|sair do lugar|prend|pres|imobil|raiz|vinha"), "labirinto": ((213,), (), r"labirint"), "aprisionamento": ((211,), (212,), r"aprision|pres"),
+          "veneno": ((25,), (11,), r"venen|toxic|peconh"), "doença": ((78,), (79,), r"doen|adoec|enferm|prag|infect|apodrec|infest"), "drenar nível": ((216,), (224,), r"nive|dren"),
           "dano": ((12, "arma", 333), (), r"dano|fer|mord|perde|\d+d\d+"), "cura": ((17,), (), r"cura|recuper|restaur|regener|ganha|pontos de vida|\bpv\b|saude"), "invocação": ((67, 331, 127), (68,), r"invoc|conjur|cham|cri|convoc|surg|anim|apare"),
           "falha de feitiço": ((60, 145), (), r"falh|lancar|feitic|conjur"), "regeneração": ((98,), (), r"regener|recuper|cura"), "santuário": ((153,), (), r"santu|invis|ignor|desperceb|atac"),
           "teleporte": ((124,), (), r"tele|transport|porta|salt")}
@@ -521,7 +522,7 @@ def ve_nivel(cab, d, m, nome):
     return None if int(s) == n else (s, str(n))
 
 
-CAMPOS = ("nível", "alcance", "duração", "tempo na explicação", "forma", "área", "quem pega", "teste", "ajuste do teste", "resistência à magia", "dano e cura", "bônus", "estado", "promessa")
+CAMPOS = ("outro feitiço", "nível", "alcance", "duração", "tempo na explicação", "forma", "área", "quem pega", "teste", "ajuste do teste", "resistência à magia", "dano e cura", "bônus", "estado", "promessa")
 
 
 def projetil_de(l, ids, d, nv):
@@ -569,6 +570,18 @@ def alvos(l, m, tem, esconde):
 
 
 DE_TODOS = ("duração", "tempo na explicação", "teste", "ajuste do teste", "resistência à magia")
+LUTA = ("outro feitiço", "dano e cura", "bônus", "estado", "promessa")  # 01/01/2027: centenas de linhas sem destino na leva 20; so com --luta ate a triagem acabar, senao o portao da leva para
+
+
+def de_outro(todos):
+    """{feitico: titulo}: a descricao abre com o nome de OUTRO feitico (a Batida de Asas mostra a Nao Deteccao); os numeros podem ate coincidir, e por isso o titulo se confere a parte"""
+    nomes = {f.sem_enfeite(nome) for nome, _t, _a in todos.values()} - {""}
+    out = {}
+    for n, (nome, t, _ap) in todos.items():
+        titulo = (t.strip().splitlines() or [""])[0].strip()
+        if f.sem_enfeite(titulo) in nomes - {f.sem_enfeite(nome)}:
+            out[n] = titulo
+    return out
 
 
 def so_entrega(fx):
@@ -631,7 +644,7 @@ class Original:
         return pior
 
 
-def levantar(jogo, so=None, tudo=None):
+def levantar(jogo, so=None, tudo=None, campos=DE_TODOS):
     """[(campo, nome, texto, arquivo, [feiticos], juiz)] e quantos feiticos foram olhados; tudo = um Counter: olha todo .spl com texto e anota nele os que ficaram de fora"""
     l, m, tem, esconde, _lojas, _onde = f.carregar(jogo)
     ids, vistos = f.projeteis(l), defaultdict(list)
@@ -643,9 +656,12 @@ def levantar(jogo, so=None, tudo=None):
         if so and n != so:
             continue
         for k, x in (comparar(l, ids, n, t) or {}).items():
-            if tudo is not None and k not in DE_TODOS:
+            if tudo is not None and k not in campos:
                 continue
             vistos[k, nome, *x].append(n)
+    for n, titulo in (de_outro(todos) if "outro feitiço" in campos else {}).items():
+        if not so or n == so:
+            vistos["outro feitiço", todos[n][0], f"o texto é o de {titulo}", "é outro feitiço"].append(n)
     return [(*k, ns, o.julgar(ns[0], k[1], k[0], k[2:])) for k, ns in sorted(vistos.items(), key=lambda z: (CAMPOS.index(z[0][0]), z[0]))], len(todos)
 
 
@@ -700,9 +716,10 @@ def main(argv=None):
     ap.add_argument("--md", type=Path)
     ap.add_argument("--ver")
     ap.add_argument("--todos", type=Path, metavar="CASOS.json")
+    ap.add_argument("--luta", action="store_true", help="com --todos: compara tambem dano e cura, bonus, estado e promessa")
     a = ap.parse_args(argv)
     fora = Counter() if a.todos else None
-    linhas, total = levantar(a.jogo, a.ver, fora)
+    linhas, total = levantar(a.jogo, a.ver, fora, DE_TODOS + LUTA * a.luta)
     casos = json.loads(MOTIVOS.read_text(encoding="utf-8")) + (json.loads(a.todos.read_text(encoding="utf-8")) if a.todos and a.todos.exists() else [])
     pares = com_destino(linhas, casos)
     if fora:
