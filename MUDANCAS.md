@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Alcance dos itens: loja citada so em RemoveStoreItem não conta como alcancada (equilibrio-de-itens e armas-fora-da-curva em 0 na zero)
+- P390: a lista de traços do 2870 pergunta ao WeiDU.log; em maiúscula ela vinha vazia e as racas pareciam sem traço
 - Quatro leituras de raça e item vermelhas depois do 2870, causa por apurar
 - Leituras da zero: motivo escrito para dois nomes que o 2870 juntou (presos e habilidades em 0)
 - Iwd2_ui conferir: aceita a caixa dos retratos que o P373 ajusta em salvar e carregar, pela mesma conta

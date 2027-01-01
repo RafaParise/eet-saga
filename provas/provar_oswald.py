@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """provar_oswald.py - vencido o Icewind Dale 2, o Oswald fala, leva a equipe aos três lugares e ainda vende? Numa CÓPIA com o 2910 (P411; univo-core, 01/01/2027)
 
-Base: o save da provar_cais.py depois da vitória de verdade (navio), com os seis, dois convidados e três familiares. Três partidas, cada uma carregando a gravação feita logo depois do pouso da anterior:
+Base: o save da provar_cais.py depois da vitória de verdade (navio), com os seis, dois convidados e três familiares. Quatro partidas, cada uma carregando a gravação feita logo depois do pouso da anterior:
   acamp    Targos: a primeira fala; voa ao acampamento; lá ele acorda, "ficamos aqui" leva à conversa das encomendas
   kuldahar carrega no acampamento, voa a Kuldahar
   targos   carrega em Kuldahar, "ficamos aqui" abre a loja pela conversa antiga; voa a Targos; lá, a fala das outras vezes e a conversa antiga
+  volta    carrega em Targos e volta ao acampamento, já sem a cena da queda: ninguém inconsciente
 Não é de verdade: a robô pulou a campanha, então as variáveis da história (HISTORIA) são postas à mão, e quem ataca some na chegada.
-Uso: ~/.cache/eet-vaga.sh python3 provar_oswald.py COPIA DESTINO [--base SAVE] [--so-comparar]      ~6 min
+Uso: ~/.cache/eet-vaga.sh python3 provar_oswald.py COPIA DESTINO [--base SAVE] [--so-comparar]      ~9 min
 Saída 0 = tudo certo; 1 = defeito; 2 = sem prova
 """
 import argparse
 import re
 import struct
 import sys
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -20,9 +22,10 @@ import provar_cais as c
 
 t, E, v = c.t, c.E, c.t.v
 BASE = Path.home() / ".cache/nucleo-final/_prova-luth8/cais/partida/ficou"
-HISTORIA = {"40OswaldAwake": 2, "60Talked_to_Oswald": 1, "53Talked_to_Oswald": 1, "Crossroads_Quest": 2, "Know_Oswald": 1, "Know_Oswald_Store": 1, "Kuldahar_Undead_Cleared": 1, "Kuldahar_6000_UndeadKilled": 1}
+HISTORIA = {"40OswaldAwake": 2, "60Talked_to_Oswald": 1, "53Talked_to_Oswald": 1, "Crossroads_Quest": 2, "Know_Oswald": 1, "40BeetleAttackOver": 1, "Know_Oswald_Store": 1, "Kuldahar_Undead_Cleared": 1, "Kuldahar_6000_UndeadKilled": 1}
 DIA = 24 * 300  # o relógio do save: 300 por hora
-VOO = {"acamp": ("IW1100", "IW4001", 4), "kuldahar": ("IW4001", "IW6000", 3), "targos": ("IW6000", "IW1100", 4)}
+VOO = {"acamp": ("IW1100", "IW4001", 4), "kuldahar": ("IW4001", "IW6000", 3), "targos": ("IW6000", "IW1100", 4), "volta": ("IW1100", "IW4001", 4)}
+QUEDA = "acamp"  # a base nunca foi ao acampamento: la corre a cena da queda (40INVIS1.bcs): filme, todos inconscientes por 60 s, sem descanso, besouros. So na primeira visita; por isso a "volta" mede o pouso de verdade
 FALA = """
 uvAcha, uvJa = {}, ''
 function uvFala()
@@ -56,7 +59,9 @@ def lua(qual):
         f += [(9000, "game:SelectAll() uvC:MoveToArea('IW1100')"), (4000, E("ActionOverride(Player1,JumpToPoint([2010.690]))")), *salva("antes"),
               (25000, fala("Para o acampamento")), (4000, "uvAcha = {'Por enquanto, ficamos'}"), *pousa, *salva("depois"), (9000, fala("Por enquanto, ficamos"))]
     elif qual == "kuldahar":
-        f += [*salva("antes"), (25000, fala("Para Kuldahar")), *pousa, *salva("depois")]
+        f += [*salva("antes"), *[(11000, x) for _, x in LIMPA] * 4, (25000, fala("Para Kuldahar")), *pousa, *salva("depois")]
+    elif qual == "volta":
+        f += [*salva("antes"), (25000, fala("Para o acampamento")), *pousa, *salva("depois"), (9000, fala("Por enquanto, ficamos"))]
     else:
         f += [*salva("antes"), (9000, fala("Por enquanto, ficamos", "Gostaríamos de analisar suas poções")), (3000, "uvLog('loja ' .. tostring(e:GetActiveEngine() == storeScreen)) uvLog('abriu.')"),
               (25000, fala("Para Targos")), *pousa, *salva("depois"), (12000, fala("Por enquanto, ficamos"))]
@@ -66,8 +71,14 @@ def lua(qual):
 
 def passos(qual):
     loja = f"log:UVREF.abriu[.] espera:1 foto:loja clique:{c.b.co.PRONTO} " if qual == "targos" else ""
-    filme = "pula:" if qual == "acamp" else "log:"  # a base nunca foi ao acampamento: o IW4001 passa o filme do desastre e um texto na primeira visita (4001Visited = 0). Numa campanha de verdade ja passou
-    return (v.ABRE + f"log:UVREF.antes[.] espera:3 saves:antes,0 {loja}log:UVREF.OUVIU espera:0 foto:fala {filme}UVREF.pousou[.] foto:pouso log:UVREF.depois[.] espera:3 saves:depois,0 log:UVREF.fim espera:1 foto:fim").split()
+    filme = "pula:" if qual == QUEDA else "log:UVREF.pousou[.] " * 3 + "log:"  # a base nunca foi ao acampamento: o IW4001 passa o filme do desastre e um texto na primeira visita (4001Visited = 0). Numa campanha de verdade ja passou
+    return (v.ABRE + f"log:UVREF.antes[.] espera:3 saves:antes,0 {loja}{"log:UVREF.OUVIU " * 4}espera:0 foto:fala {filme}UVREF.pousou[.] foto:pouso log:UVREF.depois[.] espera:3 saves:depois,0 log:UVREF.fim espera:1 foto:fim").split()
+
+
+def caido(cre):
+    """morto, ou com um efeito de inconsciência (39): o estado gravado na ficha fica 0 com todos desmaiados (01/01/2027)"""
+    o, n = struct.unpack_from("<II", cre, 0x2C4)
+    return bool(struct.unpack_from("<I", cre, 0x20)[0] & 0x800) or any(struct.unpack_from("<I", cre, o + 264 * k + 8)[0] == 39 for k in range(n))
 
 
 def ler(save):
@@ -75,6 +86,7 @@ def ler(save):
     g = v.gam_de(save).read_bytes()
     o, n = struct.unpack_from("<II", g, 0x20)
     x["seis"] = {t.c.txt(g[q + 0x18:q + 0x20]).upper() for q in range(o, o + 352 * n, 352)}
+    x["caidos"] = sorted(t.c.txt(g[q + 0xC0:q + 0xE0]) or "sem nome" for q in range(o, o + 352 * n, 352) if caido(g[(y := struct.unpack_from("<II", g, q + 4))[0]:sum(y)]))
     x["hora"], = struct.unpack_from("<I", g, 8)
     return x
 
@@ -86,6 +98,8 @@ def julgar(qual, antes, depois, log):
     ruim = [f"{qual}: o Lua errou: {z}" for z in re.findall(r"UVREF ERRO (.*)", log)[:2]]
     if depois["seis"] != {para}:
         ruim.append(f"{qual}: a equipe está em {sorted(depois['seis'])}, esperava {para}")
+    if depois["caidos"] and qual != QUEDA:
+        ruim.append(f"{qual}: pousaram inconscientes ou mortos {depois['caidos']}")
     if fora := {k: a for k, a in depois["cinco"].items() if a != para}:
         ruim.append(f"{qual}: ficaram para trás {fora}")
     if depois["equipe"] != antes["equipe"] or set(depois["cinco"]) != set(antes["cinco"]):
@@ -98,7 +112,8 @@ def julgar(qual, antes, depois, log):
     opcoes = re.findall(r"UVREF OPCAO (.*)", log)
     quer = {"acamp": ("Soube dos gêmeos", "A nave está pronta", "São quatro dias", "Claro, claro", "Posso ajudá-lo em algo mais"),
             "kuldahar": ("Prontos para subir", "Três dias"),
-            "targos": ("Claro, claro", "Você salvou Kuldahar", "Prontos para subir", "De volta ao cais", "bem-vindo de volta")}[qual]
+            "targos": ("Claro, claro", "Você salvou Kuldahar", "Prontos para subir", "De volta ao cais", "bem-vindo de volta"),
+            "volta": ("Prontos para subir", "São quatro dias", "Claro, claro", "Posso ajudá-lo em algo mais")}[qual]
     ruim += [f"{qual}: não ouvi: {q}" for q in quer if q not in ouviu]
     if not any("ficamos aqui" in x for x in opcoes):
         ruim.append(f"{qual}: as escolhas do voo não apareceram")
@@ -122,7 +137,9 @@ def main(argv=None):
     if not any(p.name.lower() == "uvoswt1.bcs" for p in (a.copia / "override").iterdir()):
         print("SEM PROVA: o 2910 não está nesta cópia")
         return 2
-    save, ruim = a.base or c.b.ultimo(BASE), []
+    casa = tempfile.TemporaryDirectory()  # some no fim do programa
+    base = a.base or c.b.ultimo(BASE)
+    save, ruim = base if a.so_comparar else c.forte(base, Path(casa.name) / base.name, todos=True), []  # com 20 de vida o sexto morria para os besouros do acampamento antes de a nave subir (01/01/2027)
     v.montar = lambda b, _criados: b  # a base já tem os seis: nada de trocar a equipe
     for qual in VOO:
         d = a.destino / qual

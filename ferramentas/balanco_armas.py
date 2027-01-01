@@ -116,6 +116,12 @@ def cenas(d, e):
     return {t[0].decode("latin-1").lower() for m in ACAO_DLG.finditer(d) if m[1].decode("latin-1").lower() in CENAS and (t := TEXTO.findall(m[2]))} - {""}
 
 
+def citados(d, e):
+    """{nome entre aspas}, menos os de RemoveStoreItem (362): tirar um item de uma loja nao leva ninguem a ela (o 2920 cita as lojas da saga inteira)"""
+    d = ACAO_BCS.sub(lambda m: b"" if int(m[1]) == 362 else m[0], d) if e == "bcs" else re.sub(rb"(?i)RemoveStoreItem\([^)]*\)", b"", d)
+    return {x.decode("latin-1").lower() for x in ASPAS.findall(d)}
+
+
 def roteiros_do_mapa(d):
     """{roteiro de regiao, bau e porta da area}: o cano dos esgotos que devolve a Lilarcor e uma regiao"""
     (o, n), (co, cn), (n2, po) = (struct.unpack_from("<HI", d, 0x5A)[::-1], struct.unpack_from("<IH", d, 0x70), struct.unpack_from("<II", d, 0xA4))
@@ -157,9 +163,7 @@ def alcance(l, sorteio=False):
         elif e == "sto" and d[:8] == b"STORV1.0":
             f |= {(i, "itm") for i, _, _ in ler_sto(d)[2]}
         elif e in ("dlg", "bcs"):
-            for x in ASPAS.findall(d):
-                x = x.decode("latin-1").lower()
-                f |= {(x, t) for t in ("cre", "sto") if x in tem[t]}
+            f |= {(x, t) for x in citados(d, e) for t in ("cre", "sto") if x in tem[t]}
             f |= {(x, "itm") for x in entrega(d, e)} | {(x, "cena") for x in cenas(d, e)}
         elif e == "cena":  # vale pelo que entrega: as criaturas que mostra podem ser de outro jogo
             d = l.ler(n, "bcs")

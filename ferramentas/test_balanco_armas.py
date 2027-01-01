@@ -97,3 +97,10 @@ def test_o_que_a_criatura_larga():
     d[0x2D4 + 16], d[0x2E8 + 16] = 10, 3  # 8 = nao cai; 2 = nao se furta
     assert b.o_que_larga(bytes(d)) == ["ring1"]
     assert b.o_que_larga(bytes(d), {"minsc"}) == ["chalcy3", "ring1"]
+
+
+def test_loja_que_so_perde_o_item_nao_e_alcancada():
+    """01/01/2027: o 2920 tira o item vendido das outras lojas da saga, e BG1 passou a 'alcancar' as de BG2 (11 itens dominados sem motivo)"""
+    acao = lambda n: b'AC\n%dOB\n0 0 ""OB\nOB\n0 0 ""OB\nOB\n0 0 ""OB\n1 0 0 0 0"ribald" "uvj007" AC\n' % n  # noqa: E731
+    assert b.citados(acao(362), "bcs") == set() and {"ribald", "uvj007"} <= b.citados(acao(150), "bcs")
+    assert b.citados(b'RemoveStoreItem("ribald","uvj007",1) StartStore("sarbar01",LastTalkedToBy())', "dlg") == {"sarbar01"}

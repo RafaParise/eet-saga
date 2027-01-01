@@ -163,3 +163,16 @@ def test_porta_nao_escreve_no_painel():
     d = m.calado(cab)
     assert len(d) == len(cab) and all(d[o:o + 4] == b"\xff" * 4 for o in (8, 12, 0x50, 0x54)) and d[0x3A:0x42] == bytes(8)
     assert all(d[i] == cab[i] for i in range(len(cab)) if not (8 <= i < 16 or 0x3A <= i < 0x42 or 0x50 <= i < 0x58))
+
+
+def test_partes_nao_depende_de_maiuscula_no_nome_do_arquivo(tmp_path):
+    """01/01/2027: a zero gravou UVTRC001.spl, e 109 tracos de raca pareciam perdidos"""
+    (tmp_path / "univo_eet/enxuga_pacotes").mkdir(parents=True)
+    (tmp_path / "override").mkdir()
+    (tmp_path / "univo_eet/enxuga_pacotes/enxuga.json").write_text('{"partes": {"sr_x": ["uvtrc001"]}}', encoding="utf-8")
+    (tmp_path / "override/UVTRC001.spl").write_bytes(b"")
+    log = tmp_path / "WeiDU.log"
+    log.write_text("~UNIVO_EET/UNIVO_EET.TP2~ #0 #2840 // antes\n", encoding="utf-8")
+    assert m.partes(tmp_path) == {}
+    log.write_text("~UNIVO_EET/UNIVO_EET.TP2~ #0 #2870 // um pacote\n", encoding="utf-8")
+    assert m.partes(tmp_path) == {"sr_x": ["uvtrc001"]}

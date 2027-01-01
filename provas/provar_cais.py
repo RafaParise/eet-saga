@@ -49,14 +49,15 @@ MORRE = [(9000, "game:SelectAll() uvC:MoveToArea('IW1100')"), (3000, E("ActionOv
 VIDA = 400
 
 
-def forte(base, onde):
-    """copia do save-base com vida de sobra no protagonista: com 11 os goblins do passeio o mataram (29/12, 01:55)"""
+def forte(base, onde, todos=False):
+    """copia do save-base com vida de sobra no protagonista (todos = em cada um da equipe): com 11 os goblins do passeio o mataram (29/12, 01:55)"""
     shutil.copytree(base, onde)
     f = t.v.gam_de(onde)
     g = bytearray(f.read_bytes())
-    o, = struct.unpack_from("<I", g, 0x20)
-    c, = struct.unpack_from("<I", g, o + 4)
-    struct.pack_into("<HH", g, c + 0x24, VIDA, VIDA)
+    o, n = struct.unpack_from("<II", g, 0x20)
+    for q in range(o, o + 352 * (n if todos else 1), 352):
+        c, = struct.unpack_from("<I", g, q + 4)
+        struct.pack_into("<HH", g, c + 0x24, VIDA, VIDA)
     f.write_bytes(g)
     return onde
 

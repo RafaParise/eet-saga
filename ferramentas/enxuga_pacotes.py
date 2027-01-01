@@ -492,8 +492,9 @@ def planejar(jogo, motivos, saves):
 
 def partes(jogo):
     """{raca: [pacotes de traco]} de uma instalacao que ja levou o componente, para quem le o arquivo da raca (juiz_racas.py); {} antes dele"""
-    p = Path(jogo) / f"univo_eet/{NOME}/enxuga.json"
-    return json.loads(p.read_text(encoding="utf-8"))["partes"] if p.exists() and (Path(jogo) / f"override/{TRACO}001.spl").exists() else {}
+    log, p = Path(jogo) / "WeiDU.log", Path(jogo) / f"univo_eet/{NOME}/enxuga.json"
+    # 01/01/2027: pergunta ao WeiDU.log; procurar uvtrc001.spl falhava na zero, que o gravou UVTRC001.spl, e as racas pareciam sem traco nenhum
+    return json.loads(p.read_text(encoding="utf-8"))["partes"] if p.exists() and log.exists() and " #2870 " in log.read_text(encoding="utf-8", errors="replace") else {}
 
 
 def com_tracos(acoes, ps):
