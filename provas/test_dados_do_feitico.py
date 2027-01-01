@@ -36,3 +36,9 @@ def test_saida(tmp_path, capsys):
     assert d.principal(["Kieran Nye", "Murchamento", str(tmp_path)]) == 0 and "20.0 dados" in capsys.readouterr().out
     assert d.principal(["Ninguem", "Murchamento", str(tmp_path)]) == 2
     assert d.principal([]) == 2
+
+
+def test_no_normal_o_registro_diz_sofre_e_desconta_a_resistencia():
+    log = "\n".join(["UVREF dificuldade 5 legado 0 semdobro 0", D + "Kieran Nye: Murchamento Horrendo : Kaira", D + "Kaira: Salvamento contra Feitiço", D + "Kaira: Sofre 22 de dano mágico de Kieran Nye (14 de dano resistido)"])
+    assert d.ler(log, "Kieran Nye", "Murchamento") == [("Kaira", 36, True, False)]  # 01/01: a serie normal saiu sem medida nenhuma
+    assert d.dados(d.ler(log, "Kieran Nye", "Murchamento"), 8, False) == 16

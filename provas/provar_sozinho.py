@@ -87,6 +87,7 @@ EXPLODE = ("SPWI304", "SPWI313", "SPWI712")  # pega quem lanca (.pro sem a marca
 LONGE = "!Range(NearestEnemyOf(Myself),18)"
 FOGO, IMUNE = ("SPWI304", "SPWI712"), "CheckStatGT(Myself,99,RESISTFIRE)"  # sozinho e imune (pergaminho + pocao), queima a roda colada nele. 01/01: morreu cercado no Vale 2 com seis destas prontas
 FERE = ("SPWI112", "SPWI217", "SPWI304", "SPWI313", "SPWI503", "SPWI712", "SPWI812")  # as que se repetem nas vagas que sobram. 01/01: meio a meio com as de defesa, 6 de 18 vagas batiam, e o Mulahey ficou com 21 de vida
+MALDICAO = "SPWI412"  # Maldicao Maior: piora o salvamento do chefe. Com --baixa-rm vem logo depois da resistencia, para o dano entrar inteiro
 BAIXA, SOBRA = "SPWI514", 15  # --baixa-rm: tira a Resistencia a Magia do chefe antes do ataque, ate sobrar pouco. 01/01: o Malavon tem 86 e mais 10 de um item, e o adivinho, que nunca levava esta, teve 8 ou 9 feiticos barrados em 10 ou 11 (0 de 3)
 ACABOU = {"SPWI408": "CheckStat(Myself,0,STONESKINS)", "SPWI212": "!StateCheck(Myself,STATE_MIRRORIMAGE)"}  # o jogo diz quando acabou: refaz na hora, sem esperar os dois minutos
 # poder do livro que abre uma lista (2190): o roteiro nao clica, entao gasta o poder e lanca a escolha, como o motor faz depois do clique. (escolha, uso, a vontade)
@@ -338,7 +339,7 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None,
         for i, m in de("baixa"):
             out += bloco([f'HaveSpellRES("{m}")', f'See("{q}")', f'CheckStatGT("{q}",{SOBRA},RESISTMAGIC)', *espera], [marca, f'SpellRES("{m}","{q}")'])
         longe = f'!Range("{q}",18)'  # a explosao e em cima dele: a distancia que conta e a dele, e nao a de quem esta colado
-        for i, m in sorted(de("ele"), key=lambda z: z[1] not in EXPLODE):
+        for i, m in sorted(de("ele"), key=lambda z: (not (z[1] == MALDICAO and de("baixa")), z[1] not in EXPLODE)):
             out += bloco([f'HaveSpellRES("{m}")', f'See("{q}")', *(["OR(2)", longe, IMUNE] if so and m in FOGO else [longe] if m in EXPLODE else []), *espera], [marca, f'SpellRES("{m}","{q}")'])
     for i, m in sorted(de("ele"), key=lambda z: z[1] not in EXPLODE):
         out += bloco([f'HaveSpellRES("{m}")', vejo, *(["OR(2)", LONGE, IMUNE] if so and m in FOGO else [LONGE] if m in EXPLODE else []), *espera], [marca, f'SpellRES("{m}",{ele})'])

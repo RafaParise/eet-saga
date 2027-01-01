@@ -13,7 +13,7 @@ Regra: a classe de base fica. Quem já tem poder só dele desde o original receb
 | Rafael | **Cantor da Donzela Sombria** | Espada Cantante; Voz de Eilistraee | É o clero de Eilistraee no texto dele: canto, espada e dança. | "canto, espada e dança" |
 | Elowen | **Guia dos Espíritos** | Filha de Silvanus; Filha do Pai Carvalho | A vida dela é chamar, perder e reencontrar os espíritos. | "Comungavam com os espíritos da natureza" |
 | Valkyrja | **Filha da Rocha** | Sombra de Callarduran; Sombra do Mestre da Pedra | O texto já diz. | "a rocha passou a tratá-la como filha" |
-| Astrid | **Vigília de Helm** | Punho de Helm; Vigilante de Helm | A palavra com que o deus a consagrou. | "disse uma só palavra: 'Vigilância.'" |
+| Astrid | **Vigilante de Helm** | Punho de Helm; Vigília de Helm | Escolha do Rafael em 01/01/2027. É como o jogo chama esse clero (fala 287627), e não repete o nome de um poder do Sacerdote de Helm. | "disse uma só palavra: 'Vigilância.'" |
 | Kaira | **Voz sem Som** | Taça de Yondalla; Feiticeira da Fonte Quieta | Feiticeira ghostwise: fala sem abrir a boca. | "de mente a mente" |
 | Bodil | **Fúria Vermelha** | A que Fica de Pé; Fúria Hornraven | Pele, sangue e ofício. A segunda é a frase do próprio Gruumsh sobre ela. | "continua de pé"; "pele vermelha" |
 

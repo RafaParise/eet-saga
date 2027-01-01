@@ -1,4 +1,5 @@
 """provar_sozinho.py sem jogo: a ficha remontada, a roupa, o piloto e o julgamento"""
+import re
 import struct
 
 import pytest
@@ -428,6 +429,14 @@ def test_baixa_a_resistencia_do_chefe_antes_de_ferir():
     assert len(baixa) == 1 and baixa[0] < next(i for i, x in enumerate(b) if 'SpellRES("SPWI112"' in x)
     assert f'CheckStatGT("UVALVO13",{p.SOBRA},RESISTMAGIC)' in b[baixa[0]] and 'See("UVALVO13")' in b[baixa[0]]  # com ela baixa, para de gastar
     assert p.BAIXA not in p.piloto(m, "POTN08", (), perto=False, so=True)  # sem chefe marcado, nao se gasta em monstro
+
+
+def test_maldicao_vem_depois_da_resistencia_e_antes_das_explosoes():
+    """01/01: com a resistencia em 8 os cinco feiticos entraram, mas o Malavon passou em todo salvamento e levou metade (79 de 260)"""
+    m = [(p.BAIXA, "baixa"), ("SPWI304", "ele"), (p.MALDICAO, "ele"), ("SPWI112", "ele")]
+    ordem = lambda magias: re.findall(r'SpellRES\("(\w+)","UVALVO13"', "".join(x for x in p.piloto(magias, "POTN08", (), perto=False, so=True, mira=("UVALVO13",)).split("END\n") if "THEN" in x))  # noqa: E731
+    assert ordem(m) == [p.BAIXA, p.MALDICAO, "SPWI304", "SPWI112"]
+    assert ordem(m[1:]) == ["SPWI304", p.MALDICAO, "SPWI112"]  # sem --baixa-rm, a ordem de antes
 
 
 def test_quantas_vezes_baixar_pela_forca_no_nivel():

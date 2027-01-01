@@ -96,6 +96,7 @@ def test_retomada_refaz_o_torto(leva, tmp_path, monkeypatch):
     falso.write_text('''C=$1; shift; echo "$*" >> "$C/pedidos"
 for n in "$@"; do
   grep -q "#$n " "$C/WeiDU.log" || echo "~UNIVO_EET/UNIVO_EET.TP2~ #0 #$n // x" >> "$C/WeiDU.log"
+  [ $n = 990 ] && [ -e "$C/gerador-cai" ] && { rm "$C/gerador-cai"; sed -i '/#990 /d' "$C/WeiDU.log"; exit 2; }
   [ $n = 985 ] && [ ! -e "$C/consertado" ] && { echo "weidu 3 (/r/weidu-x-985.log)"; exit 3; }
   echo "weidu 0 (/r/weidu-x-$n.log)"
 done
@@ -104,8 +105,11 @@ exit 0
     passo = ("p", [["bash", str(falso), str(leva), "FALTAM"]], [("univo_eet", n) for n in (980, 985, 990)], leva)
     assert m.rodar(*passo) == 3 and m.rodar(*passo) == 3  # fonte ainda errado: para outra vez no mesmo
     (leva / "consertado").touch()
+    (leva / "gerador-cai").touch()
+    assert m.rodar(*passo) == 2  # o 985 refeito deu certo e parou no gerador do 990: a proxima nao refaz o 985
+    assert not list((leva / ".montagem").glob("refazer-*"))
     assert m.rodar(*passo) == 0
-    assert (leva / "pedidos").read_text().split("\n")[:-1] == ["980 985 990", "985", "985", "990"]
+    assert (leva / "pedidos").read_text().split("\n")[:-1] == ["980 985 990", "985", "985", "990", "990"]
     assert not list((leva / ".montagem").glob("refazer-*"))
 
 

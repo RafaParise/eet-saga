@@ -128,7 +128,7 @@ def passos(c, leva, ordem, pasta_leva=None):
         else:
             raise SystemExit(f"nao sei montar {mod} {nums}: ensinar aqui antes")
         p.append((f"{i:02d}-{mod}-{nums[0]}", cmds, quer))
-    return p + [("borda", [py("borda_escola", c, pasta=E)], []),
+    return p + [("borda", [py("borda_escola", c, "--aplicar", pasta=E)], []),
                 ("textos", [py("corrigir_textos", c, "--aplicar")], []),
                 ("guia", [py("missoes", c, "--aplicar")], [])]
 
@@ -159,9 +159,11 @@ def rodar(nome, cmds, quer, c):
     """0 = os comandos sairam 0 e os componentes estao no log, sem aviso do WeiDU nosso"""
     reg = REGISTROS / f"{nome}.txt"
     refazer = Path(c) / ".montagem" / f"refazer-{nome}"  # 01/01/2027: o 985 parou com aviso, ficou no WeiDU.log, e a retomada o pulou com o defeito dentro
+    outra = None
     if refazer.exists():
         n = refazer.read_text().strip()
-        cmds = [cmds[0][:-1] + [n]] + cmds if (NOSSO, int(n)) in componentes(c) else cmds
+        outra = cmds[0][:-1] + [n]
+        cmds = [outra] + cmds if (NOSSO, int(n)) in componentes(c) else cmds
         diz(f"  refaz o {n}, que parou com defeito da outra vez")
     with reg.open("w", encoding="utf-8") as f:
         for cmd in cmds:
@@ -178,6 +180,8 @@ def rodar(nome, cmds, quer, c):
                 if n and (NOSSO, n) in componentes(c):
                     refazer.write_text(f"{n}\n")
                 return s
+            if cmd is outra:  # refeito certo: se outro parar adiante, a proxima retomada nao o refaz de novo (o 1020, 10 min)
+                refazer.unlink()
     refazer.unlink(missing_ok=True)
     ja = set(componentes(c))
     falta = [x for x in quer if x not in ja]

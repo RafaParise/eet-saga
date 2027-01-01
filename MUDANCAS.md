@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P84: ensaio dos geradores junto conforme a memória; borda da escola com --aplicar
+- P84: a retomada não refaz duas vezes o componente ja consertado
+- Junta pc-astrid-luth: título da Astrid, Vigilante de Helm (P385); cena do Luth e da Bodil espera leitura (P286, P362)
+- P84: a flecha na corda espera a aparencia na montagem do zero; ensaio dos geradores num clone
+- P385: título da Astrid passa a Vigilante de Helm (escolha do Rafael, 01/01/2027); P286, P362: Bodil e sobrinha-bisneta do Luth, cena escrita, espera a leitura dele
 - Junta trab-tel-visao (três elementais, provas dos animais e da Imoen)
 - P84/P19: 46 textos do Icewind Dale 2 em ingles na montagem do zero voltam ao português da leva (passo ingles do montar_por_cima)
 - P154: prova que conta os animais da SPPR402 por lançamento

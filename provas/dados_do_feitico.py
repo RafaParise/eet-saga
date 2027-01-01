@@ -28,9 +28,10 @@ def ler(texto, quem, feitico, janela=150):
         v, t = m[1], m[2]
         if t.startswith("Salvamento contra Feiti"):
             passou.add(v)
-        d = re.match(rf"Sofreu (\d+) de dano \S+ de {re.escape(quem)}\b", t) or re.match(rf"{re.escape(quem)} causou (\d+) de dano em ", t)
-        if d:
-            saida.append((v, int(d[1]), v in passou, bool(EQUIPE.match(v))))
+        d = re.match(rf"Sofr(?:eu|e) (\d+) de dano \S+ de {re.escape(quem)}\b", t) or re.match(rf"{re.escape(quem)} causou (\d+) de dano em ", t)
+        if d:  # "Sofre N (M de dano resistido)" e a forma do normal; o dado rolou N + M
+            resistiu = re.search(r"(\d+) de dano resistido", t)
+            saida.append((v, int(d[1]) + (int(resistiu[1]) if resistiu else 0), v in passou, bool(EQUIPE.match(v))))
             passou.discard(v)
     return saida
 

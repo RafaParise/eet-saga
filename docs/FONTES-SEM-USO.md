@@ -67,7 +67,7 @@ Nada do que muda enredo entrou. As trocas de texto estão em `traducao/correcoes
 | Ilmater, Mask e Tempus tratados no feminino; "Demarca de Máscara" | P19 | CORRIGIDO: são deuses, e Mask é nome |
 | Kit `BROKEN_ONES`: o nome diz "Monge dos Que Estão Quebrados", a descrição diz "Alquebrados" | P19, P316 | CORRIGIDO: Monge dos Alquebrados |
 | Selune sem acento (19 textos contra 386), Myrkulyte, Moonblade, "Moça da Lua", Guardiões do Conhecimento | P19 | CORRIGIDO pela forma que o jogo mais usa. "Emma Moonblade" é sobrenome e fica. O texto 284405 também, por trechos só dele |
-| O título da Astrid, "Vigília de Helm", é também o nome de um poder do kit Sacerdote de Helm (305861) | P385 | DECISÃO DO RAFAEL: ele aprovou o título. A terceira opção da lista, "Vigilante de Helm", é o nome que o jogo já dá a esse clero (287627) e não repete poder |
+| O título da Astrid, "Vigília de Helm", é também o nome de um poder do kit Sacerdote de Helm (305861) | P385 | DECIDIDO pelo Rafael em 01/01/2027: o título passa a "Vigilante de Helm", o nome que o jogo já dá a esse clero (287627) |
 | "Clériga da Guerra" (Branwen) e "Vigilante de Helm" | P385, P387 | CONFERE: Warpriest e Watcher são postos do livro |
 | Bane e Bhaal estão mortos na época do Baldur's Gate, e o kit Sacerdote de Bane se escolhe lá | P322 | nada: o kit vem do Icewind Dale 2, que se passa antes; mudar seria enredo |
 | Arma favorecida | P308 | nada: só existe na 3ª edição; o jogo segue a 2ª, que não tem esse campo |
@@ -78,7 +78,7 @@ Nada do que muda enredo entrou. As trocas de texto estão em `traducao/correcoes
 |---|---|---|
 | Nomes das seis biografias que estão nas listas desta fonte: Lureene, Evendur Amblecrown, Malark Greycastle, Ielenia, Meliamne, Murithi Ankhalab, Underbough, Andry, Merric, Corrin Thorngage, Krusk, Shautha, Dench, Feng, Gell, Ront, Thokk, Hornraven, Eberk Ungart | P362, P364 | CONFERE: povo e sexo certos em todos |
 | Nomes svirfneblin, duergar e drow, e Thamior, Silaqui e Vadania | P364 | a fonte não os traz; continua valendo a do `BIOGRAFIAS.md` |
-| **Luth Hornraven e Bodil Hornraven têm o mesmo sobrenome**, e nenhum texto explica | P362, P286 | DECISÃO DO RAFAEL: parentesco é enredo, e ele aprovou os dois. Dá para deixar (a lista illuskana só tem 6 ou 7 sobrenomes) ou trocar um. O do Luth está em falas e diário já provados; o da Bodil, na ficha, na biografia e no escudo-torre (310777) |
+| **Luth Hornraven e Bodil Hornraven têm o mesmo sobrenome**, e nenhum texto explicava | P362, P286 | DECIDIDO pelo Rafael em 01/01/2027: são parentes, ela é sobrinha-bisneta dele. Nenhum sobrenome muda. A cena está escrita em `docs/CENA-LUTH-BODIL.md` e espera a leitura dele |
 
 **FONTES-COMPANHEIROS-PELOS-LIVROS.** Tendência e classe dos recrutáveis que a fonte descreve, lidas nas fichas.
 
