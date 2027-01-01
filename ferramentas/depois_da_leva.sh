@@ -37,6 +37,7 @@ if ! grep -qi '^~univo_municao/' "$C/WeiDU.log"; then
 fi
 # o WeiDU, ao repor os componentes de baixo, devolve o retrato velho a quem ja tinha o novo (29/12: 959 fichas)
 p retratos-da-base python3 ferramentas/retratos_da_base.py "$C" --base "$HOME/Jogos/EET-iwd/eet" --aplicar || fim 1 retratos-da-base
+p retratos-dos-seis python3 ferramentas/retratos_da_equipe.py --ligar "$C" || fim 1 retratos-dos-seis  # P373: cada tamanho com o seu enquadramento
 p grafia python3 "$E/grafia_override.py" "$C" --aplicar || fim 1 grafia  # o WeiDU regrava na grafia do mod
 p conf-municao python3 "$E/conferir_municao.py" "$C" & p conf-gemeas python3 "$E/conferir_gemeas.py" "$C" & p conf-p26 python3 "$E/conferir_p26.py" "$C" & wait
 p conf-teto python3 "$E/conferir_teto_arremesso.py" "$C" & p conf-arremesso python3 ferramentas/arremesso_variantes.py "$C" --conferir & p conf-linhas python3 ferramentas/linhas_fixas.py conferir "$C" & wait

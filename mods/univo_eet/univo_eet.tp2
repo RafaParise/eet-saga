@@ -2019,6 +2019,13 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/estados/enxuga.tph~ @3
 INCLUDE ~univo_eet/estados/enxuga.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P391 e P154 (31/12): 22 resistencias em 19 fichas que o motor lia negativas (byte com sinal) e os textos de SPIN974 e SPIN788. Fontes em docs/pacotes-motivos.json. Confere: consertos_guia.py JOGO sai 0
+BEGIN @1691 DESIGNATED 2800 LABEL ~univo_eet-consertos-guia~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/consertos_guia.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

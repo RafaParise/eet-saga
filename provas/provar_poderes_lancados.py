@@ -331,6 +331,11 @@ def trilha(pontos):
     return pontos[:1] + [tuple(a + (b - a) * k // 8 for a, b in zip(p, q)) for p, q in zip(pontos, pontos[1:]) for k in range(1, 9)]
 
 
+def no_fim(c):
+    """os lugares se leem no ultimo save? Teleporte e chamado pelo gatilho; e o chamado no CHAO, que chega depois do primeiro save (31/12: cao, lobo e lobo invernal do jogo original saiam como "ninguem atendeu")"""
+    return any(e.op == PULA or e.op == 67 and (e.quando != "ja" or bool(c.get("chao"))) for e in c["quer"])
+
+
 def anotar(caso, i, onde, moradores, outros=()):
     """poe no caso quem atendeu ao chamado e se quem se teleporta chegou, pelos lugares do primeiro save. outros = os lugares de cada save: quem chama ferido
     pode sair correndo, e os lobos ficam onde ele os chamou (Chamado fiel 30, 29/12)"""
@@ -880,7 +885,7 @@ def main(argv=None):
         fichas = [(t * TIQUE, {d.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in vivos}) for t, _, vivos in lidos]
         for i, c in enumerate(ls[k]):
             saves = [(t, {q: g.get(f"uvz{q}{i:02}") for q in ("abcde" if c["area"] else "abc")}) for t, g in fichas]
-            anotar(c, i, onde[any(e.op == PULA or e.op == 67 and e.quando != "ja" for e in c["quer"])], moradores, todos if any(e.op == 67 and e.quando != "ja" for e in c["quer"]) else ())  # teleporte e chamado pelo gatilho: no ultimo save
+            anotar(c, i, onde[no_fim(c)], moradores, todos if any(e.op == 67 and e.quando != "ja" for e in c["quer"]) else ())  # teleporte e chamado pelo gatilho: no ultimo save
             c["sabia"] = {(q, r) for q, z, r in antes_sabia if z == i}
             erros, falta, certos = julgar(c, saves)
             sai = veredito(erros, falta, certos)

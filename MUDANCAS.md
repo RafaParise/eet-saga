@@ -4,7 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P373: cada tamanho de retrato dos seis com o seu enquadramento, ligado na montagem e no portão; P383 conferido na copia
+- P391 e P154: componente 2800 (conserto do guia) no instalador, na ordem e no portão
+- Junta o conserto do guia (P391, P154)
+- Teste dos pacotes acha a copia que existe (seis pulavam calados)
 - Componentes_velhos.py: motivos das mudanças que não alteram a instalação; na leva 19 sobram 1610, 2190, 2450, 2470 e 2740
+- P391 e P154: resistência que passa do byte (22 em 19 fichas, o motor le com sinal) e dois textos que não diziam o que o arquivo faz
 - Componentes_velhos.py: que componentes da copia estão com a fonte de antes (12 na leva 19); provar_extras.sh não corta a prova que esperou na fila
 - Fila das partidas espera 3 h (EET_VAGA_ESPERA) em vez de 50 min; prova em partida do personagem montado so pelo guia dos monstros (P395)
 - P391 com as 14 invocações no chão e o efeito 183

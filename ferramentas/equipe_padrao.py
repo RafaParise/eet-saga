@@ -28,6 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from consertar_tlk_eet import gravar as gravar_tlk, ler as ler_tlk  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+import retratos_da_equipe  # noqa: E402
 from retratos import base_do_nome, recortar  # noqa: E402
 
 DOCS = Path.home() / "Documentos/Baldur's Gate - Enhanced Edition"
@@ -432,12 +433,13 @@ def main(argv=None):
         else:
             print("    aviso: sem .bio ao lado do .chr: vai sem a biografia dele")
         base, foto = retrato(dado, (Path(a.de).expanduser().parent / "portraits", DOCS / "portraits"))
-        if foto:  # S, M e L no recorte do jogo; a ficha usa M e L, como as dos prontos oficiais
-            for t, b in recortar(foto.read_bytes()).items():
+        if foto:  # S, M e L no recorte do jogo; a ficha usa M e L, como as dos prontos oficiais. Os seis tem recorte proprio, e a barra usa o S deles (P373)
+            dele = retratos_da_equipe.recortar(foto.read_bytes())
+            for t, b in (dele or recortar(foto.read_bytes())).items():
                 if jogo.ler((base + t).lower(), "bmp") != b:
                     saidas[Path("override") / f"{base}{t}.bmp"] = b
             o, = struct.unpack_from("<I", novo, 0x28)
-            saidas[Path("characters") / arq.name] = novo[:o + 0x34] + nome8(base + "M") + nome8(base + "L") + novo[o + 0x44:]
+            saidas[Path("characters") / arq.name] = novo[:o + 0x34] + nome8(base + ("S" if dele else "M")) + nome8(base + "L") + novo[o + 0x44:]
         elif not jogo.ler((base + "L").lower(), "bmp"):
             print("    aviso: retrato nao encontrado em lugar nenhum")
     if not saidas:

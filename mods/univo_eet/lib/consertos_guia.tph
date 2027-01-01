@@ -1,0 +1,62 @@
+// consertos_guia.tph - P391 e P154 (telemetria, 31/12/2026): os erros que o guia dos monstros (P395) achou
+// (1) Ficha com resistencia que nao cabe no byte. O motor le os onze campos com sinal (CDerivedStats::Reload, movsbw): 128 vira -128 e 150 vira -106, e quem era imune sofria o dobro.
+//     O demonio das sombras vem assim do BG2 comprado; no resto, o iwd2_eet multiplicou por 5 e passou do byte. Valor e fonte de cada um: docs/pacotes-motivos.json, "estouro".
+//     ANTES do 2390 (baixa o projetil ate a perfuracao) e do 2570 (copia fichas). Depois deles tambem serve: a tabela traz as duas que eles estragaram. So troca o que esta abaixo de -100.
+// (2) Dois textos que nao diziam o que o arquivo faz. Explosao Psionica: 60 segundos = 10 rodadas, igual nos dois jogos comprados (o livro da 3d4 rodadas). Prender a Alma: o SCS da
+//     salvamento contra Morte com -5 de proposito (demilich.tpa; readme, "Spellcasting Demiliches"). O arquivo fica: mudar mexeria na dificuldade (Rafael, 26/12).
+//     O texto do Prender a Alma e o mesmo numero do Aprisionamento (SPWI910), que esta certo: por isso ganha um numero proprio.
+// Confere: consertos_guia.py JOGO sai 0. Teste: test_consertos_guia.py. Rodar duas vezes da no mesmo.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_guia_resiste BEGIN
+  ~hgwra02~ , 91 => 100  // eletricidade: estava -128
+  ~hgwra03~ , 91 => 100  // eletricidade: estava -128
+  ~ohhshfi1~ , 91 => 100  // eletricidade: estava -128
+  ~ohhshfi2~ , 91 => 100  // eletricidade: estava -128
+  ~sdshadfi~ , 91 => 100  // eletricidade: estava -128
+  ~sewsha01~ , 91 => 100  // eletricidade: estava -128
+  ~sewsha02~ , 91 => 100  // eletricidade: estava -128
+  ~shadfi01~ , 91 => 100  // eletricidade: estava -128
+  ~shadfi02~ , 91 => 100  // eletricidade: estava -128
+  ~uvy035~ , 91 => 100  // eletricidade: estava -128
+  ~00sshm~ , 89 => 100  // fogo: estava -106
+  ~41sshm~ , 89 => 100  // fogo: estava -106
+  ~41remhzq~ , 89 => 100  // fogo: estava -106
+  ~41doomgd~ , 93 => 100  // magia: estava -106
+  ~60jaiger~ , 93 => 95  // magia: estava -106
+  ~41sfir16~ , 94 => 100  // fogo mágico: estava -128
+  ~41spozm2~ , 95 => 100  // frio mágico: estava -128
+  ~41spozmb~ , 95 => 100  // frio mágico: estava -128
+  ~60kairn~ , 97 => 100  // esmagamento: estava -106
+  ~60kairn~ , 98 => 100  // perfuração: estava -106
+  ~60kairn~ , 99 => 0  // projétil: estava -106
+  ~60jaiger~ , 99 => 50  // projétil: estava -106
+END
+ACTION_PHP_EACH uv_guia_resiste AS uv_guia_ficha => uv_guia_certo BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_guia_ficha_0%.cre~ BEGIN
+    COPY_EXISTING ~%uv_guia_ficha_0%.cre~ ~override~
+      PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+        READ_SBYTE uv_guia_ficha_1 uv_guia_ha
+        PATCH_IF uv_guia_ha < (0 - 100) BEGIN WRITE_BYTE uv_guia_ficha_1 uv_guia_certo END
+      END
+    BUT_ONLY
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~spin974.spl~ BEGIN
+  COPY_EXISTING ~spin974.spl~ ~override~
+    READ_STRREF 0x50 uv_guia_antes
+    INNER_PATCH_SAVE uv_guia_novo ~%uv_guia_antes%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~por 5 rodadas~ ~por 10 rodadas~
+    END
+    PATCH_IF NOT (~%uv_guia_novo%~ STRING_EQUAL ~%uv_guia_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_guia_novo%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin788.spl~ BEGIN
+  COPY_EXISTING ~spin788.spl~ ~override~
+    READ_STRREF 0x50 uv_guia_antes
+    INNER_PATCH_SAVE uv_guia_novo ~%uv_guia_antes%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~Jogada de Salvamento: Nenhuma~ ~Jogada de Salvamento: Morte com -5 anula~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~Não há jogada de Salvamento\.~ ~Uma jogada de salvamento contra Morte, com penalidade de 5, evita esse efeito.~
+    END
+    PATCH_IF NOT (~%uv_guia_novo%~ STRING_EQUAL ~%uv_guia_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_guia_novo%~ END
+  BUT_ONLY
+END

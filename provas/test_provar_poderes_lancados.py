@@ -495,3 +495,11 @@ def test_poder_de_chao_se_lanca_no_chao():
     """31/12: o companheiro animal passava lancado numa criatura, e clicado no chao nao vinha ninguem"""
     assert t.no_alvo({"spl": "UVBM01A", "chao": True}, "uvza00", "uvzb00", (355, 200)) == 'ActionOverride("uvza00",ReallyForceSpellPointRES("UVBM01A",[355.200]))'
     assert t.no_alvo({"spl": "UVBM10", "chao": False}, "uvza00", "uvza00", (1, 2)) == 'ActionOverride("uvza00",ReallyForceSpellRES("UVBM10","uvza00"))'
+
+
+def test_chamado_no_chao_se_le_no_ultimo_save():
+    """31/12: lancado no chao, o bicho do jogo original so aparece no segundo save"""
+    from types import SimpleNamespace as N
+    chama, fere = N(op=67, quando="ja"), N(op=12, quando="ja")
+    assert t.no_fim({"chao": True, "quer": [chama]}) and not t.no_fim({"chao": False, "quer": [chama]}) and not t.no_fim({"chao": True, "quer": [fere]})
+    assert t.no_fim({"quer": [N(op=67, quando="gatilho")]}) and t.no_fim({"quer": [N(op=t.PULA, quando="ja")]})

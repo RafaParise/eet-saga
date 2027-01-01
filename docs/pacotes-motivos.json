@@ -123,7 +123,7 @@
    "esta": -106,
    "original": "Icewind Dale 2: 50",
    "certo": 100,
-   "fonte": "o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa. FALTA FONTE da conversão da resistência à magia da 3ª edição para %"
+   "fonte": "Conversion Manual (Wizards of the Coast, 2000), \"Magic Resistance\": \"Divide the old magic resistance number by 5 and add the result to 11\" (https://pdfcoffee.com/conversion-manual-adampd-to-d20-30-pdf-free.html): (50 - 11) x 5 = 195, e o teto da faixa é 100"
   },
   {
    "fichas": [
@@ -133,8 +133,8 @@
    "lugar": 93,
    "esta": -106,
    "original": "Icewind Dale 2: 30",
-   "certo": 100,
-   "fonte": "o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa. FALTA FONTE da conversão da resistência à magia da 3ª edição para %"
+   "certo": 95,
+   "fonte": "Conversion Manual (Wizards of the Coast, 2000), \"Magic Resistance\": \"Divide the old magic resistance number by 5 and add the result to 11\" (https://pdfcoffee.com/conversion-manual-adampd-to-d20-30-pdf-free.html): (30 - 11) x 5 = 95"
   },
   {
    "fichas": [

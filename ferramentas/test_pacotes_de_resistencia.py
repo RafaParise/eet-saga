@@ -6,7 +6,7 @@ import pytest
 
 import pacotes_de_resistencia as m
 
-JOGO = Path.home() / "Jogos/_prova-final"
+JOGO = next((p for n in ("_prova-final", "_prova-leva18f", "_prova-congelada") if (p := Path.home() / "Jogos" / n).joinpath("chitin.key").exists()), Path("/nao-ha"))  # a 1a saiu do disco e os seis pulavam calados
 com_jogo = pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="sem a copia do jogo")
 
 

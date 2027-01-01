@@ -249,3 +249,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2770 | Um item só de cada: as cópias iguais saem, e efeito que não fazia nada é tirado ou consertado |
 | 2780 | Efeito que nunca agia sai dos feitiços e das criaturas, e o que tinha conserto é consertado |
 | 2790 | Estados que os inimigos consultam voltam a existir: poção de cura, desvio de feitiço, canções, magia morta e a memória de quem é imune, inclusive à petrificação |
+| 2800 | Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem |

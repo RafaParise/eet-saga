@@ -935,14 +935,14 @@ Um pacote por traço. *Já existe* = há um arquivo só com esse efeito; os outr
 
 ## Fichas com resistência que não cabe no byte
 
-A faixa do campo é de 0 a 100 (IESDP, cre_v1, https://gibberlings3.github.io/iesdp/file_formats/ie_formats/cre_v1.htm), num byte só. Lido com sinal, 128 vira -128 e 150 vira -106: o monstro sofreria mais em vez de não sofrer. FALTA FONTE de como o motor lê esse byte; com 100 a dúvida acaba.
+A faixa do campo é de 0 a 100 (IESDP, cre_v1, https://gibberlings3.github.io/iesdp/file_formats/ie_formats/cre_v1.htm), num byte só. Lido com sinal, 128 vira -128 e 150 vira -106: o monstro sofreria mais em vez de não sofrer. Visto no motor (31/12/2026, `CDerivedStats::Reload`): os onze campos entram por `movsbw`, com sinal. O conserto é o `consertos_guia.tph`.
 
 | Fichas | Campo | Está | Nos jogos comprados | Valor certo | Fonte |
 |---|---|---|---|---|---|
 | hgwra02 hgwra03 ohhshfi1 ohhshfi2 sdshadfi sewsha01 sewsha02 shadfi01 shadfi02 uvy035 | eletricidade | -128 | o mesmo -128 (128 no byte) no BG2; a shadfi02 também no BG1; a uvy035 é cópia nossa (componente 2570) | 100 | Monstrous Manual, "Shadow Fiend": "Regardless of lighting, the shadow fiend is immune to damage from fire, cold, and electricity" (https://www.completecompendium.com/appendix/shadfien/) |
 | 00sshm 41sshm 41remhzq | fogo | -106 | Icewind Dale 2: 30 | 100 | o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa |
-| 41doomgd | magia | -106 | Icewind Dale 2: 50 | 100 | o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa. FALTA FONTE da conversão da resistência à magia da 3ª edição para % |
-| 60jaiger | magia | -106 | Icewind Dale 2: 30 | 100 | o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa. FALTA FONTE da conversão da resistência à magia da 3ª edição para % |
+| 41doomgd | magia | -106 | Icewind Dale 2: 50 | 100 | Conversion Manual (Wizards of the Coast, 2000), "Magic Resistance": "Divide the old magic resistance number by 5 and add the result to 11" (https://pdfcoffee.com/conversion-manual-adampd-to-d20-30-pdf-free.html): (50 - 11) x 5 = 195, e o teto da faixa é 100 |
+| 60jaiger | magia | -106 | Icewind Dale 2: 30 | 95 | Conversion Manual (Wizards of the Coast, 2000), "Magic Resistance": "Divide the old magic resistance number by 5 and add the result to 11" (https://pdfcoffee.com/conversion-manual-adampd-to-d20-30-pdf-free.html): (30 - 11) x 5 = 95 |
 | 41sfir16 | fogo mágico | -128 | Icewind Dale 2: 128 | 100 | o original já passa da faixa, e o fogo comum dela é 100 |
 | 41spozm2 41spozmb | frio mágico | -128 | Icewind Dale 2: 128 | 100 | o original já passa da faixa; o frio comum delas na saga é 99 e 100 |
 | 60kairn | esmagamento | -106 | Icewind Dale 2: 30 | 100 | o mod iwd2_eet multiplica por 5 o número do Icewind Dale 2 e passa do byte; 100 é o teto da faixa |

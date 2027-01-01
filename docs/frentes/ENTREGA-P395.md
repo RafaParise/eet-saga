@@ -30,7 +30,7 @@ O `--provar` usa o meu leitor dos dois lados: prova que o guia basta, não que o
 - 75 poderes não têm nome no jogo; aparecem como "(sem nome no jogo)", com o que fazem.
 
 ## Achados para outros pedidos (não mexi em nada)
-- `SPIN974` Explosão Psiônica: o texto diz 5 rodadas de atordoamento, o arquivo faz 60 segundos, 10 rodadas (P154).
-- `SPIN788` Prender a Alma: o texto diz que não há salvamento; o arquivo dá salvamento contra morte com -5 (P154).
-- Efeito 292 (imune a golpe pelas costas) gravado com chance 0 a 0 em 1.603 fichas de monstro (1.687 no jogo todo). FALTA FONTE de o jogo respeitar a chance em efeito de ficha; se respeitar, a imunidade quase nunca vale. O guia não a conta nessas fichas e avisa no começo.
-- 10 fichas têm resistência a eletricidade gravada como 128, que em um byte com sinal vira -128%. Parece erro de quem escreveu (P390).
+- `SPIN974` Explosão Psiônica: o texto diz 5 rodadas de atordoamento, o arquivo faz 60 segundos, 10 rodadas (P154). **Resolvido 31/12 (`consertos_guia.tph`):** 60 s já vêm dos dois jogos comprados; o texto passa a 10 rodadas. Livro: 3d4 (https://www.completecompendium.com/appendix/mindflay/).
+- `SPIN788` Prender a Alma: o texto diz que não há salvamento; o arquivo dá salvamento contra morte com -5 (P154). **Resolvido 31/12 (`consertos_guia.tph`):** no jogo comprado não há salvamento; o SCS o dá de propósito (readme, "Spellcasting Demiliches"). O texto passa a dizer.
+- Efeito 292 (imune a golpe pelas costas) gravado com chance 0 a 0 em 1.603 fichas de monstro (1.687 no jogo todo). FALTA FONTE de o jogo respeitar a chance em efeito de ficha; se respeitar, a imunidade quase nunca vale. O guia não a conta nessas fichas e avisa no começo. **Respondido 31/12 (P391, em partida):** efeito preso na ficha ignora a chance; 0 a 0 agiu 600 de 600. A imunidade vale.
+- 10 fichas têm resistência a eletricidade gravada como 128, que em um byte com sinal vira -128%. Parece erro de quem escreveu (P390). **Resolvido 31/12 (`consertos_guia.tph`):** o motor lê com sinal. São 22 bytes em 19 fichas, as 10 e mais 9 do Icewind Dale.
