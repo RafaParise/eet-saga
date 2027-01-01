@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 147 |
 | Provado em cópia | 37 |
-| Em andamento | 136 |
+| Em andamento | 138 |
 | Na fila | 4 |
 | Aguarda decisão | 4 |
 | Guardado para a versão 2 | 85 |
 | Encerrado | 4 |
-| **Total** | **417** |
+| **Total** | **419** |
 
 ## ✅ Concluído (147)
 
@@ -207,7 +207,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P399 | Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original | Na EET final, a conferência contra o spwi030 comprado em 0, texto igual ao arquivo e dano visto em partida |
 | P400 | Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | Na EET final, a conferência contra o spwi812 comprado em 0, texto igual ao arquivo e dano visto em partida (Kieran ou Vaarglan) |
 
-## 🔨 Em andamento (136)
+## 🔨 Em andamento (138)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -345,8 +345,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P410 | Cena do Luth com a Bodil no jogo, com o texto como o Rafael deixou (uma resposta da Bodil por vez, sem as réplicas 6, 8 e 10 do Luth) / resposta 3 de 01/01/2027, memoria/RESPOSTAS-2027-01-01.md | Na versão final, em partida: depois da volta do Icewind Dale 1, falar de novo com o velho Luth com a Bodil viva na equipe abre a cena uma vez só; sem ela, morta ou noutra área não abre; cada fala igual, letra por letra, ao texto aprovado (só a pontuação que faltava); fotos da cena; nada mais do Luth muda |
 | P411 | Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar / resposta 4 de 01/01/2027 | O texto entregue a ele e o sim dele por escrito ANTES de instalar; na versão final, em partida: vencida a campanha, o Oswald leva aos três lugares e volta; antes da vitória nada muda |
 | P412 | Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos e cabem no lugar e na história / resposta 5 de 01/01/2027 | Cada nome novo com livro e página ou jogo, e por que cabe; trocado na biografia, na ficha, nas cenas, nos itens e nos arquivos da equipe, por programa com 0 sobra do nome velho; biografias.py em 0; o nome sem substituto de fonte dito a ele |
+| P413 | Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual / resposta 7 de 01/01/2027 | A fonte com página que dá (ou nega) o poder ao druida espiritual, dita a ele; se dá: a linha volta à folha da Elowen e o poder existe no kit com o número do livro, visto em partida, dentro da lei do equilíbrio; se nenhuma dá: fica fora, com o motivo |
 | P414 | Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow / resposta 9 de 01/01/2027 | Canção com fonte (livro, manual ou jogo) e conta da conversão; texto lido por ele; vista em partida; dentro da lei do equilíbrio; os outros 17 poderes aprovados sem mudança nenhuma |
 | P415 | Olhos acesos mais brilhantes e evidentes, como os da Caelar, nos seis e em qualquer personagem que tenha / resposta 11, foto A, de 01/01/2027 | Na versão final: programa lista 100% dos personagens com olho aceso (os seis, Caelar e os demais) e todos usam o brilho novo; foto antes e depois no mapa, de dia e de noite, e no inventário; ele diz que ficou bom |
+| P419 | Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutável | Na versão final: programa mede a proporcao em que cada tela desenha o retrato (barra, inventário, ficha, conversa, quem sai da equipe, salvar e carregar, importar equipe) e da 0 deformado para os seis e para 100% dos recrutáveis; foto de cada tela olhada; nenhum rosto cortado; as artes originais dele byte a byte iguais |
 
 ## 📋 Na fila (4)
 
@@ -364,7 +366,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
-| P413 | Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual / resposta 7 de 01/01/2027 | A fonte com página que dá (ou nega) o poder ao druida espiritual, dita a ele; se dá: a linha volta à folha da Elowen e o poder existe no kit com o número do livro, visto em partida, dentro da lei do equilíbrio; se nenhuma dá: fica fora, com o motivo |
+| P418 | Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mãe morta) O que dizem as regras, livros, manuais e jogos | A resposta com fonte dada a ele; se ele aceitar a alternativa (Astrid afasta mortos-vivos como se tivesse um nível a mais), ela no jogo, com o texto lido por ele e vista em partida, dentro da lei do equilíbrio |
 
 ## 💡 Guardado para a versão 2 (85)
 

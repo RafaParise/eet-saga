@@ -8,15 +8,15 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**44,8% concluído: 147 de 328 pedidos**
+**44,5% concluído: 147 de 330 pedidos**
 
 `████████░░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 147 | 44,8% |
+| ✅ Concluído | 147 | 44,5% |
 | 🧪 Provado em cópia | 37 | 11,2% |
-| 🔨 Em andamento | 136 | 41,4% |
+| 🔨 Em andamento | 138 | 41,8% |
 | 📋 Na fila | 4 | 1,2% |
 | 💬 Aguarda decisão | 4 | 1,2% |
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 01/01 | 147 | 328 | 44,8% |
+| 01/01 | 147 | 330 | 44,5% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
@@ -535,11 +535,13 @@ Ainda sem lugar nas seções acima.
 - P410 🔨 Cena do Luth com a Bodil no jogo, com o texto como o Rafael deixou (uma resposta da Bodil por vez, sem as réplicas 6, 8 e 10 do Luth) | resposta 3 de 01/01/2027, memoria/RESPOSTAS-2027-01-01.md
 - P411 🔨 Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar | resposta 4 de 01/01/2027
 - P412 🔨 Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos e cabem no lugar e na história | resposta 5 de 01/01/2027
-- P413 💬 Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | resposta 7 de 01/01/2027
+- P413 🔨 Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | resposta 7 de 01/01/2027
 - P414 🔨 Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | resposta 9 de 01/01/2027
 - P415 🔨 Olhos acesos mais brilhantes e evidentes, como os da Caelar, nos seis e em qualquer personagem que tenha | resposta 11, foto A, de 01/01/2027
 - P416 💡 VERSÃO 2: modelo único para cada um dos seis, parecido com o retrato (Valkyrja com o nariz e as sardas dela; Bodil com presas e dreads de fios vermelhos; Elowen com o galho na cabeça; roupas do retrato), em opções por classe (guerreiro, mago, clérigo, ladrão, bardo para o Rafael e assim por diante) para ele escolher | resposta 11 de 01/01/2027
 - P417 ➖ Comando terminais com o visual do painel de telemetria do celular (barrinhas, elementos do Univo) e os dados dele gravados no banco da telemetria | resposta 12 de 01/01/2027
+- P418 💬 Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mãe morta) O que dizem as regras, livros, manuais e jogos
+- P419 🔨 Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutável (fala dele ao univo-core em 01/01/2027, 18h25: 'tem retratos da minha equipe que estão amassados, esticados ou mal cortados ou dimensionados, corrija')
 - Componente 200: Machados de duas mãos
 - Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem
 - Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
@@ -561,10 +563,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 417 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 419 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 240 componentes, um a um |
 
-Em números: 1397 programas em Python e 4312 testes automáticos.
+Em números: 1398 programas em Python e 4312 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P397: fila do notebook e do celular reposta com trabalho do EET
+- Aviso cru consertado
+- Elowen sim (P413); Astrid e os mortos-vivos respondida com fonte
+- P414: os três cuidados para a canção não somar com a do jogo
 - As 12 respostas do Rafael: P410 a P417, cena do Luth com a Bodil aprovada, corte da versão 1 em dia
 - Índice das quedas
 - 2750: a sombra UVDnnn se decide pelo dono, não pelo número, que muda a cada montagem (a zero parou nisso)

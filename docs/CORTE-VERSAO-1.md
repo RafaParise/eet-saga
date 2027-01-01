@@ -6,11 +6,11 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 
 | Grupo | Pedidos |
 |---|---|
-| Feito e instalado: entra na versão 1 | 129 |
+| Feito e instalado: entra na versão 1 | 130 |
 | Feito num ramo: entra na versão 1 com a junção final | 7 |
 | Regra sem fim: entra como está, o resto vira atualização | 24 |
 | O mago Luth e as viagens: entram se passarem nas provas | 12 |
-| Espera só o Rafael | 2 |
+| Espera só o Rafael | 3 |
 | Inteiro para depois da versão 1 | 1 |
 | Organização do trabalho, não é coisa do jogo | 7 |
 
@@ -169,9 +169,10 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P399** Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original | onde: 2830
 - **P400** Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | onde: 2830
 - **P412** Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos... | onde: 2690 | versão 1: os nomes com fonte trocados no 2690; o que não tiver fonte fica como está e é dito a ele
-- **P413** Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | onde: 2690 | versão 1: com fonte, a linha e o poder entram; sem fonte, o texto dele fica
+- **P413** Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | onde: 2690 | versão 1: a linha volta à folha da Elowen e o poder do xamã entra, se o motor deixar
 - **P414** Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | onde: 2740 | versão 1: a canção nova se ficar pronta e provada antes do fechamento; senão a atual sai da folha dele só na atualização
 - **P415** Olhos acesos mais brilhantes e evidentes, como os da Caelar, nos seis e em qualquer personagem que tenha | onde: 2700
+- **P419** Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutavel (fala dele ao...
 
 ## Feito num ramo: entra na versão 1 com a junção final
 
@@ -229,6 +230,7 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 
 - **P9** Pacotes de voz completos do BG1, BG2 e IWD1 na criação
 - **P220** Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas
+- **P418** Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mae morta) O que dizem as regras, livros, manuais e...
 
 ## Inteiro para depois da versão 1
 
