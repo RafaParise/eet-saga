@@ -74,5 +74,8 @@
  "INGLES:uvlivr*.itm": "diário de colecionar (1760, P233): o nome leva o título oficial do jogo",
  "INGLES:uv[xyz]*.cre": "cópia de ficha original feita na montagem dos bandos, das emboscadas e dos encontros do descanso (1660, 1720, 2570): o nome é o da original",
  "IGUAL:dardo de fogo +2": "o do jogo (udart3a) e o da linha de arremesso do 2000: mesmo dano, muda so a velocidade (P300)",
- "INGLES:uv4ping.itm": "Helm é o deus, nome próprio: a manopla é o símbolo dele (item da equipe, 2660)"
+ "INGLES:uv4ping.itm": "Helm é o deus, nome próprio: a manopla é o símbolo dele (item da equipe, 2660)",
+ "TROCADO:bdelfirl.cre": "a ficha é a do elemental menor (correção ade50c6): o nome daqui diz o tamanho, o do original não",
+ "TROCADO:cyfiree.cre": "a ficha é a do elemental menor (correção ade50c6): o nome daqui diz o tamanho, o do original não",
+ "TROCADO:elemfire.cre": "a ficha é a do elemental menor (correção ade50c6): o nome daqui diz o tamanho, o do original não"
 }

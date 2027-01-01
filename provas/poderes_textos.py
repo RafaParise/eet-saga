@@ -40,7 +40,8 @@ def ler(copia):
     sys.path.insert(0, str(EET))
     from lojas_itens import Leitor, res
     l = Leitor(str(copia))
-    J = dict(l=l, S={}, E={}, C={}, PR={}, SP={}, chama=collections.defaultdict(set), rot=collections.defaultdict(set))
+    import splprot
+    J = dict(l=l, inchada=splprot.linha(l, INCHADA), S={}, E={}, C={}, PR={}, SP={}, chama=collections.defaultdict(set), rot=collections.defaultdict(set))
     for n in l.nomes("spl"):
         d = l.ler(n, "spl")
         if d[:4] != b"SPL " or len(d) < 0x72:
@@ -163,7 +164,7 @@ IMUNE = {0: None, 3: "fúria", 5: "encantamento", 13: "morte instantânea", 23: 
          106: "perda de moral", 109: "paralisia", 128: "confusão", 134: "petrificação", 175: "paralisia", 185: "paralisia", 209: "palavras de poder", 210: "palavras de poder", 211: "aprisionamento", 213: "labirinto", 216: "dreno de nível", 217: "sono de poder", 235: "empurrão", 238: "desintegração", 241: "controle da mente", 137: None}
 POUPA = {77: "quem é imune a veneno", 1: "mortos-vivos", 3: "quem é imune a fogo", 25: "quem é imune a frio", 27: "golens", 9: "elementais", 58: "quem não é homem", 6: "quem não é humanoide", 23: "quem está cego"}
 FEM = r"\b(arremessado|puxado|envenenado|encantado|desintegrado|atordoado|paralisado|preso|cego|surdo|lento|acelerado|cansado|protegido|confuso|cercado|coberto|empurrado)\b"
-INCHADA = 225  # splprot 225_UV_INCHADA, da propria EET
+INCHADA = "UV_INCHADA"  # a linha da splprot da propria EET, pelo nome: o numero muda a cada montagem (225 na leva 21, 224 na zero, 01/01/2027). O desta copia fica em J["inchada"]
 COM_NIVEL = {5, 13, 24, 38, 39, 40, 45, 55, 74, 76, 78, 80, 109, 128, 157, 175, 185, 238, 241, 216, 0, 6, 15, 44, 54, 325}  # nesses, os campos do dado sao o nivel minimo e maximo da vitima
 ARMA = {90: "espada longa"}
 DOENCA = {4: "na força", 5: "na destreza", 6: "na constituição", 7: "na inteligência", 8: "na sabedoria", 9: "no carisma"}
@@ -379,7 +380,7 @@ def frase(J, e, N, prof=0):
         if not x:
             return []
         return [(e._replace(sv=e.sv or x.sv, sb=e.sb or x.sb), t) for _, t in frase(J, x._replace(r=x.r if x.op != 67 or x.r else e.r), N, prof + 1)]
-    if op == 326 and p2 == INCHADA:
+    if op == 326 and p2 == J.get("inchada", 225):
         return []  # a mesma regra com outros numeros, para as criaturas que a dificuldade fortalece: vai numa frase so, no fim
     if op in (146, 148, 326, 333, 232, 272, 248, 249):
         alvo = e.r
@@ -506,7 +507,7 @@ def corpo(J, s, N, i):
         frases.append(f"Não afeta {lista(poupa)}.")
     if any(e.op in (318, 324) and e.r == s and e.p2 == 15 and e.a < 99 for e in h["ef"]):
         frases.append("Elfos resistem em 90% das vezes e meio-elfos, em 30%.")
-    if any(e.op == 326 and e.p2 == INCHADA for e in h["ef"]) and any(" de nível " in k[0] for k in grupos):
+    if any(e.op == 326 and e.p2 == J.get("inchada", 225) for e in h["ef"]) and any(" de nível " in k[0] for k in grupos):
         frases.append("Contra criaturas que a dificuldade do jogo fortalece, esses limites de nível são mais altos.")
     if any(e.op in (318, 324) and e.r == s and e.p2 == 63 for e in h["ef"]):
         frases.append("Quem tem evasão pode escapar por completo.")

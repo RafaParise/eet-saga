@@ -1002,3 +1002,27 @@ Quem já foi exposta numa jaula aprendeu a não se deixar prender de novo. Duran
 @1695 = ~Diário do Trono de Bhaal sem missões repetidas: a anotação volta à missão do jogo, que pode ser concluída~
 @1696 = ~Carregar outro jogo, ou continuar o último, esquece as aparências e os talentos que ficaram por entregar no jogo de antes~
 @1697 = ~Descrições de classe e de raça iguais em todos os jogos da saga (Baldur's Gate 1 e Dragonspear mostravam as regras antigas)~
+@1701 = ~Escultura de feitiço só com magia que muda, descrição da Queimadura Solar e do Fogo das Fadas, e a Cadeia de Raios dos druidas barrada pela resistência à magia~
+@1702 = ~Queimadura Solar
+(Evocação)
+
+Nível: 1
+Esfera: Sol
+Alcance: Visão do lançador
+Duração: Instantânea
+Tempo de Conjuração: 4
+Área de Efeito: 1 criatura
+Jogada de Salvamento: Reflexos reduz à metade
+Ao completar esta magia, um raio brilhante de calor escaldante desce do céu. Uma jogada de salvamento contra magia permite que o alvo reduza o dano de queimadura pela metade. O alvo sofre 1d6 de dano + 1 unidade para cada nível do lançador. Mortos-vivos e monstros sensíveis à luz brilhante sofrem 1d6 de dano + 2 para cada nível do lançador. O alvo também fica cego por 3 rodadas.~
+@1703 = ~Fogo das Fadas
+(Alteração)
+
+Nível: 1
+Esfera: Clima
+Alcance: Visão
+Duração: 4 rodadas/nível
+Tempo de Conjuração: 4
+Área de Efeito: 3 metros de raio
+Jogada de Salvamento: Nenhuma
+
+Esta magia contorna uma ou mais criaturas com um brilho violeta pálido, tornando suas posições e movimentos facilmente visíveis. Criaturas contornadas são mais fáceis de atingir, sofrendo uma penalidade de -2 na Classe de Armadura.~

@@ -256,3 +256,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2840 | Diário do Trono de Bhaal sem missões repetidas: a anotação volta à missão do jogo, que pode ser concluída |
 | 2850 | Carregar outro jogo, ou continuar o último, esquece as aparências e os talentos que ficaram por entregar no jogo de antes |
 | 2860 | Descrições de classe e de raça iguais em todos os jogos da saga (Baldur's Gate 1 e Dragonspear mostravam as regras antigas) |
+| 2865 | Escultura de feitiço só com magia que muda, descrição da Queimadura Solar e do Fogo das Fadas, e a Cadeia de Raios dos druidas barrada pela resistência à magia |

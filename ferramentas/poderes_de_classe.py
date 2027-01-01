@@ -141,8 +141,8 @@ class Jogo:
                     continue
             elif e["op"] in (177, 283):
                 p1, p2 = self.nome_de(QUEM.get(p2, ""), p1) if p1 else 0, p2 if p1 else 0
-            elif e["op"] == 83 and p2 > 400 and p2 - 1 in self.ids:  # projetil posto por mod (o jogo original vai ate 318): o numero muda a cada montagem, o nome nao
-                p2 = self.ids[p2 - 1]
+            elif e["op"] == 83 and p2 > 400 and p2 in self.ids:  # projetil posto por mod (o jogo original vai ate 318): o numero muda a cada montagem, o nome nao
+                p2 = self.ids[p2]  # o 83 guarda o numero do PROJECTL.IDS; so o campo da habilidade soma 1 (01/01/2027)
             elif e["op"] == 328:
                 p2 = self.nome_de("splstate", p2)
                 p1 = 0 if e["esp"] == 1 else p1  # no modo 1 so conta o estado

@@ -1,0 +1,22 @@
+// acertos_da_zero.tph - componente 2865 (01/01/2027): janelas da Escultura, descricao de dois feiticos de sub-raca e a Cadeia de Raios dos druidas
+// A lista e os arquivos nascem na hora, da copia (acertos_da_zero.py montar COPIA univo_eet/acertos_da_zero). Montagem certa = lista vazia. Duas vezes da no mesmo. Confere: acertos_da_zero.py JOGO
+DEFINE_ACTION_FUNCTION uv_descricao_srsnscoh BEGIN
+  COPY_EXISTING ~srsnscoh.spl~ ~override~ SAY 0x50 @1702 BUT_ONLY
+END
+DEFINE_ACTION_FUNCTION uv_descricao_srffire BEGIN
+  COPY_EXISTING ~srffire.spl~ ~override~ SAY 0x50 @1703 BUT_ONLY
+END
+// 12 e 324: resistencia a magia ligada, como no SPWI615; o "dissipar" nao muda
+DEFINE_ACTION_FUNCTION uv_raio_do_druida BEGIN
+  COPY_EXISTING ~spdr601.spl~ ~override~
+    READ_LONG 0x6a uv_e
+    FOR (uv_o = uv_e; uv_o + 47 < SOURCE_SIZE; uv_o += 48) BEGIN
+      READ_SHORT uv_o uv_op
+      PATCH_IF uv_op = 12 OR uv_op = 324 BEGIN
+        READ_BYTE (uv_o + 13) uv_r
+        WRITE_BYTE (uv_o + 13) (uv_r BOR 1)
+      END
+    END
+  BUT_ONLY
+END
+INCLUDE ~univo_eet/acertos_da_zero/lista.tph~

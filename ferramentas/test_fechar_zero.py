@@ -13,8 +13,8 @@ def cena(t, montagem="FIM saida 0", menu=0, textos=0, grafia=0, velho=False, apa
     f, m, c = t / "f", t / "mods", t / "Jogos/_prova-x"
     for d in (f, m / "univo_eet/lib", m / "univo_aparencia", c / "override", c / "univo_eet/lib"):
         d.mkdir(parents=True)
-    (m / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\nBEGIN @2 DESIGNATED 2860 LABEL ~y~\n")
-    (c / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\nBEGIN @2 DESIGNATED 2860 LABEL ~y~\n")
+    (m / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\nBEGIN @2 DESIGNATED 2860 LABEL ~y~\nBEGIN @3 DESIGNATED 2865 LABEL ~z~\n")
+    (c / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\nBEGIN @2 DESIGNATED 2860 LABEL ~y~\nBEGIN @3 DESIGNATED 2865 LABEL ~z~\n")
     (m / "univo_eet/lib/m_uvtale.lua").write_text("novo")
     (c / "univo_eet/lib/m_uvtale.lua").write_text("antigo")
     (m / "univo_aparencia/m_uvapar.lua").write_text("a")

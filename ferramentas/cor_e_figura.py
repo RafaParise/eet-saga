@@ -373,7 +373,7 @@ def separa(achados, fichas, originais, achados_la, base=None, motivos=None, gran
             mot = de and f"boneco {grandes[l]} ampliado, igual ao de fábrica"
         mot = f"{mot}: {', '.join(sorted(de))}" if mot else ""
         if not mot:
-            mot = next((m for k, m in (motivos or {}).items() if fnmatch.fnmatchcase(f"{t} {n}", k)), "")
+            mot = next((m for k, m in (motivos or {}).items() if fnmatch.fnmatchcase(f"{t} {n}", k) or k == f"{t} {n} {l}"), "")
         mae = fichas.get(gemeas.original(n).upper())
         if not mot and t == "COR" and mae and mae is not fichas[n] and (mae["ícone"], mae["tintas"]) == (fichas[n]["ícone"], fichas[n]["tintas"]):
             # a bastarda de duas maos e a de uma: mesmo icone, mesmas tintas, outra figura. Se a de uma e de fabrica, a cor da irma tambem e

@@ -749,16 +749,18 @@ sempre("RANGER", "Ódio antigo", {25: [ef(326, r, "PREDILETO=n", 0, [odio(r)]) f
 
 
 # ---- a magia esculpida: a escolha fica na ficha, e a biblioteca aumenta os efeitos dela
-BHAAL = 225  # a linha da splprot que so vale no Legado de Bhaal: fora dele o subfeitico nao roda, e o efeito da propria magia (Atordoar, Dormir) e do motor
+BHAAL = "UV_INCHADA"  # a linha da splprot que so vale no Legado de Bhaal (pelo nome, 01/01/2027: o numero muda a cada montagem): fora dele o subfeitico nao roda, e o efeito da propria magia (Atordoar, Dormir) e do motor
 MARCAS = (50, 61, 139, 140, 141, 142, 174, 215, 233, 282, 328)  # desenho, som, texto, icone e estado: dobrar so isto nao muda a magia
 
 
 TRAVAS = (206, 318, 324)  # "imune a esta magia por tanto tempo": magia que so tem isto que dure nao ganha nada com o dobro. A Muralha de Fogo feriria metade das vezes, e a Transmutar Lancador so demoraria mais a poder ser usada de novo (30/12/2026)
 
 
-def da_magia(l, m, ja=()):
+def da_magia(l, m, ja=(), bhaal=None):
     """os efeitos da magia e os dos subfeiticos que ela lanca (146 e 326): a pericias.so tambem os reconhece (29/12/2026: a Barreira Elemental Menor tem tudo em dois deles)"""
     import struct
+    from splprot import linha as numero
+    bhaal = numero(l, BHAAL) if bhaal is None else bhaal
     b = l.ler(m, "spl")
     if not b or len(b) < 0x72:
         return []
@@ -766,8 +768,8 @@ def da_magia(l, m, ja=()):
     for x in (b[i:i + 48] for i in range(e, len(b) - 47, 48)):
         out.append(x)
         op, linha, filho = struct.unpack_from("<H", x)[0], struct.unpack_from("<i", x, 8)[0], x[20:28].split(b"\0")[0].decode("latin1").lower()
-        if filho and filho not in (m, *ja) and (op == 146 or op == 326 and linha != BHAAL):
-            out += da_magia(l, filho, (m, *ja))
+        if filho and filho not in (m, *ja) and (op == 146 or op == 326 and linha != bhaal):
+            out += da_magia(l, filho, (m, *ja), bhaal)
     return out
 
 

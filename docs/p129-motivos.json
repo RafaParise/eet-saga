@@ -52,5 +52,7 @@
  "COR UV3CAPU": "item da equipe (2660, P379 a P382): a figura usa as cores da ficha do dono, de propósito; o ícone é outro desenho (visto lado a lado em 31/12/2026)",
  "COR UV1ESTR": "item da equipe (2660, P379 a P382): a figura usa as cores da ficha do dono, de propósito; o ícone é outro desenho (visto lado a lado em 31/12/2026)",
  "COR UV6MART": "item da equipe (2660, P379 a P382): a figura usa as cores da ficha do dono, de propósito; o ícone é outro desenho (visto lado a lado em 31/12/2026)",
- "ALTURA WKK": "o metal destes bonecos tem 3 pontos na escala do humano e some na do kobold (0,52); arquivos iguais aos da leva 17, só entraram na conta quando mais alturas passaram a ter o metal (medido em 31/12/2026)"
+ "ALTURA WKK": "o metal destes bonecos tem 3 pontos na escala do humano e some na do kobold (0,52); arquivos iguais aos da leva 17, só entraram na conta quando mais alturas passaram a ter o metal (medido em 31/12/2026)",
+ "ALTURA WBB V3": "escala do corpo pequeno: a parte tinha 1 ponto na leva 21 e 0 na montagem do zero; no humano a mesma figura tem 5 pontos de metal em 510 (contado em 01/01/2027)",
+ "ALTURA WJJ VB": "escala do corpo pequeno: a parte tinha 1 ponto na leva 21 e 0 na montagem do zero; no humano a mesma figura tem 19 de couro em 507 (contado em 01/01/2027)"
 }

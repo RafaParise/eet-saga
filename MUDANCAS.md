@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P411: fala do Oswald escrita, para o Rafael ler; não instalada
+- Componente 2865: janelas da Escultura, descrição da Queimadura Solar e do Fogo das Fadas, Cadeia de Raios dos druidas com resistência a magia (P138, P84, P319)
+- Reguas pelo nome, não pelo número (a linha da dificuldade e 224 na montagem do zero); 76 textos misturados repostos na zero, iguais aos da leva 21
 - FALAS em dia: ele concorda com a regra de nunca contrariar os livros (P420, P413, P418)
 - Instalar_mods: traduzir antes de corrigir (66 textos misturados na zero); P420 diz que edição vale; canção sem imunidade a medo
 - FALAS em dia

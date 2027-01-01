@@ -32,6 +32,7 @@ import feiticos_iguais as f  # noqa: E402
 import magias_iguais as g  # noqa: E402
 import magias_que_valem as mv  # noqa: E402
 import medir_classes as mc  # noqa: E402
+import splprot  # noqa: E402
 
 FOLGA, RODADAS, ENTRE_LUTAS = e6.FOLGA, e6.RODADAS, e6.ENTRE_LUTAS
 LUTA = 6 * RODADAS
@@ -44,7 +45,7 @@ RESISTE = {0: 8, 1: 3, 2: 1, 4: 2, 8: 0, 0x10: 9, 0x80: 10, 0x100: 7}  # tipo do
 SOMA = "acerto", "dano", "armadura", "ataque", "pressa", "dobro", "base", "prot", "rm", "fis", "vida", "golpes_fora"
 CHAMADOS = 5
 SEGURA = 3  # ninguem segura sozinho mais que um terco dos golpes: deixar um invulneravel nao salva os outros cinco
-MAIS_DIFICIL, FACIL = 225, 226  # SPLPROT nosso: o ramo que vale, e o que nao vale, na dificuldade em que ele joga
+MAIS_DIFICIL, FACIL = 225, 226  # SPLPROT nosso: o ramo que vale, e o que nao vale, na dificuldade em que ele joga. O numero muda a cada montagem: o desta copia vem do filtros(), pelo nome
 FICHA = {0: "vida", 0x10A: "ea", 0x10B: "geral", 0x10C: "raca", 0x10D: "classe"}  # o que o SPLPROT pergunta e a ficha responde
 IDS = {2: "ea", 3: "geral", 4: "raca", 5: "classe"}  # o arquivo que o efeito 177 e o 283 consultam
 RELACAO = {0: lambda a, b: a <= b, 1: lambda a, b: a == b, 2: lambda a, b: a < b, 3: lambda a, b: a > b, 4: lambda a, b: a >= b, 5: lambda a, b: a != b}
@@ -52,9 +53,10 @@ POR_TIPO = "monsum01", "monsum02", "monsum03", "anisum01", "anisum02"  # efeito 
 
 
 def filtros(l):
-    """{linha do SPLPROT: (pergunta, valor, relacao)}"""
+    """{linha do SPLPROT: (pergunta, valor, relacao)}, mais "duro" e "facil", o numero das duas linhas da dificuldade nesta copia (225 e 226 na leva 21, 224 e 225 na montagem do zero). Vai na tabela, e nao em global, por causa dos outros processos"""
+    nomes = splprot.linhas(l)
     n = lambda x: int(x, 0) if x not in ("*", "") else -1  # noqa: E731
-    return {i: tuple(n(x) for x in c[1:4]) for i, s in enumerate(l.ler("splprot", "2da").decode("latin-1").splitlines()[3:]) if len(c := s.split()) > 3}
+    return {"duro": nomes.get("UV_INCHADA", MAIS_DIFICIL), "facil": nomes.get("UV_NAO_INCHADA", FACIL)} | {i: tuple(n(x) for x in c[1:4]) for i, s in enumerate(l.ler("splprot", "2da").decode("latin-1").splitlines()[3:]) if len(c := s.split()) > 3}
 
 
 def vale(c, x, fs, fundo=0):
@@ -62,12 +64,12 @@ def vale(c, x, fs, fundo=0):
     op, p1, p2 = c
     if op != 326:
         return p1 == 0 or p2 in IDS and x[IDS[p2]] == p1
-    if p2 in (0, MAIS_DIFICIL):
+    if p2 in (0, fs.get("duro", MAIS_DIFICIL)):
         return True  # qualquer um; na dificuldade dele
     if p2 == 102:
         return p1 >= 200  # "o alvo e inimigo": as fichas medidas sao todas de inimigo
     pergunta, valor, relacao = fs.get(p2, (None, 0, 0))
-    if p2 == FACIL or fundo > 4 or pergunta is None:
+    if p2 == fs.get("facil", FACIL) or fundo > 4 or pergunta is None:
         return False
     if pergunta in (0x103, 0x104):
         um_ou_outro = any(vale((326, p1, y), x, fs, fundo + 1) for y in (valor, relacao))
@@ -117,9 +119,9 @@ def parte(e):
     return min(LUTA - ts[0], LUTA if e["quando"] in (1, 9) else e["dur"]) / LUTA if ts else 0
 
 
-def do_jogo(efs):
+def do_jogo(efs, linha=MAIS_DIFICIL):
     """sai o ramo facil quando ha o dificil"""
-    duro = lambda e: any(c[0] == 326 and c[2] == MAIS_DIFICIL for c in e.get("cond", ()))  # noqa: E731
+    duro = lambda e: any(c[0] == 326 and c[2] == linha for c in e.get("cond", ()))  # noqa: E731
     duros = {e["op"] for e in efs if duro(e)}
     return [e for e in efs if duro(e) or e["op"] not in duros]
 
@@ -144,7 +146,7 @@ class Obra:
     def __init__(self, efs, u, misseis=1, chama=lambda e: None, fs=None, nome=""):
         efs = [{"alvo": 2, **e} for e in efs]  # o golpe da arma criada vem sem alvo
         efs = [{**e, "poupa": g_} for e, g_ in zip(efs, poupados(efs, nome))]
-        self.efs = [e for e in do_jogo(efs) if e["op"] not in f.ENFEITE or e["op"] in AFASTA]
+        self.efs = [e for e in do_jogo(efs, (fs or {}).get("duro", MAIS_DIFICIL)) if e["op"] not in f.ENFEITE or e["op"] in AFASTA]
         self.u, self.misseis, self.fs = u, misseis, fs or {}
         na_mao = [e for e in self.efs if e["op"] == 111]
         amigo = u["alvo"] in (5, 7) or u["poupa"] == "só aliados"

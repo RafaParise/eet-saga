@@ -16,9 +16,9 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 147 | 44,5% |
 | 🧪 Provado em cópia | 37 | 11,2% |
-| 🔨 Em andamento | 139 | 42,1% |
+| 🔨 Em andamento | 138 | 41,8% |
 | 📋 Na fila | 4 | 1,2% |
-| 💬 Aguarda decisão | 3 | 0,9% |
+| 💬 Aguarda decisão | 4 | 1,2% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 85 ideias guardadas para a versão 2 e 5 pedidos encerrados.
 
@@ -533,7 +533,7 @@ Ainda sem lugar nas seções acima.
 - P408 💡 VERSÃO 2: as classes malignas abertas a todos os tipos de raça e de personagem em que couber
 - P409 🔨 Corte da versão 1 (opção A): lista fechada em 01/01/2027; visual provado fica, visual inacabado vai para a versão 2, regra sem fim entra como está e o resto vem em atualização; nada do que foi feito se perde
 - P410 🔨 Cena do Luth com a Bodil no jogo, com o texto como o Rafael deixou (uma resposta da Bodil por vez, sem as réplicas 6, 8 e 10 do Luth) | resposta 3 de 01/01/2027, memoria/RESPOSTAS-2027-01-01.md
-- P411 🔨 Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar | resposta 4 de 01/01/2027
+- P411 💬 Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar | resposta 4 de 01/01/2027
 - P412 🔨 Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos e cabem no lugar e na história | resposta 5 de 01/01/2027
 - P413 ➖ Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | resposta 7 de 01/01/2027
 - P414 🔨 Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | resposta 9 de 01/01/2027
@@ -551,6 +551,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2840: Diário do Trono de Bhaal sem missões repetidas: a anotação volta à missão do jogo, que pode ser concluída
 - Componente 2850: Carregar outro jogo, ou continuar o último, esquece as aparências e os talentos que ficaram por entregar no jogo de antes
 - Componente 2860: Descrições de classe e de raça iguais em todos os jogos da saga (Baldur's Gate 1 e Dragonspear mostravam as regras antigas)
+- Componente 2865: Escultura de feitiço só com magia que muda, descrição da Queimadura Solar e do Fogo das Fadas, e a Cadeia de Raios dos druidas barrada pela resistência à magia
 
 # Por dentro do projeto
 
@@ -565,9 +566,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 420 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 240 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 241 componentes, um a um |
 
-Em números: 1404 programas em Python e 4316 testes automáticos.
+Em números: 1408 programas em Python e 4328 testes automáticos.
 
 ## Como o trabalho é conferido
 

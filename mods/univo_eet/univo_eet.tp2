@@ -2074,6 +2074,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bgclatxt.2da~ AND FILE_EXISTS_IN_GAME ~so
 INCLUDE ~univo_eet/lib/textos_iguais.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P138, P84 e P319 (01/01/2027): o que a montagem do zero mostrou. Antes do 2870, que junta feitico repetido. A lista nasce na instalacao (acertos_da_zero.py montar). Confere: acertos_da_zero.py JOGO
+BEGIN @1701 DESIGNATED 2865 LABEL ~univo_eet-acertos-da-zero~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/acertos_da_zero/lista.tph~ @3
+
+INCLUDE ~univo_eet/lib/acertos_da_zero.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
