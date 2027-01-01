@@ -93,6 +93,8 @@ def diz(e):
         return "evasão" if e["p2"] == EVASAO else f"estado {e['p2']}, que outro feitiço consulta"
     if op in (120,):
         return f"{n} +{e['p1']}"
+    if op == 326:  # p1 e o valor comparado (-2147483648 = mascara de kit), nao um bonus
+        return f"lança `{e['rec']}` em quem passa na pergunta {e['p2']} da splprot"
     if op in (122, 146, 171, 177, 206, 248, 249, 251, 272):
         return f"{n} `{e['rec']}`" if e["rec"] else n
     if op == 176 or op == 126:

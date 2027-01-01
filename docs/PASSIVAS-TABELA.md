@@ -2,7 +2,7 @@
 
 Gerado por `python3 ferramentas/passivas_tabela.py JOGO --md docs/PASSIVAS-TABELA.md`; não editar à mão. A regra de cada perícia e o que o livro diz: `PERICIAS-E-PASSIVAS.md` e `FICHAS-CLASSES.md`.
 
-59 classes e kits, 374 passivas distintas.
+60 classes e kits, 370 passivas distintas.
 
 ## ABJURER (`clabma02`)
 
@@ -22,7 +22,7 @@ Perícias: Bater Carteiras, Abrir Fechaduras, Achar Armadilhas, Mover-se em Sil�
 |---|---|---|---|
 | `spcl421` | 1 | dano com arma +1; acerto +1 |  |
 | `uvas05a` | 1, 2 | no golpe corpo a corpo `uvas05l` |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `uvas05b` | 3, 4 | no golpe corpo a corpo `uvas05n` |  |
 | `uvlbac` | 4 a 20, a cada 4 | por alvo `uvlbaca` |  |
 | `uvas05c` | 5, 6 | no golpe corpo a corpo `uvas05p` |  |
@@ -49,7 +49,7 @@ Perícias: nenhuma de ladrão.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `spcl151` | 1 | velocidade +2 |  |
+| `spcl812` | 1 | velocidade +2 |  |
 | `spcl153` | 11 | resistência a corte +10; resistência a contusão +10; resistência a perfuração +10; resistência a projéteis +10 |  |
 | `spcl154` | 15, 19 | resistência a corte +5; resistência a contusão +5; resistência a perfuração +5; resistência a projéteis +5 |  |
 
@@ -59,7 +59,7 @@ Perícias: Bater Carteiras.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `fjbard` | 1 | imune à magia `#bard7a`; troca a canção `spcl101`; por alvo `uvqcn2`; por alvo `uvqcx0` |  |
+| `fjbard` | 1 | troca a canção `spcl101`; por alvo `uvqcn2`; por alvo `uvqcx0` |  |
 | `ohbardtr` | 24 | Armar Armadilhas = 100 | texto: a descricao nao cita: Armar Armadilhas = 100 (aceito: igual ao original: 100 de Armar Armadilhas no nível 24, para as armadilhas que o bardo escolhe entre os talentos de alto nível; o texto está no talento) |
 
 ## BEASTMASTER (`clabrn04`)
@@ -80,12 +80,10 @@ Perícias: nenhuma de ladrão.
 |---|---|---|---|
 | `spcl642` | 1 | Força +0; Constituição +0 |  |
 | `uvbf02a` | 6 a 50, todo nível | imune ao efeito 154 (sem nome aqui); imune ao efeito 157 (sem nome aqui); imune ao efeito 158 (sem nome aqui) |  |
-| `cdidrps` | 9 | imune ao efeito 25 (veneno); resistência a veneno +100 |  |
+| `spcl924` | 9 | imune ao efeito 25 (veneno); resistência a veneno +100 |  |
 | `uvbf03a` | 10 a 50, todo nível | imune ao efeito 25 (veneno); imune ao efeito 78 (doença) |  |
 | `cdidrif` | 15 | fadiga = 0; imune ao efeito 93 (fadiga) |  |
-| `spcl925` | 18 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
-| `spcl926` | 21 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
-| `spcl927` | 24 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
+| `spcl925` | 18 a 24, a cada 3 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
 
 ## BERSERKER (`clabfi02`)
 
@@ -123,7 +121,7 @@ Perícias: Bater Carteiras, Abrir Fechaduras, Achar Armadilhas, Mover-se em Sil�
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
 | `uvbh05a` | 1, 2 | no golpe corpo a corpo `uvbh05l` |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `uvbh05b` | 3, 4 | no golpe corpo a corpo `uvbh05n` |  |
 | `uvlbac` | 4 a 20, a cada 4 | por alvo `uvlbaca` |  |
 | `uvbh05c` | 5, 6 | no golpe corpo a corpo `uvbh05p` |  |
@@ -152,7 +150,7 @@ Perícias: Achar Armadilhas, Mover-se em Silêncio, Esconder-se nas Sombras.
 |---|---|---|---|
 | `spcl812` | 1 | velocidade +2 |  |
 | `spcl822` | 1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 21, 24, 27, 30, 35, 40, 45, 50 | classe de armadura +9 (no nível 50: classe de armadura -6) |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `spcl813` | 5 a 50, a cada 5 | velocidade +1 |  |
 | `spcl814` | 5 | estado 139, que outro feitiço consulta; estado 138, que outro feitiço consulta; imune à magia `spin572`; imune à magia `spin575`; imune ao efeito 78 (doença); imune ao efeito 40 (lentidão); imune ao efeito 16 (pressa) |  |
 | `uvbo03a` | 7 a 50, todo nível | imune ao efeito 24 (medo) |  |
@@ -184,17 +182,17 @@ Perícias: nenhuma de ladrão.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `uvcl01b` | 1 | efeito 326 +3 |  |
-| `uvcl02b` | 1 a 50, todo nível | efeito 326 +3 |  |
-| `uvcl03b` | 1 a 9, todo nível | efeito 326 +3 |  |
-| `uvcl04b` | 2 a 2, a cada 0 | efeito 326 +3 |  |
-| `uvcl05b` | 10 | efeito 326 +3 |  |
-| `uvcl06e` | 10 | efeito 326 +3 |  |
-| `uvcl08ev` | 10 | efeito 326 +3 |  |
+| `uvcl01b` | 1 | lança `uvcl01a` em quem passa na pergunta 105 da splprot |  |
+| `uvcl02b` | 1 a 50, todo nível | lança `uvcl02a` em quem passa na pergunta 105 da splprot |  |
+| `uvcl03b` | 1 a 9, todo nível | lança `uvcl03a` em quem passa na pergunta 105 da splprot |  |
+| `uvcl04b` | 2 (3 vezes) | lança `uvcl04a` em quem passa na pergunta 105 da splprot |  |
+| `uvcl05b` | 10 | lança `uvcl05a` em quem passa na pergunta 105 da splprot |  |
+| `uvcl06e` | 10 | lança `uvcl06d` em quem passa na pergunta 105 da splprot |  |
+| `uvcl08ev` | 10 | lança `uvcl08eu` em quem passa na pergunta 105 da splprot |  |
 | `uvmmon7` | 14 | ganha poder `sppr760`; ganha poder `sppr761`; ganha poder `sppr762` |  |
-| `uvcl09d` | 15 | efeito 326 +3 |  |
-| `uvcl10g` | 18 | efeito 326 +3 |  |
-| `uvcl07b` | 21 | efeito 326 +3 |  |
+| `uvcl09d` | 15 | lança `uvcl09c` em quem passa na pergunta 105 da splprot |  |
+| `uvcl10g` | 18 | lança `uvcl10f` em quem passa na pergunta 105 da splprot |  |
+| `uvcl07b` | 21 | lança `uvcl07a` em quem passa na pergunta 105 da splprot |  |
 | `cdhlysym` | 25 | ganha item `cdhlysym` |  |
 
 ## CONJURER (`clabma06`)
@@ -211,7 +209,7 @@ Perícias: Achar Armadilhas, Mover-se em Silêncio, Esconder-se nas Sombras, Det
 | `spcl812` | 1 | velocidade +2 |  |
 | `spcl822` | 1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 21, 24, 27, 30, 35, 40 | classe de armadura +9 (no nível 40: classe de armadura -6) |  |
 | `spdm104` | 1 | Detectar Ilusões +10 |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `spcl813` | 5, 10, 15, 20, 25, 30, 35, 45, 50 | velocidade +1 |  |
 | `spcl814` | 5 | estado 139, que outro feitiço consulta; estado 138, que outro feitiço consulta; imune à magia `spin572`; imune à magia `spin575`; imune ao efeito 78 (doença); imune ao efeito 40 (lentidão); imune ao efeito 16 (pressa) |  |
 | `uvdm02a` | 7 a 50, todo nível | evasão |  |
@@ -239,21 +237,21 @@ Perícias: nenhuma de ladrão.
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
 | `spdd01` | 1, 5, 10, 15, 20 | classe de armadura +1 |  |
+| `uvcl03a` | 1 a 50, todo nível | vida máxima +1 |  |
 | `uvds02a` | 1 a 50, todo nível | classe de armadura +7 |  |
-| `uvds03a` | 1 a 50, todo nível | vida máxima +1 |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
-| `uvds04m` | 3, 17, 20 | efeito 326 +211; efeito 326 +212; efeito 326 +213; efeito 326 +214; efeito 326 +215; efeito 326 +216 |  |
-| `uvds06a` | 4 a 7, todo nível | efeito 326 +211; efeito 326 +212; efeito 326 +213; efeito 326 +214; efeito 326 +215; efeito 326 +216 |  |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvds04m` | 3, 17, 20 | lança `uvds04b` em quem passa na pergunta 110 da splprot; lança `uvds04d` em quem passa na pergunta 110 da splprot; lança `uvds04f` em quem passa na pergunta 110 da splprot; lança `uvds04h` em quem passa na pergunta 110 da splprot; lança `uvds04j` em quem passa na pergunta 110 da splprot; lança `uvds04l` em quem passa na pergunta 110 da splprot |  |
+| `uvds06a` | 4 a 7, todo nível | lança `uvds06e` em quem passa na pergunta 110 da splprot; lança `uvds06f` em quem passa na pergunta 110 da splprot; lança `uvds06g` em quem passa na pergunta 110 da splprot; lança `uvds06h` em quem passa na pergunta 110 da splprot |  |
 | `spdd04` | 5, 15 | Constituição +1 |  |
-| `uvds07a` | 6 a 50, todo nível | efeito 326 +211; efeito 326 +212; efeito 326 +213; efeito 326 +214; efeito 326 +215; efeito 326 +216 |  |
+| `uvds07a` | 6 a 50, todo nível | lança `uvds07b` em quem passa na pergunta 110 da splprot; lança `uvds07c` em quem passa na pergunta 110 da splprot; lança `uvds07d` em quem passa na pergunta 110 da splprot; lança `uvds07e` em quem passa na pergunta 110 da splprot |  |
 | `uvds08a` | 7, 8 | Força +1 |  |
-| `uvds13w` | 7 | efeito 326 +211; efeito 326 +212; efeito 326 +213; efeito 326 +214; efeito 326 +215; efeito 326 +216 |  |
-| `uvds06b` | 8 a 11, todo nível | efeito 326 +211; efeito 326 +212; efeito 326 +213; efeito 326 +214; efeito 326 +215; efeito 326 +216 |  |
+| `uvds13w` | 7 | lança `uvds13b` em quem passa na pergunta 110 da splprot; lança `uvds13h` em quem passa na pergunta 110 da splprot; lança `uvds13n` em quem passa na pergunta 110 da splprot; lança `uvds13r` em quem passa na pergunta 110 da splprot |  |
+| `uvds06b` | 8 a 11, todo nível | lança `uvds06i` em quem passa na pergunta 110 da splprot; lança `uvds06j` em quem passa na pergunta 110 da splprot; lança `uvds06k` em quem passa na pergunta 110 da splprot; lança `uvds06l` em quem passa na pergunta 110 da splprot |  |
 | `uvds08b` | 9 a 50, todo nível | Força +2 |  |
 | `uvds09a` | 10 a 50, todo nível | efeito 193 = 0 |  |
-| `uvds06c` | 12 a 14, todo nível | efeito 326 +211; efeito 326 +212; efeito 326 +213; efeito 326 +214; efeito 326 +215; efeito 326 +216 |  |
+| `uvds06c` | 12 a 14, todo nível | lança `uvds06m` em quem passa na pergunta 110 da splprot; lança `uvds06n` em quem passa na pergunta 110 da splprot; lança `uvds06o` em quem passa na pergunta 110 da splprot; lança `uvds06p` em quem passa na pergunta 110 da splprot |  |
 | `uvds11a` | 14 a 50, todo nível | imune ao efeito 154 (sem nome aqui); imune ao efeito 158 (sem nome aqui) |  |
-| `uvds06d` | 15 a 50, todo nível | efeito 326 +211; efeito 326 +212; efeito 326 +213; efeito 326 +214; efeito 326 +215; efeito 326 +216 |  |
+| `uvds06d` | 15 a 50, todo nível | lança `uvds06q` em quem passa na pergunta 110 da splprot; lança `uvds06r` em quem passa na pergunta 110 da splprot; lança `uvds06s` em quem passa na pergunta 110 da splprot; lança `uvds06t` em quem passa na pergunta 110 da splprot |  |
 | `uvds12a` | 15 a 50, todo nível | imune ao efeito 39 (sono); imune ao efeito 109 (paralisia); imune ao efeito 154 (sem nome aqui); imune ao efeito 158 (sem nome aqui); imune ao efeito 175 (imobilização); imune ao efeito 185 (imobilização); Força +2; Carisma +1; efeito 63 +0 |  |
 
 ## DRUID (`clabdr01`)
@@ -262,17 +260,15 @@ Perícias: nenhuma de ladrão.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `uvdr01b` | 1 a 50, todo nível | efeito 326 +11 |  |
-| `uvdr02b` | 2 | efeito 326 +11 |  |
-| `uvdr03h` | 3, 5 | efeito 326 +11 |  |
-| `uvdr04b` | 6 a 50, todo nível | efeito 326 +11 |  |
-| `cdidrps` | 9 | imune ao efeito 25 (veneno); resistência a veneno +100 |  |
-| `uvdr05b` | 10 a 50, todo nível | efeito 326 +11 |  |
-| `uvdr06e` | 10 | efeito 326 +11 |  |
+| `uvdr01b` | 1 a 50, todo nível | lança `uvdr01a` em quem passa na pergunta 105 da splprot |  |
+| `uvdr02b` | 2 | lança `uvdr02a` em quem passa na pergunta 105 da splprot |  |
+| `uvdr03h` | 3, 5 | lança `uvdr03g` em quem passa na pergunta 105 da splprot |  |
+| `uvdr04b` | 6 a 50, todo nível | lança `uvdr04a` em quem passa na pergunta 105 da splprot |  |
+| `spcl924` | 9 | imune ao efeito 25 (veneno); resistência a veneno +100 |  |
+| `uvdr05b` | 10 a 50, todo nível | lança `uvdr05a` em quem passa na pergunta 105 da splprot |  |
+| `uvdr06e` | 10 | lança `uvdr06d` em quem passa na pergunta 105 da splprot |  |
 | `cdidrif` | 15 | fadiga = 0; imune ao efeito 93 (fadiga) |  |
-| `spcl925` | 18 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
-| `spcl926` | 21 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
-| `spcl927` | 24 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
+| `spcl925` | 18 a 24, a cada 3 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
 
 ## DWARVEN_DEFENDER (`clabfi06`)
 
@@ -318,21 +314,21 @@ Perícias: nenhuma de ladrão.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `uvfi01b` | 1 a 1, a cada 0 | efeito 326 +2 |  |
-| `uvfi02e` | 5 a 8, todo nível | efeito 326 +2 |  |
-| `uvfi02f` | 9 a 12, todo nível | efeito 326 +2 |  |
-| `uvfi03e` | 10 | efeito 326 +2 |  |
-| `uvfi02g` | 13 a 16, todo nível | efeito 326 +2 |  |
-| `uvfi04b` | 15 | efeito 326 +2 |  |
-| `uvfi07b3` | 15 | efeito 326 +2 |  |
-| `uvfi02h` | 17 a 50, todo nível | efeito 326 +2 |  |
-| `uvfi10b` | 18 a 50, todo nível | efeito 326 +2 |  |
-| `uvfi05b` | 19 a 50, todo nível | efeito 326 +2 |  |
-| `uvfi06g` | 21 a 21, a cada 0 | efeito 326 +2 |  |
-| `uvfi08e` | 21 a 23, todo nível | efeito 326 +2 |  |
-| `uvfi08f` | 24 a 26, todo nível | efeito 326 +2 |  |
-| `uvfi08g` | 27 a 29, todo nível | efeito 326 +2 |  |
-| `uvfi08h` | 30 a 50, todo nível | efeito 326 +2 |  |
+| `uvfi01b` | 1 (3 vezes) | lança `uvfi01a` em quem passa na pergunta 105 da splprot |  |
+| `uvfi02e` | 5 a 8, todo nível | lança `uvfi02a` em quem passa na pergunta 105 da splprot |  |
+| `uvfi02f` | 9 a 12, todo nível | lança `uvfi02b` em quem passa na pergunta 105 da splprot |  |
+| `uvfi03e` | 10 | lança `uvfi03d` em quem passa na pergunta 105 da splprot |  |
+| `uvfi02g` | 13 a 16, todo nível | lança `uvfi02c` em quem passa na pergunta 105 da splprot |  |
+| `uvfi04b` | 15 | lança `uvfi04a` em quem passa na pergunta 105 da splprot |  |
+| `uvfi07b3` | 15 | lança `uvfi07b2` em quem passa na pergunta 105 da splprot |  |
+| `uvfi02h` | 17 a 50, todo nível | lança `uvfi02d` em quem passa na pergunta 105 da splprot |  |
+| `uvfi10b` | 18 a 50, todo nível | lança `uvfi10a` em quem passa na pergunta 105 da splprot |  |
+| `uvfi05b` | 19 a 50, todo nível | lança `uvfi05a` em quem passa na pergunta 105 da splprot |  |
+| `uvfi06g` | 21 (3 vezes) | lança `uvfi06f` em quem passa na pergunta 105 da splprot |  |
+| `uvfi08e` | 21 a 23, todo nível | lança `uvfi08a` em quem passa na pergunta 105 da splprot |  |
+| `uvfi08f` | 24 a 26, todo nível | lança `uvfi08b` em quem passa na pergunta 105 da splprot |  |
+| `uvfi08g` | 27 a 29, todo nível | lança `uvfi08c` em quem passa na pergunta 105 da splprot |  |
+| `uvfi08h` | 30 a 50, todo nível | lança `uvfi08d` em quem passa na pergunta 105 da splprot |  |
 
 ## HELM (`clabpr03`)
 
@@ -361,8 +357,8 @@ Perícias: nenhuma de ladrão.
 |---|---|---|---|
 | `cdiplid` | 1 | imune ao efeito 78 (doença) |  |
 | `spcl233b` | 1, 16, 17, 18 | estado 131, que outro feitiço consulta; estado 119, que outro feitiço consulta; imune ao efeito 5 (encanto); imune ao efeito 109 (paralisia); imune ao efeito 175 (imobilização) |  |
-| `spcl234` | 1 | tira botão |  |
 | `spcl235` | 1 | tira botão |  |
+| `spcl322` | 1 | tira botão |  |
 | `uvplaur` | 1 a 50, todo nível | a cada período `uvplaur` |  |
 | `cdiplif` | 3 | tira o medo; moral +0; ponto de fuga = 0; imune ao efeito 23 (moral); imune ao efeito 106 (ponto de fuga); imune ao efeito 24 (medo) |  |
 | `uvin03a` | 15 a 50, todo nível | efeito 204 +0 |  |
@@ -418,22 +414,22 @@ Perícias: nenhuma de ladrão.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `uvmg01c` | 1 | efeito 326 +1 |  |
-| `uvwm02b` | 1 a 1, a cada 0 | efeito 326 -2147483648 |  |
-| `uvft01b` | 3, 12 | efeito 326 +19 |  |
-| `uvft02b` | 3, 12 | efeito 326 +19 |  |
-| `uvwm03d` | 6 (3 vezes), 12 (3 vezes) | efeito 326 -2147483648 |  |
-| `uvft03b` | 10 a 40, todo nível | efeito 326 +19 |  |
-| `uvwm04b` | 11 a 11, a cada 0 | efeito 326 -2147483648 |  |
-| `uvmg02f` | 12 | efeito 326 +1 |  |
-| `uvmg031` | 12 | efeito 326 +1 |  |
-| `uvwm01e` | 12 | efeito 326 -2147483648 |  |
-| `uvmg049` | 15 | efeito 326 +1 |  |
-| `uvmg054` | 18 | efeito 326 +1 |  |
-| `uvmg067` | 21 | efeito 326 +1 |  |
-| `uvmg072` | 24 | efeito 326 +1 |  |
-| `uvmg088` | 27 | efeito 326 +1 |  |
-| `uvmg095` | 30 | efeito 326 +1 |  |
+| `uvmg01c` | 1 | lança `uvmg01b` em quem passa na pergunta 105 da splprot |  |
+| `uvwm02b` | 1 (3 vezes) | lança `uvwm02a` em quem passa na pergunta 109 da splprot |  |
+| `uvft01b` | 3, 12 | lança `uvft01a` em quem passa na pergunta 105 da splprot |  |
+| `uvft02b` | 3, 12 | lança `uvft02a` em quem passa na pergunta 105 da splprot |  |
+| `uvwm03d` | 6 (3 vezes), 12 (3 vezes) | lança `uvwm03c` em quem passa na pergunta 109 da splprot |  |
+| `uvft03b` | 10 a 40, todo nível | lança `uvft03a` em quem passa na pergunta 105 da splprot |  |
+| `uvwm04b` | 11 (3 vezes) | lança `uvwm04a` em quem passa na pergunta 109 da splprot |  |
+| `uvmg02f` | 12 | lança `uvmg02e` em quem passa na pergunta 105 da splprot |  |
+| `uvmg031` | 12 | lança `uvmg030` em quem passa na pergunta 105 da splprot |  |
+| `uvwm01e` | 12 | lança `uvwm01d` em quem passa na pergunta 109 da splprot |  |
+| `uvmg049` | 15 | lança `uvmg048` em quem passa na pergunta 105 da splprot |  |
+| `uvmg054` | 18 | lança `uvmg053` em quem passa na pergunta 105 da splprot |  |
+| `uvmg067` | 21 | lança `uvmg066` em quem passa na pergunta 105 da splprot |  |
+| `uvmg072` | 24 | lança `uvmg071` em quem passa na pergunta 105 da splprot |  |
+| `uvmg088` | 27 | lança `uvmg087` em quem passa na pergunta 105 da splprot |  |
+| `uvmg095` | 30 | lança `uvmg094` em quem passa na pergunta 105 da splprot |  |
 
 ## MONK (`clabmo01`)
 
@@ -443,7 +439,7 @@ Perícias: Achar Armadilhas, Mover-se em Silêncio, Esconder-se nas Sombras.
 |---|---|---|---|
 | `spcl812` | 1 | velocidade +2 |  |
 | `spcl822` | 1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 21, 24, 27, 30, 35, 40, 45, 50 | classe de armadura +9 (no nível 50: classe de armadura -6) |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `spcl813` | 5 a 50, a cada 5 | velocidade +1 |  |
 | `spcl814` | 5 | estado 139, que outro feitiço consulta; estado 138, que outro feitiço consulta; imune à magia `spin572`; imune à magia `spin575`; imune ao efeito 78 (doença); imune ao efeito 40 (lentidão); imune ao efeito 16 (pressa) |  |
 | `uvmo01a` | 7 a 50, todo nível | evasão |  |
@@ -600,7 +596,7 @@ Perícias: Achar Armadilhas, Mover-se em Silêncio, Esconder-se nas Sombras.
 |---|---|---|---|
 | `spcl812` | 1 | velocidade +2 |  |
 | `spcl822` | 1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 21, 24, 27, 30, 35, 40, 45, 50 | classe de armadura +9 (no nível 50: classe de armadura -6) |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `spcl813` | 5 a 50, a cada 5 | velocidade +1 |  |
 | `spcl814` | 5 | estado 139, que outro feitiço consulta; estado 138, que outro feitiço consulta; imune à magia `spin572`; imune à magia `spin575`; imune ao efeito 78 (doença); imune ao efeito 40 (lentidão); imune ao efeito 16 (pressa) |  |
 | `uvoo02a` | 7 a 50, todo nível | estado 139, que outro feitiço consulta; estado 138, que outro feitiço consulta; estado 133, que outro feitiço consulta; estado 132, que outro feitiço consulta; estado 131, que outro feitiço consulta; lança `#curestn`; lança `#curehol`; efeito 233 +1; efeito 337 -1; imune ao efeito 157 (sem nome aqui); imune ao efeito 154 (sem nome aqui); imune ao efeito 158 (sem nome aqui); imune ao efeito 109 (paralisia); imune ao efeito 40 (lentidão); efeito 163 +0; imune ao efeito 126 (velocidade); imune ao efeito 175 (imobilização); imune ao efeito 16 (pressa); imune à magia `spin572` |  |
@@ -663,19 +659,19 @@ Perícias: Mover-se em Silêncio, Esconder-se nas Sombras.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `uvrn11j` | 1 a 50, todo nível | efeito 326 +12 |  |
-| `uvrn12e` | 1 | efeito 326 +12 |  |
-| `uvrn15d` | 1 (2 vezes), 5, 9, 13, 17 | efeito 326 +12 |  |
-| `uvrn03c7` | 5 | efeito 326 +12 |  |
-| `uvrn13e` | 8 | efeito 326 +12 |  |
-| `uvrn01b` | 9 a 50, todo nível | efeito 326 +12 |  |
-| `uvrn04c7` | 10 | efeito 326 +12 |  |
-| `uvrn02b` | 11 | efeito 326 +12 |  |
-| `uvrn14b` | 13 a 50, todo nível | efeito 326 +12 |  |
-| `uvrn05c7` | 15 | efeito 326 +12 |  |
-| `uvrn06c7` | 20 | efeito 326 +12 |  |
-| `uvrn08b` | 20 | efeito 326 +12 |  |
-| `uvrn10dr` | 25 a 50, todo nível | efeito 326 +12 |  |
+| `uvrn11j` | 1 a 50, todo nível | lança `uvrn11a` em quem passa na pergunta 105 da splprot |  |
+| `uvrn12e` | 1 | lança `uvrn12d` em quem passa na pergunta 105 da splprot |  |
+| `uvrn15d` | 1 (2 vezes), 5, 9, 13, 17 | lança `uvlv00bi` em quem passa na pergunta 105 da splprot |  |
+| `uvrn03c7` | 5 | lança `uvrn03c6` em quem passa na pergunta 105 da splprot |  |
+| `uvrn13e` | 8 | lança `uvrn13d` em quem passa na pergunta 105 da splprot |  |
+| `uvrn01b` | 9 a 50, todo nível | lança `uvrn01a` em quem passa na pergunta 105 da splprot |  |
+| `uvrn04c7` | 10 | lança `uvrn04c6` em quem passa na pergunta 105 da splprot |  |
+| `uvrn02b` | 11 | lança `uvrn02a` em quem passa na pergunta 105 da splprot |  |
+| `uvrn14b` | 13 a 50, todo nível | lança `uvrn14a` em quem passa na pergunta 105 da splprot |  |
+| `uvrn05c7` | 15 | lança `uvrn05c6` em quem passa na pergunta 105 da splprot |  |
+| `uvrn06c7` | 20 | lança `uvrn06c6` em quem passa na pergunta 105 da splprot |  |
+| `uvrn08b` | 20 | lança `uvrn08a` em quem passa na pergunta 105 da splprot |  |
+| `uvrn10dr` | 25 a 50, todo nível | lança `uvrn10a` em quem passa na pergunta 105 da splprot |  |
 
 ## SHADOWDANCER (`clabth05`)
 
@@ -684,7 +680,7 @@ Perícias: Bater Carteiras, Abrir Fechaduras, Achar Armadilhas, Mover-se em Sil�
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
 | `spsd01` | 1 | salvamento contra morte +1; salvamento contra varinhas +1; salvamento contra petrificação +1; salvamento contra sopro +1; Esconder-se nas Sombras +10; Mover-se em Silêncio +10; salvamento contra feitiços +1 |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `uvsh05a` | 1, 2 | no golpe corpo a corpo `uvsh05l` |  |
 | `uvsh05b` | 3, 4 | no golpe corpo a corpo `uvsh05n` |  |
 | `uvlbac` | 4 a 20, a cada 4 | por alvo `uvlbaca` |  |
@@ -715,11 +711,9 @@ Perícias: nenhuma de ladrão.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `cdidrps` | 9 | imune ao efeito 25 (veneno); resistência a veneno +100 |  |
+| `spcl924` | 9 | imune ao efeito 25 (veneno); resistência a veneno +100 |  |
 | `cdidrif` | 15 | fadiga = 0; imune ao efeito 93 (fadiga) |  |
-| `spcl925` | 18 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
-| `spcl926` | 21 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
-| `spcl927` | 24 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
+| `spcl925` | 18 a 24, a cada 3 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
 
 ## SKALD (`clabba04`)
 
@@ -727,7 +721,7 @@ Perícias: Bater Carteiras.
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `spcl541` | 1 | dano com arma +1; acerto +1 |  |
+| `spcl421` | 1 | dano com arma +1; acerto +1 |  |
 | `spcl542` | 1 | troca a canção `spcl542a` |  |
 | `ohbardtr` | 24 | Armar Armadilhas = 100 |  |
 
@@ -761,7 +755,7 @@ Perícias: Achar Armadilhas, Mover-se em Silêncio, Esconder-se nas Sombras.
 |---|---|---|---|
 | `spcl812` | 1 | velocidade +2 |  |
 | `spcl822` | 1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 21, 24, 27, 30, 35, 40 | classe de armadura +9 (no nível 40: classe de armadura -6) |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `spcl813` | 5 a 50, a cada 5 | velocidade +1 |  |
 | `spcl814` | 5 | estado 139, que outro feitiço consulta; estado 138, que outro feitiço consulta; imune à magia `spin572`; imune à magia `spin575`; imune ao efeito 78 (doença); imune ao efeito 40 (lentidão); imune ao efeito 16 (pressa) |  |
 | `uvsu01a` | 7 a 50, todo nível | evasão |  |
@@ -778,7 +772,7 @@ Perícias: Bater Carteiras, Abrir Fechaduras, Achar Armadilhas, Mover-se em Sil�
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
 | `spcl441` | 1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50 | classe de armadura +1 |  |
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
 | `uvsw04a` | 1, 2 | no golpe corpo a corpo `uvsw04l` |  |
 | `uvsw01a` | 3 a 9, todo nível | fator de velocidade da arma +1 |  |
 | `uvsw04b` | 3, 4 | no golpe corpo a corpo `uvsw04n` |  |
@@ -815,28 +809,28 @@ Perícias: Bater Carteiras, Abrir Fechaduras, Achar Armadilhas, Mover-se em Sil�
 
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
-| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador: 321 (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
-| `uvth07m` | 1, 2 | efeito 326 +4 |  |
-| `uvth07p` | 3, 4 | efeito 326 +4 |  |
+| `uvlimpa` | 1 a 50, todo nível | nada | vazia: so aparencia ou marcador:  (aceito: faxina nossa, de propósito: ao subir de nível tira os efeitos soltos das passivas do Univo antes de pô-los de novo, para não somarem duas vezes) |
+| `uvth07m` | 1, 2 | lança `uvth07a` em quem passa na pergunta 105 da splprot |  |
+| `uvth07p` | 3, 4 | lança `uvth07b` em quem passa na pergunta 105 da splprot |  |
 | `uvlbac` | 4 a 20, a cada 4 | por alvo `uvlbaca` |  |
-| `uvth04l` | 4 | efeito 326 +4 |  |
-| `uvth07s` | 5, 6 | efeito 326 +4 |  |
-| `uvth09b` | 5 a 50, todo nível | efeito 326 +4 |  |
+| `uvth04l` | 4 | lança `uvth04k` em quem passa na pergunta 105 da splprot |  |
+| `uvth07s` | 5, 6 | lança `uvth07c` em quem passa na pergunta 105 da splprot |  |
+| `uvth09b` | 5 a 50, todo nível | lança `uvth09a` em quem passa na pergunta 105 da splprot |  |
 | `cdievad` | 7 | evasão |  |
-| `uvth07v` | 7, 8 | efeito 326 +4 |  |
+| `uvth07v` | 7, 8 | lança `uvth07d` em quem passa na pergunta 105 da splprot |  |
 | `uvlbat` | 8, 15 | por alvo `uvlbata` |  |
-| `uvth01b` | 8 a 50, todo nível | efeito 326 +4 |  |
-| `uvth07y` | 9, 10 | efeito 326 +4 |  |
-| `uvth02e` | 11 | efeito 326 +4 |  |
-| `uvth071` | 11, 12 | efeito 326 +4 |  |
-| `uvth074` | 13, 14 | efeito 326 +4 |  |
-| `uvth077` | 15, 16 | efeito 326 +4 |  |
-| `uvth03b` | 16 a 50, todo nível | efeito 326 +4 |  |
-| `uvth05cg` | 16 a 26, a cada 5 | efeito 326 +4 |  |
-| `uvth07aa` | 17, 18 | efeito 326 +4 |  |
-| `uvth07ad` | 19 a 50, todo nível | efeito 326 +4 |  |
-| `uvth06h` | 20 | efeito 326 +4 |  |
-| `uvth08c` | 21 | efeito 326 +4 |  |
+| `uvth01b` | 8 a 50, todo nível | lança `uvth01a` em quem passa na pergunta 105 da splprot |  |
+| `uvth07y` | 9, 10 | lança `uvth07e` em quem passa na pergunta 105 da splprot |  |
+| `uvth02e` | 11 | lança `uvth02d` em quem passa na pergunta 105 da splprot |  |
+| `uvth071` | 11, 12 | lança `uvth07f` em quem passa na pergunta 105 da splprot |  |
+| `uvth074` | 13, 14 | lança `uvth07g` em quem passa na pergunta 105 da splprot |  |
+| `uvth077` | 15, 16 | lança `uvth07h` em quem passa na pergunta 105 da splprot |  |
+| `uvth03b` | 16 a 50, todo nível | lança `uvth03a` em quem passa na pergunta 105 da splprot |  |
+| `uvth05cg` | 16 a 26, a cada 5 | lança `uvth05cf` em quem passa na pergunta 105 da splprot |  |
+| `uvth07aa` | 17, 18 | lança `uvth07i` em quem passa na pergunta 105 da splprot |  |
+| `uvth07ad` | 19 a 50, todo nível | lança `uvth07j` em quem passa na pergunta 105 da splprot |  |
+| `uvth06h` | 20 | lança `uvth06g` em quem passa na pergunta 105 da splprot |  |
+| `uvth08c` | 21 | lança `uvth08a` em quem passa na pergunta 105 da splprot |  |
 
 ## TOTEMIC_DRUID (`clabdr02`)
 
@@ -845,11 +839,9 @@ Perícias: nenhuma de ladrão.
 | Passiva | Níveis | O que faz | A olhar |
 |---|---|---|---|
 | `uvtd06a` | 6 a 50, todo nível | a cada período `uvtd06w` |  |
-| `cdidrps` | 9 | imune ao efeito 25 (veneno); resistência a veneno +100 |  |
+| `spcl924` | 9 | imune ao efeito 25 (veneno); resistência a veneno +100 |  |
 | `cdidrif` | 15 | fadiga = 0; imune ao efeito 93 (fadiga) |  |
-| `spcl925` | 18 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
-| `spcl926` | 21 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
-| `spcl927` | 24 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
+| `spcl925` | 18 a 24, a cada 3 | resistência a ácido +10; resistência a frio +10; resistência a eletricidade +10; resistência a fogo +10; resistência a fogo mágico +10; resistência a frio mágico +10 |  |
 
 ## TRANSMUTER (`clabma04`)
 
@@ -872,6 +864,16 @@ Perícias: nenhuma de ladrão.
 | `uvuh02a` | 1 a 50, todo nível | nível de expulsar mortos-vivos +2 |  |
 | `cdiplif` | 3 | tira o medo; moral +0; ponto de fuga = 0; imune ao efeito 23 (moral); imune ao efeito 106 (ponto de fuga); imune ao efeito 24 (medo) |  |
 | `uvuh03a` | 8 a 50, todo nível | a cada período `uvuh03d` |  |
+
+## UVMONT (`clabuvmo`)
+
+Perícias: nenhuma de ladrão.
+
+| Passiva | Níveis | O que faz | A olhar |
+|---|---|---|---|
+| `spcl421` | 1 | dano com arma +1; acerto +1 |  |
+| `cdievad` | 7 | evasão |  |
+| `spcl332` | 17, 21 | multiplicador do golpe pelas costas +1 |  |
 
 ## WILDMAGE (`clabma10`)
 

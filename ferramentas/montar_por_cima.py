@@ -16,6 +16,7 @@ So em _prova-*. Desfazer: apagar a copia. Rodar em systemd-run (horas). Saida 0 
 O univo_vidente (Luth) nao entra aqui: e o ultimo de todos, pelo luth_na_copia.py.
 """
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -140,6 +141,11 @@ def rodar(nome, cmds, quer, c):
     return 1 if falta else 0
 
 
+def folga(dado=5, meta=2):
+    """ha disco para mais um passo? GB, pela conta do folga_disco.sh"""
+    return subprocess.run(["bash", str(AQUI / "folga_disco.sh")], env={**os.environ, "DADO": str(dado), "META": str(meta)}, stdout=subprocess.DEVNULL).returncode == 0
+
+
 def esperar(pedido):
     arq, texto = pedido.split("|", 1)
     diz(f"espero '{texto}' em {arq}")
@@ -197,6 +203,9 @@ def main(argv=None):
     for n, cmds, quer in plano:
         if (marcas / n).exists():
             continue
+        if not folga():
+            diz(f"PAROU antes de {n}: disco abaixo do minimo (cheio no meio do WeiDU, a copia fica pela metade). Liberar espaco e rodar de novo: retoma daqui")
+            return 1
         s = rodar(n, cmds, quer, c)
         diz(f"PASSO {n} saida {s}")
         if s:

@@ -94,6 +94,10 @@ def test_niveis_e_motivo():
     assert p.motivo({"* x vazia": "a"}, "K", "x", "vazia") == "a" and p.motivo({"J x vazia": "a"}, "K", "x", "vazia") is None
 
 
+def test_feitico_sob_condicao_nao_e_bonus():
+    assert p.diz({"op": 326, "p1": -2147483648, "p2": 109, "rec": "UVWM02A"}) == "lança `UVWM02A` em quem passa na pergunta 109 da splprot"
+
+
 def test_texto_por_nivel_so_vale_com_a_conta_certa():
     texto = "- Nível 5: Língua de todos. +1 de Conhecimento por nível, do 5 em diante."
     e = {"op": 21, "p1": 12, "p2": 0}

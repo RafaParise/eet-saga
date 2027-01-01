@@ -62,3 +62,7 @@ def test_rodar(leva, tmp_path, monkeypatch):
 def test_recusa(tmp_path, leva):
     assert m.main([str(tmp_path / "eet"), "--leva", str(leva), "--aplicar"]) == 2
     assert not (tmp_path / "eet").exists()
+
+
+def test_folga():
+    assert m.folga(0, 0) and not m.folga(10 ** 6, 0)

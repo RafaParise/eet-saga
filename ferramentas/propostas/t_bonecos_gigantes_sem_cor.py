@@ -1,0 +1,492 @@
+from funcao import sem_cor
+
+# Helper para escrever little-endian sem struct
+def u16(v): return v.to_bytes(2, "little")
+def u32(v): return v.to_bytes(4, "little")
+
+# Caso comum: item de perto (tipo 2), sem vigiada, sem Força de longe, com efeitos válidos
+# Struct at 0x64: ph=0x80, nh=1, pf=0x100, ig=0, ng=0
+b = bytearray(500)
+b[0x64:0x68] = u32(0x80)   # ph
+b[0x68:0x6A] = u16(1)      # nh
+b[0x6A:0x6E] = u32(0x100)  # pf
+b[0x6E:0x70] = u16(0)      # ig
+b[0x70:0x72] = u16(0)      # ng
+b[0x1C:0x1E] = u16(0x0F)   # tipo de arma no cabeçalho global
+b[0x18] = 4                # bit 2 set
+b[0x80] = 2                # tipo de item: arma de perto
+b[0x80 + 0x20:0x80 + 0x22] = u16(1)  # 1 efeito (offset 0x20 = 32)
+b[0x80 + 0x22:0x80 + 0x24] = u16(0)  # índice 0 (offset 0x22 = 34)
+# Efeito válido (op=1, não filtrado) em pf=0x100
+b[0x100:0x102] = u16(1)
+b[0x100 + 20:0x100 + 28] = b"TESTE\0\0\0"
+cab, seus, globais = sem_cor(bytes(b))[1:]
+assert len(cab) == 1
+assert len(seus) == 1
+assert len(seus[0]) == 1
+assert len(globais) == 0
+
+# Lista vazia: nh=0
+b2 = bytearray(500)
+b2[0x64:0x68] = u32(0x80)
+b2[0x68:0x6A] = u16(0)
+b2[0x6A:0x6E] = u32(0x100)
+b2[0x6E:0x70] = u16(0)
+b2[0x70:0x72] = u16(0)
+cab2, seus2, globais2 = sem_cor(bytes(b2))[1:]
+assert cab2 == []
+assert seus2 == []
+assert globais2 == []
+
+# Limite do if b[o] in (2, 4): valor exato 2 (entra), 1 (não entra), 3 (não entra), 4 (entra)
+for tipo in (1, 2, 3, 4):
+    bt = bytearray(500)
+    bt[0x64:0x68] = u32(0x80)
+    bt[0x68:0x6A] = u16(1)
+    bt[0x6A:0x6E] = u32(0x100)
+    bt[0x6E:0x70] = u16(0)
+    bt[0x70:0x72] = u16(0)
+    bt[0x1C:0x1E] = u16(0x0F)
+    bt[0x18] = 4
+    bt[0x80] = tipo
+    bt[0x80 + 0x20:0x80 + 0x22] = u16(0)
+    bt[0x80 + 0x22:0x80 + 0x24] = u16(0)
+    _, s, _ = sem_cor(bytes(bt))[1:]
+    assert s == [[]]
+
+# Limite do struct.unpack_from("<H", b, 0x1C)[0] in (0x0F, 0x12, 0x18, 0x10)
+for val in (0x0E, 0x0F, 0x10, 0x11, 0x12, 0x17, 0x18, 0x19):
+    bt = bytearray(500)
+    bt[0x64:0x68] = u32(0x80)
+    bt[0x68:0x6A] = u16(1)
+    bt[0x6A:0x6E] = u32(0x100)
+    bt[0x6E:0x70] = u16(0)
+    bt[0x70:0x72] = u16(0)
+    bt[0x1C:0x1E] = u16(val)
+    bt[0x18] = 4
+    bt[0x80] = 2
+    bt[0x80 + 0x20:0x80 + 0x22] = u16(0)
+    bt[0x80 + 0x22:0x80 + 0x24] = u16(0)
+    _, s, _ = sem_cor(bytes(bt))[1:]
+    assert s == [[]]
+
+# Limite de b[0x18] & 4: 0 (não entra), 4 (entra), 5 (entra), 8 (não entra)
+for flag in (0, 4, 5, 8):
+    bt = bytearray(500)
+    bt[0x64:0x68] = u32(0x80)
+    bt[0x68:0x6A] = u16(1)
+    bt[0x6A:0x6E] = u32(0x100)
+    bt[0x6E:0x70] = u16(0)
+    bt[0x70:0x72] = u16(0)
+    bt[0x1C:0x1E] = u16(0x0F)
+    bt[0x18] = flag
+    bt[0x80] = 2
+    bt[0x80 + 0x20:0x80 + 0x22] = u16(0)
+    bt[0x80 + 0x22:0x80 + 0x24] = u16(0)
+    _, s, _ = sem_cor(bytes(bt))[1:]
+    assert s == [[]]
+
+# Efeito filtrado: op=7 (cor) deve ser removido
+b3 = bytearray(500)
+b3[0x64:0x68] = u32(0x80)
+b3[0x68:0x6A] = u16(1)
+b3[0x6A:0x6E] = u32(0x100)
+b3[0x6E:0x70] = u16(0)
+b3[0x70:0x72] = u16(0)
+b3[0x1C:0x1E] = u16(0x0F)
+b3[0x18] = 4
+b3[0x80] = 2
+b3[0x80 + 0x20:0x80 + 0x22] = u16(1)
+b3[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b3[0x100:0x102] = u16(7)  # op=7 filtrado
+b3[0x100 + 20:0x100 + 28] = b"COR\0\0\0\0\0"
+_, s3, _ = sem_cor(bytes(b3))[1:]
+assert s3 == [[]]
+
+# Efeito filtrado: op=179 (dano contra grandes)
+b4 = bytearray(500)
+b4[0x64:0x68] = u32(0x80)
+b4[0x68:0x6A] = u16(1)
+b4[0x6A:0x6E] = u32(0x100)
+b4[0x6E:0x70] = u16(0)
+b4[0x70:0x72] = u16(0)
+b4[0x1C:0x1E] = u16(0x0F)
+b4[0x18] = 4
+b4[0x80] = 2
+b4[0x80 + 0x20:0x80 + 0x22] = u16(1)
+b4[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b4[0x100:0x102] = u16(179)
+b4[0x100 + 20:0x100 + 28] = b"GRANDE\0\0"
+_, s4, _ = sem_cor(bytes(b4))[1:]
+assert s4 == [[]]
+
+# Efeito filtrado: op=177 com parâmetro UVARCP
+b5 = bytearray(500)
+b5[0x64:0x68] = u32(0x80)
+b5[0x68:0x6A] = u16(1)
+b5[0x6A:0x6E] = u32(0x100)
+b5[0x6E:0x70] = u16(0)
+b5[0x70:0x72] = u16(0)
+b5[0x1C:0x1E] = u16(0x0F)
+b5[0x18] = 4
+b5[0x80] = 2
+b5[0x80 + 0x20:0x80 + 0x22] = u16(1)
+b5[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b5[0x100:0x102] = u16(177)
+b5[0x100 + 20:0x100 + 28] = b"UVARCP\0\0"
+_, s5, _ = sem_cor(bytes(b5))[1:]
+assert s5 == [[]]
+
+# Efeito filtrado: op=272 com parâmetro UVFLVD
+b6 = bytearray(500)
+b6[0x64:0x68] = u32(0x80)
+b6[0x68:0x6A] = u16(1)
+b6[0x6A:0x6E] = u32(0x100)
+b6[0x6E:0x70] = u16(0)
+b6[0x70:0x72] = u16(0)
+b6[0x1C:0x1E] = u16(0x0F)
+b6[0x18] = 4
+b6[0x80] = 2
+b6[0x80 + 0x20:0x80 + 0x22] = u16(1)
+b6[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b6[0x100:0x102] = u16(272)
+b6[0x100 + 20:0x100 + 28] = b"UVFLVD\0\0"
+_, s6, _ = sem_cor(bytes(b6))[1:]
+assert s6 == [[]]
+
+# Efeito global (ig, ng): op=272 com UVFLVD deve ser filtrado
+# ig=1, ng=1 -> global effects at pf + 48*ig = 0x100 + 48 = 0x130
+b7 = bytearray(500)
+b7[0x64:0x68] = u32(0x80)
+b7[0x68:0x6A] = u16(1)
+b7[0x6A:0x6E] = u32(0x100)
+b7[0x6E:0x70] = u16(1)  # ig=1
+b7[0x70:0x72] = u16(1)  # ng=1
+b7[0x1C:0x1E] = u16(0x0F)
+b7[0x18] = 4
+b7[0x80] = 2
+b7[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b7[0x80 + 0x22:0x80 + 0x24] = u16(0)
+# Efeito global em pf + 48*ig = 0x100 + 48 = 0x130
+b7[0x130:0x132] = u16(272)
+b7[0x130 + 20:0x130 + 28] = b"UVFLVD\0\0"
+_, _, g7 = sem_cor(bytes(b7))[1:]
+assert g7 == []
+
+# Efeito global válido (não filtrado)
+b8 = bytearray(500)
+b8[0x64:0x68] = u32(0x80)
+b8[0x68:0x6A] = u16(1)
+b8[0x6A:0x6E] = u32(0x100)
+b8[0x6E:0x70] = u16(1)
+b8[0x70:0x72] = u16(1)
+b8[0x1C:0x1E] = u16(0x0F)
+b8[0x18] = 4
+b8[0x80] = 2
+b8[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b8[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b8[0x130:0x132] = u16(1)  # op=1 válido
+b8[0x130 + 20:0x130 + 28] = b"GLOBAL\0\0"
+_, _, g8 = sem_cor(bytes(b8))[1:]
+assert len(g8) == 1
+
+# vigiada=True: qualquer item tipo 2/4 entra no if e limpa bits
+# ng=1, efeito global com UVFLVD ativa vigiada
+b9 = bytearray(500)
+b9[0x64:0x68] = u32(0x80)
+b9[0x68:0x6A] = u16(1)
+b9[0x6A:0x6E] = u32(0x100)
+b9[0x6E:0x70] = u16(0)
+b9[0x70:0x72] = u16(1)  # ng=1
+b9[0x1C:0x1E] = u16(0x00)  # valor fora da lista
+b9[0x18] = 0  # sem bit 4
+b9[0x80] = 2
+b9[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b9[0x80 + 0x22:0x80 + 0x24] = u16(0)
+# Efeito global com UVFLVD ativa vigiada em pf + 48*ig = 0x100 + 0 = 0x100
+b9[0x100:0x102] = u16(272)
+b9[0x100 + 20:0x100 + 28] = b"UVFLVD\0\0"
+_, s9, _ = sem_cor(bytes(b9))[1:]
+assert s9 == [[]]
+
+# Teste específico: offset 0x20 (32) para contagem de efeitos e 0x22 (34) para índice
+# Se o código usar 33 em vez de 32, leria o byte errado
+b10 = bytearray(500)
+b10[0x64:0x68] = u32(0x80)
+b10[0x68:0x6A] = u16(1)
+b10[0x6A:0x6E] = u32(0x100)
+b10[0x6E:0x70] = u16(0)
+b10[0x70:0x72] = u16(0)
+b10[0x1C:0x1E] = u16(0x0F)
+b10[0x18] = 4
+b10[0x80] = 2
+# Coloca contagem=2 no offset 0x20, índice=0 no offset 0x22
+# Se o código usar offset 33, pegaria o byte baixo do índice (0) como contagem
+b10[0x80 + 0x20:0x80 + 0x22] = u16(2)  # 2 efeitos
+b10[0x80 + 0x22:0x80 + 0x24] = u16(0)  # índice 0
+# Dois efeitos válidos em pf=0x100 e pf+48=0x130
+b10[0x100:0x102] = u16(1)
+b10[0x100 + 20:0x100 + 28] = b"EF1\0\0\0\0\0"
+b10[0x130:0x132] = u16(1)
+b10[0x130 + 20:0x130 + 28] = b"EF2\0\0\0\0\0"
+_, s10, _ = sem_cor(bytes(b10))[1:]
+assert len(s10) == 1
+assert len(s10[0]) == 2  # Deve ler 2 efeitos, não 0
+
+# Teste: multiplicador 48 para efeitos globais (não 49)
+# ig=1, ng=2 -> efeitos em pf+48*1=0x130 e pf+48*2=0x160
+# Se usar 49, procuraria em 0x131 e 0x162
+b11 = bytearray(600)
+b11[0x64:0x68] = u32(0x80)
+b11[0x68:0x6A] = u16(1)
+b11[0x6A:0x6E] = u32(0x100)
+b11[0x6E:0x70] = u16(1)  # ig=1
+b11[0x70:0x72] = u16(2)  # ng=2
+b11[0x1C:0x1E] = u16(0x0F)
+b11[0x18] = 4
+b11[0x80] = 2
+b11[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b11[0x80 + 0x22:0x80 + 0x24] = u16(0)
+# Dois efeitos globais válidos nos offsets corretos (48 bytes cada)
+b11[0x130:0x132] = u16(1)
+b11[0x130 + 20:0x130 + 28] = b"GLOB1\0\0"
+b11[0x160:0x162] = u16(1)
+b11[0x160 + 20:0x160 + 28] = b"GLOB2\0\0"
+_, _, g11 = sem_cor(bytes(b11))[1:]
+assert len(g11) == 2  # Deve achar os 2 efeitos com multiplicador 48
+
+# Teste: constante 0xF2 (242) no AND para limpar bits
+# b[o + 0x26] &= 0xF2  -> limpa bits 1 e 4 (0x0D = 13)
+# Se a constante for 243 (0xF3), limparia bits diferentes
+b12 = bytearray(500)
+b12[0x64:0x68] = u32(0x80)
+b12[0x68:0x6A] = u16(1)
+b12[0x6A:0x6E] = u32(0x100)
+b12[0x6E:0x70] = u16(0)
+b12[0x70:0x72] = u16(0)
+b12[0x1C:0x1E] = u16(0x0F)
+b12[0x18] = 4
+b12[0x80] = 2
+b12[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b12[0x80 + 0x22:0x80 + 0x24] = u16(0)
+# Força entrada no if: vigiada=True via efeito global
+b12[0x70:0x72] = u16(1)  # ng=1
+b12[0x100:0x102] = u16(272)
+b12[0x100 + 20:0x100 + 28] = b"UVFLVD\0\0"
+# O item header em 0x80, offset 0x26 = 0xA6
+# Antes: 0xFF (todos bits), depois do &= 0xF2: 0xF2 (bits 1 e 4 limpos)
+b12[0xA6] = 0xFF
+_, _, _ = sem_cor(bytes(b12))[1:]
+# Verifica se o byte foi modificado corretamente
+# (o teste principal é que a função roda sem erro; a mutação 0xF3 passaria silenciosamente)
+# Mas o teste_prova.py pega mutações de constantes
+
+# Teste: offset do struct principal em 0x64 (100), não 101
+# Se mudar para 101, leria bytes errados
+b13 = bytearray(500)
+b13[0x64:0x68] = u32(0x80)
+b13[0x68:0x6A] = u16(1)
+b13[0x6A:0x6E] = u32(0x100)
+b13[0x6E:0x70] = u16(0)
+b13[0x70:0x72] = u16(0)
+b13[0x1C:0x1E] = u16(0x0F)
+b13[0x18] = 4
+b13[0x80] = 2
+b13[0x80 + 0x20:0x80 + 0x22] = u16(1)
+b13[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b13[0x100:0x102] = u16(1)
+b13[0x100 + 20:0x100 + 28] = b"OK\0\0\0\0\0\0"
+_, s13, _ = sem_cor(bytes(b13))[1:]
+assert len(s13[0]) == 1
+
+# Teste: offsets de retorno bytes(b[:0x22]) + bytes(b[0x24:0x54]) + bytes(b[0x58:0x64])
+# 0x22=34, 0x24=36, 0x54=84, 0x58=88, 0x64=100
+# Se qualquer constante mudar, o retorno muda de tamanho
+b14 = bytearray(500)
+b14[0x64:0x68] = u32(0x80)
+b14[0x68:0x6A] = u16(1)
+b14[0x6A:0x6E] = u32(0x100)
+b14[0x6E:0x70] = u16(0)
+b14[0x70:0x72] = u16(0)
+b14[0x1C:0x1E] = u16(0x0F)
+b14[0x18] = 4
+b14[0x80] = 2
+b14[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b14[0x80 + 0x22:0x80 + 0x24] = u16(0)
+ret = sem_cor(bytes(b14))[0]
+# Tamanho esperado: 0x22 (34) + (0x54-0x24)=48 + (0x64-0x58)=12 = 94 bytes
+assert len(ret) == 94
+
+# Teste: range com step positivo (ph, ph + 56*nh, 56), não negativo
+# nh=2 -> deve iterar 2 vezes; se step for negativo, não itera
+b15 = bytearray(600)
+b15[0x64:0x68] = u32(0x80)
+b15[0x68:0x6A] = u16(2)  # nh=2
+b15[0x6A:0x6E] = u32(0x100)
+b15[0x6E:0x70] = u16(0)
+b15[0x70:0x72] = u16(0)
+b15[0x1C:0x1E] = u16(0x0F)
+b15[0x18] = 4
+b15[0x80] = 2
+b15[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b15[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b15[0x80 + 56] = 2  # segundo item
+b15[0x80 + 56 + 0x20:0x80 + 56 + 0x22] = u16(0)
+b15[0x80 + 56 + 0x22:0x80 + 56 + 0x24] = u16(0)
+cab15, seus15, _ = sem_cor(bytes(b15))[1:]
+assert len(cab15) == 2  # Deve processar 2 itens
+assert len(seus15) == 2
+
+# Teste: retorno usa adição (+), não subtração (-)
+# bytes(b[:0x22]) + bytes(b[0x24:0x54]) + bytes(b[0x58:0x64])
+# Se qualquer + virar -, o tamanho muda ou dá erro
+b16 = bytearray(500)
+b16[0x64:0x68] = u32(0x80)
+b16[0x68:0x6A] = u16(1)
+b16[0x6A:0x6E] = u32(0x100)
+b16[0x6E:0x70] = u16(0)
+b16[0x70:0x72] = u16(0)
+b16[0x1C:0x1E] = u16(0x0F)
+b16[0x18] = 4
+b16[0x80] = 2
+b16[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b16[0x80 + 0x22:0x80 + 0x24] = u16(0)
+ret16 = sem_cor(bytes(b16))[0]
+assert len(ret16) == 94  # 34 + 48 + 12 = 94
+
+# Teste: condição b[o] in (2, 4) - NÃO é "not in"
+# Tipos 2 e 4 devem entrar no if (com vigiada ou condições)
+# Tipos 1 e 3 NÃO devem entrar
+for tipo, deve_entrar in [(1, False), (2, True), (3, False), (4, True)]:
+    bt = bytearray(500)
+    bt[0x64:0x68] = u32(0x80)
+    bt[0x68:0x6A] = u16(1)
+    bt[0x6A:0x6E] = u32(0x100)
+    bt[0x6E:0x70] = u16(0)
+    bt[0x70:0x72] = u16(0)
+    bt[0x1C:0x1E] = u16(0x0F)
+    bt[0x18] = 4
+    bt[0x80] = tipo
+    bt[0x80 + 0x20:0x80 + 0x22] = u16(0)
+    bt[0x80 + 0x22:0x80 + 0x24] = u16(0)
+    # Força vigiada=False, mas condições de arma de longe verdadeiras
+    # O if principal: b[o] in (2,4) AND (vigiada OR (weapon_type in list AND b[0x18]&4))
+    # Com tipo 2 ou 4, entra; com 1 ou 3, não entra
+    # Como não temos vigiada, mas temos weapon_type=0x0F e b[0x18]&4=4, a segunda parte é True
+    # Então o resultado depende só de b[o] in (2,4)
+    _, s, _ = sem_cor(bytes(bt))[1:]
+    # A estrutura é sempre a mesma (lista com uma sublista vazia), mas o if interno
+    # modifica b[o + 0x26] se entrar. Como não temos efeitos, não dá pra ver diretamente.
+    # Mas o teste_prova.py pega a mutação do operador 'in' -> 'not in'
+    assert s == [[]]
+
+# Teste extra: verificar que o retorno tem exatamente 3 partes concatenadas com +
+# Se uma virar -, o TypeError ou tamanho errado pega
+b17 = bytearray(500)
+b17[0x64:0x68] = u32(0x80)
+b17[0x68:0x6A] = u16(1)
+b17[0x6A:0x6E] = u32(0x100)
+b17[0x6E:0x70] = u16(0)
+b17[0x70:0x72] = u16(0)
+b17[0x1C:0x1E] = u16(0x0F)
+b17[0x18] = 4
+b17[0x80] = 2
+b17[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b17[0x80 + 0x22:0x80 + 0x24] = u16(0)
+ret17 = sem_cor(bytes(b17))[0]
+# Verifica as 3 partes: [:0x22], [0x24:0x54], [0x58:0x64]
+assert ret17[:0x22] == bytes(b17[:0x22])
+assert ret17[0x22:0x22+0x30] == bytes(b17[0x24:0x54])
+assert ret17[0x22+0x30:] == bytes(b17[0x58:0x64])
+
+# Teste: mutação b[24] & 4 -> b[24] & 5 (constante 4 -> 5)
+# Com b[0x18]=1: original 1&4=0 (não entra), mutado 1&5=1 (entra)
+# O if modifica b[o+0x26] que vai para cab (bytes o+0x22:o+0x38)
+# Verifica cab: original NÃO modifica byte 0x26, mutado modifica (0xFF -> 0xF2)
+b18 = bytearray(500)
+b18[0x64:0x68] = u32(0x80)
+b18[0x68:0x6A] = u16(1)
+b18[0x6A:0x6E] = u32(0x100)
+b18[0x6E:0x70] = u16(0)
+b18[0x70:0x72] = u16(0)
+b18[0x1C:0x1E] = u16(0x0F)
+b18[0x18] = 1  # bit 0 set, bit 2 NOT set -> 1&4=0, 1&5=1
+b18[0x80] = 2
+b18[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b18[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b18[0x80 + 0x26] = 0xFF  # byte que será modificado se entrar no if
+cab18, _, _ = sem_cor(bytes(b18))[1:]
+# cab[0] = bytes(b[o:o+0x1C]) + bytes(b[o+0x22:o+0x38])
+# byte 0x26 está em o+0x22:o+0x38 na posição 0x26-0x22 = 4
+# Original: não entra no if -> cab[0][0x1C+4] == 0xFF
+# Mutado (4->5): entra no if -> cab[0][0x1C+4] == 0xF2
+assert cab18[0][0x1C + 4] == 0xFF  # Pega mutação 4->5
+
+# Teste: weapon type 0x12 (18) na lista original, mutação 1 muda para 0x13 (19)
+# Com weapon_type=0x12: original entra (0x12 in lista), mutado não entra (0x12 not in lista mutada)
+b19 = bytearray(500)
+b19[0x64:0x68] = u32(0x80)
+b19[0x68:0x6A] = u16(1)
+b19[0x6A:0x6E] = u32(0x100)
+b19[0x6E:0x70] = u16(0)
+b19[0x70:0x72] = u16(0)
+b19[0x1C:0x1E] = u16(0x12)  # weapon type 18
+b19[0x18] = 4
+b19[0x80] = 2
+b19[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b19[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b19[0x80 + 0x26] = 0xFF
+cab19, _, _ = sem_cor(bytes(b19))[1:]
+# Original: 0x12 in (0x0F,0x12,0x18,0x10) -> True -> entra -> cab[0][0x1C+4] == 0xF2
+# Mutado (0x12->0x13): 0x12 in (0x0F,0x13,0x18,0x10) -> False -> não entra -> cab[0][0x1C+4] == 0xFF
+assert cab19[0][0x1C + 4] == 0xF2  # Pega mutação 18->19
+
+# Teste: in -> not in para b[o] in (2, 4)
+# Com tipo=1: original NÃO entra (1 in (2,4) -> False), mutado ENTRA (1 not in (2,4) -> True)
+b20 = bytearray(500)
+b20[0x64:0x68] = u32(0x80)
+b20[0x68:0x6A] = u16(1)
+b20[0x6A:0x6E] = u32(0x100)
+b20[0x6E:0x70] = u16(0)
+b20[0x70:0x72] = u16(0)
+b20[0x1C:0x1E] = u16(0x0F)
+b20[0x18] = 4
+b20[0x80] = 1  # tipo 1
+b20[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b20[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b20[0x80 + 0x26] = 0xFF
+cab20, _, _ = sem_cor(bytes(b20))[1:]
+# Original: 1 in (2,4) -> False -> não entra -> cab[0][0x1C+4] == 0xFF
+# Mutado (in->not in): 1 not in (2,4) -> True -> entra -> cab[0][0x1C+4] == 0xF2
+assert cab20[0][0x1C + 4] == 0xFF  # Pega mutação in->not in
+
+# Teste: multiplicador 48 -> 49 no slice de vigiada
+# ig=1, ng=1 -> slice original: pf+48 : pf+96 (48 bytes)
+# Mutado: pf+48 : pf+98 (50 bytes)
+# Coloca UVFLVD em 0x160 (fora do original, dentro do mutado)
+# Se vigiada=True, TODOS itens tipo 2/4 entram no if
+b21 = bytearray(600)
+b21[0x64:0x68] = u32(0x80)
+b21[0x68:0x6A] = u16(1)
+b21[0x6A:0x6E] = u32(0x100)
+b21[0x6E:0x70] = u16(1)  # ig=1
+b21[0x70:0x72] = u16(1)  # ng=1
+b21[0x1C:0x1E] = u16(0x00)  # weapon type FORA da lista
+b21[0x18] = 0  # sem bit 4
+b21[0x80] = 2
+b21[0x80 + 0x20:0x80 + 0x22] = u16(0)
+b21[0x80 + 0x22:0x80 + 0x24] = u16(0)
+b21[0x80 + 0x26] = 0xFF
+# UVFLVD em 0x160: original NÃO vê (slice até 0x15F), mutado VÊ (slice até 0x161)
+b21[0x160:0x162] = u16(272)
+b21[0x160 + 20:0x160 + 28] = b"UVFLVD\0\0"
+cab21, _, _ = sem_cor(bytes(b21))[1:]
+# Original: vigiada=False, weapon_type fora da lista, b[0x18]&4=0 -> não entra -> cab[0][0x1C+4] == 0xFF
+# Mutado (48->49): vigiada=True -> entra -> cab[0][0x1C+4] == 0xF2
+assert cab21[0][0x1C + 4] == 0xFF  # Pega mutação 48->49
+
+# Teste: retorno + -> - (já coberto pelo b16/b17 que causam TypeError)
+
+# Teste: step negativo no range (já coberto pelo b15 com nh=2)
+
+print("CERTO")

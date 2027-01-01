@@ -1,0 +1,83 @@
+from funcao import vence
+
+def u16(v): return v.to_bytes(2, "little")
+def u32(v): return v.to_bytes(4, "little")
+
+# Caso comum: dois efeitos válidos com donos diferentes
+cre = bytearray(0x2C4 + 8 + 2 * 0x108)
+cre[0x2C4:0x2CC] = u32(0x2CC) + u32(2)  # o=0x2CC, n=2
+# Efeito 0: tempo=3 (válido), prazo=100, dono="MAGE"
+cre[0x2CC + 0x1C:0x2CC + 0x1E] = u16(3)
+cre[0x2CC + 0x20:0x2CC + 0x24] = u32(100)
+cre[0x2CC + 0x8C:0x2CC + 0x94] = b"MAGE\0\0\0\0"
+# Efeito 1: tempo=4 (válido), prazo=200, dono="CLERIC"
+cre[0x2CC + 0x108 + 0x1C:0x2CC + 0x108 + 0x1E] = u16(4)
+cre[0x2CC + 0x108 + 0x20:0x2CC + 0x108 + 0x24] = u32(200)
+cre[0x2CC + 0x108 + 0x8C:0x2CC + 0x108 + 0x94] = b"CLERIC\0\0"
+assert vence(bytes(cre)) == {"MAGE": 100, "CLERIC": 200}
+
+# Mesmo dono, dois efeitos: deve pegar o maior prazo
+cre2 = bytearray(0x2C4 + 8 + 2 * 0x108)
+cre2[0x2C4:0x2CC] = u32(0x2CC) + u32(2)
+cre2[0x2CC + 0x1C:0x2CC + 0x1E] = u16(3)
+cre2[0x2CC + 0x20:0x2CC + 0x24] = u32(50)
+cre2[0x2CC + 0x8C:0x2CC + 0x94] = b"MAGE\0\0\0\0"
+cre2[0x2CC + 0x108 + 0x1C:0x2CC + 0x108 + 0x1E] = u16(5)
+cre2[0x2CC + 0x108 + 0x20:0x2CC + 0x108 + 0x24] = u32(150)
+cre2[0x2CC + 0x108 + 0x8C:0x2CC + 0x108 + 0x94] = b"MAGE\0\0\0\0"
+assert vence(bytes(cre2)) == {"MAGE": 150}
+
+# Limite tempo: 1, 2, 9 são EXCLUÍDOS; 0, 3, 8, 10 são INCLUÍDOS
+for tempo_excluido in (1, 2, 9):
+    cre_ex = bytearray(0x2C4 + 8 + 1 * 0x108)
+    cre_ex[0x2C4:0x2CC] = u32(0x2CC) + u32(1)
+    cre_ex[0x2CC + 0x1C:0x2CC + 0x1E] = u16(tempo_excluido)
+    cre_ex[0x2CC + 0x20:0x2CC + 0x24] = u32(999)
+    cre_ex[0x2CC + 0x8C:0x2CC + 0x94] = b"TEST\0\0\0\0"
+    assert vence(bytes(cre_ex)) == {}, f"tempo {tempo_excluido} deveria ser excluído"
+
+for tempo_incluido in (0, 3, 8, 10):
+    cre_in = bytearray(0x2C4 + 8 + 1 * 0x108)
+    cre_in[0x2C4:0x2CC] = u32(0x2CC) + u32(1)
+    cre_in[0x2CC + 0x1C:0x2CC + 0x1E] = u16(tempo_incluido)
+    cre_in[0x2CC + 0x20:0x2CC + 0x24] = u32(42)
+    cre_in[0x2CC + 0x8C:0x2CC + 0x94] = b"TEST\0\0\0\0"
+    assert vence(bytes(cre_in)) == {"TEST": 42}, f"tempo {tempo_incluido} deveria ser incluído"
+
+# Limite prazo: 0 é EXCLUÍDO (falsy); 1 é INCLUÍDO
+cre_p0 = bytearray(0x2C4 + 8 + 1 * 0x108)
+cre_p0[0x2C4:0x2CC] = u32(0x2CC) + u32(1)
+cre_p0[0x2CC + 0x1C:0x2CC + 0x1E] = u16(3)
+cre_p0[0x2CC + 0x20:0x2CC + 0x24] = u32(0)
+cre_p0[0x2CC + 0x8C:0x2CC + 0x94] = b"TEST\0\0\0\0"
+assert vence(bytes(cre_p0)) == {}
+
+cre_p1 = bytearray(0x2C4 + 8 + 1 * 0x108)
+cre_p1[0x2C4:0x2CC] = u32(0x2CC) + u32(1)
+cre_p1[0x2CC + 0x1C:0x2CC + 0x1E] = u16(3)
+cre_p1[0x2CC + 0x20:0x2CC + 0x24] = u32(1)
+cre_p1[0x2CC + 0x8C:0x2CC + 0x94] = b"TEST\0\0\0\0"
+assert vence(bytes(cre_p1)) == {"TEST": 1}
+
+# n = 0 (lista vazia de efeitos)
+cre_vazio = bytearray(0x2C4 + 8)
+cre_vazio[0x2C4:0x2CC] = u32(0x2CC) + u32(0)
+assert vence(bytes(cre_vazio)) == {}
+
+# dono com bytes não-ASCII (latin-1) e terminação nula no meio
+cre_latin = bytearray(0x2C4 + 8 + 1 * 0x108)
+cre_latin[0x2C4:0x2CC] = u32(0x2CC) + u32(1)
+cre_latin[0x2CC + 0x1C:0x2CC + 0x1E] = u16(3)
+cre_latin[0x2CC + 0x20:0x2CC + 0x24] = u32(77)
+cre_latin[0x2CC + 0x8C:0x2CC + 0x94] = b"M\xc1GIC\0O\0"  # MÁGIC em latin-1
+assert vence(bytes(cre_latin)) == {"M\xc1GIC": 77}
+
+# dono todo preenchido (8 bytes sem nulo) - split pega tudo
+cre_cheio = bytearray(0x2C4 + 8 + 1 * 0x108)
+cre_cheio[0x2C4:0x2CC] = u32(0x2CC) + u32(1)
+cre_cheio[0x2CC + 0x1C:0x2CC + 0x1E] = u16(3)
+cre_cheio[0x2CC + 0x20:0x2CC + 0x24] = u32(88)
+cre_cheio[0x2CC + 0x8C:0x2CC + 0x94] = b"ABCDEFGH"
+assert vence(bytes(cre_cheio)) == {"ABCDEFGH": 88}
+
+print("CERTO")

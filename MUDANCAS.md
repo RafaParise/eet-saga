@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Juntar depois da leva 21
+- Montagem do zero: trava de disco por passo
+- Passivas: efeito 326 dito como condição; tabela refeita na leva 20 (60 classes e kits, 0 a olhar)
 - P84: montagem do zero, parte 2 (do 975 em diante, com os scripts que receita nenhuma chamava)
 - Test_vaga: editar o vaga.sh com prova na fila (vermelho no 2b08c71, verde no 77bd417)
 - Vaga.sh: corpo entre chaves, editar com gente na fila não a estraga

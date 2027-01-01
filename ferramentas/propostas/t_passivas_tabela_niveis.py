@@ -36,8 +36,8 @@ assert niveis([3, 4, 5, 5]) == "3 a 5, todo nível; 2 vezes no 5"
 # 2º if falha: range NÃO contínuo (tem buraco) -> cai no 3º caso
 assert niveis([1, 2, 2, 4]) == "1, 2 (2 vezes), 4"
 
-# DEFEITO: devolve '3 a 3, a cada 0'; o certo seria '3 (3 vezes)', porque passo 0 não é progressão válida
-assert niveis([3, 3, 3]) == "3 a 3, a cada 0"
+# o defeito que esta prova achou (saia "3 a 3, a cada 0") foi consertado em 01/01/2027
+assert niveis([3, 3, 3]) == "3 (3 vezes)"
 
 # 3º caso: valores sem duplicata, fora de progressão (passo não constante)
 assert niveis([1, 3, 6]) == "1, 3, 6"
