@@ -48,7 +48,7 @@ NASCE = {"sarevok": ((420, 0, 0), (198, -317, 3000), (250, 230, 3000), (412, 57,
 PAREDE = {0, 8, 10, 12, 13}  # cores do mapa de passagem por onde ninguem anda
 GENTE = (2, 12, 6, 2, 2)  # classe de quem bate; o protagonista e o clerigo
 CLERIGO, MACA = 3, "BLUN04"
-NOME_DA_CLASSE = {"MONK": "Monge", "THIEF": "Ladrao", "BEASTMASTER": "Mestre das Feras", "DIVINER": "Adivinhador", "FIGHTER": "Guerreiro 2"}
+NOME_DA_CLASSE = {"MONK": "Monge", "THIEF": "Ladrao", "BEASTMASTER": "Mestre das Feras", "DIVINER": "Adivinhador", "MAGE": "Mago 3", "FIGHTER": "Guerreiro 2"}  # MAGE: o controle do adivinho, a ficha dele sem a marca de especialista (sem_especialidade)
 NOME = {1: "mago", 2: "guerreiro", 6: "paladino", 12: "patrulheiro"}
 TABELA = {1: "MAGE", 2: "FIGHTER", 3: "CLERIC", 6: "PALADIN", 12: "RANGER"}
 CURAS = {1: "SPPR103", 2: "SPPR215", 3: "SPPR315", 4: "SPPR401", 5: "SPPR502", 6: "SPPR607"}
@@ -475,12 +475,18 @@ def contra_ca(linhas, ca, nivel=0, forca=0, parte=lambda x: 1):
     return out
 
 
+def ficha_de(pasta, classe, xp):
+    """a ficha subida pela provar_sozinho.py; a do MAGE e a do adivinho sem a marca de especialista: mesma vida, mesmas magias, mesma experiencia, so a classe muda (01/01/2027)"""
+    f = (pasta / f"{'DIVINER' if classe == 'MAGE' else classe}-{xp}.cre").read_bytes()
+    return f[:0x244] + bytes((0, 0, 0, 0x40)) + f[0x248:] if classe == "MAGE" else f
+
+
 def da_classe(so, classe, f, tem, ler, alvo, momento, ca, travas, efeito, alvos, meio, forca, veloz, seca, vez="UVCLASSE"):
     """P113: (ficha pronta, roteiro, texto do que leva, segundos de preparo) de quem entra no lugar do patrulheiro. so = provar_sozinho, que ja sabe vestir e jogar cada classe; aqui muda o que a equipe muda:
     a arma se escolhe contra a CA deste chefe, os alvos vem na ordem da equipe, as pocoes sao as de todos, e ficam fora a bomba e a magia que explode em cima dos amigos"""
     tac0 = struct.unpack_from("<b", f, 0x52)[0]
     kit = travas[0].get(classe, 0x4000)
-    forca = tuple(q for q in forca if so.pode(ler(q.lower(), "itm"), classe, kit)) if classe != "DIVINER" else ()
+    forca = tuple(q for q in forca if so.pode(ler(q.lower(), "itm"), classe, kit)) if classe not in so.DE_MAGIA else ()
 
     def nota(d):
         enc, = struct.unpack_from("<I", d, 0x60)
@@ -490,7 +496,7 @@ def da_classe(so, classe, f, tem, ler, alvo, momento, ca, travas, efeito, alvos,
     f[0x248:0x270] = vez.encode().ljust(8, b"\0") + b"None\0\0\0\0" * 4
     todas = [so.res(m[:8]) for v in so.tabelas_da_ficha(f)[1] for m in v[4]]
     preparo = 6 * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4
-    joga = tl.reencontro(meio) + tl.espera() + tl.recua([cura]) + bebe_forca(forca) + so.piloto(magias, cura, antes, classe != "DIVINER", some=so.SOME[0] if classe == "THIEF" else None, alvos=alvos, chao=meio, costas=True) + volta(*meio)
+    joga = tl.reencontro(meio) + tl.espera() + tl.recua([cura]) + bebe_forca(forca) + so.piloto(magias, cura, antes, classe not in so.DE_MAGIA, some=so.SOME[0] if classe == "THIEF" else None, alvos=alvos, chao=meio, costas=True) + volta(*meio)
     return bytes(f), joga, f"{classe} nivel {f[0x234]}, TAC0 {tac0}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)}", preparo
 
 
@@ -817,7 +823,7 @@ def main(argv=None):
             goles = 4 + len(seca) if novo else 3 if c in FORCA else 2
             if a.classe:
                 if c not in trocada:
-                    f, joga, diz, leva = da_classe(so, a.classe, (a.fichas / f"{a.classe}-{xp}.cre").read_bytes(), alcanca, ler_, alvo, momento, CA_LEGADO[c], travas, efeito, alvos, meio, forca, veloz, seca, f"UVCLAS{i}")
+                    f, joga, diz, leva = da_classe(so, a.classe, ficha_de(a.fichas, a.classe, xp), alcanca, ler_, alvo, momento, CA_LEGADO[c], travas, efeito, alvos, meio, forca, veloz, seca, f"UVCLAS{i}")
                     postos[f"uvclas{i}.bcs"] = compila(lambda: joga)
                     trocada[c] = f, max(goles, 2 + max(0, min(leva, 90) - 16) // 6 + 1)
                     print(f"   no lugar do patrulheiro: {diz}; preparo {leva} s", flush=True)

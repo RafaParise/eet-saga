@@ -98,6 +98,7 @@ DE_MENU = {"UVMO04": ("UVMO04A", "uma", True), "UVMO06": ("UVMO06B", "luta", Fal
            "UVDV05": ("UVDV05A", "uma", False), "UVFI03": ("UVFI03A", "uma", False)}  # Inteligencia; Forca
 NO_CHAO = ("UVBM01A",)  # chama um companheiro: o jogador clica no chao. Em si mesmo o da leva 18 vinha e o do chao nao (31/12): so o chao prova o que o jogador tem
 DO_LIVRO = ("UVBM10",)  # Marca do Cacador: em si, uma hora. Fora: Sorte do adivinho e Pressagio (uma rodada, e a rodada ja foi gasta em usa-los), Voo nas sombras e Passo abundante (mudam de lugar)
+DE_MAGIA = ("DIVINER", "MAGE")  # quem luta com magia, nao com arma
 ESCOLA_PROIBIDA = {"DIVINER": 2}  # conjuracao: a oposta da adivinhacao (campo da escola na SPL: 1 abjuracao, 2 conjuracao...)
 CAPA, ANEL2, AMULETO, BOTAS, MOCHILA = 17, 5, 6, 8, 21
 VAGA = {1: (AMULETO,), 2: (pca.CORPO,), 3: (pca.CINTO,), 4: (BOTAS,), 6: (pca.LUVAS,), 7: (pca.ELMO,), 10: (pca.NO_ANEL, ANEL2), 12: (pca.ESCUDO,), 32: (CAPA,)}
@@ -546,7 +547,7 @@ def montar_pessoa(c, f, tem, ler, alvo, momento, mascara, sozinhos, efeito, cons
     """(ficha com as magias, roupa, magias do piloto, pocoes de antes, cura, bomba, itens rapidos, efeitos) da classe c. fora = magias que nao entram; bebidas = as pocoes, no lugar das da luta sozinho (na equipe todos bebem o mesmo); baixas = quantas vagas do circulo 5 levam a BAIXA"""
     kit = mascara.get(c, 0x4000)
     roupa = guarda_roupa(tem, ler, c, kit, sozinhos, lambda b: pca.fere_o_chefe(fere.ler_arma(b), alvo), nota, contra, max(0, 10 - struct.unpack_from("<h", f, 0x48)[0]) if c == "MONK" else 0)
-    livro = {z: na_memoria([m for m in ms if m not in fora and (s := ler(m.lower(), "spl")) and s[0x25] != ESCOLA_PROIBIDA.get(c, -1)]) for z, ms in MAGIAS.items()} if c == "DIVINER" else {}
+    livro = {z: na_memoria([m for m in ms if m not in fora and (s := ler(m.lower(), "spl")) and s[0x25] != ESCOLA_PROIBIDA.get(c, -1)]) for z, ms in MAGIAS.items()} if c in DE_MAGIA else {}
     if livro and baixas:
         livro[5] = [BAIXA] * baixas + [m for m in livro[5] if m in FERE]  # a vaga que sobrar fere
     f = com_magias(f, livro, DE_SACERDOTE if c == "BEASTMASTER" else {})
@@ -634,7 +635,7 @@ def main(argv=None):
                 if a.listar:
                     print(f"{x} {c} nivel {f[0x234]}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)} | sem uso: {' '.join(dict.fromkeys(q for v in tabelas_da_ficha(f)[1] for q in (res(m[:8]) for m in v[4]) if not uso_da(q)))}", flush=True)
                     continue
-                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: pca.pergunta_dificuldade() + (str if a.gole_cortado else sem_corte)(piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1], mira=nomes_de([postos[f"uvso{i:02d}0.cre"]]) if a.mira_chefe else (), costas=not a.de_frente, metade=a.bebe_com)))
+                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: pca.pergunta_dificuldade() + (str if a.gole_cortado else sem_corte)(piloto(magias, cura, antes, c not in DE_MAGIA, QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1], mira=nomes_de([postos[f"uvso{i:02d}0.cre"]]) if a.mira_chefe else (), costas=not a.de_frente, metade=a.bebe_com)))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
                 prepara = min(114 if a.consumiveis else 96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):

@@ -520,3 +520,13 @@ def test_na_equipe_o_ladrao_tambem_vai_para_as_costas_e_so_ele(monkeypatch):
     ladrao = joga("THIEF")
     assert "MoveToObjectOffset(" in ladrao and ladrao.index("MoveToObjectOffset(") < ladrao.index('AttackReevaluate("KieranNye"')
     assert all("MoveToObjectOffset(" not in joga(c) for c in ("FIGHTER", "MONK", "BEASTMASTER", "DIVINER"))
+
+
+def test_o_mago_de_controle_e_o_adivinho_sem_a_marca(tmp_path):
+    import provar_chefes_armas as pca
+    f = bytes(range(256)) * 4
+    (tmp_path / "DIVINER-9.cre").write_bytes(f)
+    (tmp_path / "MONK-9.cre").write_bytes(f)
+    m = pca.ficha_de(tmp_path, "MAGE", 9)
+    assert m[0x244:0x248] == bytes((0, 0, 0, 0x40)) and m[:0x244] + m[0x248:] == f[:0x244] + f[0x248:]
+    assert pca.ficha_de(tmp_path, "MONK", 9) == f and pca.ficha_de(tmp_path, "DIVINER", 9) == f
