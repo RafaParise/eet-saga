@@ -534,3 +534,21 @@ class BarraFinal(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_perfil_do_jogador_volta_depois_do_mod(tmp_path, capsys):
+    """o SCS troca uma opcao do perfil real: volta; a opcao nova do mod fica; sem mudanca nada se grava"""
+    import instalar_mods as im
+    lua = tmp_path / "Baldur.lua"
+    linha = "SetPrivateProfileString('Game Options','{}','{}')\r\n".format
+    lua.write_bytes((linha("Suppress Extra Difficulty Damage", 0) + linha("Difficulty Level", 5)).encode())
+    with im.perfil_intacto(lua):
+        lua.write_bytes((linha("Suppress Extra Difficulty Damage", 1) + linha("Difficulty Level", 5) + linha("Nova", 7)).encode())
+    assert lua.read_bytes().decode() == linha("Suppress Extra Difficulty Damage", 0) + linha("Difficulty Level", 5) + linha("Nova", 7)
+    assert "Suppress Extra" in capsys.readouterr().out
+    quando = lua.stat().st_mtime_ns
+    with im.perfil_intacto(lua):
+        pass
+    assert lua.stat().st_mtime_ns == quando
+    with im.perfil_intacto(tmp_path / "nao-ha.lua"):
+        pass

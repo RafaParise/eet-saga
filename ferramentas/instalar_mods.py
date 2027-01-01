@@ -445,6 +445,28 @@ def um_por_vez(base):
         f.close()
 
 
+PERFIL = Path.home() / ".local/share/Baldur's Gate - Enhanced Edition Trilogy/Baldur.lua"
+OPCAO = re.compile(rb"^(SetPrivateProfileString\('[^']*','[^']*',)'([^']*)'\)", re.M)
+
+
+@contextlib.contextmanager
+def perfil_intacto(perfil=None):
+    """O SCS e outros mods regravam opcoes no perfil REAL do jogador ao instalar (%USER_DIRECTORY%; em 01/01/2027 o SCS desligou o dano extra da dificuldade do Rafael, e 28 lutas de prova foram perdidas).
+    Toda opcao que ja existia volta ao valor de antes; opcao nova do mod fica."""
+    perfil = Path(perfil or PERFIL)
+    antes = perfil.read_bytes() if perfil.is_file() else None
+    try:
+        yield
+    finally:
+        if antes is not None and perfil.is_file() and (agora := perfil.read_bytes()) != antes:
+            era = dict(OPCAO.findall(antes))
+            volta = OPCAO.sub(lambda m: m[1] + b"'" + era.get(m[1], m[2]) + b"')", agora)
+            if volta != agora:
+                mudou = [m[1].decode("utf-8", "replace")[24:-1] for m in OPCAO.finditer(agora) if era.get(m[1], m[2]) != m[2]]
+                perfil.write_bytes(volta)
+                print(f"   o mod mexeu no perfil do jogador; devolvido: {', '.join(mudou)}", flush=True)
+
+
 def rodar(cmd, cwd, log):
     """Roda e grava a saida em log; stdin fechado: pergunta inesperada do instalador falha em vez de travar.
     Telemetria: registra inicio/fim e pico de memoria do processo."""
@@ -657,7 +679,8 @@ def aplicar(base, downloads, reg, ate, executar=rodar, teste=testar, idioma="en_
         for c in faltam(eet, passo):
             cmd += ["--force-install", str(c)]
         cmd.append(f"{pasta}/{tp2_real.name}")
-        cod = executar(cmd, eet, base / f"weidu-mods-{nome}-{h}.log")
+        with perfil_intacto():
+            cod = executar(cmd, eet, base / f"weidu-mods-{nome}-{h}.log")
         sobrou = faltam(eet, passo)
         reg["feitos"][nome].update({"weidu": cod, "faltaram": sobrou})
         gravar_registro(base, reg)
