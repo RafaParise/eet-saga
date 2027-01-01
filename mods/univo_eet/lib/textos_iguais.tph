@@ -1,0 +1,42 @@
+// textos_iguais.tph - P86 (01/01/2027): o BG1 e o Dragonspear leem as descricoes de classe e de raca em tabelas proprias (campaign.2da: BGCLATXT, SODCLTXT, BGRACTXT, SODRACE), e os nossos componentes
+// so escreviam na do BG2. Medido: 61 das 82 linhas com a regra velha (o Louco Furioso prometia +2 e 15 de vida; a regra da saga da +1, +3 e 5) e nenhuma com os poderes dos livros.
+// O nome e a descricao passam a ser os da tabela da saga. A biografia de cada jogo FICA. Depois de todos os que escrevem descricao. Confere: regras_iguais.py JOGO
+DEFINE_ACTION_FUNCTION uv_mesmas_linhas INT_VAR cols = 10 STR_VAR de = ~~ para = ~~ colunas = ~~ BEGIN
+  COPY_EXISTING ~%para%.2da~ ~override~
+    COUNT_2DA_COLS uv_cols
+    PATCH_IF uv_cols != cols BEGIN PATCH_FAIL ~textos_iguais: %para%.2da com %uv_cols% colunas, esperava %cols%~ END
+    INNER_ACTION BEGIN
+      COPY_EXISTING - ~%de%.2da~ ~override~
+        COUNT_2DA_COLS uv_cols
+        PATCH_IF uv_cols != cols BEGIN PATCH_FAIL ~textos_iguais: %de%.2da com %uv_cols% colunas, esperava %cols%~ END
+        READ_2DA_ENTRIES_NOW uv_de cols
+        FOR (uv_j = 0; uv_j < uv_de; ++uv_j) BEGIN
+          READ_2DA_ENTRY_FORMER uv_de uv_j 0 uv_n
+          TO_UPPER uv_n
+          SET $uv_linha(~%uv_n%~) = uv_j
+        END
+    END
+    READ_2DA_ENTRIES_NOW uv_pa cols
+    FOR (uv_i = 0; uv_i < uv_pa; ++uv_i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_pa uv_i 0 uv_n
+      TO_UPPER uv_n
+      PATCH_IF VARIABLE_IS_SET $uv_linha(~%uv_n%~) BEGIN
+        SET uv_j = $uv_linha(~%uv_n%~)
+        FOR (uv_k = 2; uv_k < cols; ++uv_k) BEGIN
+          PATCH_IF (~ %colunas% ~ STRING_CONTAINS_REGEXP ~ %uv_k% ~) = 0 BEGIN
+            READ_2DA_ENTRY_FORMER uv_de uv_j uv_k uv_v
+            PATCH_IF uv_v > 0 BEGIN SET_2DA_ENTRY uv_i uv_k cols ~%uv_v%~ END // -1: a saga nao tem texto para esta linha, o do jogo fica
+          END
+        END
+      END
+    END
+    PRETTY_PRINT_2DA
+  BUT_ONLY
+END
+
+// 3 LOWER, 4 DESCSTR, 5 MIXED, 8 BRIEFDESC, 9 FALLEN_NOTICE (o aviso de quem cai em desgraca, que no BG1 faltava); a 6 e a biografia
+LAF uv_mesmas_linhas INT_VAR cols = 10 STR_VAR de = ~clastext~ para = ~bgclatxt~ colunas = ~3 4 5 8 9~ END
+LAF uv_mesmas_linhas INT_VAR cols = 10 STR_VAR de = ~clastext~ para = ~sodcltxt~ colunas = ~3 4 5 8 9~ END
+// 2 NAME, 3 DESCSTR, 4 UPPERCASE; a 5 e a biografia
+LAF uv_mesmas_linhas INT_VAR cols = 6 STR_VAR de = ~racetext~ para = ~bgractxt~ colunas = ~2 3 4~ END
+LAF uv_mesmas_linhas INT_VAR cols = 6 STR_VAR de = ~racetext~ para = ~sodrace~ colunas = ~2 3 4~ END

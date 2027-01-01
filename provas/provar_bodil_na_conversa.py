@@ -31,6 +31,7 @@ CONDICOES = {  # a primeira e a que a cena usaria. 236 = o SPECIFIC que o 2740 d
 MOMENTOS = {"sexta": ("viva", "morta"), "heroi": ("viva",), "sem": ("ausente",), "longe": ("canto", "fora")}
 QUER = {"viva": 1, "morta": 2, "ausente": 2, "canto": 1, "fora": 2}
 VAI = {"morta": "Kill(Myself)", "canto": "JumpToPoint([1795.331])", "fora": 'MoveBetweenAreas("BG2300",[1000.1000],S)'}  # o que o Player6 faz antes do momento
+ESPERA = "log:UVREF.foto.{}[.]"  # cada uma vale 40 s e repetida soma: as quatro conversas de um momento levam uns 35 s, mais a ida (r2 e r3 pararam nisso)
 FALA = 220543  # um texto que o jogo ja tem
 
 
@@ -122,7 +123,7 @@ def main(argv=None):
                 bases[c].mkdir(parents=True)
                 for f in p.BASE.iterdir():
                     (bases[c] / f.name).write_bytes(s.mm.forte(pe.com_equipe(f.read_bytes(), quem)) if f.name.lower() == "baldur.gam" else f.read_bytes())
-            passos = {c: " ".join(f"log:UVREF.foto.{m}[.] foto:{m}" for m in ms) + f" {p.FIM}" for c, ms in MOMENTOS.items() if c in o.so}
+            passos = {c: " ".join(f"{ESPERA.format(m)} {ESPERA.format(m)} foto:{m}" for m in ms) + f" {p.FIM}" for c, ms in MOMENTOS.items() if c in o.so}
             r = p.rodar(o.copia, o.destino, {c: fases(s.E, c) for c in o.so}, passos, base=bases, juntos=1, extra=RESPONDE, prazo=300,
                         ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, postos=lambda: postos(o.copia))
         print(*(f"{c}: {z}" for c, x in r.items() for z in x if z.startswith(("ERRO", "nao veio"))), sep="\n")

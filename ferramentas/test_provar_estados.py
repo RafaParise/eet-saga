@@ -99,6 +99,14 @@ def test_bardo_atira_sem_o_modo_de_cantar():
         assert "BDAI_SKILL_MODE" in fases[i - 1] and '"LOCALS",0' in fases[i - 1] and "BDAI_INIT_NPC" in fases[i - 1]  # sem o INIT o roteiro volta ao 3
 
 
+def test_bardo_para_de_atirar_antes_do_save():
+    """01/01/2027: o velho atirava mais uns 3 s depois do save, e o dano no 3o entrava na conta do novo (164, 0, 83)"""
+    fases = [x for _, x in p.fases("c")]
+    for i in (1, 2):
+        fim = next(k for k, x in enumerate(fases) if f"cena{i}." in x)
+        assert fases[fim - 1] == p.SALVA and 'ChangeAIScript("",CLASS)' in fases[fim - 2] and "ClearActions" in fases[fim - 2]
+
+
 def test_julgar():
     assert cena() == [True] * 5
     assert cena(mago_n=3)[0] is False

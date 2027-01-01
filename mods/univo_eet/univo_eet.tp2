@@ -2058,6 +2058,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bgee.lua~ @3
 INCLUDE ~univo_eet/lib/missoes_gemeas.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P86 (01/01/2027): no BG1 e no Dragonspear, 61 das 82 descricoes de classe diziam a regra velha. Depois de TODOS os que escrevem descricao. So mexe em quatro tabelas de texto. Confere: regras_iguais.py JOGO
+BEGIN @1697 DESIGNATED 2860 LABEL ~univo_eet-textos-iguais~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bgclatxt.2da~ AND FILE_EXISTS_IN_GAME ~sodcltxt.2da~ AND FILE_EXISTS_IN_GAME ~bgractxt.2da~ AND FILE_EXISTS_IN_GAME ~sodrace.2da~ @3
+
+INCLUDE ~univo_eet/lib/textos_iguais.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

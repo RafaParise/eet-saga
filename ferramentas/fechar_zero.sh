@@ -2,23 +2,24 @@
 # fechar_zero.sh COPIA TUDO: o que falta entre a montagem do zero acabada e a marca "zero-pronta", que solta a auditoria e as provas (01/01/2027).
 # Antes era uma lista de seis passos na memoria de quem estivesse na sessao. Nada aqui reinstala a interface: isso apagaria a chamada dos retratos dos convidados e a ficha das racas novas.
 #   1 espera TUDO dizer "FIM saida 0"; parada de montagem = saida 3
-#   2 espera o 2850 estar no univo_eet.tp2 da main (quem junta o ramo e gente, com a rodada 7 em 0)
-#   3 poe o 2850 por cima, se a copia ainda nao tem
+#   2 espera os de POR_CIMA (2850 e 2860) estarem no univo_eet.tp2 da main (quem junta o ramo e gente; o 2850 com a rodada 7 em 0)
+#   3 poe por cima, de uma vez, os que a copia ainda nao tem
 #   4 fonte das telas igual ao do projeto; menu conferido; textos aplicados e conferidos de novo; grafia do override; fonte velho na copia = nenhum
-# So cria ~/.cache/eet-por-cima/zero-pronta com tudo em 0. Rodar de novo retoma. Desfazer: apagar a marca (e a COPIA-antes volta o 2850).
+# So cria ~/.cache/eet-por-cima/zero-pronta com tudo em 0. Rodar de novo retoma. Desfazer: apagar a marca (e a COPIA-antes volta os de POR_CIMA).
 set -u
 {
 [ $# = 2 ] && [[ $(realpath "$1") == */Jogos/_prova-* ]] || { echo "uso: fechar_zero.sh ~/Jogos/_prova-X TUDO.txt"; exit 2; }
 F=$(cd "$(dirname "$0")" && pwd); G=${FECHAR_FERRAMENTAS:-$F}; N=${FECHAR_MODS:-$F/../mods}; M=$N/univo_eet; C=$(realpath "$1"); T=$2; MARCA=${FECHAR_MARCA:-$HOME/.cache/eet-por-cima/zero-pronta}; P=${FECHAR_PAUSA:-10}
 parou() { echo "$(date +%T) PAROU: $*"; exit 1; }
-tem2850() { grep -qi '^~univo_eet/univo_eet.tp2~ #0 #2850 ' "$C/WeiDU.log"; }
+POR_CIMA="2850 2860"
+falta() { for n in $POR_CIMA; do grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$n " "$C/WeiDU.log" || echo "$n"; done; }
 echo "$(date +%T) espera a montagem"
 until grep -qE '^FIM saida|PAROU|montagem saida [1-9]' "$T" 2>/dev/null; do sleep "$P"; done
 grep -qE 'PAROU|(FIM|montagem) saida [1-9]' "$T" && { echo "a montagem parou"; exit 3; }
-echo "$(date +%T) espera o 2850 na main"
-until grep -q 'DESIGNATED 2850 ' "$M/univo_eet.tp2"; do sleep "$P"; done
-if ! tem2850; then bash "$G/por_por_cima.sh" "$C" 2850 || echo "$(date +%T) por_por_cima reprovou leitura: ver acima"; fi
-tem2850 || parou "o 2850 nao entrou"
+echo "$(date +%T) espera na main: $POR_CIMA"
+for n in $POR_CIMA; do until grep -q "DESIGNATED $n " "$M/univo_eet.tp2"; do sleep "$P"; done; done
+if [ -n "$(falta)" ]; then bash "$G/por_por_cima.sh" "$C" $(falta) || echo "$(date +%T) por_por_cima reprovou leitura: ver acima"; fi   # numa chamada so: ela recusa a segunda, porque a COPIA-antes ja existe
+[ -z "$(falta)" ] || parou "nao entrou: $(falta | tr '\n' ' ')"
 for l in m_uvtale.lua m_uvapar.lua; do
   a=$(find "$M/lib" "$N/univo_aparencia" -iname "$l" 2>/dev/null | head -1); b=$(find "$C/override" -iname "$l" | head -1)
   [ -n "$a" ] && [ -n "$b" ] || parou "nao achei $l (fonte '$a', copia '$b')"

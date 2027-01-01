@@ -491,11 +491,22 @@ def test_o_gole_nao_e_cortado_por_outro_bloco():
     assert [x for x in linhas if "SetInterrupt" not in x] == [x.strip() for x in b.splitlines()]
 
 
-def test_pelas_costas_vem_antes_do_poder_e_so_com_a_chave():
+def test_pelas_costas_alterna_o_lado_e_so_com_a_chave():
     jeito = dict(some="POTN10", bomba=p.BOMBA[0])
     b = p.piloto([("UVTH05D", "luta")], "POTN52", ("POTN14",), costas=True, **jeito)
-    bloco = next(x for x in b.split("END\n") if "BackStab(" in x)
-    assert "  StateCheck(Myself,STATE_INVISIBLE)" in bloco and "  See(" in bloco
-    assert b.index("BackStab(") < b.index('SpellRES("UVTH05D"') < b.index("AttackReevaluate")
-    assert "BackStab(" not in p.piloto([("UVTH05D", "luta")], "POTN52", ("POTN14",), **jeito)
-    assert "BackStab(" not in p.piloto([], "POTN52", ("POTN14",), costas=True)
+    norte, sul = (x for x in b.split("END\n") if "MoveToObjectOffset(" in x)
+    for bl, lado, y in ((norte, 0, -p.ATRAS_DELE), (sul, 1, p.ATRAS_DELE)):  # o chefe nasce olhando para o sul: primeiro o norte
+        assert "  StateCheck(Myself,STATE_INVISIBLE)" in bl and "  See(" in bl and f'  Global("UVLADO","LOCALS",{lado})' in bl
+        assert f'SetGlobal("UVLADO","LOCALS",{1 - lado})' in bl and f"[0.{y}]" in bl
+        assert bl.index("SetInterrupt(FALSE)") < bl.index("MoveToObjectOffset(") < bl.index("AttackOneRound(") < bl.index("SetInterrupt(TRUE)")
+    assert b.index("MoveToObjectOffset(") < b.index('SpellRES("UVTH05D"') < b.index("AttackReevaluate")
+    assert "MoveToObjectOffset(" not in p.piloto([("UVTH05D", "luta")], "POTN52", ("POTN14",), **jeito)
+    assert "MoveToObjectOffset(" not in p.piloto([], "POTN52", ("POTN14",), costas=True)
+    assert "BackStab(" not in b  # a acao do jogo deixa o ladrao parado
+
+
+def test_o_limiar_do_gole_muda_so_a_pocao():
+    base, cedo = (p.piloto([("UVFI01", "cura")], "POTN52", ("POTN14",), metade=n) for n in (50, 75))
+    assert p.piloto([("UVFI01", "cura")], "POTN52", ("POTN14",)) == base
+    mudou = [(a, b) for a, b in zip(base.splitlines(), cedo.splitlines(), strict=True) if a != b]
+    assert mudou == [("  HPPercentLT(Myself,50)", "  HPPercentLT(Myself,75)")]

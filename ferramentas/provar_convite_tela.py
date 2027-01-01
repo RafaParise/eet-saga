@@ -28,6 +28,9 @@ CONDICOES = {
     "uvi5": ('NumInParty(6)', True), "uvi6": ('!InParty("DYNAHEIR")', False), "uvi7": ('InParty("XZAR")', False), "uvi8": ('!InParty("XZAR")', True)}
 ROTEIRO = "".join(f'IF\n  Global("{g}","GLOBAL",0)\n  {c}\nTHEN\n  RESPONSE #100\n    SetGlobal("{g}","GLOBAL",1)\n    Continue()\nEND\n\n' for g, (c, _) in CONDICOES.items())
 
+# com o roteiro automatico desligado a biblioteca cala o convidado, como o jogo faz com a equipe; o save da bateria vem com ele desligado (01/01/2027: as oito condicoes em branco)
+LIGA = "uvLog('ia ' .. tostring(game:GetPartyAI())) if not game:GetPartyAI() then game:ToggleAI() end "
+
 
 def fases():
     """[(ms de folga DEPOIS, so no mundo?, Lua)]"""
@@ -37,7 +40,7 @@ def fases():
     def entra(q):
         return (9000, True, ev(f'ActionOverride("{q}",ClearActions(Myself))') + " " + ev(f'ActionOverride("{q}",JoinParty())'))
     return [(6000, True, ev("SaveGame(1)")), (4000, True, cria), entra("MINSC"), (4000, True, "uvLog('lugar depois do 7o ' .. uvConvPode())"), entra("DYNAHEIR"),
-            (5000, True, "uvLog('lista ' .. uvConvDiag()) uvLog('quantos ' .. #uvConvidados()) " + ev('ActionOverride("MINSC",ChangeAIScript("uvcond",CLASS))')),
+            (5000, True, LIGA + "uvLog('lista ' .. uvConvDiag()) uvLog('quantos ' .. #uvConvidados()) " + ev('ActionOverride("MINSC",ChangeAIScript("uvcond",CLASS))')),
             (3000, True, "uvLog('lista ' .. uvConvDiag())"), (3000, True, "uvLog('lista ' .. uvConvDiag())"),
             (6000, True, p.OLHA + ev("SaveGame(1)")), (7000, True, "uvLog('salvou')"), (1000, True, "uvBarra('DYNAHEIR') uvLog('classes ' .. uvConvDiag())"),
             (5000, True, "C:CreateCreature('xzar6')"), (6000, True, ev('ActionOverride("XZAR",JoinParty())')), (1000, False, "uvLog('nono ' .. uvConvPode() .. ' espera ' .. game:GetCharacterOverflowCount()) uvLog('fim')")]
@@ -104,7 +107,7 @@ def main(argv=None):
         print(f"SEM PROVA: não há jogo.log em {registro.parent}")
         return 2
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
-    print(*re.findall(r"(?:UVREF (?:lista|quantos|lugar|barra|classes|nono|ERRO)|UVCONV).*", log), sep="\n")
+    print(*re.findall(r"(?:UVREF (?:ia|lista|quantos|lugar|barra|classes|nono|ERRO)|UVCONV).*", log), sep="\n")
     lidas = {}
     for nome in PARADAS:
         s = v.ultimo(a.destino / "partida" / nome)

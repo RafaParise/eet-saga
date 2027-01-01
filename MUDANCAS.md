@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Provas: o convidado so obedece com o roteiro automatico ligado (convite-tela) e o bardo para de atirar antes do save; mapa dos pedidos em dia, P390 com 387 grupos por juntar
+- P86: componente 2860, as descrições de classe e de raça do BG1 e do Dragonspear dizem a regra da saga (61 de 82 eram as velhas); regras_iguais.py na bateria; o fechar_zero põe 2850 e 2860 juntos
 - Descrições de classe sem a linha de lixo: o 2150 e o 2160 montavam o nome da variavel com uma uv_l que outro componente deixava na memória; teste contra o padrao (P19 P327 P329)
 - Provar_estados: o contador de golpes conta de novo (inimigo de fora se ve no save) e o bardo atira sem o modo de cantar, que igualava velho e novo (P391)
 - Provar_equipe: poder que a tabela do kit da na entrada e certo, na conta exata; a mais ou faltando reprova (P38 P39)

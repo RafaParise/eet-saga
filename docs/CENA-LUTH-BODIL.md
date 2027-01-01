@@ -37,6 +37,34 @@ Parentesco aprovado pelo Rafael em 01/01/2027: Bodil é sobrinha-bisneta do Luth
 O sobrenome desce pelos homens até Gunnhild. Ele só soube do sumiço, nunca do cativeiro: se soubesse e calasse, seria cúmplice.
 
 ## Para quem montar, depois do sim dele
-- MEDIDO em partida pela pc-linux (01/01/2027, `provar_bodil_na_conversa.py`, na `_prova-leva20`): a conversa reconhece a Bodil com `IsValidForPartyDialogue([PC.0.0.0.236])`; 236 é o SPECIFIC que o 2740 dá só a ela, então a cena entra depois dele. Acha viva, em sexto e como protagonista; não acha morta nem com a equipe sem ela. Não usar a marca `UVSEIS` = 6: continua valendo com ela morta. Não medido: ela longe de quem fala.
+- MEDIDO em partida pela pc-linux (01/01/2027, `provar_bodil_na_conversa.py`, na `_prova-leva20`, seis momentos de seis): a condição abaixo acha a Bodil viva, em sexto, como protagonista e a 736 px (mais longe do que se fica do Luth na sala da BG1001); não acha morta, com a equipe sem ela, nem noutra área. 236 é o SPECIFIC que o 2740 dá só a ela: a cena entra depois dele. Não usar `[PC.0.0.0.236]`, que só acha de perto, nem a marca `UVSEIS`, que vale com ela morta ou noutra área.
+
+```
+OR(6)
+Specifics(Player1,236)
+Specifics(Player2,236)
+Specifics(Player3,236)
+Specifics(Player4,236)
+Specifics(Player5,236)
+Specifics(Player6,236)
+OR(2)
+!Specifics(Player1,236)
+IsValidForPartyDialogue(Player1)
+OR(2)
+!Specifics(Player2,236)
+IsValidForPartyDialogue(Player2)
+OR(2)
+!Specifics(Player3,236)
+IsValidForPartyDialogue(Player3)
+OR(2)
+!Specifics(Player4,236)
+IsValidForPartyDialogue(Player4)
+OR(2)
+!Specifics(Player5,236)
+IsValidForPartyDialogue(Player5)
+OR(2)
+!Specifics(Player6,236)
+IsValidForPartyDialogue(Player6)
+```
 - CONFERIR: se o velho Luth ainda está junto ao fogo depois da volta, e se ele aceita uma segunda conversa.
 - Provar em partida: com ela, sem ela, com ela morta, com o protagonista sendo ela, e a cena uma vez só.

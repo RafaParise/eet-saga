@@ -1,10 +1,11 @@
 """fechar_zero.sh: a marca so nasce com tudo em 0 (copia e mods de mentira, ferramentas trocadas por recibos)"""
 import os
 import subprocess
+import time
 from pathlib import Path
 
 S = Path(__file__).with_name("fechar_zero.sh")
-POR = 'echo por >> "$(dirname "$0")/chamadas"; mkdir -p "$1/override"; cp "$(dirname "$0")/../mods/univo_eet/lib/m_uvtale.lua" "$1/override/"; cp "$(dirname "$0")/../mods/univo_eet/lib/m_uvtale.lua" "$1/univo_eet/lib/"; echo "~UNIVO_EET/UNIVO_EET.TP2~ #0 #2850 // x" >> "$1/WeiDU.log"\n'
+POR = 'C=$1; echo por >> "$(dirname "$0")/chamadas"; mkdir -p "$1/override"; cp "$(dirname "$0")/../mods/univo_eet/lib/m_uvtale.lua" "$1/override/"; cp "$(dirname "$0")/../mods/univo_eet/lib/m_uvtale.lua" "$1/univo_eet/lib/"; shift; for n in "$@"; do echo "~UNIVO_EET/UNIVO_EET.TP2~ #0 #$n // x" >> "$C/WeiDU.log"; done\n'
 PY = "import sys, pathlib\np = pathlib.Path(__file__)\nopen(p.with_name('chamadas'), 'a').write(p.stem + ' ' + ' '.join(a for a in sys.argv[1:] if a[0] != '/') + '\\n')\nsys.exit(%d)\n"
 
 
@@ -12,8 +13,8 @@ def cena(t, montagem="FIM saida 0", menu=0, textos=0, grafia=0, velho=False, apa
     f, m, c = t / "f", t / "mods", t / "Jogos/_prova-x"
     for d in (f, m / "univo_eet/lib", m / "univo_aparencia", c / "override", c / "univo_eet/lib"):
         d.mkdir(parents=True)
-    (m / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\n")
-    (c / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\n")
+    (m / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\nBEGIN @2 DESIGNATED 2860 LABEL ~y~\n")
+    (c / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\nBEGIN @2 DESIGNATED 2860 LABEL ~y~\n")
     (m / "univo_eet/lib/m_uvtale.lua").write_text("novo")
     (c / "univo_eet/lib/m_uvtale.lua").write_text("antigo")
     (m / "univo_aparencia/m_uvapar.lua").write_text("a")
@@ -45,6 +46,21 @@ def test_tudo_certo_cria_a_marca_e_rodar_de_novo_nao_repete_o_2850(tmp_path):
     assert (tmp_path / "marca").read_text() == "FIM saida 0\n"   # regras_depois_da_leva.sh le esta linha
     assert faz().returncode == 0
     assert (tmp_path / "f/chamadas").read_text().count("por\n") == 1
+
+
+def test_so_poe_o_que_falta_e_espera_todos_na_main(tmp_path):
+    f, m, c = cena(tmp_path)
+    (c / "WeiDU.log").write_text("~UNIVO_EET/UNIVO_EET.TP2~ #0 #2850 // x\n")
+    (c / "univo_eet/lib/m_uvtale.lua").write_text("novo")
+    tp2 = (m / "univo_eet/univo_eet.tp2").read_text()
+    (m / "univo_eet/univo_eet.tp2").write_text(tp2.splitlines()[0] + "\n")
+    amb = dict(os.environ, FECHAR_FERRAMENTAS=str(f), FECHAR_MODS=str(m), FECHAR_GRAFIA=str(f / "grafia.py"), FECHAR_MARCA=str(tmp_path / "marca"), FECHAR_PAUSA="0.1")
+    p = subprocess.Popen(["bash", str(S), str(c), str(tmp_path / "tudo.txt")], env=amb, stdout=subprocess.DEVNULL)
+    time.sleep(1)
+    assert p.poll() is None and not (f / "chamadas").exists()  # o 2860 ainda nao esta na main
+    (m / "univo_eet/univo_eet.tp2").write_text(tp2)
+    assert p.wait(20) == 0
+    assert (c / "WeiDU.log").read_text().count("#2850 ") == 1 and "#2860 " in (c / "WeiDU.log").read_text()
 
 
 def test_montagem_parada_sai_3_sem_tocar_na_copia(tmp_path):
