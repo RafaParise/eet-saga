@@ -76,17 +76,26 @@ def pela_cor(m):
     return {n.upper() for i, p in enumerate((q for q in pl.PODERES if q.kit == "DRAGON_DISCIPLE"), 1) if p.nome in ("Sopro", "Resistência da cor", "Afinidade elemental") for n in m.spl if n.startswith(f"uvds{i:02d}")}
 
 
-def erros(ficha, m, kit, nivel):
-    x, out = c.ler_cre(ficha), []
+def com_os_nomes_de_hoje(conta, troca):
+    """a conta com os nomes que ficaram depois de o 2750 juntar os feiticos iguais; dois que viraram um so se somam"""
+    out = collections.Counter()
+    for k, n in conta.items():
+        out[troca.get(k.lower(), k).upper()] += n
+    return out
+
+
+def erros(ficha, m, kit, nivel, troca=None):
+    x, out, troca = c.ler_cre(ficha), [], troca or {}
     por = collections.Counter()
     for (op, _, rec), n in x["efeitos"].items():
         if op not in (318, 324):  # a marca de quem esta fora de uma aura (o proprio dono) fica gravada, e nao faz nada
             por[rec.upper()] += n
     memo = collections.Counter({k.upper(): n for k, n in x["memo"].items()})
     nossos = {n.upper() for n in m.spl} - pela_cor(m) - {cl.RECRUTAS.upper()}  # a marca de quem entrou na equipe ja no nivel
+    nossos |= {v.upper() for k, v in troca.items() if k.upper() in nossos and v.lower().startswith("uv")}
     if kit == CONTROLE:
         return [f"o {CONTROLE} ficou com {k}" for k in sorted((set(por) | set(memo)) & nossos)]
-    nato, sempre = esperado(m, kit, nivel)
+    nato, sempre = (com_os_nomes_de_hoje(q, troca) for q in esperado(m, kit, nivel))
     out += [f"{k}: {memo[k]} usos, esperava {nato[k]}" for k in sorted((set(memo) & nossos) | set(nato)) if memo[k] != nato[k]]
     return out + [f"{k}: {por[k]} efeitos, esperava {sempre.get(k, 0)}" for k in sorted((set(por) | set(sempre)) & nossos) if por[k] != sempre.get(k, 0)]
 
@@ -97,6 +106,7 @@ def main(argv=None):
         sys.exit(__doc__)
     l = Leitor(Path(a[0]).resolve())
     m, xp = cl.montar(l), experiencia(l)
+    troca = cl.DepoisDoEnxuga(Path(a[0]).resolve()).troca  # a Sugestao da Mascara virou a de outro kit: 31/12, no 2750
     pc.CASOS = tuple((kit, classe, cod, (0, 1), xp[classe], tuple(((n,),) for n in NIVEIS)) for kit, classe, cod in quem(l))
     pc.CASOS += ((CONTROLE, 7, 0, (1, 1), tuple(2 * max(x, y) for x, y in zip(xp[1], xp[2])), tuple(((n,),) for n in NIVEIS)),)
     pc.PARTIDAS = tuple(tuple(range(i, min(i + 5, len(pc.CASOS)))) for i in range(0, len(pc.CASOS), 5))
@@ -108,7 +118,7 @@ def main(argv=None):
         maximo = int.from_bytes(ficha[0x26:0x28], "little")
         if kit == "CLERIC" and maximo != VIDA_DO_D8[nivel] + 9:  # +1 por nivel ate o 9, uma vez so
             ruim.append(f"vida {maximo}, esperava {VIDA_DO_D8[nivel] + 9}")
-        return [f"{kit}, {pc.PARADAS[p]}: {x}" for x in ruim + erros(ficha, m, kit, ficha[0x234])]
+        return [f"{kit}, {pc.PARADAS[p]}: {x}" for x in ruim + erros(ficha, m, kit, ficha[0x234], troca)]
     pc.conferir = conferir
     return pc.main(a)
 
