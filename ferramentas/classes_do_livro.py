@@ -901,6 +901,10 @@ class DepoisDoEnxuga:
         from itens_repetidos import DE_ITEM
         self.e, self.de_item = enxuga, DE_ITEM
         self.troca, self.tirados = (enxuga.trocados(jogo), enxuga.sairam(jogo)) if jogo else ({}, set())
+        if jogo:
+            from acertos_da_zero import de_hoje
+            novo = de_hoje(jogo)
+            self.troca, self.tirados = {novo(a): novo(b) for a, b in self.troca.items()}, {novo(a) for a in self.tirados}
         self.itens, self.itens_fora = (enxuga.trocados(jogo, "enxuga_itens", 2770), enxuga.sairam(jogo, "enxuga_itens", 2770)) if jogo else ({}, set())
         self.eff_fora = enxuga.sairam(jogo, "enxuga_efeitos", 2780) if jogo else set()  # .eff que ninguem chamava
 

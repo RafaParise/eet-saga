@@ -22,6 +22,15 @@ def test_cada_um_desce_o_que_saiu_antes_e_o_buraco_fica():
     assert [a.na_casa("uvmg04", a.casa(n)) for n in ("uvmg04a", "uvmg049", "uvmg04aa", "uvmg04b9")] == ["uvmg04a", "uvmg049", "uvmg04aa", "uvmg04b9"]
 
 
+def test_nome_de_antes_para_o_de_hoje(tmp_path):
+    (tmp_path / "univo_eet/acertos_da_zero").mkdir(parents=True)
+    (tmp_path / "univo_eet/acertos_da_zero/andaram.json").write_text('["uvmg040"]')
+    (tmp_path / "WeiDU.log").write_text("nada\n")
+    assert a.de_hoje(tmp_path)("uvmg048") == "uvmg048"
+    (tmp_path / "WeiDU.log").write_text("~UNIVO_EET/UNIVO_EET.TP2~ #0 #2865 // x\n")
+    assert [a.de_hoje(tmp_path)(n) for n in ("uvmg048", "uvmg04a", "uvmg094", "uvlv00f")] == ["uvmg047", "uvmg04a", "uvmg094", "uvlv00f"]
+
+
 def test_janela_e_tabela_de_classe():
     t = "2DA V1.0\r\n****\r\n ResRef Type\r\n0 UVMG04Y 3\r\n1 UVMG04Z 3\r\n2 UVMG040 3\r\n"
     assert a.janela(t, {"uvmg04z"}, {"uvmg040": "uvmg04z"}).splitlines()[3:] == ["0 UVMG04Y 3", "1 UVMG04Z 3"]

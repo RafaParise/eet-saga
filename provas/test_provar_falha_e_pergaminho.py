@@ -87,3 +87,15 @@ def test_brilho_nao_escolhe_a_magia_que_faz_uma_copia_de_quem_le():
     tudo = {"a": item(b"SPWI703"), "b": item(b"SPWI999")}
     leitor = type("L", (), {"nomes": lambda s, e: list(tudo), "ler": lambda s, n, e: tudo.get(n) or bytes(spl)})()
     assert p.de_cada_brilho(leitor) == {13: ("b", "spwi999")}
+
+
+def test_um_brilho_so_pelo_ambiente():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    aqui = str(Path(__file__).resolve().parent)
+    def le(**mais):
+        return subprocess.run([sys.executable, "-c", "import provar_falha_e_pergaminho as p; print(list(p.BRILHOS))"], cwd=aqui, capture_output=True, text=True, env={**{k: v for k, v in os.environ.items() if k != "UV_BRILHOS"}, **mais}).stdout.strip()
+    assert le() == "[9, 10, 11, 12, 13, 14, 15, 16]"
+    assert le(UV_BRILHOS="15") == "[15]"

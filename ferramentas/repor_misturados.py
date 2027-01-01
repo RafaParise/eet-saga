@@ -78,7 +78,9 @@ def main(argv=None):
     for n in nomes:
         origem = C.ler(lang / (n + ORIGEM))[1]
         lingua, atual = C.ler(lang / n)
-        achados = misturados(origem, atual, traducao)
+        # a fala curta que o conferidor da traducao ainda acusa ("Tempestade Vindoura festival?"): a palavra que sobrou e igual nas duas linguas
+        curtos = {i for i in T.faltam_no_jogo(a.copia, atual, T.completar(T.ler_cache())) if i < len(origem) and origem[i][1] != atual[i][1]}
+        achados = sorted({*misturados(origem, atual, traducao), *curtos})
         print(f"{n}: {len(achados)} misturados: {achados}")
         if a.lista and (fora := sorted(set(json.loads(a.lista.read_text())) - set(achados))):
             print(f"NAO da: {len(fora)} da lista que a regra nao acha em {n}: {fora}")

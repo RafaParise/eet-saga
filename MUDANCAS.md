@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P283 com causa; correção sobre a Cadeia de Raios
+- Zero: nomes de antes do 2865 nas reguas, motivos com fonte (a Cadeia de Raios do druida muda o original: Player's Handbook, cap. 9), fala curta meio traduzida
+- P421: documento para o Rafael ler vai para ~/Documentos, em Word (para_ler.py); a fala do Oswald esta la
+- 80 leituras da zero em 0
 - P411: fala do Oswald escrita, para o Rafael ler; não instalada
 - Componente 2865: janelas da Escultura, descrição da Queimadura Solar e do Fogo das Fadas, Cadeia de Raios dos druidas com resistência a magia (P138, P84, P319)
 - Reguas pelo nome, não pelo número (a linha da dificuldade e 224 na montagem do zero); 76 textos misturados repostos na zero, iguais aos da leva 21

@@ -4,9 +4,11 @@
 1. Escultura de feitiço: a linha da dificuldade na splprot era um numero escrito a mao (225; na zero e 224), e a janela "O dobro da duração" oferecia magia que nao ganha
    nada com isso. O botao a mais sai e os seguintes voltam uma casa, arquivo por arquivo, como numa montagem certa. Entra antes do 2870, que junta feitico repetido.
 2. Queimadura Solar e Fogo das Fadas das sub-racas: a descricao era um numero de texto fixo, que so valia com o mod Subrace por baixo.
-3. Cadeia de Raios dos druidas (SPDR601, que o Stratagems sorteia): o dano passa a respeitar a resistencia a magia, como o da magia do mago (SPWI615).
+3. Cadeia de Raios dos druidas (SPDR601: o Vingador do jogador e as fichas que o Stratagems sorteia): o dano passa a respeitar a resistencia a magia, como o da magia do mago (SPWI615).
+   MUDA O ORIGINAL: nos tres jogos comprados ela ignora a resistencia. Fonte: Player's Handbook da 2a edicao, capitulo 9, Magic Resistance: vale contra magia dirigida a criatura, sem separar mago de druida.
 `montar` escreve PASTA/lista.tph e os arquivos ja prontos. Jogo certo = lista vazia e nada muda. Saida 0 = certo; 1 = ha errado; 2 = nao deu para ler.
 """
+import json
 import re
 import struct
 import sys
@@ -113,6 +115,17 @@ def arrumar(l, erradas):
     return novos, [n + ".spl" for n in sai]
 
 
+def de_hoje(jogo):
+    """a funcao que leva o nome de antes do 2865 ao de hoje; sem ele, ou com a lista vazia, nada muda. Para quem guarda nome de antes (a lista do 2750, no classes_do_livro.py)"""
+    log, feito = Path(jogo) / "WeiDU.log", Path(jogo) / "univo_eet/acertos_da_zero/andaram.json"
+    fora = json.loads(feito.read_text()) if feito.exists() and " #2865 " in log.read_text(errors="replace") else []
+
+    def novo(n):
+        antes = sum(casa(f) < casa(n) for f in fora if f[:6] == n[:6]) if re.fullmatch(r"uvmg0\d[a-z0-9]{1,2}", n) else 0
+        return na_casa(n[:6], casa(n) - antes) if antes else n
+    return novo
+
+
 def sem_descricao(l):
     """os dois feiticos de sub-raca cuja descricao nao e a deles"""
     return [n for n, t in TITULO.items() if (b := l.ler(n, "spl")) and t.lower() not in (l.txt(struct.unpack_from("<i", b, 0x50)[0]) or "").lower()[:40]]
@@ -142,6 +155,7 @@ def main(argv=None):
         novos, sai = arrumar(l, erradas) if erradas else ({}, [])
         for n, b in novos.items():
             (pasta / n).write_bytes(b)
+        (pasta / "andaram.json").write_text(json.dumps(sorted(n for ns in erradas.values() for n in ns)))
         linha = ["// gerado por ferramentas/acertos_da_zero.py montar: nao editar"] + [f"COPY ~univo_eet/acertos_da_zero/{n}~ ~override/{n}~" for n in sorted(novos)]
         linha += [f"DELETE ~override/{n}~" for n in sai] + [f"LAF uv_descricao_{n} END" for n in textos] + ["LAF uv_raio_do_druida END"] * bool(raio)
         (pasta / "lista.tph").write_text("\n".join(linha) + "\n")

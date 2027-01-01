@@ -8,15 +8,15 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**44,5% concluído: 147 de 330 pedidos**
+**44,7% concluído: 148 de 331 pedidos**
 
 `████████░░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 147 | 44,5% |
-| 🧪 Provado em cópia | 37 | 11,2% |
-| 🔨 Em andamento | 138 | 41,8% |
+| ✅ Concluído | 148 | 44,7% |
+| 🧪 Provado em cópia | 37 | 11,1% |
+| 🔨 Em andamento | 138 | 41,6% |
 | 📋 Na fila | 4 | 1,2% |
 | 💬 Aguarda decisão | 4 | 1,2% |
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 01/01 | 147 | 330 | 44,5% |
+| 01/01 | 148 | 331 | 44,7% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
@@ -543,6 +543,7 @@ Ainda sem lugar nas seções acima.
 - P418 🔨 Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mãe morta) O que dizem as regras, livros, manuais e jogos
 - P419 🔨 Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutável (fala dele ao univo-core em 01/01/2027, 18h25: 'tem retratos da minha equipe que estão amassados, esticados ou mal cortados ou dimensionados, corrija')
 - P420 🔨 O jogo nunca contraria as regras, o contexto nem a história: deve servir de base para mestres, mesas de tabuleiro e livros
+- P421 ✅ Todo documento que o Rafael precisa ver vai para a pasta Documentos dele
 - Componente 200: Machados de duas mãos
 - Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem
 - Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
@@ -565,10 +566,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 420 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 421 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 241 componentes, um a um |
 
-Em números: 1408 programas em Python e 4328 testes automáticos.
+Em números: 1409 programas em Python e 4336 testes automáticos.
 
 ## Como o trabalho é conferido
 

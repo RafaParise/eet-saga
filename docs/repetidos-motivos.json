@@ -63,7 +63,8 @@
   "dw#p730b,dw#w403b,dw#w418b,dw#w519b": "a peça que desfaz a aura cita a aura dela",
   "spinhums,spinhumw": "peças sem nome da volta à forma humana, que o jogador não vê e que a SPINHUMR chama uma depois da outra; só ficaram iguais porque o 2780 tirou de cada uma a proteção que nunca agia (mirava *PINHUMS e *PINHUMW, que não existem), depois do enxugamento",
   "uvtgno,uvtmin": "traço de ladrão de duas raças que dá os mesmos números hoje; a tela da raça monta o nome do feitiço pela raça, e cada uma tem a sua fonte",
-  "idpr517b,iwpr517b,sppr522b": "o efeito 333 não diz quem lançar: o motor procura o nome do próprio feitiço mais B, então cada Fúria Animal precisa do seu arquivo (furia_animal.tph, 2830)"
+  "idpr517b,iwpr517b,sppr522b": "o efeito 333 não diz quem lançar: o motor procura o nome do próprio feitiço mais B, então cada Fúria Animal precisa do seu arquivo (furia_animal.tph, 2830)",
+  "spdr601,uvw615": "a do druida Vingador (e das fichas que o Stratagems sorteia) e a do clerigo de dominio: mesma magia em duas listas; ficaram iguais em 01/01/2027, quando a do druida passou a respeitar a resistencia a magia"
  },
  "juntar": [
   [

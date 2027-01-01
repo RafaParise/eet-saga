@@ -44,6 +44,8 @@ def copia(tmp_path, monkeypatch):
     monkeypatch.setattr(R.C, "ler", lambda p: (0, list(dados[Path(p).read_bytes().decode()])))
     monkeypatch.setattr(R.C, "gravar", lambda p, lingua, ent: Path(p).write_bytes(b"origem" if ent == dados["origem"] else b"errado"))
     monkeypatch.setattr(R, "tradutor", lambda: trad)
+    monkeypatch.setattr(R.T, "faltam_no_jogo", lambda *a: [])
+    monkeypatch.setattr(R.T, "ler_cache", dict)
     monkeypatch.setattr(R.T, "FAIXA", range(0, 1))
     monkeypatch.setattr(R.misturados, "__defaults__", (range(0, 1),))
     monkeypatch.setattr(R.I, "weidu_na_base", lambda p: False)

@@ -6,6 +6,7 @@ Uso: ~/.cache/eet-vaga.sh python3 provar_levanta_onde.py COPIA SAVE DESTINO [--c
 Saída 0 = os quatro voltam; 1 = algum não volta (a linha diz a raça de cada um); 2 = sem prova
 """
 import argparse
+import contextlib
 import itertools
 import os
 import re
@@ -20,13 +21,17 @@ ida = m.ida
 VAGAS = (2, 3, 4, 5)
 
 
-def lua(magia, area=None, globais=()):
+def lua(magia, area=None, globais=(), bodil=False, matar=True):
     ev = ida.r.eval_
     fs = [(1500, " ".join(ev(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in lote)) for lote in itertools.batched(globais, 12)]
+    if bodil:
+        fs += [(8000, ev('ActionOverride(Player2,SetGlobal("UVSEIS","LOCALS",6))'))]
     if area:
         nome, x, y = area.split(",")
         fs += [(9000, " ".join(ev(f'ActionOverride(Player{v},LeaveAreaLUA("{nome}","",[{x}.{y}],0))') for v in (1, *VAGAS)))]
-    fs += [(6000, " ".join(ev(f"ActionOverride(Player{v},Kill(Myself))") for v in VAGAS)), (4000, ev("SaveGame(1)")), (500, "uvLog('morreu.')")]
+    if matar:
+        fs += [(6000, " ".join(ev(f"ActionOverride(Player{v},Kill(Myself))") for v in VAGAS))]
+    fs += [(4000, ev("SaveGame(1)")), (500, "uvLog('morreu.')")]
     fs += [(9000, ev(f'ActionOverride(Player1,ReallyForceSpellRES("{magia}",Player{v}))')) for v in VAGAS]
     fs += [(4000, ev("SaveGame(1)")), (500, "uvLog('voltou.')"), (1000, "uvLog('fim')")]
     return ida.r.MOTOR + "uvP = {\n" + "".join(f"  {{{ms}, function() {ida.p.PRONTO}{z} end}},\n" for ms, z in fs) + "}\n"
@@ -48,6 +53,15 @@ def equipe(save):
     return out
 
 
+def specific(save, vaga):
+    """o SPECIFIC da ficha de PlayerN: 236 é a marca da Bodil (2740)"""
+    g = ida.v.gam_de(save).read_bytes()
+    o, n = struct.unpack_from("<II", g, 0x20)
+    for q in range(o, o + 352 * n, 352):
+        if struct.unpack_from("<H", g, q + 2)[0] + 1 == vaga:
+            return g[struct.unpack_from("<I", g, q + 4)[0] + 0x274]
+
+
 def globais(save):
     b = ida.v.gam_de(save).read_bytes()
     o, n = struct.unpack_from("<II", b, 0x38)
@@ -67,6 +81,53 @@ def sem_convidados(save, destino):
             b[co + 0x270] = 128
     arq.write_bytes(b)
     return novo
+
+
+def blocos(b):
+    """os blocos IF de um roteiro compilado, na ordem do weidu (o 1 é o primeiro)"""
+    x = re.findall(rb"(?ms)^CR\nCO\n.*?^CO\nRS\n.*?^RS\nCR\n", b)
+    if b"".join([b"SC\n", *x, b"SC\n"]) != b:
+        raise ValueError("roteiro que não sei separar em blocos")
+    return x
+
+
+def sem_bloco(b, n):
+    x = blocos(b)
+    return b"".join([b"SC\n", *x[:n - 1], *x[n:], b"SC\n"])
+
+
+def com_guarda(b, n):
+    """o bloco n só corre com os seis de pé: seis !StateCheck(PlayerN,STATE_REALLY_DEAD) no começo das condições"""
+    x = blocos(b)
+    molde = re.search(rb"(?m)^TR\n\d+ (\d+) 1 0 0 \"\" \"\" OB\n0 0 0 0 0 0 0 21 0 0 0 0 \"\"OB\nTR\n", next(y for y in x if b"ChultRobe" in y and b" 21 0 0 0 0 " in y))
+    if not molde or int(molde[1]) != 0xFC0:
+        raise ValueError("não achei o !StateCheck(Player1,STATE_REALLY_DEAD) para copiar")
+    guarda = b"".join(molde[0].replace(b" 21 0 0 0 0 ", b" %d 0 0 0 0 " % k) for k in range(21, 27))
+    x[n - 1] = x[n - 1].replace(b"CR\nCO\n", b"CR\nCO\n" + guarda, 1)
+    return b"".join([b"SC\n", *x, b"SC\n"])
+
+
+@contextlib.contextmanager
+def roteiro_trocado(copia, muda):
+    """o BALDUR.bcs da cópia mudado só durante a partida; a guarda ao lado devolve o original até depois de uma queda"""
+    arq = next(f for f in (copia / "override").iterdir() if f.name.lower() == "baldur.bcs")
+    guardado = copia / "uv-baldur-original.bcs"
+    if (copia / "override" / ida.r.LUA).exists():
+        raise SystemExit("outra prova está usando esta cópia")
+    if guardado.exists():
+        os.replace(guardado, arq)
+    if not muda:
+        yield
+        return
+    novo = muda(arq.read_bytes())
+    shutil.copy2(arq, guardado)
+    try:
+        tmp = arq.with_name("uv-baldur.tmp")
+        tmp.write_bytes(novo)
+        os.replace(tmp, arq)
+        yield
+    finally:
+        os.replace(guardado, arq)
 
 
 def area_do_primeiro(save):
@@ -97,6 +158,11 @@ def main(argv=None):
     ap.add_argument("--so", default="", help="com --globais-de: só as que casam com esta expressão regular")
     ap.add_argument("--menos", default="$^", help="com --globais-de: tira as que casam")
     ap.add_argument("--sem-convidados", action="store_true")
+    ap.add_argument("--sem-bloco", type=int, help="tira este bloco do BALDUR.bcs durante a partida")
+    ap.add_argument("--com-guarda", type=int, help="este bloco do BALDUR.bcs só corre sem morto na equipe")
+    ap.add_argument("--roteiro", type=Path, help="este BALDUR.bcs no lugar do da cópia durante a partida (o que um componente instalou)")
+    ap.add_argument("--bodil", action="store_true", help="a vaga 2 recebe a marca da Bodil (UVSEIS 6), e a saída diz o SPECIFIC dela no fim: 236 = o Desafio da Tribo a poupa")
+    ap.add_argument("--ja-mortos", action="store_true", help="a equipe é a do próprio SAVE, já morta: ninguém é morto de novo (save antigo aberto depois do conserto)")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.copia.name.startswith("_prova"):
@@ -112,8 +178,10 @@ def main(argv=None):
             print(len(quer), "variáveis globais trocadas:", *(k for k, _ in quer[:60]))
         if a.sem_convidados:
             base = sem_convidados(a.save, a.destino)
+        muda = (lambda b: sem_bloco(b, a.sem_bloco)) if a.sem_bloco else (lambda b: com_guarda(b, a.com_guarda)) if a.com_guarda else (lambda b: a.roteiro.read_bytes()) if a.roteiro else None
         try:
-            ida.p.jogar(argparse.Namespace(copia=a.copia, destino=a.destino, base=base, equipe=ida.equipe()), lua(a.magia, a.area, quer), passos(), 4)
+            with roteiro_trocado(a.copia, muda):
+                ida.p.jogar(argparse.Namespace(copia=a.copia, destino=a.destino, base=base, equipe=a.save if a.ja_mortos else ida.equipe()), lua(a.magia, a.area, quer, a.bodil, not a.ja_mortos), passos(), 4)
         except SystemExit as e:  # cópia ocupada sai com 1, que aqui quer dizer "não voltou" (01/01/2027)
             print("SEM PROVA: a partida não aconteceu:", e)
             return 2
@@ -128,6 +196,10 @@ def main(argv=None):
         print("SEM PROVA: a viagem não aconteceu")
         return 2
     print(*linhas, sep="\n")
+    if a.bodil:
+        e = specific(s[1], 2)
+        print(f"vaga 2 com a marca da Bodil: SPECIFIC {e}" + ("" if e == 236 else ", PERDIDO"))
+        saida = saida or int(e != 236)
     return saida
 
 

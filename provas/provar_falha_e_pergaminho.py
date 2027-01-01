@@ -25,7 +25,7 @@ EQUIPE = Path.home() / "Jogos/_saves-do-windows/Baldur's Gate - Enhanced Edition
 DIRECOES = 2
 # parte: (classe, corpo, pergaminho, magia dele)
 LEITURAS = {"cura": (3, 0x6000, "scrl56", "sppr401"), "sacerdote": (3, 0x6000, "sppr203c", "sppr203"), "ladrao": (4, 0x6300, "uvliber", "spwi917")}
-BRILHOS = range(9, 17)
+BRILHOS = [int(x) for x in os.environ.get("UV_BRILHOS", "9,10,11,12,13,14,15,16").split(",")]  # UV_BRILHOS=15 repete um so: a magia do brilho anterior pode deixar gente no lugar do pergaminho
 COPIA_DE_SI = {"spwi703"}  # Projetar Imagem passa o comando a copia: os brilhos seguintes sairam sem ninguem lendo (01/01/2027)
 FALHAS = {"falha": "0x6300", "falha-antigo": "0x5600"}
 PARTES = (*FALHAS, *LEITURAS, "brilhos")

@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 147 |
+| Concluído | 148 |
 | Provado em cópia | 37 |
 | Em andamento | 138 |
 | Na fila | 4 |
 | Aguarda decisão | 4 |
 | Guardado para a versão 2 | 85 |
 | Encerrado | 5 |
-| **Total** | **420** |
+| **Total** | **421** |
 
-## ✅ Concluído (147)
+## ✅ Concluído (148)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -164,6 +164,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P367 | Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele | Cada uma das 6 tem uma cena de contato com o deus patrono, com a manifestação que a fonte descreve, e o motivo dos atributos altos; lista do que não fazia sentido e como ficou, em docs/BIOGRAFIAS.md; ferramentas/biografias.py em 0 |
 | P368 | Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto | Tabela com cada característica da ficha, do retrato e do texto e o trecho da biografia que a desenvolve, para os 6; ele leu e aprovou |
 | P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
+| P421 | Todo documento que o Rafael precisa ver vai para a pasta Documentos dele | O programa para_ler.py põe o texto em ~/Documentos em Word, sem gravar por cima da resposta dele; a fala do Oswald esta la |
 
 ## 🧪 Provado em cópia (37)
 
