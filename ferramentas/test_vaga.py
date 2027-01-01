@@ -56,3 +56,16 @@ class Vaga(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_prazo_da_fila(tmp_path):
+    """com a porta ocupada, desiste no prazo pedido e diz que nao aconteceu (saida 3)"""
+    import fcntl
+    import os
+    import subprocess
+    from pathlib import Path
+    with open(tmp_path / "porta", "w") as porta:
+        fcntl.flock(porta, fcntl.LOCK_EX)
+        amb = {k: v for k, v in os.environ.items() if k != "EET_VAGA_DENTRO"} | {"EET_VAGA_DIR": str(tmp_path), "EET_VAGA_ESPERA": "1", "EET_VAGA_PAUSA": "0", "EET_VAGA_REDE": str(tmp_path)}
+        r = subprocess.run(["bash", str(Path(__file__).with_name("vaga.sh")), "true"], env=amb, capture_output=True, text=True, timeout=20)
+    assert r.returncode == 3 and "sem vaga" in r.stdout

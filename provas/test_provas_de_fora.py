@@ -64,7 +64,8 @@ class Julgar(unittest.TestCase):
         self.assertTrue(f.acabou("normal-resto: 0 feiticos ainda por sair de algum lado, de 4 partidas inteiras (de 4)\n"))
         self.assertFalse(f.acabou(CAIU))
         self.assertFalse(f.acabou("normal-resto: 10 feiticos ainda por sair de algum lado\n"))
-        self.assertFalse(f.acabou("sem vaga em 50 min\n"))
+        for m in (50, 180):  # o prazo da fila mudou em 31/12
+            self.assertFalse(f.acabou(f"sem vaga em {m} min\n"))
 
     def test_abriu_acha_o_arquivo_e_acusa_prova_sem_gravacao(self):
         d = Path(tempfile.mkdtemp(prefix="fora-"))

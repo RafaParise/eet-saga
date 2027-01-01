@@ -24,6 +24,7 @@ AQUI = Path(__file__).resolve().parent
 SAIDAS = Path(os.environ.get("NUCLEO_FINAL") or Path.home() / ".cache/nucleo-final")
 LIVRE_MINIMO = 2 * 10**9  # as 24 do Luth gastam 0,6 GB ao todo (29/12); abaixo disto o disco cheio derruba as outras sessoes
 VAGA = os.environ.get("NUCLEO_VAGA", str(Path.home() / ".cache/eet-vaga.sh"))
+ESPERA = int(os.environ.get("EET_VAGA_ESPERA") or 10800)  # segundos na fila; vai junto para o vaga.sh, para os dois contarem igual
 EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"
 LUTH = "uvbau1.sto"  # o baú: existe só com o univo_vidente instalado
 # nome: (pedidos, minutos, precisa do mod do Luth, programa, argumentos depois de COPIA [DESTINO]); 0 minuto = só lê: sem DESTINO e sem fila
@@ -99,8 +100,8 @@ def rodar(copia, nomes):
         cmd = ["bash", VAGA, *cmd, str(pasta / n), *args] if minutos else [*cmd, *args]
         with open(pasta / f"{n}.txt", "w", encoding="utf-8") as txt:
             try:
-                # 50 min é o que a fila espera por uma vaga; o resto é a partida com folga
-                s = subprocess.run(cmd, cwd=AQUI, stdin=subprocess.DEVNULL, stdout=txt, stderr=subprocess.STDOUT, timeout=(55 + 3 * minutos) * 60, env=amb).returncode
+                # ESPERA é o que a fila aguarda por uma vaga; o resto é a partida com folga. Menos que isso corta a partida no meio (31/12)
+                s = subprocess.run(cmd, cwd=AQUI, stdin=subprocess.DEVNULL, stdout=txt, stderr=subprocess.STDOUT, timeout=ESPERA + (5 + 3 * minutos) * 60, env={**amb, "EET_VAGA_ESPERA": str(ESPERA)}).returncode
             except subprocess.TimeoutExpired:
                 s = 124
         depois = digital(copia)

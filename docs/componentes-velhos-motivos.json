@@ -1,0 +1,34 @@
+{
+ "100": {
+  "ate": 1798766500,
+  "por": "uv_vender foi para vender.tpa, igual; hospedaria e lote2 tem padrao 0 e so o 2510 os usa"
+ },
+ "400": {
+  "ate": 1798766500,
+  "por": "o trecho que move foi para estalagem_mover.tpa, igual"
+ },
+ "975": {
+  "ate": 1798766500,
+  "por": "so o conferidor ganhou a pasta como argumento"
+ },
+ "1070": {
+  "ate": 1798766500,
+  "por": "so a conta do conferidor (76 arcos com os corpos novos)"
+ },
+ "1200": {
+  "ate": 1798766500,
+  "por": "so o conferidor sabe que o 2670 pos o escudo USHLD3B em 5%"
+ },
+ "1250": {
+  "ate": 1798766500,
+  "por": "a reserva das linhas fixas do splprot e conferida a parte (linhas_fixas.py conferir); a magia tirada pelo 2750 so importa se ele ja estiver posto"
+ },
+ "1610": {
+  "ate": 1798766589,
+  "por": "a salvaguarda de quem so tem o nome de um recrutavel (Caelar inimiga) entra pelo 2710, que roda o mesmo gerador depois; salvaguarda_bhaal.py medir em 0 na leva 19"
+ },
+ "2190": {
+  "ate": 1798766589,
+  "por": "a invocacao no chao (no_chao) entra pelo 2790, que passa por todo feitico; o resto da mudanca e do conferidor"
+ }
+}

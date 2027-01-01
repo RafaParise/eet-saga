@@ -41,7 +41,7 @@ def problemas(texto):
 
 
 def acabou(texto):
-    return "sem vaga em 50 min" not in texto and (problemas(texto) is not None or ": 0 feiticos ainda por sair" in texto)
+    return "sem vaga em " not in texto and (problemas(texto) is not None or ": 0 feiticos ainda por sair" in texto)
 
 
 def julgar(d):
@@ -89,7 +89,7 @@ def chama(args, saida, vaga=True):
             r = subprocess.run([*([str(VAGA)] if vaga else []), sys.executable, "-u", *map(str, args)], cwd=E, env=amb, stdout=f, stderr=subprocess.STDOUT)
             if not vaga:
                 f.write(f"saida {r.returncode}\n")
-        if "sem vaga em 50 min" not in saida.read_text(errors="replace"):
+        if "sem vaga em " not in saida.read_text(errors="replace"):
             break
     print(saida.stem, r.returncode, flush=True)
     return r.returncode

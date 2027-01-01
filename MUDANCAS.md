@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Componentes_velhos.py: motivos das mudanças que não alteram a instalação; na leva 19 sobram 1610, 2190, 2450, 2470 e 2740
+- Componentes_velhos.py: que componentes da copia estão com a fonte de antes (12 na leva 19); provar_extras.sh não corta a prova que esperou na fila
+- Fila das partidas espera 3 h (EET_VAGA_ESPERA) em vez de 50 min; prova em partida do personagem montado so pelo guia dos monstros (P395)
 - P391 com as 14 invocações no chão e o efeito 183
 - Leva 19, leituras tratadas: o efeito 183 chama .eff (o 2780 apagava o UVQ71M do talento das armas leves); Luz de Prata diz o limite; FFACTOR2 entra no preconceito; reguas seguem o Montaron, o título, a morte do orc e a arma junta dos elementais
 - P391: a invocação lançada no chão vai em quem lança (14 poderes não traziam ninguém; gerador e regra geral no 2790), provar_risco ve as das janelas de escolha; reguas das classes, dos toques e dos repetidos em dia com o 2460 e o enxugamento

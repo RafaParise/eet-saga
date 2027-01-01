@@ -24,6 +24,6 @@ for n in "$@"; do
     save-inicial)   c=(python3 ferramentas/provar_save_inicial.py "$C" "$Q/$n" --juntos 1) ;;
     *) echo "prova desconhecida: $n"; exit 2 ;;
   esac
-  echo "$d" > "$Q/$n.digital"; timeout 3600 "$VAGA" "${c[@]}" > "$Q/$n.txt" 2>&1; s=$?; echo $s > "$Q/$n.saida"; echo "$(date +%T) $n: saida $s"; [ $s = 0 ] || ruim=1
+  echo "$d" > "$Q/$n.digital"; timeout $((${EET_VAGA_ESPERA:-10800}+3600)) "$VAGA" "${c[@]}" > "$Q/$n.txt" 2>&1; s=$?; echo $s > "$Q/$n.saida"; echo "$(date +%T) $n: saida $s"; [ $s = 0 ] || ruim=1
 done
 exit $ruim

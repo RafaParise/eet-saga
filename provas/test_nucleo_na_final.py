@@ -96,3 +96,15 @@ def test_disco_baixo_para_antes_da_prova_e_nao_da_por_feita(mesa, monkeypatch, c
     monkeypatch.setattr(n, "LIVRE_MINIMO", real(t).total * 2)
     assert n.main(["rodar", str(copia)]) == 2
     assert not (t / "chamadas").exists() and "parei antes dela" in capsys.readouterr().out
+
+
+def test_prazo_da_prova_cobre_a_espera_da_fila(mesa, monkeypatch):
+    """31/12: a fila passou de 50 min para 3 h e o limite de 55 min daqui mataria a prova no meio da partida"""
+    _t, copia = mesa
+    vistos, roda = [], n.subprocess.run
+    monkeypatch.setattr(n.subprocess, "run", lambda cmd, **k: (vistos.append((k["timeout"], k["env"]["EET_VAGA_ESPERA"])), roda(cmd, **k))[1])
+    nome = next(iter(n.PROVAS))
+    n.main(["rodar", str(copia), nome])
+    [(prazo, espera)] = vistos
+    assert int(espera) == n.ESPERA >= 10800
+    assert prazo >= n.ESPERA + n.PROVAS[nome][1] * 60
