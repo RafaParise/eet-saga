@@ -31,7 +31,7 @@ def test_a_conversa_sai_dos_passos_da_eet_sem_esperar_save(monkeypatch, tmp_path
     monkeypatch.setattr(prova_rapida, "jogar", lambda cmd, prazo: vistos.append(cmd))
     assert P.conversar(tmp_path, tmp_path / "d", "OGBERSER") == tmp_path / "d/conversa.png"
     passos = vistos[0][vistos[0].index(P.FALA) + 1:]
-    assert passos[-3:] == ["console:1", "espera:4", "foto:conversa"] and not [x for x in passos if x.startswith("saves:")]
+    assert passos[-5:] == ["console:1", "espera:1.5", "tecla:Escape", "espera:4", "foto:conversa"] and not [x for x in passos if x.startswith("saves:")]
     for x in passos:
         foto_jogo.ler_passo(x)
 

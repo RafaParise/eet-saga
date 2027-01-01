@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Leva 21 pronta, espera o sim do Rafael
 - P336: três comentarios citavam ordem que o Rafael nunca deu; o motivo passa a ser o nosso
 - P336: três comentarios citavam ordem que o Rafael não deu; motivo verdadeiro no lugar, efeito nenhum muda
 - P154: a citacao de 26/12 era conclusão nossa, não ordem do Rafael; corrigida

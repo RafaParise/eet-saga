@@ -76,7 +76,7 @@ def conversar(jogo, destino, nome):
     import foto_jogo as f
     import prova_rapida as rapida
     import provar_equipe as q
-    passos = [*q.passos(nome)[:-1], "tecla:i", "espera:2", "console:1", "espera:4", "foto:conversa"]  # sem o ultimo, que espera o save
+    passos = [*q.passos(nome)[:-1], "tecla:i", "espera:2", "console:1", "espera:1.5", "tecla:Escape", "espera:4", "foto:conversa"]  # sem o ultimo, que espera o save; o Escape fecha o console, que segura o jogo parado (ensaio de 31/12)
     try:
         rapida.jogar([sys.executable, f.__file__, str(jogo), str(destino), "--sem-depuracao", "--console", FALA, *passos], 280)
     except subprocess.TimeoutExpired:  # sem foto = nao mediu (2), nunca "tamanho errado" (1)

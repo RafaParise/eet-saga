@@ -1,0 +1,59 @@
+// consertos_familiar_vaga.tph - P34: varios da equipe lancam Encontrar Familiar quase juntos (pc-linux, 31/12/2026). Depois do 770; rodar duas vezes da no mesmo.
+// Prova: provar_familiares_juntos.py COPIA DESTINO --consertado [--todos | --morre]
+// (A) O K#FAMSUM escolhia a vaga num bloco (UVVAGA) e so a marcava ocupada (UVFOCn) no seguinte: dois donos pegavam a mesma, e um ficava sem o bicho e com "ja foi invocado"
+//     para sempre (1 de 51 partidas). Aqui a vaga e reservada no mesmo bloco que a escolhe.
+// (B) K#FAMPRO e uma GLOBAL so: a criatura do protagonista a zerava, e as dos outros cinco, vivas no mesmo instante, se tomavam por dele e sumiam (4 de 4 partidas).
+//     Aqui cada criatura guarda de quem ela e, em LOCALS (UVHEROI). A K#FAMPRO segue sendo escrita como antes, e ninguem mais a le.
+// (C) Dono morto antes de o familiar nascer: nao nasce familiar sem dono, e a vaga reservada volta.
+// (D) O mesmo dono com dois feiticos no mesmo instante: a marca dele (UVFAM) so chega no instante seguinte, e nasciam dois. A criatura marca na hora o lugar do dono na equipe
+//     (UVFDONO1 a 5) e guarda qual e em LOCALS (UVFMEU); a segunda ve a marca e desiste. Toda saida depois da marca passa por UVVAGA = 9, que a apaga.
+//     Por isso a recusa "ja foi invocado" so vale para quem ainda nao marcou: com o UVFAM do dono atrasado, ela sumia com a criatura e deixava o lugar preso para sempre.
+COPY_EXISTING ~k#famsum.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    PATCH_IF INDEX_BUFFER(~UVHEROI~) < 0 BEGIN
+      // (A)
+      COUNT_REGEXP_INSTANCES ~SetGlobal("UVVAGA","LOCALS",[1-8])~ uv_vagas
+      PATCH_IF uv_vagas != 8 BEGIN PATCH_FAIL ~k#famsum: esperava 8 vagas, achei %uv_vagas%~ END
+      REPLACE_TEXTUALLY ~SetGlobal("UVFOC[1-8]","GLOBAL",1)[^A-Za-z]+SetGlobal("UVVAGA","LOCALS",\([1-8]\))~ ~SetGlobal("UVVAGA","LOCALS",\1)~
+      REPLACE_TEXTUALLY ~SetGlobal("UVVAGA","LOCALS",\([1-8]\))~ ~SetGlobal("UVFOC\1","GLOBAL",1) SetGlobal("UVVAGA","LOCALS",\1)~
+      // (C) dono morto, ou que ja ganhou o dele por um segundo feitico, nao invoca; e a recusa "ja foi invocado" so vale antes de reservar
+      REPLACE_TEXTUALLY ~\([^a-zA-Z]\)Global("UVVAGA","LOCALS",\([1-8]\))~ ~\1Global("UVVAGA","LOCALS",\2) !StateCheck(LastSummonerOf(Myself),STATE_REALLY_DEAD) TriggerOverride(LastSummonerOf(Myself),Global("UVFAM","LOCALS",0))~
+      REPLACE_TEXTUALLY ~\(TriggerOverride(LastSummonerOf(Myself),GlobalGT("UVFAM","LOCALS",0))\)~ ~Global("UVFMEU","LOCALS",0) Global("UVVAGA","LOCALS",0) \1~
+      // (B)
+      REPLACE_TEXTUALLY ~\([^a-zA-Z]\)Global("K#FAMPRO","GLOBAL",1)~ ~\1Global("UVHEROI","LOCALS",0)~
+      REPLACE_TEXTUALLY ~SetGlobal("K#FAMPRO","GLOBAL",0)~ ~SetGlobal("UVHEROI","LOCALS",1) SetGlobal("K#FAMPRO","GLOBAL",0)~
+      // (C) a volta da vaga, logo antes da recusa "so o protagonista": aqui so chega quem reservou e nao pode invocar
+      COUNT_REGEXP_INSTANCES ~IF[^A-Za-z]+Global("UVHEROI","LOCALS",0)[^A-Za-z]+THEN~ uv_recusas
+      PATCH_IF uv_recusas != 1 BEGIN PATCH_FAIL ~k#famsum: esperava 1 recusa, achei %uv_recusas%~ END
+      SPRINT uv_volta ~~
+      FOR (uv_n = 1; uv_n <= 8; ++uv_n) BEGIN
+        SPRINT uv_volta ~%uv_volta%IF Global("UVHEROI","LOCALS",0) Global("UVVAGA","LOCALS",%uv_n%) THEN RESPONSE #100 SetGlobal("UVFOC%uv_n%","GLOBAL",0) SetGlobal("UVVAGA","LOCALS",9) END
+~
+      END
+      // a recusa tambem sai pela mesma porta
+      REPLACE_TEXTUALLY ~IF[^A-Za-z]+Global("UVHEROI","LOCALS",0)[^A-Za-z]+THEN[^A-Za-z]+RESPONSE #100[^A-Za-z]+DisplayStringNoName(Myself,8538)[^A-Za-z]+DestroySelf()~ ~%uv_volta%IF Global("UVHEROI","LOCALS",0) THEN RESPONSE #100 DisplayStringNoName(Myself,8538) SetGlobal("UVVAGA","LOCALS",9)~
+      // (D) quem invocou espera a marca chegar no dono e so entao solta o lugar dele
+      COUNT_REGEXP_INSTANCES ~ActionOverride("uvfam[1-8]",AddFamiliar())[^A-Za-z]+SetInterrupt(TRUE)[^A-Za-z]+DestroySelf()~ uv_nascem
+      PATCH_IF uv_nascem != 192 BEGIN PATCH_FAIL ~k#famsum: esperava 192 invocacoes, achei %uv_nascem%~ END
+      REPLACE_TEXTUALLY ~\(ActionOverride("uvfam[1-8]",AddFamiliar())\)[^A-Za-z]+SetInterrupt(TRUE)[^A-Za-z]+DestroySelf()~ ~\1 SmallWait(3) SetGlobal("UVVAGA","LOCALS",9) SetInterrupt(TRUE)~
+      SPRINT uv_sai ~~
+      SPRINT uv_marca ~~
+      FOR (uv_n = 1; uv_n <= 5; ++uv_n) BEGIN
+        SPRINT uv_sai ~%uv_sai%IF Global("UVVAGA","LOCALS",9) Global("UVFMEU","LOCALS",%uv_n%) THEN RESPONSE #100 SetGlobal("UVFDONO%uv_n%","GLOBAL",0) DestroySelf() END
+~
+        SPRINT uv_marca ~%uv_marca%IF Global("TUTFAM01","GLOBAL",1) Global("UVHEROI","LOCALS",0) Global("UVVAGA","LOCALS",0) Global("UVFMEU","LOCALS",0) InPartySlot(LastSummonerOf(Myself),%uv_n%) Global("UVFDONO%uv_n%","GLOBAL",1) THEN RESPONSE #100 DisplayStringNoName(Myself,8537) DestroySelf() END
+IF Global("TUTFAM01","GLOBAL",1) Global("UVHEROI","LOCALS",0) Global("UVVAGA","LOCALS",0) Global("UVFMEU","LOCALS",0) InPartySlot(LastSummonerOf(Myself),%uv_n%) Global("UVFDONO%uv_n%","GLOBAL",0) THEN RESPONSE #100 SetGlobal("UVFDONO%uv_n%","GLOBAL",1) SetGlobal("UVFMEU","LOCALS",%uv_n%) END
+~
+      END
+      // quem nao esta na equipe nao tem lugar para marcar: so sai
+      SPRINT uv_sai ~%uv_sai%IF Global("UVVAGA","LOCALS",9) THEN RESPONSE #100 DestroySelf() END
+~
+      // a saida vem antes de tudo; a marca, logo antes da escolha da vaga 1
+      INSERT_BYTES 0 STRING_LENGTH ~%uv_sai%~
+      WRITE_ASCIIE 0 ~%uv_sai%~
+      COUNT_REGEXP_INSTANCES ~IF[^A-Za-z]+Global("TUTFAM01","GLOBAL",1)[^A-Za-z]+Global("UVHEROI","LOCALS",0)[^A-Za-z]+Global("UVVAGA","LOCALS",0)[^A-Za-z]+Global("UVFOC1","GLOBAL",0)~ uv_primeira
+      PATCH_IF uv_primeira != 1 BEGIN PATCH_FAIL ~k#famsum: nao achei a escolha da vaga 1~ END
+      REPLACE_TEXTUALLY ~IF[^A-Za-z]+Global("TUTFAM01","GLOBAL",1)[^A-Za-z]+Global("UVHEROI","LOCALS",0)[^A-Za-z]+Global("UVVAGA","LOCALS",0)[^A-Za-z]+Global("UVFOC1","GLOBAL",0)~ ~%uv_marca%IF Global("TUTFAM01","GLOBAL",1) Global("UVHEROI","LOCALS",0) Global("UVVAGA","LOCALS",0) Global("UVFOC1","GLOBAL",0)~
+    END
+  END
+BUT_ONLY
