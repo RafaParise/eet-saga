@@ -39,5 +39,6 @@
  "spdr501": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
  "spcl103": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
  "spcl231": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
- "spcl721": "a munição na cor certa (P295 a P298) trouxe projéteis novos: a magia barra também os novos, para continuar barrando o que barrava (pc-linux, conferir_municao.py em 0)"
+ "spcl721": "a munição na cor certa (P295 a P298) trouxe projéteis novos: a magia barra também os novos, para continuar barrando o que barrava (pc-linux, conferir_municao.py em 0)",
+ "spcl141": "P390 (2870): um nome só para o mesmo pacote; spcl421 dá o mesmo dano +1 e acerto +1, e nenhum dos dois tira o outro"
 }

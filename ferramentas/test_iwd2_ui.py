@@ -139,3 +139,11 @@ class Teste(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_a_caixa_do_retrato_ajustada_e_a_unica_diferenca_aceita():
+    import iwd2_ui
+    b = 'label\n{\n\tarea 689 116 24 39\n\tbitmap res "gameSaves.files[1].portrait0"\n}\n'
+    certo = iwd2_ui.com_caixas(b)
+    assert certo != b and "116 25 27" in certo and iwd2_ui.com_caixas(certo) == certo
+    assert iwd2_ui.com_caixas(b.replace("gameSaves", "outra")) == b.replace("gameSaves", "outra")

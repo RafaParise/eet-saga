@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Quatro leituras de raça e item vermelhas depois do 2870, causa por apurar
+- Leituras da zero: motivo escrito para dois nomes que o 2870 juntou (presos e habilidades em 0)
+- Iwd2_ui conferir: aceita a caixa dos retratos que o P373 ajusta em salvar e carregar, pela mesma conta
 - Passada_por_cima.sh: os que faltam na zero, com textos, retratos, grafia e leituras; a marca exige 2870 a 2920
 - Merge branch 'main' into junta-final
 - 2920: teste nas duas ordens com o 2900, que põe blocos no alto dos três roteiros

@@ -71,7 +71,7 @@
  },
  {
   "classe": "PRESO",
-  "item": "mihp1|min1hp|minhp1|monhp1",
+  "item": "mihp1|min1hp|minhp1|monhp1|z0cimhp1",
   "motivo": "o item que segura a morte durante a cena; o roteiro o põe e o tira (169, DestroyItem)"
  },
  {

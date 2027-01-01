@@ -460,6 +460,11 @@ def sem_pintura(menu):
     return "\n".join(x.rstrip() for x in menu.splitlines() if x.strip())
 
 
+def com_caixas(texto):
+    from retratos_da_equipe import telas
+    return telas(texto.encode("utf-8")).decode("utf-8")
+
+
 def sem_as_cores(menu):
     """o menu sem as opcoes que o univo_eet poe de proposito em Todas as Opcoes: a cor das falas (2240) e as duas do alinhamento (2200); nem o titulo no lugar da classe (2720)"""
     for nome in ("Cores nas Respostas", "Alinhamento Pelos Atos", "Queda do Paladino e do Patrulheiro"):
@@ -492,7 +497,8 @@ def conferir(jogo):
             texto = texto.replace(NOMES_DE_ANTES, "{").replace("lugar[v] = (k - 1) % 6 + 1 end", "lugar[v] = k end").replace("'Bodil Hornraven'}) do -- os nomes de antes e os de hoje", "'Bodil Hornraven'}) do")
         if f.stem == "UV_TALENTOS" and not com_1360 and not bloco(menu, f.stem):
             continue  # a janela dos talentos so existe com o 1360 do univo_eet, que entra depois da interface (26/12: parou a montagem por ela)
-        if texto not in menu and sem_pintura(texto) != sem_pintura(bloco(menu, f.stem) or ""):
+        # o retratos_da_equipe.py --ligar (P373) da a caixa dos seis retratos a proporcao da imagem: a mesma conta vai no do projeto (01/01/2027)
+        if texto not in menu and com_caixas(texto) not in menu and sem_pintura(texto) != sem_pintura(bloco(menu, f.stem) or ""):
             falhas.append(f"menu {f.stem} nao e o do projeto")
         for tipo, nome in re.findall(r"\b(bam|mosaic|scrollbar)\s+['\"]?(UI2\w+)", texto):
             if f"{nome}.{'MOS' if tipo == 'mosaic' else 'BAM'}" not in ov:

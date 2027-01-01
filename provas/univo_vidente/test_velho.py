@@ -20,8 +20,8 @@ def test_o_texto_e_o_aprovado():
     novo = junto((AQUI.parent / "VOLTA-PELO-LUTH.md").read_text(encoding="utf-8").split("## Falas de 27/12/2026, 11h (APROVADAS")[1].split("\n## ")[0])
     troca = re.search(r'por nada: "([^"]*)"', novo)[1]
     assert junto(TRA[414]) == junto(TRA[409]).replace("Vamos para lá, quase trinta anos depois daquele inverno, com goblins e orcs em marcha sobre a cidade.", troca) and troca in junto(TRA[414])
-    de_la = {380, 381, 382, 383, 384, 412, 413}
-    assert not [n for n in de_la if junto(TRA[n]) not in novo]
+    de_la = {380, 381, 382, 383, 384, 412, 413} | set(range(385, 399))  # 385 a 398: a cena da Bodil, conferida letra por letra no test_sobrinha.py
+    assert not [n for n in de_la if not 385 <= n < 399 and junto(TRA[n]) not in novo]
     assert not [n for n, t in TRA.items() if n not in de_la | {414} and junto(t) not in tudo]
     assert set(TRA) == {int(n) for n in re.findall(r"@(\d+)", D)}
 
