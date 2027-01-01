@@ -110,6 +110,7 @@ PROVAS = {
     "chegada-iwd": ("P50", "cena_chegada", ["--base", str(SAVES / "id1006")]),
     "plano-de-bolso": ("P176", "plano_de_bolso", ["--base", str(SAVES / "trono")]),
     "imoen-epilogo": ("P50 P82", "imoen_epilogo", []),
+    "aerie-recusada": ("P35 P151", "aerie_recusada", []),
     "feiticos-originais": ("P398 P399 P400", "feiticos_originais", []),
     "animais": ("P154", "animais", ["--magia", "sppr402,sppr501,sppr602,sppr604"]),
     "sem-flecha": ("P154", "sem_flecha", []),

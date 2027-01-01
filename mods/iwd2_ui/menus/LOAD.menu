@@ -122,6 +122,7 @@ menu
 		actionScroll "onScroll(length(gameSaves.files) - 5)"
 		action
 		"
+			if uvAparCarregou then uvAparCarregou(gameSaves.isImporting) end
 			loadScreen:LoadGame(gameSaves.files[currentPage + 1].fileName)
 		"
 	}
@@ -226,6 +227,7 @@ menu
 		actionScroll "onScroll(length(gameSaves.files) - 5)"
 		action
 		"
+			if uvAparCarregou then uvAparCarregou(gameSaves.isImporting) end
 			loadScreen:LoadGame(gameSaves.files[currentPage + 2].fileName)
 		"
 	}
@@ -330,6 +332,7 @@ menu
 		actionScroll "onScroll(length(gameSaves.files) - 5)"
 		action
 		"
+			if uvAparCarregou then uvAparCarregou(gameSaves.isImporting) end
 			loadScreen:LoadGame(gameSaves.files[currentPage + 3].fileName)
 		"
 	}
@@ -434,6 +437,7 @@ menu
 		actionScroll "onScroll(length(gameSaves.files) - 5)"
 		action
 		"
+			if uvAparCarregou then uvAparCarregou(gameSaves.isImporting) end
 			loadScreen:LoadGame(gameSaves.files[currentPage + 4].fileName)
 		"
 	}
@@ -538,6 +542,7 @@ menu
 		actionScroll "onScroll(length(gameSaves.files) - 5)"
 		action
 		"
+			if uvAparCarregou then uvAparCarregou(gameSaves.isImporting) end
 			loadScreen:LoadGame(gameSaves.files[currentPage + 5].fileName)
 		"
 	}

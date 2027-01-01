@@ -4,10 +4,22 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Junta trab-tel-visao: carregar esquece o que ficou por entregar, filtro dos talentos, recusas de recrutável (P35, P151)
+- FONTES-SEM-USO: páginas da morte ja aplicadas
+- P35, P151: recusas_de_recrutavel.py diz quem some quando leva um não no convite; prova da Aerie recusada no circo
+- P324: placar solo no Legado registrado, criterio mantido; teste de batidas vindo das frentes
+- Provas escolhem o mago e os arquivos pelo conteúdo, não pelo nome que o SCS sorteia (P391, P84)
+- Interface: carregar outro jogo esquece o que estava por entregar
+- Provar_final: sub-racas-texto so conta onde o 2460 esta posto
+- Provar_final: o veredito de sub-racas-texto também conta; rodava e ninguém o lia
+- Provar_final: o veredito das remocoes-texto conta na saida
+- P154: o texto de quem derruba proteção entra nas leituras finais
+- Merge branch 'trab-tel-visao'
+- Remocoes_no_texto.py executável
+- P154, P176: texto de quem derruba proteção igual ao arquivo (6 errados viram 0, remocoes_no_texto.py); Rasaad e capítulo 8 conferidos
 - Foto_jogo: 9 s até a tela de criação; com 4 s a prova equipe ficava no menu
 - P391: a prova dos estados so conta golpe do gênio (um lobo bateu no alvo) e da tempo ao bardo
 - Bateria: plano de bolso, Imoen no epilogo, feitiços originais, animais e sem flecha
-- Merge branch 'trab-tel-visao'
 - P166: a queda da fila suja so acontece carregando pelo console; o caso sai da bateria
 - Merge branch 'main' into trab-tel-visao
 - P176: Plano de Bolso volta depois da carga, provado; raio na Dynaheir fechado; ler_roteiro.py descompila sem escrever no jogo

@@ -4,6 +4,8 @@ import struct
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import medir_estados as me  # noqa: E402
 import provar_estados as p  # noqa: E402
@@ -23,6 +25,36 @@ def test_so_petrifica_e_a_conta_do_que_ele_lancou():
     gasto = bytearray(d)
     struct.pack_into("<I", gasto, 0x2DC + 12, 0)
     assert p.lancou(bytes(gasto)) == 1
+
+
+def mago(roteiro, nivel=20, lugares=6, anim=0x6210):
+    b = bytearray(cre(magias=[("SPWI605", 1)] * lugares))
+    b[0x234], b[0x273] = nivel, 1
+    struct.pack_into("<H", b, 0x28, anim)
+    p.nome_em(b, p.SCRIPTS[-1], roteiro)
+    return bytes(b)
+
+
+class Jogo:
+    def __init__(self, **arq):
+        self.arq = {k.replace("__", "#"): v for k, v in arq.items()}
+
+    def nomes(self, ext):
+        return [k for k, v in self.arq.items() if (v[:2] == b"SC") == (ext == "bcs")]
+
+    def ler(self, nome, ext):
+        return self.arq.get(nome)
+
+
+def test_o_mago_sai_do_conteudo_e_nao_do_nome():
+    petrifica, outro = b"SC 2604", b"SC 2609"
+    todos = {f"dw#mg{i}.bcs" for i in (149, 2, 3, 4)}
+    gente = dict(fsmage04=mago("DW#MG149"), abmago=mago("DW#MG2"), aalich=mago("DW#MG3", anim=0x7F0D), aanovo=mago("DW#MG4", nivel=14))
+    sorteado = Jogo(**gente, dw__mg149=outro, dw__mg2=petrifica, dw__mg3=petrifica, dw__mg4=petrifica)
+    assert p.mago_que_petrifica(sorteado, todos) == ("abmago", "dw#mg2")  # o caso da _prova-zero
+    assert p.mago_que_petrifica(Jogo(**gente, dw__mg149=petrifica, dw__mg2=petrifica), todos) == ("fsmage04", "dw#mg149")  # havendo, o de sempre
+    with pytest.raises(LookupError):  # sem o roteiro de antes nao ha com que comparar
+        p.mago_que_petrifica(sorteado, {"dw#mg149.bcs"})
 
 
 def test_o_contador_entra_no_fim_do_feitico():

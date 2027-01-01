@@ -282,6 +282,18 @@ def juntos(classe, quais):
     return [sorted(v) for v in g.values() if len(v) > 1]
 
 
+# o SCS sorteia, a cada instalacao, qual peca de preparo cada mago recebe: a que sobra muda com a montagem, e lista-la por nome parou o 2750 no ensaio de 01/01/2027
+PREPARO = re.compile(r"dw#(cc|dt|ms|sq|tg)\d+b?$")
+SOBROU = "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso"
+
+
+def por_uso(motivos, r):
+    """os motivos desta montagem: peca de preparo com nome sai se ninguem a usa e fica se alguem usa, diga a lista o que disser"""
+    b = r["base"]
+    fixos = {n: m for n, m in motivos.get("soltos", {}).items() if not PREPARO.match(n)}
+    return motivos | {"soltos": fixos | {n: SOBROU for n in b.spl if PREPARO.match(n) and n not in r["vivo"] and b.nome(n)}}
+
+
 def levantar(jogo):
     b = Base(jogo)
     b.pasta = jogo
@@ -347,7 +359,7 @@ def main(argv=None):
     o = ap.parse_args(argv)
     r = levantar(o.jogo)
     b, usa, vivo = r["base"], r["usa"], r["vivo"]
-    motivos = json.loads(o.motivos.read_text()) if o.motivos.exists() else {}
+    motivos = por_uso(json.loads(o.motivos.read_text()) if o.motivos.exists() else {}, r)
     soltos = sorted(n for n in b.spl if n not in vivo and n not in r["tinta"])
     com_nome = [n for n in soltos if b.nome(n)]
     print(f"{len(b.spl)} feiticos: {len(r['tinta'])} de tinta (uma por cor), {collections.Counter(r['oque'][n] for n in b.spl if n not in r['tinta'])}")

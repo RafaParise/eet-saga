@@ -111,6 +111,14 @@ def test_so_os_que_pode_e_o_texto_diz_o_que_falta():
     assert x[0] == "true" and x[1].endswith("||Falta: bárbaro.")
 
 
+def test_trocar_o_filtro_nao_troca_o_talento_escolhido():
+    """Achado do Duet de 27/12: a linha e uma posicao na lista mostrada; refeita a lista, ela apontava para outro talento"""
+    pega = "local function escolhido() return uvTalLinha and uvTal[uvTalVistos[uvTalLinha]].n or 'nada' end local pode, falta "
+    pega += "for _, t in ipairs(uvTal) do local x = uvTalEstado(t) == 'pode' if x then pode = t.n elseif not pode and not falta then falta = t.n end end assert(pode and falta) "
+    assert roda(ABRE + pega + "clica(pode, 1) print(escolhido() == pode) uvTalSoPode = true uvTalFiltra() print(escolhido() == pode, #uvTalVistos < #uvTal) uvTalSoPode = false uvTalFiltra() print(escolhido() == pode) "
+                "clica(falta, 1) uvTalSoPode = true uvTalFiltra() print(escolhido())") == ["true", "true\ttrue", "true", "nada"]
+
+
 def test_sem_ponto_o_filtro_desliga_e_mostra_os_que_ela_tem():
     assert roda(ABRE + "uvTalSoPode = true glob.UVQE169 = 2 uvTalFiltra() print(uvTalRestam(), #uvTalVistos, uvTal[uvTalVistos[1]].n) uvTalAbre() print(uvTalSoPode, #uvTalVistos == #uvTal)") == ["0\t1\t69", "false\ttrue"]
 

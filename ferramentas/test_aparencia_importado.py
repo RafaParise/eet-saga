@@ -82,3 +82,11 @@ def test_lista_dos_prontos_le_corpo_e_cores_da_ficha():
     struct.pack_into("<I", b, 0x64 + 0x28, 0x5301)
     b[0x64 + 0x2C:0x64 + 0x33] = bytes((68, 66, 57, 65, 136, 69, 196))
     assert '["Ana\\"X"] = { modelo = 21249, M = 68, N = 66, P = 57, S = 65, L = 136, A = 69, H = 196 },' in equipe_padrao.lista_lua([bytes(b)]).decode()
+
+
+def test_carregar_outro_jogo_esquece_o_que_estava_por_entregar():
+    """Achado do Duet de 27/12: o pedido feito num jogo caia no save carregado depois, que tem gente com o mesmo nome"""
+    import iwd2_menus  # noqa: PLC0415
+    assert roda("uvAparEntrega('Rafael', { 'X' }) uvAparEntrega('Ana', { 'Y' }) uvAparCarregou(1) print(#uvFila) uvAparCarregou(0) print(#uvFila)") == ["2", "0"]
+    botoes = [b for b in iwd2_menus.menus()["LOAD"].split("button\n") if "loadScreen:LoadGame(" in b]
+    assert len(botoes) == 5 and all(b.index("uvAparCarregou(gameSaves.isImporting)") < b.index("loadScreen:LoadGame(") for b in botoes)

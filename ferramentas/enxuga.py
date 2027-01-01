@@ -248,6 +248,7 @@ def citados(pastas):
 
 def planejar(jogo, motivos, saves):
     r = fr.levantar(jogo)
+    motivos = fr.por_uso(motivos, r)
     b, l, usa = r["base"], r["base"].l, r["usa"]
     bif = {n for n, t in l.jogo.recursos if t == TIPOS["spl"]}
     muda = trocas(r, motivos, bif)

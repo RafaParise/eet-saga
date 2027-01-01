@@ -185,12 +185,13 @@ function uvTalEstado(t)
 end
 
 function uvTalFiltra()
-  uvTalVistos = {}
+  local era = uvTalLinha and uvTalVistos[uvTalLinha] -- a linha e posicao na lista mostrada: refeita a lista, a escolha volta pelo talento
+  uvTalVistos, uvTalLinha = {}, nil
   for i, t in ipairs(uvTal) do
     local e = uvTalEstado(t)
     if not uvTalSoPode or e == 'pode' or uvTalMarcado[t.n] or uvTalTem(t.n) > 0 then uvTalVistos[#uvTalVistos + 1] = i end
+    if i == era and uvTalVistos[#uvTalVistos] == i then uvTalLinha = #uvTalVistos end
   end
-  if uvTalLinha and not uvTalVistos[uvTalLinha] then uvTalLinha = nil end
 end
 function uvTalAbre()
   uvTalMarcado, uvTalLinha = {}, nil

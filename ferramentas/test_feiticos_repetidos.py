@@ -129,3 +129,11 @@ def test_lancados_casos_de_borda():
     assert f.lancados((ac(31, 3860) + tr).replace(b"\n", b"\r\n"), i, g) == {3860, 3671}
     assert f.lancados(ac(31, 3860), {31: {"s"}}, {}) == f.lancados(ac(31, 3860), {31: set()}, {}) == f.lancados(ac(999, 3860), i, g) == f.lancados(b"", {}, {}) == set()
     assert [f.lancados(ac(31, n), i, {}) for n in (-1, 0, 999999)] == [{-1}, {0}, {999999}]
+
+
+def test_peca_de_preparo_do_scs_se_decide_pelo_uso_e_nao_pela_lista():
+    class B:
+        spl = {"dw#cc10": b"", "dw#tg2": b"", "dw#tg3b": b"", "dw#de12": b"", "outro": b""}
+        nome = staticmethod(lambda n: "" if n == "dw#tg3b" else "Armadura")
+    m = f.por_uso({"soltos": {"dw#cc10": "sai: lista velha", "dw#de12": "sai: sem nome"}, "x": 1}, {"base": B, "vivo": {"dw#cc10"}})
+    assert set(m["soltos"]) == {"dw#tg2", "dw#de12"} and m["soltos"]["dw#tg2"].startswith("sai") and m["x"] == 1

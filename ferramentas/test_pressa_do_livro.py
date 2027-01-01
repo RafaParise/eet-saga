@@ -77,10 +77,15 @@ def test_componente_duas_vezes_da_no_mesmo(tmp_path):
     (t / "chitin.key").write_bytes(k)
     shutil.copy(COPIA / "lang/pt_BR/dialog.tlk", t / "lang/pt_BR/dialog.tlk")
     (t / "lang/en_US").symlink_to("pt_BR")
+    velhos = COPIA / "univo_eet/backup/2400"  # copia que ja tem o 2400: os arquivos de antes dele
+    guardados = {p.name.lower(): p.read_bytes() for p in velhos.iterdir() if p.is_file()} if velhos.is_dir() else {}
     for n, e in [(n, "itm") for n in ITENS] + [(n, "spl") for n in MAGIAS] + [("kitlist", "2da")]:
-        (t / f"override/{n}.{e}").write_bytes(l.ler(n, e))
+        d = guardados.get(f"{n}.{e}") or l.ler(n, e)
+        if d:  # o SCS sorteia pecas e o 2750 tira as repetidas: nem toda copia tem o dw#cc13b
+            (t / f"override/{n}.{e}").write_bytes(d)
     antes = {p.name: p.read_bytes() for p in (t / "override").iterdir()}
-    assert len(faltas(Leitor(t))) > 10
+    ha = " ".join(faltas(Leitor(t)))
+    assert all(x in ha for x in ("uvpressa.txt", ".itm encurta", ".spl encurta"))  # ha o que consertar, em item e em feitico
     shutil.copy(LIB / "pressa_do_livro.tph", t / "univo_eet/lib")
     inc = "INCLUDE ~univo_eet/lib/pressa_do_livro.tph~\n"
     (t / "m.tp2").write_text("BACKUP ~univo_eet/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)

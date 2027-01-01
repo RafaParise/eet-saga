@@ -1210,7 +1210,7 @@ def saves(nome):
         if grava:
             faz, texto = f"currentSave = currentPage + {i + 1}\nInfinity_PushMenu('SAVE_NEWSAVE')", '"SAVE_BUTTON"'
         else:
-            faz, texto = f"loadScreen:LoadGame({v}.fileName)", "lua \"getUiString(gameSaves.isImporting ~= 1 and 'LOAD_BUTTON' or 'IMPORT_BUTTON')\""
+            faz, texto = f"if uvAparCarregou then uvAparCarregou(gameSaves.isImporting) end\nloadScreen:LoadGame({v}.fileName)", "lua \"getUiString(gameSaves.isImporting ~= 1 and 'LOAD_BUTTON' or 'IMPORT_BUTTON')\""
         s += botao(texto, 627, 89 + y, faz, f'clickable lua "{v} ~= nil"', rola)
         apaga = f"popup2Button(15305, 'DELETE_BUTTON', function() {nome.lower()}Screen:DeleteGame({v}.slotIndex) end)"
         s += botao('"DELETE_BUTTON"', 627, 130 + y, apaga, f'clickable lua "{v} ~= nil{" and currentPage > 0" if grava and i == 0 else ""}"', rola)

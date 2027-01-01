@@ -61,3 +61,21 @@ def test_nenhuma_escondida_e_uma_linha_por_magia(tudo):
 def test_curas_sao_as_do_iwd1(tudo):
     from lojas_itens import Leitor
     assert {z[0] for z in g.curas(tudo[1], Leitor(IWD1)) if not z[5]} == set()
+
+
+def test_batidas():
+    """a partir da prova feita nas frentes do univo-core; la a duracao passava sempre do fim da luta e o prazo ficava sem prova"""
+    def b(op, dentro=(), **k):
+        return list(g.batidas({"op": op, "quando": 0, "dur": 300, "p1": 1, "p2": 0, "fundo": 5, "esp": 0} | k, dentro))
+    ataques = lambda n: [{"op": 1, "p2": 1, "fundo": 6, "p1": n}]  # noqa: E731
+    fim = g.LUTA
+    assert b(272) == list(range(fim)) and b(272, dur=10) == b(272, dur=10, quando=10) == list(range(10))
+    assert b(272, dur=10, quando=1) == list(range(fim))  # permanente: a duracao nao conta
+    assert b(272, p1=2, p2=2, dur=3) == [0, 0, 1, 1, 2, 2] and b(272, p1=4, p2=3, dur=10) == [0, 4, 8] and b(272, p2=99) == []
+    assert b(333, p1=5, esp=3) == [0, 3, 6, 9, 12] and b(333, p1=2) == [0, 6] and b(333, p1=0) == [0]
+    assert b(333, p1=100, esp=50) == [0, 50, 100]  # para no fim da luta
+    for op in (111, 122):
+        assert b(op, p1=3) == [0, 6, 12] and b(op, p1=0, dur=18) == [0, 6, 12]
+        assert b(op, ataques(3), p1=7) == [0, 0, 0, 6, 6, 6, 12] and b(op, ataques(8), p1=0, dur=12) == [0, 0, 6, 6]  # 8 = 2,5 ataques
+        assert b(op, [ataques(3)[0] | {"fundo": 7}], p1=2) == [0, 6]  # ataque de outra arma, mais funda, nao conta
+    assert b(12) == b(146) == [0]

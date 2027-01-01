@@ -209,6 +209,8 @@ function uvAparEntrega(nome, acoes, vaga, ouro)
   for i = #uvFila, 1, -1 do if uvFila[i].nome == nome and uvFila[i].novo then table.remove(uvFila, i) end end
   if #acoes > 0 then uvFila[#uvFila + 1] = { nome = nome, acoes = acoes, vaga = vaga, ouro = ouro, novo = naCriacao() } end
 end
+-- botao Carregar: o que ficou por entregar era do jogo de antes, e o save novo pode ter gente com o mesmo nome. Importar personagem (1) nao troca de jogo
+function uvAparCarregou(importando) if importando ~= 1 then uvFila = {} end end
 -- Pronto da janela dentro do jogo; na criacao a pessoa ainda nao existe e a entrega espera o Aceitar
 function uvAparPronto()
   if naCriacao() then return end

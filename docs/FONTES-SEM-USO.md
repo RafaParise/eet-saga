@@ -98,3 +98,37 @@ Nomes errados achados no caminho, CORRIGIDOS em `correcoes_tlk.json`: 269185 "Go
 **RASTROS-E-PROJETEIS, contra a leva 21.** O que trava o jogo não existe nela: cor de faísca 0 ou 13 em diante (efeito 41 em 4 arquivos e 88 projéteis com faísca, todos de 1 a 12); cometa só no `comet`, do jogo original. O resto é consulta para desenho novo.
 
 **ALINHAMENTO-POR-ATOS.** Nada a mudar: nos jogos da saga só a reputação muda por atos. A troca de alinhamento (2200) é regra nossa, sem número de jogo para comparar; o único mod que faz o mesmo (Virtue) não publica os números.
+
+## Entregas antigas que ninguém citava, contra a leva 21 (01/01/2027, só por leitura)
+
+| Fonte e achado | Pedido | Situação |
+|---|---|---|
+| CONTRAFEITICOS, o texto de quem derruba proteção | P154 | Novo `ferramentas/remocoes_no_texto.py`: 12 magias, a lista do texto contra o que o arquivo tira (tipo, nível e o poder que atravessa imunidade). Eram 6 erradas: Raio Rubi, Perfurar Escudo e Golpe de Feitiço com a lista velha colada na nova (oito nomes repetidos), resto solto no Chicote de Khelben, Invisibilidade em Massa ausente nas duas Visão Verdadeira. CORRIGIDO em `correcoes_tlk.json`: com ele, 0. As listas do Fender, da Palavra Secreta, do Ataque de Feitiço, do Perfurar Magia, do Oráculo e do Detectar Ilusões estão certas |
+| CONTRAFEITICOS 4, Palavra Secreta é do 4º e o efeito tem poder 5 | P154 | é de propósito: com poder 4 o Globo de Invulnerabilidade a barraria. O Golpe de Feitiço tem poder 10 e por isso é o único que tira o Escudo Antimagia (imune aos poderes 1 a 9); o texto não dizia, agora diz |
+| ESTADO-ESQUECIDO N1, a missão do Rasaad para quando o romance vence o prazo | P176 | consertado: as duas conversas da missão pedem `!Global("RASAAD_ROMANCE","GLOBAL",1)` |
+| ESTADO-ESQUECIDO N2, Neira morta antes da conversa deixa o Rasaad sem enredo | P176 | consertado: há uma fala para `Dead("NEIRA")`, e ela põe `RASAAD_PLOT` em 1 |
+| ESTADO-ESQUECIDO N3, o capítulo pula para 8 ainda no Baldur's Gate 1 | P176 | NÃO há caminho por roteiro: dos 31 arquivos que avançam o capítulo, só o `BDCUT10` (abertura do Siege of Dragonspear) vai do 7 ao 8, e quem o chama é o `BD0021`, com `bd_plot` de 61 a 63; os do BG1 pedem o capítulo anterior ou gastam a própria condição |
+| ESTADO-ESQUECIDO N4 e N5, variáveis de quem morre e dias da Jaheira | P176 | relatos de 2013 na versão 1.2; N4 só se vê em partida, N5 é só texto |
+| DEFESA-DOS-MONSTROS, ANIMAIS-2, POCOES-E-VARINHAS-2, MAGIAS-FRACAS-2 | P310, P338, P336 | dão número de livro, não defeito: servem a quem faz as tabelas desses pedidos |
+
+## Revisões do Duet de 27 e 28/12 que ninguém tinha lido (01/01/2027, só por leitura)
+
+**DUET-REVISAO-INTERFACE.** Quatro achados, conferidos no código de hoje:
+
+| Achado | Situação |
+|---|---|
+| 1. O que ficou por entregar (talento, perícia, cor, ouro do Rupert) caía no save carregado depois, em quem tivesse o mesmo nome | CORRIGIDO: o botão Carregar esquece a fila (`uvAparCarregou`), menos ao importar personagem. Com teste; falta ver em jogo |
+| 2. Trocar o filtro da janela de talentos trocava o talento escolhido | CORRIGIDO: a escolha acompanha o talento. Com teste |
+| 3. Quatro opções da LeUI sem tradução em Jogabilidade | NÃO é defeito: elas só existem na lista de Gráficos, que as traduz ao abrir |
+| 4. Na interface clássica a janela do diário (1760) abre sem fundo | ABERTO, com a EET: o código confirma, só atinge quem desinstalar a `iwd2_ui` |
+
+As cinco suspeitas da revisão continuam por medir em jogo.
+
+**DUET-RECRUTAMENTO-SEM-PROVA.** O item 4, recusar o convite, não tinha prova nenhuma. Novo `ferramentas/recusas_de_recrutavel.py`: segue cada "não" até o fim da conversa e diz o que a pessoa faz. Na leva 21, 198 conversas com convite; em 11 casos alguém vai embora, e 10 têm motivo escrito no programa. Sobra um:
+
+| Caso | Pedido | Situação |
+|---|---|---|
+| Aerie, na tenda, com o Kalah vivo: "Estou indo embora" (falas 3 e 50) | P35, P151 | NA FILA: `provar_aerie_recusada.py`. O roteiro da AR0607 a chama de volta depois do Kalah; falta ver se acha quem saiu por `EscapeArea`. Se não achar, o conserto é ela ficar no lugar, como na resposta "espere aqui" |
+
+Sem prova ainda, do mesmo arquivo: briga entre dois quando um é convidado, quem espera quando a saga troca de jogo, romance com dispensa no meio, casal com uma vaga só, morto enquanto espera.
+**CONSERTO-PAGINAS-DA-MORTE** já está aplicado no `univo_vidente` (@623). **DUVIDAS-P293 e REGRAS-QUE-FALTAM** são do univo-core; não conferidas aqui. **DUET-MODS-HISTORIA 1 a 5** são conteúdo novo: versão 2.

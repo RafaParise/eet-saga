@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provar_estados.py - P391, componente 2790, em partida: o roteiro muda de verdade com o estado que voltou? Antes e depois na mesma rodada, no lugar aberto (BG5600).
 
-  mago   roteiro do SCS (dw#mg149), so com 6 Carne para Pedra na memoria, contra um da equipe: imune (Protecao contra Petrificacao), o velho repete e o novo para no 1o;
+  mago   roteiro do SCS (dw#mgNNN; quem e o mago, mago_que_petrifica escolhe), so com 6 Carne para Pedra na memoria, contra um da equipe: imune (Protecao contra Petrificacao), o velho repete e o novo para no 1o;
          contra quem nao tem o estado mas nao vira pedra (efeito 101), o novo continua a lancar (controle: a pergunta nao calou o mago). O roteiro so petrifica quem tem salvaguarda acima de 6: alvo com 20
   genio  Nazramu ferido: em nevoa, o velho ataca; o novo nao ataca enquanto ela dura. Conta ATAQUES (roteiro no alvo): em nevoa o golpe acerta com 0 de dano
   bodhi  vida que volta por segundo, com o anel dobrado e com um so
@@ -92,6 +92,22 @@ def so_petrifica(d):
     return bytes(b)
 
 
+def mago_que_petrifica(l, tem_antes):
+    """(ficha, roteiro): mago de gente, nivel 20, 6 lugares no 6o circulo, com roteiro do SCS que lanca Carne para Pedra (2604) e que o 2790 mudou.
+    Pelo conteudo: o SCS sorteia as magias a cada instalacao, e na _prova-zero o dw#mg149 do fsmage04 nao tem a 2604 (01/01/2027)"""
+    for n in sorted(l.nomes("cre"), key=lambda n: (n != "fsmage04", n)):
+        d = l.ler(n, "cre")
+        if not d or len(d) < 0x2D4 or d[0x234] != 20 or d[0x273] != 1 or not 0x6000 <= struct.unpack_from("<H", d, 0x28)[0] < 0x6300:
+            continue
+        o, m = struct.unpack_from("<II", d, 0x2B0)
+        if sum(d[z:z + 5].lower() == b"spwi6" for z in range(o, o + 12 * m, 12)) < 6:
+            continue
+        for s in (d[o:o + 8].split(b"\0")[0].decode("latin1").lower() for o in SCRIPTS):
+            if s.startswith("dw#mg") and f"{s}.bcs" in tem_antes and b"2604" in (l.ler(s, "bcs") or b""):
+                return n, s
+    raise LookupError("nenhum mago de nivel 20 com roteiro que lance Carne para Pedra: a prova do mago nao mede nada nesta copia")
+
+
 def lancou(cre):
     o, n = struct.unpack_from("<II", cre, 0x2B0)
     return sum(1 for z in range(o, o + 12 * n, 12) if cre[z:z + 7].lower() == b"spwi604" and not struct.unpack_from("<I", cre, z + 8)[0] & 1)
@@ -111,9 +127,11 @@ def montar(copia):
         return bytes(b)
     baf = lambda texto: b"SC\n" + ep.compilar(copia, texto) + b"SC\n"  # noqa: E731
     arq = {f"{n}.cre": cheio(n, lado) for n, lado in {"uvqalvo": EQUIPE, "uvqi1": INIMIGO, "uvqi2": INIMIGO, "uvqi3": INIMIGO}.items()}
-    mago = so_petrifica(l.ler("fsmage04", "cre"))
-    for n, s in {"uvqmv": "uvmagov", "uvqmn": "dw#mg149"}.items():
-        arq[f"{n}.cre"] = ficha(mago, n, INIMIGO, {"dw#mg149": s}, (400, 400), ("dw#mg149",))
+    quem, dele = mago_que_petrifica(l, {p.name.lower() for p in (copia / "univo_eet/backup/2790").iterdir()})
+    print(f"mago da prova: {quem}, roteiro {dele}")
+    mago = so_petrifica(l.ler(quem, "cre"))
+    for n, s in {"uvqmv": "uvmagov", "uvqmn": dele}.items():
+        arq[f"{n}.cre"] = ficha(mago, n, INIMIGO, {dele: s}, (400, 400), (dele,))
     genio = l.ler("bdnazram", "cre")
     for n, s in {"uvqgv": "uvgeniov", "uvqgn": "bddjinno"}.items():
         arq[f"{n}.cre"] = depressa(ficha(genio, n, INIMIGO, {"bddjinno": s}, (30, 83)))
@@ -123,7 +141,7 @@ def montar(copia):
     bardo[0x52] = 256 - 20
     struct.pack_into("<h", bardo, struct.unpack_from("<I", bardo, 0x2B8)[0] + 4, -1)  # de escudo nao se puxa o arco (31/12: preso no lugar com a espada, 0 golpe)
     arq["uvqeld.cre"] = depressa(bardo)
-    arq["uvmagov.bcs"] = guardado(copia, "dw#mg149.bcs")
+    arq["uvmagov.bcs"] = guardado(copia, f"{dele}.bcs")
     arq["uvgeniov.bcs"] = l.ler("bddjinno", "bcs").replace(b"BDGASFOR", b"UVGASFOR")
     arq["uvbardov.bcs"] = guardado(copia, "bdeldotc.bcs")
     arq["uvgasfor.spl"] = com_conta(guardado(copia, "bdgasfor.spl").replace(b"BDGASFOR", b"UVGASFOR"), "UVNEVOAV")
