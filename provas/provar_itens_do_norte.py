@@ -2,7 +2,7 @@
 """provar_itens_do_norte.py - P289, em partida, numa COPIA com o componente 1970: na volta de cada Icewind Dale, o que nao veio aparece a venda, uma vez so, e o que veio nao (univo-core, 27/12/2026)
 A equipe recebe um item do Norte de cada viagem (o que VEIO), a volta e avisada pela variavel de verdade (UVVOLTOU1, UVVOLTOU2) e a conta e a do jogo (uma criatura, a cada 6 s: por isso as esperas). Depois ela passa por uma loja de cada jogo:
 Ferraria (BG1), Waizahb (SoD), Ribald (BG2) e a taverna de Saradush (ToB), e COMPRA um item pela tela em cada uma, com foto antes e depois (28/12). As lojas sao lidas DENTRO do save (BALDUR.SAV), por codigo:
-cada copia esperada uma vez, nem a mais nem repetida; o que veio e o comprado em nenhuma; encomenda em nenhuma.
+cada copia esperada uma vez, nem a mais nem repetida; o que veio e o comprado em nenhuma, nem nas lojas dos jogos anteriores (Duet, 30/12: a copia seguia la); encomenda em nenhuma.
 Com --controle a copia do jogo NAO tem o componente: nada do Norte pode aparecer.
 Uso: ~/.cache/eet-vaga.sh python3 provar_itens_do_norte.py COPIA DESTINO [--tph ARQ] [--controle] [--so-comparar]      ~6 min. OLHAR as fotos taerum, bdwaizah, ribald e sarbar01, e as -comprou.
 Saida 0 = certo; 1 = diferente; 2 = sem prova
@@ -53,7 +53,9 @@ def escolher(tph, l):
         so_um = lambda o: not l or sum(l.txt(ler_itm(l.ler(de[o], "itm"))["ident"]) in n for n in nomes) == 1  # noqa: E731, B023
         # primeiro os de varias cargas: eram os que entravam com estoque 0 e sumiam da loja aberta (29/12/2026)
         cargas = lambda o: int(re.search(rf'AddStoreItem\("{loja}","{de[o]}",(\d+)', tph)[1])  # noqa: E731, B023
-        compra[loja] = next(o for o in sorted(pode(loja, 1 if k < 2 else 2), key=lambda o: cargas(o) < 2) if o not in veio and o not in compra.values() and so_um(o))
+        antes = lambda o: any(de[o] in lojas[s] for *_, s in VISITA[:k])  # noqa: E731, B023
+        # e, antes disso, os que uma loja ja visitada tambem vende: comprados aqui, tem de sair de la (01/01/2027)
+        compra[loja] = next(o for o in sorted(pode(loja, 1 if k < 2 else 2), key=lambda o: (not antes(o), cargas(o) < 2)) if o not in veio and o not in compra.values() and so_um(o))
     return *veio, compra
 
 
@@ -127,6 +129,7 @@ def comparar(tph, saves, veio, compra, encomendas, controle=False):
         if not controle:
             fora.add(de[compra[loja]])
             ruim += [f"SEM PROVA: {jogo}, {loja}: {o} nao foi comprado" for o in [compra[loja]] if de[o] not in equipe]
+            ruim += [f"{jogo}, {loja}: comprado e ainda a venda em {s}: {sorted(fora & set(lojas.get(s, ())))}" for *_, s in VISITA[:k - 1] if fora & set(lojas.get(s, ()))]
         norte = {i: q for i, q in lojas.get(loja, {}).items() if i in de.values()}
         certo = set() if controle else quer[loja] - fora
         if k == 1:  # a 2a viagem ainda nao aconteceu

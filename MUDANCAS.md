@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Recusa na hora e usa o save certo (P50)
+- Provar_descanso: com verba curta a lista que mistura quase nunca mistura; a prova calcula a chance antes de acusar (P239, P240)
 - P355 e P357: fotos olhadas, dois defeitos anotados
 - Falas em dia
 - P84: a montagem do zero não para mais nos arcos das racas que o 1070 ja pôs (são nossos)

@@ -29,6 +29,7 @@ def test_escolhe_e_compara():
     for s, diz in ((saves(salvou3=({"ribald": Counter(["uvk006", "uvk008"])}, {"uvk005"})), "faltam 1"), (saves(salvou2=({"bdwaizah": Counter(["uvk006", "uvk001"])}, {"uvk003"})), "a mais"),
                    (saves(salvou4=({"sarbar01": Counter(["uvk006", "uvk006", "uvk008"])}, {"uvk007"})), "repetidos"), (saves(salvou2=({"bdwaizah": Counter(["uvk006", "zz"])}, {"uvk003"})), "encomenda"),
                    (saves(salvou4=({"sarbar01": Counter(["uvk006", "uvk008", "uvk003"])}, {"uvk007"})), "a mais"),  # comprado no SoD e de novo a venda em Saradush
+                   (saves(salvou4=({"sarbar01": Counter(["uvk006", "uvk008"]), "ribald": Counter(["uvk007"])}, {"uvk007"})), "ainda a venda em ribald"),
                    (saves(salvou1=({"taerum": Counter(["uvk003", "uvk006"])}, set())), "SEM PROVA"), (saves(salvou4=({"sarbar01": Counter(["uvk006", "uvk008"])}, set())), "SEM PROVA")):
         assert any(diz in x for x in certo(s)), diz
     assert certo({k: ({}, set()) for k in saves()}, controle=True) == [] and certo(saves(), controle=True)

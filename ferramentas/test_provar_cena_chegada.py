@@ -132,6 +132,18 @@ def test_base_que_nao_e_save_na_id1006_nem_abre_o_jogo(tmp_path):
         assert r.returncode == 1 and "nao e um save na ID1006" in r.stderr, r.stderr
 
 
+def test_recusa_o_save_de_depois_da_conversa():
+    import struct
+
+    def gam(valor):
+        g = bytearray(0x40 + 84)
+        struct.pack_into("<II", g, 0x38, 0x40, 1)
+        g[0x40:0x40 + 13] = b"KNOW_HROTHGAR"
+        struct.pack_into("<i", g, 0x40 + 40, valor)
+        return bytes(g)
+    assert c.ja_conversou(gam(1)) and not c.ja_conversou(gam(0))
+
+
 def test_a_cena_perdida_e_a_que_a_area_marcou_e_nem_comecou():
     arma, area, cena = "UVREF armou\n", "m_sGlobalName=CHAPTER_BREAK_0,m_nValue=0\nm_sGlobalName=CHAPTER_BREAK_0,m_nValue=1\n", "m_sGlobalName=6005_LICH_SPAWN,m_nValue=1\n"
     assert c.cena_perdida(arma + area + cena + arma + area) == 2

@@ -108,7 +108,7 @@ PROVAS = {
     "captura-convidado": ("P227", "captura_convidado", SAGA),
     "telas-convidado": ("P228", "telas_convidado", SAGA),
     "retratos-convidado": ("P228", "retratos_convidado", SAGA),
-    "chegada-iwd": ("P50", "cena_chegada", ["--base", str(SAVES / "id1006")]),
+    "chegada-iwd": ("P50", "cena_chegada", ["--base", str(SAVES / "vale")]),  # o "id1006" e de depois da conversa com o Hrothgar
     "plano-de-bolso": ("P176", "plano_de_bolso", ["--base", str(SAVES / "trono")]),
     "imoen-epilogo": ("P50 P82", "imoen_epilogo", []),
     "aerie-recusada": ("P35 P151", "aerie_recusada", []),

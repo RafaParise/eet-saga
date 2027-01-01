@@ -31,6 +31,8 @@ LUTH = "uvbau1.sto"  # o baú: existe só com o univo_vidente instalado
 PROVAS = {
     "porta-dimensional": ("P26", 0, False, "conferir_p26.py", []),
     "kits": ("P206", 0, False, EET / "kits_saga.py", []),
+    "familiar-nas-lojas": ("P172", 0, False, EET / "familiar_a_venda.py", []),
+    "familiar-comprado": ("P172", 4, False, "provar_familiar_comprado.py", []),
     "escolas-luth": ("P288", 0, True, "conferir_escolas.py", ["uvluth1", "uvluth2"]),
     "contrafeiticos": ("P179", 20, False, "contrafeiticos_na_final.py", []),
     "resistencias": ("P163", 4, False, EET / "provar_resistencias.py", []),

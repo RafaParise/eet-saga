@@ -3,8 +3,9 @@
 
 É a provar_ida_ao_vale.py do pc-linux (dois convidados, sem familiares) com a Dynaheir, 8ª da equipe, morta antes da conversa com o mago; o UVT3, um dos seis, morre junto, como controle (a cena da ida o ressuscita).
 Decisão do Rafael (26/12): o convidado NÃO ressuscita na ida; o corpo segue com a equipe e tem de dar para ressuscitar.
-Uso: python3 provar_morto_na_viagem.py COPIA DESTINO [--segunda] [--ressuscita] [--so-comparar]     ~4 min
-     --ressuscita: outra partida, ~2 min: carrega o save da CHEGADA que já está em DESTINO e lança Ressurreição nela, lá no Vale; grava, carrega e confere
+Uso: python3 provar_morto_na_viagem.py COPIA DESTINO [--segunda] [--ressuscita | --tudo] [--so-comparar]     ~4 min
+     --ressuscita: outra partida, ~2 min: carrega o save da CHEGADA que já está em DESTINO e lança Ressurreição nela, lá no Vale; grava, carrega e confere a convidada e a ficha dela
+     --tudo: a viagem e, se ela der 0, a ressurreição (é assim que a bateria da versão final chama)
 Saída 0 = na chegada e na volta ela está com a equipe, convidada e morta, uma vez só no save; 1 = não; 2 = sem prova
 """
 import argparse
@@ -41,6 +42,25 @@ def ler(save):
             if nome in (MORTA, CONTROLE, VIVO):
                 r.setdefault(nome, []).append((dentro, ida.c.txt(g[q + 0x18:q + 0x20]).upper(), b[0x270], bool(struct.unpack_from("<I", b, 0x20)[0] & 0x800), struct.unpack_from("<I", b, 0x2C0)[0]))
     return r
+
+
+def ficha(save):
+    """o que a morte não pode mudar na convidada: experiência, vida máxima, raça, classe, níveis e atributos (P276: ressuscitar não tira Constituição)"""
+    g = ida.v.gam_de(save).read_bytes()
+    for desloc in (0x20, 0x30):
+        o, n = struct.unpack_from("<II", g, desloc)
+        for q in range(o, o + 352 * n, 352):
+            co, ct = struct.unpack_from("<II", g, q + 4)
+            b = g[co:co + ct]
+            if ida.c.txt(b[0x280:0x2A0]).upper() == MORTA and b[0x270] == ida.FAMILIAR:
+                return {"experiência": struct.unpack_from("<I", b, 0x18)[0], "vida máxima": struct.unpack_from("<H", b, 0x26)[0], "raça e classe": tuple(b[0x272:0x274]), "níveis": tuple(b[0x234:0x237]), "atributos": tuple(b[0x238:0x23F])}
+    return {}
+
+
+def comparar_ficha(antes, depois):
+    if not antes or not depois:
+        return ["SEM PROVA: a ficha da convidada não está nos dois saves"]
+    return [f"a ressurreição mudou {k}: {v} > {depois[k]}" for k, v in antes.items() if depois[k] != v]
 
 
 def lua_viva():
@@ -97,8 +117,8 @@ def ressuscita(a, area):
         return 2
     lidas = [ler(x) for x in s]
     print("morta", lidas[0].get(MORTA), "\nviva", lidas[1].get(MORTA))
-    ruim = comparar_viva(*lidas, area)
-    print(*ruim or [f"a convidada morta ressuscita em {area} e continua convidada"], sep="\n")
+    ruim = comparar_viva(*lidas, area) or comparar_ficha(*(ficha(x) for x in s))
+    print(*ruim or [f"a convidada morta ressuscita em {area} e continua convidada, com a mesma ficha"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 
 
@@ -108,6 +128,7 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--segunda", action="store_true")
     ap.add_argument("--ressuscita", action="store_true")
+    ap.add_argument("--tudo", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.base, a.equipe = ida.BASE, ida.equipe()
@@ -136,7 +157,8 @@ def main(argv=None):
         print(nome, "(na equipe?, área, aliança, morto?, itens)", lidas[nome])
     ruim = comparar(lidas, dict(zip(ida.vi.PARADAS, (rota["de"], rota["chega"], rota["de"])))) + ["Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]
     print(*ruim or ["a convidada morta foi e voltou com a equipe, morta e uma vez só"], sep="\n")
-    return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
+    saida = 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
+    return ressuscita(a, rota["chega"]) if a.tudo and not saida else saida
 
 
 if __name__ == "__main__":

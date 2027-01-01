@@ -26,8 +26,19 @@ def test_mistura():
     dois = [(0, 0, 10), (1, 0, 10)]
     assert t.julgar({"UVD11": dois, "UVD12": dois[:1]}, MISTO, GS, poder, 6)[1] == []
     assert "o maximo e 3" in t.julgar({"UVD11": dois * 2}, MISTO, GS, poder, 6)[1][0]
-    assert "nenhuma noite" in t.julgar({"UVD11": dois[:1] * 2}, MISTO, GS, poder, 6)[1][0]
+    assert "nenhuma noite" in t.julgar({f"UVD1{k}": dois[:1] * 2 for k in range(9)}, MISTO, GS, poder, 6)[1][0]
     assert "ninguem veio" in t.julgar({"UVD11": [], "UVD12": dois}, MISTO, GS, poder, 6)[1][0]
+
+
+def test_verba_curta_quase_nao_mistura():
+    """as quatro da ID9700 com seis de nivel 1 (verba 12), contadas a mao: 2/7 (2/7 + 2/7 x 2/7) comecando pela mais fraca + 2/7 x 2/7 comecando pela segunda"""
+    poderes, pesos = [2, 7, 12, 14], [20, 20, 10, 20]
+    assert abs(t.chance_mistura(poderes, pesos, 12, 5) - (2 / 7 * (2 / 7 + 4 / 49) + 4 / 49)) < 1e-9
+    assert t.chance_mistura(poderes, pesos, 60, 5) > 0.9 and t.chance_mistura([2, 2], [1, 1], 2, 5) == 0
+    lista = {"quem": list("abcd"), "base": 2, "max": 5, "modo": 0x60, "pesos": pesos}
+    linhas, ruim = t.julgar({f"UVD1{k}": [(0, 0, 307)] for k in range(4)}, lista, GS, lambda c: poderes["abcd".index(c)], 6)
+    assert ruim == [] and "nao e defeito" in linhas[-1]
+    assert t.julgar({f"UVD1{k}": [(0, 0, 307)] * 3 for k in range(4)}, lista, GS, lambda c: poderes["abcd".index(c)], 30)[1]
 
 
 def test_dorme_pelo_botao():

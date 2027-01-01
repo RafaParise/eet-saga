@@ -24,7 +24,8 @@ import provar_encontros as e  # noqa: E402
 import provar_estresse_itens as pe  # noqa: E402
 import provar_passagem as pas  # noqa: E402
 
-BANDO, MISTURA, UMA_VEZ, NEUTRO = 0x80, 0x40, 2, 128
+BANDO, MISTURA, PESOS, UMA_VEZ, NEUTRO = 0x80, 0x40, 0x20, 2, 128
+AZAR = 0.01
 TENTA = 4  # "Voce nao pode descansar agora" passa sozinho (26/12: 5 de 16 noites recusadas no 1o clique, com a equipe junta)
 HORA = "worldScreen:GetCurrentTimeString()"
 
@@ -36,7 +37,22 @@ def descanso(d):
     if not n:
         return None
     return {"z": z, "quem": [e.res(d[z + 0x48 + 8 * j:z + 0x50 + 8 * j]).lower() for j in range(min(n, 10))], "base": base,
-            "max": struct.unpack_from("<H", d, z + 0xA4)[0], "modo": struct.unpack_from("<H", d, z + 0xAC)[0]}
+            "max": struct.unpack_from("<H", d, z + 0xA4)[0], "modo": struct.unpack_from("<H", d, z + 0xAC)[0], "pesos": list(d[z + 0xAE:z + 0xAE + min(n, 10)])}
+
+
+def chance_mistura(poderes, pesos, verba, maximo):
+    """chance de UMA noite de lista que mistura trazer dois tipos (CheckRestEncounter, lido no executavel em 01/01/2027): cada sorteada soma o poder dela; a que passa da verba encerra a noite, e se for a
+    primeira do dia vem uma so, da primeira da lista; soma igual a verba tambem encerra"""
+    def segue(soma, n, tipo):
+        if n >= maximo or soma == verba:
+            return 0
+        total = 0
+        for i, (p, w) in enumerate(zip(poderes, pesos)):
+            if (n or i) and soma + p > verba:
+                continue  # encerra; na primeira sorteada, vem uma so da primeira da lista: um tipo
+            total += w * (1 if n and i != tipo else segue(soma + p, n + 1, i))
+        return total / (sum(pesos) or 1)
+    return segue(0, 0, None)
 
 
 def clone(d, m, gs, letra):
@@ -115,7 +131,12 @@ def julgar(lido, t, gs, poder, soma):
             if len(gente) > t["max"]:
                 ruim.append(f"{a}: {len(gente)} criaturas, o maximo e {t['max']}")
     if t["modo"] & MISTURA and len(set(t["quem"])) > 1 and maior == 1:
-        ruim.append("a lista e de misturar e nenhuma noite trouxe dois tipos")
+        pesos = t.get("pesos") if t["modo"] & PESOS else None
+        azar = (1 - chance_mistura([poder(c) for c in t["quem"]], pesos or [1] * len(t["quem"]), verba, t["max"])) ** sum(map(bool, lido.values()))
+        if azar < AZAR:
+            ruim.append(f"a lista e de misturar e nenhuma noite trouxe dois tipos (por acaso, so {azar:.2%} das vezes)")
+        else:  # verba curta: 01/01/2027, seis de nivel 1 na ID9700, 44% das rodadas certas nao misturam em 4 noites
+            linhas.append(f"nenhuma noite trouxe dois tipos, e com esta verba isso acontece em {azar:.0%} das vezes: nao e defeito")
     if t["modo"] & BANDO and len(t["quem"]) > 1 and len({t["quem"][x[0]] for g in lido.values() for x in g}) == 1:
         ruim.append("so um tipo de bando em todas as noites")
     return linhas, ruim

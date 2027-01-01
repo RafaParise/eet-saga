@@ -399,7 +399,8 @@ def main(argv=None):
         com = {**com, "deixados": True}
     if a.desarmados:
         com["desarmados"] = True
-    ja_vem = "#1780 " in (a.copia / "WeiDU.log").read_text(errors="replace")  # nesta copia os convidados ja chegam desarmados: --desarmados so confere, sem instalar por cima (28/12)
+    log = a.copia / "WeiDU.log"
+    ja_vem = log.is_file() and "#1780 " in log.read_text(errors="replace")  # nesta copia os convidados ja chegam desarmados: --desarmados so confere, sem instalar por cima (28/12)
     if not a.so_comparar:
         troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("volta_do_vale.tph"), ("bg1001", "ar0406")).items()} if a.consertado else {}
         if a.desarmados and not ja_vem:

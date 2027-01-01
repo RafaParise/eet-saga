@@ -16,6 +16,7 @@ Saida 0 = a interface voltou todas as vezes; 1 = sumiu e nao voltou, ou a cena s
 import argparse
 import os
 import re
+import struct
 import sys
 import tempfile
 from pathlib import Path
@@ -105,6 +106,12 @@ EXTEND_TOP ~id1006.bcs~ ~uvperde.baf~
     return t
 
 
+def ja_conversou(g):
+    """o save (BALDUR.gam) e de depois da conversa com o Hrothgar?"""
+    o, n = struct.unpack_from("<II", g, 0x38)
+    return any(g[z:z + 32].split(b"\0")[0].upper() == b"KNOW_HROTHGAR" and struct.unpack_from("<i", g, z + 40)[0] == 1 for z in range(o, o + 84 * n, 84))
+
+
 def na_janela(log):
     """quantas vezes o guia escreveu entre a marca da chegada e a chamada da cena, por chegada"""
     return [x.count("UVLUGAR,m_nValue") for x in re.findall(r"UVJANELA,m_nValue=1\n(.*?)UVJANELA,m_nValue=2\n", log, re.S)]
@@ -184,6 +191,8 @@ def main(argv=None):
     gam = o.base / "BALDUR.gam"  # 29/12: a pasta-mae no lugar do save abriu o jogo na lista vazia, duas vezes
     if not o.so_comparar and (not gam.is_file() or gam.read_bytes()[0x40:0x46].upper() != b"ID1006"):
         sys.exit(f"SEM PROVA: --base nao e um save na ID1006: {o.base}")
+    if not o.so_comparar and ja_conversou(gam.read_bytes()):  # 01/01/2027: na 18d a prova esperou ate o prazo uma conversa que o save ja tinha
+        sys.exit(f"SEM PROVA: no save a conversa com o Hrothgar ja aconteceu: {o.base}")
     nome = ("com" if o.conserto else "sem") + ("-varre" if o.varre is not None else "-escape" if o.escape else "") + (f"-janela{o.janela}" if o.janela else "") + ("-sembriga" if o.sem_briga else "") + ("-guia" if o.guia else "") + ("-perde" if o.perde else "") + ("-semzerar" if o.sem_zerar else "")
     if not o.so_comparar:
         novos, texto = {}, remendo(o.conserto, o.janela, o.sem_briga, o.guia, o.perde)
