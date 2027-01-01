@@ -31,9 +31,29 @@ def test_a_conversa_sai_dos_passos_da_eet_sem_esperar_save(monkeypatch, tmp_path
     monkeypatch.setattr(prova_rapida, "jogar", lambda cmd, prazo: vistos.append(cmd))
     assert P.conversar(tmp_path, tmp_path / "d", "OGBERSER") == tmp_path / "d/conversa.png"
     passos = vistos[0][vistos[0].index(P.FALA) + 1:]
-    assert passos[-5:] == ["console:1", "espera:1.5", "tecla:Escape", "espera:4", "foto:conversa"] and not [x for x in passos if x.startswith("saves:")]
+    assert passos[-9:] == ["console:1", "espera:1.5", "tecla:Escape", "espera:3", "console:2", "espera:1.5", "tecla:Escape", "espera:4", "foto:conversa"] and not [x for x in passos if x.startswith("saves:")]
     for x in passos:
         foto_jogo.ler_passo(x)
+
+
+def test_quem_fala_e_um_morador_com_o_retrato_e_ele_sai_no_fim(monkeypatch, tmp_path):
+    b = P.morador(bytes(0x2D4), "BERSES")
+    assert (b[0x34:0x3C], b[0x270], b[0x280:0x287], b[0x2CC:0x2D4]) == (b"BERSES\0\0", 128, b"uvretr\0", b"GORION3\0")
+    assert 'CreateCreatureObjectOffset("uvretr"' in P.CHAMA and '"uvretr",StartDialogNoSet(Player1)' in P.FALA
+    o = tmp_path / "_prova-x/override"
+    o.mkdir(parents=True)
+    (tmp_path / "_prova-x/characters").mkdir()
+    for base in P.QUEM.values():
+        for t in "SML":
+            (o / f"{base}{t}.bmp").write_bytes(b"velho")
+    for nome in P.QUEM:
+        (o / f"{nome}.chr").write_bytes(bytes(0x28) + (0x2C).to_bytes(4, "little") + bytes(0x100))
+    (o / "BEORNEN.cre").write_bytes(bytes(0x2D4))
+    vistos = []
+    monkeypatch.setattr(P, "conversar", lambda j, d, n: vistos.append((o / "uvretr.cre").is_file()) or d / "nada.png")
+    monkeypatch.setattr(P.sys, "argv", ["x", "--conversa", str(tmp_path / "_prova-x"), str(tmp_path / "d")])
+    assert P.main() == 2
+    assert vistos == [True] and not (o / "uvretr.cre").exists() and (o / "BERSES.bmp").read_bytes() == b"velho"
 
 
 def test_trocar_nao_mexe_na_copia_que_partilha_o_arquivo(tmp_path):

@@ -48,3 +48,11 @@ def test_julgar():
     ficou["guardou"]["heroi"][("WAND02", 3, 0, 0, 0)] += 1
     assert p.julgar(ficou) == ["nao entrou no bau: WAND02"]
     assert any("AROW02" in r for r in p.julgar(cena(tirou=[("AROW02", 1, 0, 0, 0)])))
+
+
+def test_o_quinto_save_cai_por_cima_do_primeiro(tmp_path):
+    """o cais-andar da leva 19: 4 nomes, e o mais novo voltou ao nome sem numero"""
+    for nome, relogio in (("000000001-X", 9481), ("000000001-X-2", 9426), ("000000001-X-3", 9444), ("000000001-X-4", 9456)):
+        (tmp_path / nome).mkdir()
+        (tmp_path / nome / "BALDUR.gam").write_bytes(b"GAMEV2.0" + relogio.to_bytes(4, "little"))
+    assert p.ultimo(tmp_path).name == "000000001-X"

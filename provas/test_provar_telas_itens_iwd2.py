@@ -43,6 +43,16 @@ def test_julgar_certo_errado_e_sem_leitura():
     assert [ok for ok, _ in p.julgar(lido, ["a1", "b1", "c1"], itens, TEXTOS)] == [True, False, None]
 
 
+def test_registro_cortado_no_meio_da_letra_com_acento(tmp_path):
+    texto = "- Poder Mágico: lança Santuário"
+    b = texto.encode()
+    meio = b.index("á".encode()) + 1
+    log = tmp_path / "jogo.log"
+    log.write_bytes(b"UVREF ITEM a1 |" + b[:meio] + b"|\nUVREF ITEM a1 |" + b[meio:] + b"|\n")
+    lido = p.c.ler(log.read_text(encoding="utf-8", errors="surrogateescape"))
+    assert p.julgar(lido, ["a1"], {"a1": (0, 20, b"")}, [texto])[0][0] is True
+
+
 def test_postos_o_motor_aceita_e_devolve(tmp_path, monkeypatch):
     (tmp_path / "x").mkdir()
     j = jogo(tmp_path / "x")
@@ -56,6 +66,6 @@ def test_postos_o_motor_aceita_e_devolve(tmp_path, monkeypatch):
     assert {f.name: f.read_bytes() for f in (j / "override").iterdir()} == antes
 
 
-@pytest.mark.parametrize("sobra,certo", [("; ; Não usável por:; Kensai", True), ("; Peso: 9", False), ("; Peso: 9; Não usável por:; Kensai", False)])
+@pytest.mark.parametrize("sobra,certo", [("; ; Não usável por:; Kensai", True), ("; ; Usável por:; Arqueiro", True), ("; Peso: 9", False), ("; Peso: 9; Não usável por:; Kensai", False)])
 def test_so_a_lista_do_motor_pode_sobrar(sobra, certo):
     assert p.julgar({"a1": TEXTOS[1] + sobra}, ["a1"], {"a1": (1, 20, b"")}, TEXTOS)[0][0] is certo

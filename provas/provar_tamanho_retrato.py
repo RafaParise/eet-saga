@@ -6,7 +6,7 @@ o segundo (OCTOTEMI) ganha o S no campo pequeno. Joga os dois pelo provar_equipe
 Com --mapa a cor de cada ponto diz de onde ele veio (vermelho = quanto da largura, verde = quanto da altura): mostra o pedaco do retrato que a barra desenha e se ela espreme.
 Com --novos ou --estreita entram os retratos de verdade (retratos_da_equipe.py) nos dois, os dois com o S no campo pequeno, para olhar as fotos: --novos = o S esticado na barra de hoje;
 --estreita = o S sem esticar e a caixa da barra na proporcao do arquivo (o ui.menu da copia muda e volta).
-Com --conversa (31/12/2026): alguem da equipe fala, e a foto diz qual arquivo a tela de conversa desenha. Duas partidas: a copia como esta (olhar: real/conversa.png) e com as cores.
+Com --conversa (31/12/2026): um morador feito aqui, com o retrato de um da equipe, fala com ela, e a foto diz qual arquivo a tela de conversa desenha. Duas partidas: a copia como esta (olhar: real/conversa.png) e com as cores.
 Quem troca o S pelo M na conversa NAO e o motor: e o getDialogPortrait() do ui.menu, e so quando existe um .BMP de nome identico com M no fim; sem ele a tela estica o S.
 Uso: python3 provar_tamanho_retrato.py COPIA DESTINO [--mapa | --novos | --estreita | --conversa]     (a copia tem de ser sua e estar parada)
 Saida 0 = mediu os dois e devolveu a copia (na conversa: o M, e so ele); 1 = a conversa desenha outro tamanho; 2 = nao mediu
@@ -60,8 +60,19 @@ def cores(foto):
     return out
 
 
-# a 1a fala da GORION3 nao tem condicao. Falar consigo mesmo por StartDialogOverride nao abre nada (ensaio de 31/12)
-FALA = """C:Eval('ActionOverride(Player1,SetDialog("GORION3"))') C:Eval('ActionOverride(Player1,StartDialogNoSet(Player1))')"""
+# o rosto da conversa e o de quem FALA, e ninguem fala consigo mesmo: nem por StartDialogOverride (31/12) nem por SetDialog + StartDialogNoSet (01/01). Quem fala e um morador feito aqui
+MORADOR, MOLDE = "uvretr", "beornen.cre"
+CHAMA = f"""C:Eval('ActionOverride(Player1,CreateCreatureObjectOffset("{MORADOR}",Myself,[40.30]))')"""
+FALA = f"""C:Eval('ActionOverride("{MORADOR}",StartDialogNoSet(Player1))')"""
+
+
+def morador(molde, retrato, conversa="GORION3"):
+    """a ficha do molde sem roteiro, neutra, com esse retrato pequeno e essa conversa (a 1a fala da GORION3 nao tem condicao)"""
+    b = bytearray(molde)
+    oito = lambda z: z.encode().ljust(8, b"\0")  # noqa: E731
+    b[0x34:0x3C], b[0x248:0x270], b[0x270] = oito(retrato), bytes(40), 128
+    b[0x280:0x2A0], b[0x2CC:0x2D4] = MORADOR.encode().ljust(32, b"\0"), oito(conversa)
+    return bytes(b)
 
 
 def julgar_conversa(c):
@@ -77,9 +88,10 @@ def conversar(jogo, destino, nome):
     import foto_jogo as f
     import prova_rapida as rapida
     import provar_equipe as q
-    passos = [*q.passos(nome)[:-1], "tecla:i", "espera:2", "console:1", "espera:1.5", "tecla:Escape", "espera:4", "foto:conversa"]  # sem o ultimo, que espera o save; o Escape fecha o console, que segura o jogo parado (ensaio de 31/12)
+    passos = [*q.passos(nome)[:-1], "tecla:i", "espera:2", "console:1", "espera:1.5", "tecla:Escape", "espera:3",
+              "console:2", "espera:1.5", "tecla:Escape", "espera:4", "foto:conversa"]  # sem o ultimo, que espera o save; o Escape fecha o console, que segura o jogo parado (ensaio de 31/12)
     try:
-        rapida.jogar([sys.executable, f.__file__, str(jogo), str(destino), "--sem-depuracao", "--console", FALA, *passos], 280)
+        rapida.jogar([sys.executable, f.__file__, str(jogo), str(destino), "--sem-depuracao", "--console", CHAMA, "--console", FALA, *passos], 280)
     except subprocess.TimeoutExpired:  # sem foto = nao mediu (2), nunca "tamanho errado" (1)
         print("a partida passou de 280 s")
     return destino / "conversa.png"
@@ -99,6 +111,32 @@ def estreitar(menu):
         n = round(h * TAMANHOS["S"][0] / TAMANHOS["S"][1])
         return f"{m.group(1)}{x + (w - n) // 2} {y} {n} {h}{m.group(3)}"
     return re.subn(r"(\n\tbutton\s*\{[^{}]*?\barea )(\d+ \d+ \d+ \d+)([^{}]*?\n\s*portrait [0-5]\s*\n)", troca, menu)
+
+
+def guardar(destino, muda):
+    guarda = destino / "guarda"
+    guarda.mkdir()
+    for p in muda:
+        shutil.copy2(p, guarda / p.name)
+    return guarda
+
+
+def medir_conversa(jogo, destino, muda):
+    """duas partidas, com o morador ja na copia: como ela esta (real/conversa.png, para olhar) e com as cores, que da a saida"""
+    if not conversar(jogo, destino / "real", "OGBERSER").is_file():  # antes de trocar qualquer coisa
+        print("sem a foto da conversa na copia como esta")
+        return 2
+    guarda = guardar(destino, muda)
+    try:
+        for p, b in muda.items():
+            trocar(p, b)
+        foto = conversar(jogo, destino / "cores", "OGBERSER")
+    finally:
+        for p in muda:
+            trocar(p, (guarda / p.name).read_bytes())
+    s, texto = julgar_conversa(cores(foto)) if foto.is_file() else (2, "sem a foto da conversa com as cores")
+    print(texto)
+    return s
 
 
 def main():
@@ -131,21 +169,17 @@ def main():
         d[o + 0x34:o + 0x3C] = f"{base}S".encode().ljust(8, b"\0")
         muda[ficha] = bytes(d)
     destino.mkdir(parents=True, exist_ok=True)
-    if modo == "--conversa" and not conversar(jogo, destino / "real", "OGBERSER").is_file():  # a copia como esta: antes de trocar qualquer coisa
-        print("sem a foto da conversa na copia como esta")
-        return 2
-    guarda = destino / "guarda"
-    guarda.mkdir()
-    for p in muda:
-        shutil.copy2(p, guarda / p.name)
+    if modo == "--conversa":
+        novo = jogo / "override" / f"{MORADOR}.cre"
+        novo.write_bytes(morador(arqs[MOLDE].read_bytes(), "BERSES"))
+        try:
+            return medir_conversa(jogo, destino, muda)
+        finally:
+            novo.unlink()
+    guarda = guardar(destino, muda)
     try:
         for p, b in muda.items():
             trocar(p, b)
-        if modo == "--conversa":
-            foto = conversar(jogo, destino / "cores", "OGBERSER")
-            s, texto = julgar_conversa(cores(foto)) if foto.is_file() else (2, "sem a foto da conversa com as cores")
-            print(texto)
-            return s
         subprocess.run([sys.executable, str(EET), str(jogo), str(destino / "fotos"), *QUEM], cwd=EET.parent.parent, timeout=1500)
     finally:
         for p in muda:

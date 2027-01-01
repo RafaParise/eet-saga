@@ -18,7 +18,7 @@ import provar_colchetes_telas as c
 
 p, E = c.p, c.E
 SABER, TIPO, DESC = 0x42, 0x1C, 0x54
-SO_DO_MOTOR = "Não usável por:"  # a lista de quem nao usa, que o motor escreve sozinho depois do texto do item
+SO_DO_MOTOR = ("Não usável por:", "Usável por:")  # o motor escreve sozinho, depois do texto do item, a lista mais curta das duas
 
 
 def itens_trocados(jogo, textos, novas):
@@ -69,7 +69,8 @@ def fases(nomes):
 
 
 def plano(z):
-    """so letras, numeros e sinais: a quebra de linha vira '; ' no registro e as pontas somem"""
+    """so letras, numeros e sinais: a quebra de linha vira '; ' no registro e as pontas somem. O registro corta a cada 300 bytes, as vezes no meio de uma letra com acento: so com os pedacos juntos ela volta"""
+    z = z.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
     return re.sub(r"[\s;]+", " ", z).strip()
 
 
@@ -82,7 +83,7 @@ def julgar(lido, nomes, itens, textos):
             out.append((None, f"{k} ({n}): a janela nao foi lida"))
         else:
             na_tela, certo = plano(lido[k]), plano(textos[n])
-            igual = na_tela == certo or na_tela.startswith(certo + " " + SO_DO_MOTOR)
+            igual = na_tela == certo or na_tela.startswith(tuple(f"{certo} {z}" for z in SO_DO_MOTOR))
             out.append((igual, f"{k} ({n}): {len(textos[n])} letras" + ("" if igual else f"; a janela diz {plano(lido[k])[:80]!r}")))
     return out
 
@@ -113,7 +114,7 @@ def main(argv=None):
         for z in p.rodar(o.copia, o.destino, {"telas": fases(nomes)}, {"telas": passos}, juntos=1, extra=c.VE, postos=postos(o.copia, itens, nomes)).values():
             print(*(y for y in z if y.startswith(("ERRO", "SEMITEM", "nao"))), sep="\n", end="")
     log = o.destino / "telas/jogo.log"
-    js = julgar(c.ler(log.read_text(errors="replace") if log.exists() else ""), nomes, itens, textos)
+    js = julgar(c.ler(log.read_text(encoding="utf-8", errors="surrogateescape") if log.exists() else ""), nomes, itens, textos)
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRADO':9} {z}" for ok, z in js), sep="\n")
     return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))
 

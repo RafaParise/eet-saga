@@ -22,6 +22,8 @@ import provar_passagem as pas  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).with_name("univo_vidente")))
 import instalar  # noqa: E402
+sys.path.append(str(Path.home() / "Projetos-locais/Enhanced Edition Trilogy (EET)/ferramentas"))
+import saves_rapidos  # noqa: E402
 
 E, v = t.r.eval_, t.v
 LIB = Path(__file__).with_name("univo_vidente") / "lib"
@@ -100,10 +102,8 @@ def no_bau(k, bau):
 
 
 def ultimo(pasta):
-    """o save de numero maior. O relogio nao serve: empata com o jogo pausado (27/12) e ate recua 1 ponto (31/12, leva 19: o `-3` com 2110 e o `-2` com 2111)"""
-    ps = [p for p in Path(pasta).glob("000000001-*") if p.is_dir()]
-    num = lambda p: int(m[1]) if (m := re.search(r"-(\d+)$", p.name)) else 1  # noqa: E731
-    return max(ps, key=num) if ps else None
+    """o save mais novo, pela funcao comum da EET: nem o relogio (empata e recua 1 ponto) nem o numero (o motor gira em 4 nomes e o 5o save cai por cima do 1o; 01/01/2027, `cais-andar` lido sempre no `-4`)"""
+    return saves_rapidos.mais_novo(p for p in Path(pasta).glob("000000001-*") if p.is_dir())
 
 
 def ler(save):
