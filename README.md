@@ -15,10 +15,10 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 148 | 44,7% |
-| 🧪 Provado em cópia | 37 | 11,1% |
-| 🔨 Em andamento | 138 | 41,6% |
+| 🧪 Provado em cópia | 41 | 12,3% |
+| 🔨 Em andamento | 135 | 40,7% |
 | 📋 Na fila | 4 | 1,2% |
-| 💬 Aguarda decisão | 4 | 1,2% |
+| 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 85 ideias guardadas para a versão 2 e 5 pedidos encerrados.
 
@@ -141,7 +141,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **A equipe da casa pronta** | Só os personagens prontos de fábrica | Seis personagens de nível 1, com cores, perícias e biografia, na tela de escolha | equipe | P38 ✅ P71 ✅ P97 ✅ |
 | **Dois convidados além dos seis** | A equipe para em seis | Em trabalho: um sétimo e um oitavo nas missões em que faz sentido, com retrato, inventário, ficha e controle completos, sem mandar ninguém embora | em trabalho | P227 🔨 P228 🔨 P231 🔨 |
 | **O familiar fica com o dono** | | Convidados e quem sai da equipe também lançam Encontrar Familiar, e mantêm o familiar e os benefícios dele | 1700 | P229 ✅ P236 ✅ |
-| **O convidado que morre** | | Pode ser levado e ressuscitado em qualquer jogo, por feitiço, pergaminho ou templo | em trabalho | P283 🔨 |
+| **O convidado que morre** | | Pode ser levado e ressuscitado em qualquer jogo, por feitiço, pergaminho ou templo | em trabalho | P283 🧪 |
 | **Quem chega fala com o protagonista** | Quem vem conversar para no primeiro que encontra | Vai até o protagonista | 2060 | P302 🧪 |
 | **O título de cada um na ficha** |  | Os seis da equipe pronta e os companheiros com o título próprio | 2720 | P385 🔨 P388 🔨 |
 | **Um toque próprio** |  | Para dez companheiros: Aerie, Alora, Coran, Garrick, Glint, Khalid, Montaron, Shar-Teel, Skie e Xzar | 2730 | P385 🔨 P388 🔨 |
@@ -327,9 +327,9 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Rastro de elemento** | | Fogo, gelo, raio, ácido e magia no caminho do arremesso e do golpe | na fila | P346 🔨 |
 | **Mais movimentos** | Sempre os mesmos | Novas formas de arremessar e golpear, somadas às originais e sorteadas, e todas as animações revistas | em trabalho | P347 🔨 P351 🔨 |
 | **Gestos próprios para cada magia** | O mesmo gesto para todas | Por tipo de magia, e diferentes para mago, sacerdote e druida | na fila | P348 🔨 P349 🔨 P350 🔨 |
-| **Cada ação com o seu gesto** | Várias ações sem movimento nenhum | Soprar, procurar e desarmar armadilhas, abrir fechaduras e furtar | na fila | P352 🔨 P353 🔨 P354 🔨 P355 🔨 |
+| **Cada ação com o seu gesto** | Várias ações sem movimento nenhum | Soprar, procurar e desarmar armadilhas, abrir fechaduras e furtar | na fila | P352 🔨 P353 🔨 P354 🔨 P355 🧪 |
 | **Mãos livres ao conjurar** | A arma continua na mão | Vai para as costas ou a cintura e volta depois; em paz, fica guardada no corpo | 2380 | P356 🔨 P125 🔨 |
-| **O objeto usado aparece** | Varinha, poção e pergaminho não são mostrados | Na mão de quem usa; o pergaminho flutua embaixo do brilho | 2380 | P185 🔨 P186 🔨 P357 🔨 |
+| **O objeto usado aparece** | Varinha, poção e pergaminho não são mostrados | Na mão de quem usa; o pergaminho flutua embaixo do brilho | 2380 | P185 🔨 P186 🔨 P357 🧪 |
 | **Força nas armas pesadas** |  | Golpe com arma de duas mãos soma uma vez e meia a Força; machado, martelo, lança e azagaia arremessados somam a Força mais uma vez, com limite | 2580 2600 | P313 🔨 P342 🔨 |
 | **Arremesso variado** |  | A arma não some da mão e é jogada de cima, de revés ou de ponta | 2375 | P298 🔨 P347 🔨 |
 | **Projétil com o tipo de dano certo** |  | Flecha e virote contam como perfuração, bala de funda como esmagamento | 2390 | P310 🔨 |
@@ -533,7 +533,7 @@ Ainda sem lugar nas seções acima.
 - P408 💡 VERSÃO 2: as classes malignas abertas a todos os tipos de raça e de personagem em que couber
 - P409 🔨 Corte da versão 1 (opção A): lista fechada em 01/01/2027; visual provado fica, visual inacabado vai para a versão 2, regra sem fim entra como está e o resto vem em atualização; nada do que foi feito se perde
 - P410 🔨 Cena do Luth com a Bodil no jogo, com o texto como o Rafael deixou (uma resposta da Bodil por vez, sem as réplicas 6, 8 e 10 do Luth) | resposta 3 de 01/01/2027, memoria/RESPOSTAS-2027-01-01.md
-- P411 💬 Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar | resposta 4 de 01/01/2027
+- P411 🔨 Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar | resposta 4 de 01/01/2027
 - P412 🔨 Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos e cabem no lugar e na história | resposta 5 de 01/01/2027
 - P413 ➖ Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | resposta 7 de 01/01/2027
 - P414 🔨 Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | resposta 9 de 01/01/2027
@@ -541,7 +541,7 @@ Ainda sem lugar nas seções acima.
 - P416 💡 VERSÃO 2: modelo único para cada um dos seis, parecido com o retrato (Valkyrja com o nariz e as sardas dela; Bodil com presas e dreads de fios vermelhos; Elowen com o galho na cabeça; roupas do retrato), em opções por classe (guerreiro, mago, clérigo, ladrão, bardo para o Rafael e assim por diante) para ele escolher | resposta 11 de 01/01/2027
 - P417 ➖ Comando terminais com o visual do painel de telemetria do celular (barrinhas, elementos do Univo) e os dados dele gravados no banco da telemetria | resposta 12 de 01/01/2027
 - P418 🔨 Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mãe morta) O que dizem as regras, livros, manuais e jogos
-- P419 🔨 Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutável (fala dele ao univo-core em 01/01/2027, 18h25: 'tem retratos da minha equipe que estão amassados, esticados ou mal cortados ou dimensionados, corrija')
+- P419 🧪 Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutável (fala dele ao univo-core em 01/01/2027, 18h25: 'tem retratos da minha equipe que estão amassados, esticados ou mal cortados ou dimensionados, corrija')
 - P420 🔨 O jogo nunca contraria as regras, o contexto nem a história: deve servir de base para mestres, mesas de tabuleiro e livros
 - P421 ✅ Todo documento que o Rafael precisa ver vai para a pasta Documentos dele
 - Componente 200: Machados de duas mãos
@@ -569,7 +569,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 421 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 241 componentes, um a um |
 
-Em números: 1409 programas em Python e 4336 testes automáticos.
+Em números: 1409 programas em Python e 4340 testes automáticos.
 
 ## Como o trabalho é conferido
 

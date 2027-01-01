@@ -108,10 +108,10 @@ def com_guarda(b, n):
 
 
 @contextlib.contextmanager
-def roteiro_trocado(copia, muda):
-    """o BALDUR.bcs da cópia mudado só durante a partida; a guarda ao lado devolve o original até depois de uma queda"""
-    arq = next(f for f in (copia / "override").iterdir() if f.name.lower() == "baldur.bcs")
-    guardado = copia / "uv-baldur-original.bcs"
+def roteiro_trocado(copia, muda, nome="baldur.bcs"):
+    """o roteiro `nome` da cópia mudado só durante a partida; a guarda ao lado devolve o original até depois de uma queda"""
+    arq = next(f for f in (copia / "override").iterdir() if f.name.lower() == nome)
+    guardado = copia / f"uv-{nome[:-4]}-original.bcs"
     if (copia / "override" / ida.r.LUA).exists():
         raise SystemExit("outra prova está usando esta cópia")
     if guardado.exists():
@@ -160,7 +160,7 @@ def main(argv=None):
     ap.add_argument("--sem-convidados", action="store_true")
     ap.add_argument("--sem-bloco", type=int, help="tira este bloco do BALDUR.bcs durante a partida")
     ap.add_argument("--com-guarda", type=int, help="este bloco do BALDUR.bcs só corre sem morto na equipe")
-    ap.add_argument("--roteiro", type=Path, help="este BALDUR.bcs no lugar do da cópia durante a partida (o que um componente instalou)")
+    ap.add_argument("--roteiro", type=Path, help="este baldur.bcs ou bdbaldur.bcs (vale o nome do arquivo) no lugar do da cópia durante a partida (o que um componente instalou)")
     ap.add_argument("--bodil", action="store_true", help="a vaga 2 recebe a marca da Bodil (UVSEIS 6), e a saída diz o SPECIFIC dela no fim: 236 = o Desafio da Tribo a poupa")
     ap.add_argument("--ja-mortos", action="store_true", help="a equipe é a do próprio SAVE, já morta: ninguém é morto de novo (save antigo aberto depois do conserto)")
     ap.add_argument("--so-comparar", action="store_true")
@@ -180,7 +180,7 @@ def main(argv=None):
             base = sem_convidados(a.save, a.destino)
         muda = (lambda b: sem_bloco(b, a.sem_bloco)) if a.sem_bloco else (lambda b: com_guarda(b, a.com_guarda)) if a.com_guarda else (lambda b: a.roteiro.read_bytes()) if a.roteiro else None
         try:
-            with roteiro_trocado(a.copia, muda):
+            with roteiro_trocado(a.copia, muda, a.roteiro.name.lower() if a.roteiro else "baldur.bcs"):
                 ida.p.jogar(argparse.Namespace(copia=a.copia, destino=a.destino, base=base, equipe=a.save if a.ja_mortos else ida.equipe()), lua(a.magia, a.area, quer, a.bodil, not a.ja_mortos), passos(), 4)
         except SystemExit as e:  # cópia ocupada sai com 1, que aqui quer dizer "não voltou" (01/01/2027)
             print("SEM PROVA: a partida não aconteceu:", e)

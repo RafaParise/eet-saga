@@ -70,3 +70,12 @@ def test_a_marca_da_bodil_vem_antes_da_morte():
 def test_ja_mortos_ninguem_morre_de_novo():
     t = q.lua("SPPR504", matar=False)
     assert "Kill(Myself)" not in t and t.count("ReallyForceSpellRES") == 4 and "morreu." in t
+
+
+def test_troca_o_roteiro_do_dragonspear_sem_tocar_no_outro(tmp_path):
+    (tmp_path / "override").mkdir()
+    for n in ("baldur.bcs", "bdbaldur.bcs"):
+        (tmp_path / "override" / n).write_bytes(BCS)
+    with q.roteiro_trocado(tmp_path, lambda b: b"velho", "bdbaldur.bcs"):
+        assert (tmp_path / "override/bdbaldur.bcs").read_bytes() == b"velho" and (tmp_path / "override/baldur.bcs").read_bytes() == BCS
+    assert (tmp_path / "override/bdbaldur.bcs").read_bytes() == BCS

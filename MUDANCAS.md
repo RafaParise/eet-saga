@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- 11 GB livres
+- Ele aprovou: Cadeia de Raios pelo livro e os rascunhos do PC Linux; rascunhos conferidos, com saves dentro
+- P411: fala do Oswald aprovada pelo Rafael
+- Testes de verdade; P283 refeito como 2900
 - P283 com causa; correção sobre a Cadeia de Raios
 - Zero: nomes de antes do 2865 nas reguas, motivos com fonte (a Cadeia de Raios do druida muda o original: Player's Handbook, cap. 9), fala curta meio traduzida
 - P421: documento para o Rafael ler vai para ~/Documentos, em Word (para_ler.py); a fala do Oswald esta la

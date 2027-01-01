@@ -1,3 +1,5 @@
+import struct
+
 import provar_pergaminho_controle as c
 
 
@@ -26,3 +28,32 @@ def test_cada_medida_mata_grava_age_e_grava_com_o_mouse_longe():
         if le:
             k = ps.index(alvo, i)
             assert ps.index(f"ponteiro:{nome}-mira") < k and ps[k + 2] == c.LONGE
+
+
+def test_equipe_a_sacerdote_ganha_so_a_magia_e_a_equipe_original_fica_igual(tmp_path):
+    antes = c.ida.v.gam_de(c.ida.equipe()).read_bytes()
+    novo = c.ida.v.gam_de(c.com_magia(c.ida.equipe(), tmp_path / "gente")).read_bytes()
+    assert c.ida.v.gam_de(c.ida.equipe()).read_bytes() == antes
+    velhos, novos = c.ida.v.criados(antes), c.ida.v.criados(novo)
+    assert [a == b for a, b in zip(velhos, novos)][:4] == [True, True, False, True]
+    f = novos[2][1]
+    io, n = struct.unpack_from("<II", f, 0x2A8)
+    so = struct.unpack_from("<I", f, 0x2B0)[0]
+    natos = [x for x in (struct.unpack_from("<HHHHII", f, io + 16 * k) for k in range(n)) if x[3] == 2]
+    prontas = [f[so + 12 * (x[4] + k):so + 12 * (x[4] + k) + 8].rstrip(b"\0") for x in natos for k in range(x[5])]
+    assert prontas and set(prontas) == {b"SPPR504"}
+
+
+def test_equipe_lanca_le_e_clica_no_retrato_dele():
+    t, p = c.lua((400, 400), c.EQUIPE), " ".join(c.passos(c.EQUIPE))
+    assert t.count("Kill(Myself)") == 3 and "DYNAHEIR" not in t.upper() and t.index(f"OnLButtonPressed({c.pd.md.ESPECIAIS})") < t.index("OnLButtonPressed(0)")
+    assert p.count(c.UM_DOS_SEIS) == 2 and "magia-mira" in p and "ela-mira" not in p
+
+
+def test_equipe_gastar_sem_levantar_e_defeito_e_nao_gastar_e_sem_prova():
+    bom = {"forca-seis": ((3, True), (3, False)), "magia": ((2, True), (1, False)), "seis": ((3, True), (2, False))}
+    assert c.veredito_equipe(bom)[0] == 0
+    assert c.veredito_equipe({**bom, "magia": ((2, True), (1, True))})[0] == 1
+    assert c.veredito_equipe({**bom, "forca-seis": ((3, True), (3, True))})[0] == 1
+    assert c.veredito_equipe({**bom, "seis": ((3, True), (3, True))})[0] == 2
+    assert c.veredito_equipe({**bom, "magia": (None, (1, False))})[0] == 2
