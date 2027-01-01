@@ -44,3 +44,18 @@ def test_fala_vai_inteira_e_volta_igual(tmp_path):
     assert gp.ler_falas(arq) == tem
     assert "aaaaaaaa | 2026-12-26T00:04 | P199, P200" in arq.read_text(encoding="utf-8")
     assert gp.ler_falas(tmp_path / "nao-ha.md") == {}
+
+
+def test_fora_do_git_copia_o_que_mudou_e_nunca_apaga(tmp_path, monkeypatch):
+    raiz, copia = tmp_path / "projeto", tmp_path / "copia"
+    (raiz / "mods/univo_continuidade").mkdir(parents=True)
+    a, b = raiz / "mods/univo_continuidade/a.tp2", raiz / "mods/univo_continuidade/b.baf"
+    a.write_text("1")
+    b.write_text("2")
+    monkeypatch.setattr(g, "RAIZ", raiz)
+    g.guardar_fora_do_git(copia)
+    a.write_text("novo")
+    b.unlink()
+    g.guardar_fora_do_git(copia)
+    d = copia / "fora-do-git/mods/univo_continuidade"
+    assert (d / "a.tp2").read_text() == "novo" and (d / "b.baf").read_text() == "2"

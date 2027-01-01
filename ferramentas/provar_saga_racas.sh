@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 C=$1; shift; n=racas; Q=("$@")
 if [ $# -eq 0 ]; then Q=(orc:clerigo:f hobgoblin:ladrao:f kobold:clerigo/ladrao:f gnoll:xama:f bugbear:guerreiro/ladrao:f); else n=racas-$(printf %s "$*" | md5sum | cut -c1-6); fi
 E=~/.cache/eet-$n-equipe; D=~/Jogos/_fotos-provas/passa-$n; P=${CRIADAS:-cria}
-[ -n "${CRIADAS:-}" ] || python3 provar_criacao_racas.py "$C" "$P" --so "${Q[@]}" --juntas 3
+[ -n "${CRIADAS:-}" ] || python3 provar_criacao_racas.py "$C" "$P" --so "${Q[@]}" --juntas 1   # tres juntas enchiam a maquina e a criacao nao chegava ao fim (18d, 01/01/2027); uma por vez, 7 de 7
 python3 provar_criacao_racas.py "$C" "$P" --equipe "$E" --so "${Q[@]}"
 python3 provar_passagem.py "$C" "$D" --base ~/.cache/eet-prova-volta/base --equipe "$E"
 python3 provar_criacao_racas.py "$C" "$P" --na-saga "$D" --so "${Q[@]}"

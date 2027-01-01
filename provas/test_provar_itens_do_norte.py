@@ -35,6 +35,12 @@ def test_escolhe_e_compara():
     assert certo({k: ({}, set()) for k in saves()}, controle=True) == [] and certo(saves(), controle=True)
 
 
+def test_encomenda_que_outro_componente_vende_nao_e_defeito():
+    s = saves(salvou2=({"bdwaizah": Counter(["uvk006", "zz"])}, {"uvk003"}))
+    assert m.comparar(TPH, s, ("aa", "dd"), COMPRA, {"zz"}, base={"bdwaizah": {"zz"}}) == []
+    assert any("encomenda" in x for x in m.comparar(TPH, s, ("aa", "dd"), COMPRA, {"zz"}, base={"ribald": {"zz"}}))
+
+
 def test_ordem_da_partida():
     t = " ".join(x for _, x in m.fases("aa", "dd", {s: "Peça" for s in COMPRA}))
     assert t.index("'aa'") < t.index("UVVOLTOU1") < t.index("uvMarca") < t.index("'dd'") < t.index("UVVOLTOU2") < t.index("BD3000") < t.index("AR0702") < t.index("AR5003")

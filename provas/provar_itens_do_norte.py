@@ -115,13 +115,14 @@ def com_capitulo(menu):
 
 
 def lojas_do_save(save):
-    """{loja: Counter das copias} de um save"""
+    """{loja: Counter das copias} de um save; linha com estoque 0 nao esta a venda: o motor zera e so depois limpa a prateleira (01/01/2027)"""
     sav = next(p for p in Path(save).iterdir() if p.name.lower() == "baldur.sav").read_bytes()
-    return {n[:-4]: collections.Counter(i.lower() for i, *_ in ler_sto(b)[2]) for n, b in li.areas(sav).items() if n.endswith(".sto") and b[:8] == b"STORV1.0"}
+    return {n[:-4]: collections.Counter(i.lower() for i, estoque, infinito in ler_sto(b)[2] if estoque or infinito) for n, b in li.areas(sav).items() if n.endswith(".sto") and b[:8] == b"STORV1.0"}
 
 
-def comparar(tph, saves, veio, compra, encomendas, controle=False):
-    """saves = {parada: ({loja: Counter}, itens com a equipe)}, na ordem das visitas; compra = {loja: original}. Cada loja desconta o que veio e tudo o que ja foi comprado ate ali"""
+def comparar(tph, saves, veio, compra, encomendas, controle=False, base=None):
+    """saves = {parada: ({loja: Counter}, itens com a equipe)}, na ordem das visitas; compra = {loja: original}. Cada loja desconta o que veio e tudo o que ja foi comprado ate ali
+    base = {loja: itens que o .sto da copia ja vende}: a encomenda que outro componente pos la (2430, P339) esta certa; so a posta pelo Norte e defeito"""
     de, quer, ruim = c.copias(tph), esperado(tph), []
     fora = {de[o] for o in veio}
     for k, (jogo, _area, loja) in enumerate(VISITA, 1):
@@ -137,7 +138,7 @@ def comparar(tph, saves, veio, compra, encomendas, controle=False):
         ruim += [f"{jogo}, {loja}: faltam {len(certo - norte.keys())}: {sorted(certo - norte.keys())[:6]}"] if certo - norte.keys() else []
         ruim += [f"{jogo}, {loja}: a mais {sorted(norte.keys() - certo)[:8]}"] if norte.keys() - certo else []
         ruim += [f"{jogo}, {loja}: repetidos {[(i, q) for i, q in sorted(norte.items()) if q > 1][:8]}"] if any(q > 1 for q in norte.values()) else []
-        ruim += [f"{jogo}, {s}: vende a encomenda {i}" for s, q in lojas.items() for i in q if i in encomendas]
+        ruim += [f"{jogo}, {s}: vende a encomenda {i}" for s, q in lojas.items() for i in q if i in encomendas and i not in (base or {}).get(s, ())]
     return ruim
 
 
@@ -188,7 +189,8 @@ def main(argv=None):
             print(f"SEM PROVA: a partida nao chegou a loja {k}")
             return 2
         saves[f"salvou{k}"] = lojas_do_save(s), pc.bolsa_e_ouro(s)[1]
-    ruim = comparar(tph, saves, (veio1, veio2), compra, c.aprovado(c.DOC.read_text(encoding="utf-8"))[1], a.controle)
+    base = {s: {i.lower() for i, *_ in ler_sto(b)[2]} for s in {s for q, _ in saves.values() for s in q} if (b := l.ler(s, "sto"))}
+    ruim = comparar(tph, saves, (veio1, veio2), compra, c.aprovado(c.DOC.read_text(encoding="utf-8"))[1], a.controle, base)
     print(f"veio {veio1} e {veio2}; comprados: " + "; ".join(f"{s}: {o} ({nomes[s]})" for s, o in compra.items()))
     print(*ruim or ["cada item uma vez em cada loja; o que veio e o comprado ate ali, em nenhuma"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))

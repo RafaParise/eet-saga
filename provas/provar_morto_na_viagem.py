@@ -5,7 +5,7 @@
 Decisão do Rafael (26/12): o convidado NÃO ressuscita na ida; o corpo segue com a equipe e tem de dar para ressuscitar.
 Uso: python3 provar_morto_na_viagem.py COPIA DESTINO [--segunda] [--ressuscita | --pergaminho | --tudo] [--so-comparar]     ~4 min
      --ressuscita: outra partida, ~2 min: carrega o save da CHEGADA que já está em DESTINO e lança Ressurreição nela, lá no Vale; grava, carrega e confere a convidada e a ficha dela
-     --pergaminho: outra partida, ~2 min, do mesmo save: a UVT2 (sacerdote) lê o Pergaminho de Ressurreição (scrl63) pelo caminho do jogador: retrato, botão do item rápido e clique no corpo. Confere também que o pergaminho foi gasto
+     --pergaminho: outra partida, ~2 min, do mesmo save: a UVT2 (sacerdote) lê o Pergaminho de Ressurreição (scrl63) pelo caminho do jogador: retrato, botão do item rápido e clique no retrato da convidada morta; depois, à parte, o clique no corpo (só informa). Confere também que o pergaminho foi gasto
      --tudo: a viagem e, se ela der 0, as duas ressurreições (é assim que a bateria da versão final chama)
 Saída 0 = na chegada e na volta ela está com a equipe, convidada e morta, uma vez só no save; 1 = não; 2 = sem prova
 """
@@ -24,6 +24,7 @@ import convidados  # noqa: E402
 MORTA, CONTROLE, VIVO = "DYNAHEIR", "UVT3", "MINSC"  # a equipe da prova tem quatro criados, UVT0 a UVT3
 LEITOR, PERGAMINHO = "UVT2", "SCRL63"  # o sacerdote da equipe, quarto retrato; guerreiro, mago, ladrão e bardo não usam este pergaminho
 RETRATO = "clique:968,553"  # o quarto retrato, na tela de 1280 x 720
+CONVIDADA = "clique:1173,484"  # o retrato dela no menu UV_CONVIDADOS, o mesmo lugar de provar_convidado_luta.py
 CORPO = "clique:638,360"  # o pé da criatura com a câmera nela (CENTRO da provar_poderes_dados.py)
 ITEM_RAPIDO = 8  # a posição do primeiro item rápido na barra de um personagem só (foto de 01/01/2027). O tipo não serve para achá-lo: arma e item respondem -1, cheios ou vazios; lugar vazio vem apagado
 extras_dele = ida.extras
@@ -111,21 +112,21 @@ def lua_pergaminho(onde):
               f"if buttonArray:GetButtonEnabled({ITEM_RAPIDO}) then buttonArray:OnLButtonPressed({ITEM_RAPIDO}) else uvLog('ERRO a barra não tem o item rápido') end")
     fs = [(1500, ev(f'ActionOverride("{LEITOR}",GiveItemCreate("{PERGAMINHO}",Myself,1,0,0))')), (1500, ev(f'ActionOverride("{LEITOR}",XEquipItem("{PERGAMINHO}",Myself,SLOT_MISC0,EQUIP))')),
           # quem está a menos de dois passos do corpo sai da frente do clique
-          (2000, ev(f'ActionOverride("{LEITOR}",JumpToPoint([{x + 100}.{y + 90}]))') + " " + " ".join(ev(f'ActionOverride({q},JumpToPoint([{x - 110}.{y + 20}]))') for q in ("Player1", '"UVT0"', '"UVT1"'))),
+          (2000, ev(f'ActionOverride("{LEITOR}",JumpToPoint([{x + 100}.{y + 90}]))') + " " + " ".join(ev(f'ActionOverride({q},JumpToPoint([{x - 110}.{y + 20}]))') for q in ("Player1", '"UVT0"', '"UVT1"', '"UVT3"'))),
           (4000, ev("SaveGame(1)")), (4000, ve + " uvLog('retrato.')"), (900, ve + " " + aperta), (14000, "uvLog('mira.')"),
-          (5000, ev("SaveGame(1)")), (1000, "uvLog('fim')")]
+          (5000, ev("SaveGame(1)")), (14000, ve + " uvLog('corpo.')"), (5000, ev("SaveGame(1)")), (1000, "uvLog('fim')")]
     return ida.r.MOTOR + "uvP = {\n" + "".join(f"  {{{ms}, function() {ida.p.PRONTO}{z} end}},\n" for ms, z in fs) + "}\n"
 
 
 def passos_pergaminho():
-    return (ida.v.ABRE + f"log:UVREF.retrato[.] {RETRATO} saves:morta,1 log:UVREF.mira[.] foto:mira {CORPO} espera:1 foto:clicou log:UVREF.fim foto:viva saves:viva,2").split()
+    return (ida.v.ABRE + f"log:UVREF.retrato[.] {RETRATO} saves:morta,1 log:UVREF.mira[.] foto:mira {CONVIDADA} espera:1 foto:clicou saves:viva,2 foto:viva log:UVREF.corpo[.] {CORPO} espera:1 foto:corpo log:UVREF.fim saves:corpo,3 foto:fim").split()
 
 
 def comparar_pergaminho(antes, depois):
     """quantos o leitor tinha e com quantos ficou"""
     if antes != 1:
         return [f"SEM PROVA: o leitor começa com {antes} pergaminho(s), devia ser 1"]
-    return [f"SEM PROVA: o pergaminho não foi gasto ({depois}): o clique não pegou o corpo, ou o jogo recusou; olhar mira.png e clicou.png"] if depois else []
+    return [f"SEM PROVA: o pergaminho não foi gasto ({depois}): o clique no retrato dela não valeu como alvo, ou o jogo recusou; olhar mira.png e clicou.png"] if depois else []
 
 
 def comparar_viva(antes, depois, area):
@@ -175,9 +176,11 @@ def ressuscita(a, area, pergaminho=False):
     print("morta", lidas[0].get(MORTA), "\nviva", lidas[1].get(MORTA))
     log = (pasta / "partida/jogo.log").read_text(encoding="utf-8", errors="replace") if (pasta / "partida/jogo.log").is_file() else ""
     print(*re.findall(r"UVREF (barra .*)", log), sep="\n")
+    if pergaminho and (c := ida.v.ultimo(pasta / "partida/corpo")):
+        print(f"depois do clique no corpo: {pergaminhos(c)} pergaminho(s), {ler(c).get(MORTA)}")
     ruim = ["SEM PROVA: Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]  # primeiro a causa, depois o efeito (01/01/2027: dizia "o clique não pegou" com o erro do botão no registro)
     ruim = ruim or (comparar_pergaminho(*map(pergaminhos, s)) if pergaminho else []) or comparar_viva(*lidas, area) or comparar_ficha(*(ficha(x) for x in s))
-    print(*ruim or [f"a convidada morta ressuscita em {area} {'pelo pergaminho lido no clique' if pergaminho else 'pela magia'} e continua convidada, com a mesma ficha"], sep="\n")
+    print(*ruim or [f"a convidada morta ressuscita em {area} {'pelo pergaminho, com o clique no retrato dela,' if pergaminho else 'pela magia'} e continua convidada, com a mesma ficha"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 
 

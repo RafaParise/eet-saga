@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Aprovacoes do P374, da Astrid e dos prazos conferidas no historico
+- Guardar_pedidos: commit numa árvore de ramo também vai para o pacote dos dois discos
+- P409: corte da versão 1 separado por programa; o que o git não leva também vai para os dois discos
 - P409: corte da versão 1, opção A (fala e4ac9b03); perguntas pendentes juntas
 - Cores_que_fecham: 18 mil efeitos de cor lidos, nenhum com lugar ou gradiente que fecha o jogo
 - P203 e P404 a P408: fala de 15h39 (qualquer classe, regras novas valem)
@@ -71,7 +74,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P19, P362, P385, P387: nomes do clero em português (67 textos da leva 21), Talos volta a ser deus na fala 290441, kit dos Alquebrados com um nome so
 - P84: a bateria das regras espera também a montagem do zero
 - P84: montar_por_cima.py --mais: componente novo entra no lugar dele, antes das leituras
-- P154/P191: sub-racas na leitura final; poder com código da juncao vale pelo nome; linha repetida reprova
+- P154/P191: sub-racas na leitura final; poder com código da junção vale pelo nome; linha repetida reprova
 - P84: a retomada da montagem refaz o componente que parou com aviso, em vez de o pular
 - P154: Esfera Cromática diz a duração dos níveis 2 e 6 e atordoa no 7; Emoção: Coragem com raio de 2 m
 - FALAS: fala das 10h29 registrada
@@ -492,7 +495,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P341: Anão defensor e classe guerreiro deixam de ser obrigatorios. Postura, fúria do bárbaro e do Louco Furioso pelos livros; Destruição Divina (paladinos), Marca do Caçador (patrulheiros), Esquiva instintiva (ladrões); canto do escaldo sem armadura no nível 1
 - Equipe_de_seis (P341): os poderes de uso por dia entram na conta; o Anão defensor e a classe guerreiro aparecem como obrigatorios. Abre o jogo uma vez por nível (11 s)
 - Roteiros .sh: o git passa a guardar a permissao de execucao que eles ja tem no disco
-- Vaga.sh: volta a permissao de execucao (o git a guardava sem ela, e a juncao do a7c40dc a tirou do disco)
+- Vaga.sh: volta a permissao de execucao (o git a guardava sem ela, e a junção do a7c40dc a tirou do disco)
 - Vaga.sh: com menos de 500 MB livres na troca, no máximo 2 partidas ou instalacoes; teste com memória de mentira
 - 2540 (P341): racas grandes pagam pelo tamanho (SRD 3.5, -1 no ataque e na armadura); equipe_de_racas conta o dano contra grandes
 - Equipe_de_racas.py (P341): a raça na equipe de seis; na leva 13 o ogro e obrigatório no nível 1
@@ -1267,7 +1270,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P191 a P194 registrados: passivas das racas, luz e escuridão, traços no modelo
 - P166: provas da fila de equipe cheia e do sorteio com ritmo ajustavel
 - P172 e P173: componentes 1230 e 1240 com conferidor e teste; P171: prova volta ao mundo pela Lua; aval dos talentos; P182 a P190 registrados
-- P179 a P181 registrados; causa dos feitiços inuteis na dificuldade máxima; prova do save do começo; roteiro da montagem
+- P179 a P181 registrados; causa dos feitiços inúteis na dificuldade máxima; prova do save do começo; roteiro da montagem
 - P122: bonecos gigantes, prova em jogo e motivos da cobertura; P169: leitor dos gatilhos de chefe
 - P174 a P178: primeira colheita de bugs conhecidos, medida na versão final; guarda sem equipe tirada
 - P171: causa do save do começo e componente 1210; guarda sem equipe no roteiro; P81 e P164 prontos; P172 e P173 registrados
@@ -1351,14 +1354,14 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Nove racas do Complete Book of Humanoids na criação de personagem (componente 2 do univo_aparencia), números do livro, testes e provas
 - Corpos das nove racas novas provados em jogo na copia, nos dois sexos; focinho do kobold, gnoll e bugbear; 0 par repetido nos modelos novos
 - Bloco 12: corpos das racas provados em jogo; seis racas no meio
-- P145: 31 transformacoes ida e volta em 0; P144: lobisomem femea a partir do original
+- P145: 31 transformações ida e volta em 0; P144: lobisomem femea a partir do original
 - Corpos das racas: montagem, prova em jogo e ligação com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feitiços
 - P141: régua dos kits (urso, mago desvairado, discípulo do dragão); gerador de corpos por raça e sexo
 - P140: 49 duplas em 0; P119/P134/P143/P144: cabeças próprias por raça e sexo
 - P146: tabela do surto linha a linha e petrificação
 - P138: 21 números de item que so a tradução errava
 - P130: ficha de desenho de todos os itens visíveis
-- P145: prova das transformacoes do jogador; surtos com repintura pela janela
+- P145: prova das transformações do jogador; surtos com repintura pela janela
 - Itens: lista do que o texto diz e o arquivo não faz; surtos sem resistência
 - P140: classe dupla para patrulheiro não fecha mais a tela (componente 640); prova de 15 duplas; P146: prova dos surtos
 - P138: raio, tempo e alcance dos textos de feitico; P140: prova de todas as classes duplas
@@ -1373,7 +1376,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P135 provado
 - P135: copia dos pedidos e do historico em outro disco a cada commit
 - P133 e P134: racas novas com corpo de personagem e itens na escala delas; medido que os corpos de monstro não mostram equipamento
-- P131 e P132: Rupert pinta na hora ou vende a tinta com previa; P128 corrigido
+- P131 e P132: Rupert pinta na hora ou vende a tinta com prévia; P128 corrigido
 - P130 e regra geral: todos os itens com icone e boneco próprios; os casos citados são exemplos
 - Pedidos P127 a P129: itens pintaveis, janela do Rupert com preço, icone e bonecos iguais
 - Corrige a contagem de códigos de escudo
