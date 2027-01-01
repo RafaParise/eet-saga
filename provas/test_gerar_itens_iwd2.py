@@ -107,3 +107,11 @@ def test_a_chance_escrita_e_a_do_arquivo():
     novo = "- Ruptura: 50% de chance de o morto-vivo ou extraplanar atingido precisar passar numa Jogada de Salvamento contra Morte ou ser destruído"
     assert "Atordoamento: 25%" in p[0] and novo in p[1] and "Ruptura: todo" in p[2] and novo in p[3]
     assert g.salvamentos([p[i] for i in range(4)], m) == ({}, [])
+
+
+def test_nome_que_o_corretor_acertou_depois_nao_falta():
+    r = g.regras(TROCAS)
+    jogo = [d.replace("Anel simples", "Anel liso") for _, _, d in TROCAS]
+    assert g.conferir_instalado(jogo, r) == ["1 historias novas que nao estao no jogo"]
+    assert g.conferir_instalado(jogo, r, pares=[("Anel simples", "Anel liso")]) == []
+    assert g.conferir_instalado(jogo, r, pares=[("Anel simples", "Anel torto")])

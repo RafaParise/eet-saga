@@ -35,6 +35,7 @@ import gerar_registro_primeiro as g
 SORTE = re.compile(r"(!?)RandomNum(LT|GT)?\((\d+),(\d+)\)", re.I)
 FORTE = re.compile(r"startstore|giveitem|givegold|givepartygold|createitem|setglobal|incrementglobal|addxp|addexperience|createcreature|joinparty|startcutscene|reputationinc", re.I)
 MARCA = re.compile(rb'"UVF[0-9A-F]{8}"')
+MARCA_TEXTO = re.compile(r'"UVF[0-9A-F]{8}"')
 COMPONENTE = "2530"
 MUITA_GENTE = 4  # conversa usada por tanta gente ganha tres frases finais, sorteadas
 
@@ -354,6 +355,24 @@ def dados_de(sorteio):
     return lambda n: guardados.setdefault(n, sorteio.randint(1, n))
 
 
+def mesma_marca(nova, p, estados):
+    """a conversa do jogo com as marcas do plano. A marca sai do TEXTO na hora de instalar; o corretor de nomes muda o texto depois ("Selune" > "Selûne", zero de 01/01/2027) e o plano de hoje
+    pediria outra, com o jogo certo. So vale a troca um por um: toda resposta da fala liga a marca que o gatilho dela espera, e nenhuma outra fala usa essa marca; o resto fica, e e acusado"""
+    do_plano, troca = {x["var"] for x in p["falas"].values()}, {}
+    for i, x in p["falas"].items():
+        if x["jeito"] == "fica" or x["var"] in troca.values():
+            continue
+        gat = nova["gatilhos"][nova["estados"][i][3]] if nova["estados"][i][3] >= 0 else ""
+        liga = [{m.strip('"') for m in MARCA_TEXTO.findall(r["faz"])} for r in nova["respostas"][estados[i][1]:sum(estados[i][1:3])]]
+        acha = set.intersection(*liga) & {m.strip('"') for m in MARCA_TEXTO.findall(gat)} if liga else set()
+        if len(acha) == 1 and not acha & (do_plano | set(troca)):
+            troca[acha.pop()] = x["var"]
+    if not troca:
+        return nova
+    muda = lambda t: MARCA_TEXTO.sub(lambda m: f'"{troca.get(m[0][1:-1], m[0][1:-1])}"', t)  # noqa: E731
+    return {**nova, "gatilhos": [muda(x) for x in nova["gatilhos"]], "respostas": [{**r, "faz": muda(r["faz"])} for r in nova["respostas"]]}
+
+
 def conferir(velha, nova, p, textos, vezes=60):
     """([defeitos], [aberturas que passaram a aparecer]) de uma conversa"""
     ruim, novidade = [], set()
@@ -509,7 +528,7 @@ def desde_o_backup(copia, backup):
     ruim = [f"{n}: ficou de fora" for n in sorted(set(planos) - mexidas)] + [f"{n}: mudada sem estar no plano" for n in sorted(mexidas - set(planos))]
     for n in sorted(mexidas & set(planos)):
         nova = lida_sem_registro(g.ler(hoje.ler(n, "dlg")))
-        ruim += [f"{n}: {x}" for x in conferir(lidas[n], nova, planos[n], textos[n])[0]]
+        ruim += [f"{n}: {x}" for x in conferir(lidas[n], mesma_marca(nova, planos[n], lidas[n]["estados"]), planos[n], textos[n])[0]]
         ditas = {f.igual(hoje.txt(e[0])) for e in nova["estados"][len(lidas[n]["estados"]):]}
         quer = {f.igual(x) for x in planos[n].get("frases", ())} if planos[n]["finais"] else set()
         if ditas != quer:

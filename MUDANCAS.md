@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- FALAS em dia: ele concorda com a regra de nunca contrariar os livros (P420, P413, P418)
+- Instalar_mods: traduzir antes de corrigir (66 textos misturados na zero); P420 diz que edição vale; canção sem imunidade a medo
 - FALAS em dia
 - P413 fechado: Elowen sem repelir mortos-vivos, pela regra do livro
 - P420: nunca contrariar as regras; Astrid pelo talento, Elowen volta a esperar

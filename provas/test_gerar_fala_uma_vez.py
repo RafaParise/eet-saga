@@ -254,3 +254,28 @@ def test_o_plano_por_cima_do_2520_e_o_mesmo_de_sem_ele():
     nova = instalar(lida, p)
     assert not any("UVR" in t for t in nova["gatilhos"]) and any("UVR" in r["faz"] for r in nova["respostas"])
     assert not q.conferir(velha, q.lida_sem_registro(nova), p, {i: f.igual(a[1]) for i, a in enumerate(depois)})[0]
+
+
+def troca_marca(nova, de, para):
+    nova["gatilhos"] = [g.replace(de, para) for g in nova["gatilhos"]]
+    for r in nova["respostas"]:
+        r["faz"] = r["faz"].replace(de, para)
+
+
+def test_texto_corrigido_depois_de_instalado_nao_e_defeito():
+    """zero de 01/01/2027: "Selune" virou "Selûne" depois do 2530, e a 60ytarch, certa, saiu com 10 defeitos"""
+    p, lida, nova, textos = tudo(TRES)
+    troca_marca(nova, p["falas"][1]["var"], "UVF00000001")
+    assert q.conferir(lida, nova, p, textos)[0]
+    assert q.conferir(lida, q.mesma_marca(nova, p, lida["estados"]), p, textos)[0] == []
+
+
+@pytest.mark.parametrize("estraga", [
+    lambda n, p: troca_marca(n, p["falas"][1]["var"], p["falas"][0]["var"]),  # duas falas com a mesma marca: uma cala a outra
+    lambda n, p: n["respostas"][1].update(faz=n["respostas"][1]["faz"].replace(p["falas"][1]["var"], "UVF00000001")),  # liga uma, o gatilho espera outra
+    lambda n, p: n["respostas"][1].update(faz=""),
+])
+def test_marca_trocada_de_verdade_continua_acusada(estraga):
+    p, lida, nova, textos = tudo(TRES)
+    estraga(nova, p)
+    assert q.conferir(lida, q.mesma_marca(nova, p, lida["estados"]), p, textos)[0]

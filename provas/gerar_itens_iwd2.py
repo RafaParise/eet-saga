@@ -23,6 +23,7 @@ import tempfile
 from pathlib import Path
 
 TROCAS = Path.home() / "Projetos-locais/textos-iwd2/trocas.json"
+CORRETOR = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/traducao/correcoes_tlk.json"
 BLOCO = re.compile(r"\n\s*(?=ESTAT[ÍI]STICAS|Dano:|PACA0:|Classe de Armadura:|Peso:)")
 IDIOMA = ("lang/pt_BR/dialog.tlk", "lang/pt_BR/dialogf.tlk")
 
@@ -202,12 +203,23 @@ def ausentes(textos, r):
     return [h for h, (nova, _) in r.items() if h not in tem and nova not in tem]
 
 
-def conferir_instalado(textos, r, medida=None):
-    """[defeitos]"""
+def trocas_da_eet(arq=CORRETOR):
+    """[(errado, certo)] do corretor da EET, que corre depois deste componente; [] sem o arquivo"""
+    return [(a, b) for a, b, _ in json.loads(arq.read_text(encoding="utf-8"))["trocas"]] if arq.is_file() else []
+
+
+def corrigida(h, pares):
+    for a, b in pares:
+        h = h.replace(a, b)
+    return h
+
+
+def conferir_instalado(textos, r, medida=None, pares=()):
+    """[defeitos]; pares = as trocas do corretor: historia nova que ele so acertou ("Dreadmaster" > "Mestre do Terror", zero de 01/01/2027) esta no jogo"""
     por_salvar = salvamentos(textos, medida)[0] if medida is not None else {}
     velhas = [i for i, x in enumerate(textos) if trocar(x, r) not in (None, x)]
     tem = {partir(x)[0] for x in textos}
-    faltam = [n for n, _ in r.values() if n not in tem]
+    faltam = [n for n, _ in r.values() if n not in tem and corrigida(n, pares) not in tem]
     return ([f"{len(velhas)} textos ainda com a historia velha: {velhas[:10]}"] if velhas else []) + ([f"{len(faltam)} historias novas que nao estao no jogo"] if faltam else []) + ([f"{len(por_salvar)} textos com salvamento que o motor nao tem: {sorted(por_salvar)[:10]}"] if por_salvar else [])
 
 
@@ -265,7 +277,8 @@ def main(argv=None):
     t, tf = (ler_tlk(o.jogo / x) for x in IDIOMA)
     medida = medir(o.jogo) if o.salvamentos else None
     if o.instalado:
-        ruim = conferir_instalado(t, r, medida) + conferir_instalado(tf, r, medida)
+        pares = trocas_da_eet()
+        ruim = conferir_instalado(t, r, medida, pares) + conferir_instalado(tf, r, medida, pares)
         print(*(ruim or [f"CERTO: {len(r)} historias novas no jogo, nenhuma velha"]), sep="\n")
         return int(bool(ruim))
     plano = planejar(t, r, medida)

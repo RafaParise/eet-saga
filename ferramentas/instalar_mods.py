@@ -787,8 +787,8 @@ def executar_pedido(a):
             import corrigir_textos
             import traduzir_local
             saida = traduzir_tlk.main([str(a.base / "eet"), "--aplicar"]) or \
-                corrigir_textos.main([str(a.base / "eet"), "--aplicar"]) or \
-                traduzir_local.main([str(a.base / "eet"), "aplicar"])
+                traduzir_local.main([str(a.base / "eet"), "aplicar"]) or \
+                corrigir_textos.main([str(a.base / "eet"), "--aplicar"])  # por ultimo: ele troca nomes dentro do texto ainda em ingles, e ai o traduzir_local nao acha mais a chave ("Viuva Chorosa Key", 66 textos na _prova-zero, 01/01/2027)
         return saida
     except SystemExit as e:
         print(f"PAROU: {e}")

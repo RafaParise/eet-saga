@@ -552,3 +552,11 @@ def test_perfil_do_jogador_volta_depois_do_mod(tmp_path, capsys):
     assert lua.stat().st_mtime_ns == quando
     with im.perfil_intacto(tmp_path / "nao-ha.lua"):
         pass
+
+
+def test_os_textos_se_traduzem_antes_de_corrigir():
+    """01/01/2027: o corretor antes do tradutor trocou o nome dentro do ingles, e 66 textos da _prova-zero ficaram misturados ("Viuva Chorosa Key")"""
+    import inspect
+    import re
+    import instalar_mods
+    assert re.findall(r"(traduzir_tlk|traduzir_local|corrigir_textos)\.main\(", inspect.getsource(instalar_mods.executar_pedido)) == ["traduzir_tlk", "traduzir_local", "corrigir_textos"]
