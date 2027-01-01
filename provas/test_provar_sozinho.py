@@ -314,6 +314,7 @@ def test_quem_so_luta_depois_da_conversa_entra_ja_tendo_conversado():
     g = p.com_conversa(fs, p.JA_FALOU["iwd2-meio"], lambda a: f"[{a}]")
     assert [x for x in g if x not in fs] == [g[1]] and g[1][1].startswith("cria ") and 'SetNumTimesTalkedTo(1)' in g[1][1]
     assert set(p.JA_FALOU) <= set(p.LUTAS)
+    assert 'SetGlobal("FirstIwIHidden","LOCALS",1)' in p.com_conversa(fs, p.JA_FALOU["iwd1-meio"], lambda a: f"[{a}]")[1][1]  # sem a marca o Malavon some para sempre
     assert all(f'"UVALVO{list(p.LUTAS).index(x)}"' in a for x, v in p.JA_FALOU.items() for a in v)
 
 

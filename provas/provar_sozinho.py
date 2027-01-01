@@ -60,7 +60,9 @@ QUASE = {"iwd2-fim": (pca.FIM["gemeos"], 25), "bg2-meio": (("c6bodhi",), 10)}  #
 # item de vida minima que o proprio jogo tira antes da luta: a conversa do duelo (BDASHATI.dlg, estado 1) e o roteiro YAGA01 (coracao achado e cena da AR5203). Com ele, cinco lutas acabaram em TEMPO com ela no piso de vida (30/12)
 TIRA = {"bdashati": ("MINHP1",), "yaga01": ("SUREHP1", "INVULNER")}
 # a Sherincal so abre a luta (tira a propria invulnerabilidade, IDRINVUL) depois de conversar, e volta sempre a um ponto da area dela, que neste mapa nao existe (41SHERIN.bcs). 31/12: 540 s invisivel, e o guerreiro inteiro em TEMPO
-JA_FALOU = {"iwd2-meio": ('ActionOverride("UVALVO16",SetNumTimesTalkedTo(1))', 'ActionOverride("UVALVO16",SetGlobal("INITIALIZED_41SHERIN","LOCALS",1))')}
+# o Malavon se desliga quando fica sem o que fazer (IWHIDEML.bcs) e so volta com os golens e o simulacro mortos; a historia o devolve com a marca FirstIwIHidden, que o impede de sumir de novo. 01/01: o adivinho matou os tres monstros e ficou em TEMPO ao lado dele, invisivel e com 260 de 260
+JA_FALOU = {"iwd1-meio": ('ActionOverride("UVALVO13",SetGlobal("FirstIwIHidden","LOCALS",1))',),
+            "iwd2-meio": ('ActionOverride("UVALVO16",SetNumTimesTalkedTo(1))', 'ActionOverride("UVALVO16",SetGlobal("INITIALIZED_41SHERIN","LOCALS",1))')}
 XPS = tuple(sorted({v[1] for v in LUTAS.values()}))
 GUARDA = 4  # o jogo so fica com as quatro ultimas gravacoes rapidas (30/12: dez degraus numa partida so deixaram quatro saves)
 DIFICULDADE, LEGADO, TETO_LEGADO, DIZ_DIFICULDADE, marca_legado = pca.DIFICULDADE, pca.LEGADO, pca.TETO_LEGADO, pca.DIZ_DIFICULDADE, pca.marca_legado
