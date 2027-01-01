@@ -3,9 +3,10 @@
 
 É a provar_ida_ao_vale.py do pc-linux (dois convidados, sem familiares) com a Dynaheir, 8ª da equipe, morta antes da conversa com o mago; o UVT3, um dos seis, morre junto, como controle (a cena da ida o ressuscita).
 Decisão do Rafael (26/12): o convidado NÃO ressuscita na ida; o corpo segue com a equipe e tem de dar para ressuscitar.
-Uso: python3 provar_morto_na_viagem.py COPIA DESTINO [--segunda] [--ressuscita | --tudo] [--so-comparar]     ~4 min
+Uso: python3 provar_morto_na_viagem.py COPIA DESTINO [--segunda] [--ressuscita | --pergaminho | --tudo] [--so-comparar]     ~4 min
      --ressuscita: outra partida, ~2 min: carrega o save da CHEGADA que já está em DESTINO e lança Ressurreição nela, lá no Vale; grava, carrega e confere a convidada e a ficha dela
-     --tudo: a viagem e, se ela der 0, a ressurreição (é assim que a bateria da versão final chama)
+     --pergaminho: outra partida, ~2 min, do mesmo save: a UVT2 (sacerdote) lê o Pergaminho de Ressurreição (scrl63) pelo caminho do jogador: retrato, botão do item rápido e clique no corpo. Confere também que o pergaminho foi gasto
+     --tudo: a viagem e, se ela der 0, as duas ressurreições (é assim que a bateria da versão final chama)
 Saída 0 = na chegada e na volta ela está com a equipe, convidada e morta, uma vez só no save; 1 = não; 2 = sem prova
 """
 import argparse
@@ -21,6 +22,10 @@ sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/fe
 import convidados  # noqa: E402
 
 MORTA, CONTROLE, VIVO = "DYNAHEIR", "UVT3", "MINSC"  # a equipe da prova tem quatro criados, UVT0 a UVT3
+LEITOR, PERGAMINHO = "UVT2", "SCRL63"  # o sacerdote da equipe, quarto retrato; guerreiro, mago, ladrão e bardo não usam este pergaminho
+RETRATO = "clique:968,553"  # o quarto retrato, na tela de 1280 x 720
+CORPO = "clique:638,360"  # o pé da criatura com a câmera nela (CENTRO da provar_poderes_dados.py)
+ITEM_RAPIDO = 8  # a posição do primeiro item rápido na barra de um personagem só (foto de 01/01/2027); vazio responde -1. O tipo 21 a 23 era palpite e não existe
 extras_dele = ida.extras
 
 
@@ -73,6 +78,56 @@ def passos_viva():
     return (ida.v.ABRE + "log:UVREF.fase.1[.] saves:morta,1 log:UVREF.fase.3[.] foto:viva saves:viva,2").split()
 
 
+def lugar(save):
+    """(x, y) do corpo da convidada morta, ou None"""
+    g = ida.v.gam_de(save).read_bytes()
+    for desloc in (0x20, 0x30):
+        o, n = struct.unpack_from("<II", g, desloc)
+        for q in range(o, o + 352 * n, 352):
+            co, = struct.unpack_from("<I", g, q + 4)
+            if ida.c.txt(g[co + 0x280:co + 0x2A0]).upper() == MORTA and g[co + 0x270] == ida.FAMILIAR:
+                return struct.unpack_from("<HH", g, q + 0x20)
+    return None
+
+
+def pergaminhos(save):
+    """quantos pergaminhos de ressurreição o leitor tem na mochila"""
+    g = ida.v.gam_de(save).read_bytes()
+    o, n = struct.unpack_from("<II", g, 0x20)
+    for q in range(o, o + 352 * n, 352):
+        co, ct = struct.unpack_from("<II", g, q + 4)
+        b = g[co:co + ct]
+        if ida.c.txt(b[0x280:0x2A0]).upper() == LEITOR:
+            io, k = struct.unpack_from("<II", b, 0x2BC)
+            return sum(ida.c.txt(b[z:z + 8]).upper() == PERGAMINHO for z in range(io, io + 20 * k, 20))
+    return 0
+
+
+def lua_pergaminho(onde):
+    """cada par = (quanto esperar DEPOIS, o que fazer)"""
+    ev, (x, y) = ida.r.eval_, onde
+    ve = ev(f"MoveViewPoint([{x}.{y}],INSTANT)")
+    aperta = ("uvT = {} for i = 0, 11 do uvT[#uvT + 1] = i .. '=' .. tostring(buttonArray:GetButtonSequence(i)) end uvLog('barra ' .. table.concat(uvT, ' ')) "
+              f"if tostring(buttonArray:GetButtonSequence({ITEM_RAPIDO})) ~= '-1' then buttonArray:OnLButtonPressed({ITEM_RAPIDO}) else uvLog('ERRO a barra não tem o item rápido') end")
+    fs = [(1500, ev(f'ActionOverride("{LEITOR}",GiveItemCreate("{PERGAMINHO}",Myself,1,0,0))')), (1500, ev(f'ActionOverride("{LEITOR}",XEquipItem("{PERGAMINHO}",Myself,SLOT_MISC0,EQUIP))')),
+          # quem está a menos de dois passos do corpo sai da frente do clique
+          (2000, ev(f'ActionOverride("{LEITOR}",JumpToPoint([{x + 100}.{y + 90}]))') + " " + " ".join(ev(f'ActionOverride({q},JumpToPoint([{x - 110}.{y + 20}]))') for q in ("Player1", '"UVT0"', '"UVT1"'))),
+          (4000, ev("SaveGame(1)")), (4000, ve + " uvLog('retrato.')"), (900, ve + " " + aperta), (14000, "uvLog('mira.')"),
+          (5000, ev("SaveGame(1)")), (1000, "uvLog('fim')")]
+    return ida.r.MOTOR + "uvP = {\n" + "".join(f"  {{{ms}, function() {ida.p.PRONTO}{z} end}},\n" for ms, z in fs) + "}\n"
+
+
+def passos_pergaminho():
+    return (ida.v.ABRE + f"log:UVREF.retrato[.] {RETRATO} saves:morta,1 log:UVREF.mira[.] foto:mira {CORPO} espera:1 foto:clicou log:UVREF.fim foto:viva saves:viva,2").split()
+
+
+def comparar_pergaminho(antes, depois):
+    """quantos o leitor tinha e com quantos ficou"""
+    if antes != 1:
+        return [f"SEM PROVA: o leitor começa com {antes} pergaminho(s), devia ser 1"]
+    return [f"SEM PROVA: o pergaminho não foi gasto ({depois}): o clique não pegou o corpo, ou o jogo recusou; olhar mira.png e clicou.png"] if depois else []
+
+
 def comparar_viva(antes, depois, area):
     """antes e depois = ler() dos dois saves"""
     a, d = ([x for x in s.get(MORTA, []) if x[2] == ida.FAMILIAR] for s in (antes, depois))
@@ -101,24 +156,28 @@ def comparar(lidas, areas):
     return ruim
 
 
-def ressuscita(a, area):
-    pasta = a.destino.with_name(a.destino.name + "-viva")
+def ressuscita(a, area, pergaminho=False):
+    pasta = a.destino.with_name(a.destino.name + ("-pergaminho" if pergaminho else "-viva"))
     if not a.so_comparar:
         chegada = ida.v.ultimo(a.destino / "partida" / "chegada")
-        if not chegada or not convidados.serve(a.copia):
-            print("SEM PROVA: falta o save da chegada em DESTINO, ou a cópia não serve")
+        onde = chegada and lugar(chegada)
+        if not onde or not convidados.serve(a.copia):
+            print("SEM PROVA: falta em DESTINO o save da chegada com a convidada, ou a cópia não serve")
             return 2
         os.environ["UVABRIU_SO"] = str(convidados.compilar())
         b = argparse.Namespace(copia=a.copia, destino=pasta, base=chegada, equipe=a.equipe)
-        ida.p.jogar(b, lua_viva(), passos_viva(), 4)
+        ida.p.jogar(b, *((lua_pergaminho(onde), passos_pergaminho()) if pergaminho else (lua_viva(), passos_viva())), 4)
     s = [ida.v.ultimo(pasta / "partida" / n) for n in ("morta", "viva")]
     if not all(s):
         print("SEM PROVA: a partida não gravou os dois saves")
         return 2
     lidas = [ler(x) for x in s]
     print("morta", lidas[0].get(MORTA), "\nviva", lidas[1].get(MORTA))
-    ruim = comparar_viva(*lidas, area) or comparar_ficha(*(ficha(x) for x in s))
-    print(*ruim or [f"a convidada morta ressuscita em {area} e continua convidada, com a mesma ficha"], sep="\n")
+    log = (pasta / "partida/jogo.log").read_text(encoding="utf-8", errors="replace") if (pasta / "partida/jogo.log").is_file() else ""
+    print(*re.findall(r"UVREF (barra .*)", log), sep="\n")
+    ruim = ["SEM PROVA: Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]  # primeiro a causa, depois o efeito (01/01/2027: dizia "o clique não pegou" com o erro do botão no registro)
+    ruim = ruim or (comparar_pergaminho(*map(pergaminhos, s)) if pergaminho else []) or comparar_viva(*lidas, area) or comparar_ficha(*(ficha(x) for x in s))
+    print(*ruim or [f"a convidada morta ressuscita em {area} {'pelo pergaminho lido no clique' if pergaminho else 'pela magia'} e continua convidada, com a mesma ficha"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 
 
@@ -128,13 +187,14 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--segunda", action="store_true")
     ap.add_argument("--ressuscita", action="store_true")
+    ap.add_argument("--pergaminho", action="store_true")
     ap.add_argument("--tudo", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.base, a.equipe = ida.BASE, ida.equipe()
     rota = ida.vi.ROTAS[a.segunda]
-    if a.ressuscita:
-        return ressuscita(a, rota["chega"])
+    if a.ressuscita or a.pergaminho:
+        return ressuscita(a, rota["chega"], a.pergaminho)
     if not a.so_comparar:
         if not convidados.serve(a.copia):
             print("SEM PROVA: a biblioteca dos convidados não conhece o executável da cópia")
@@ -158,7 +218,9 @@ def main(argv=None):
     ruim = comparar(lidas, dict(zip(ida.vi.PARADAS, (rota["de"], rota["chega"], rota["de"])))) + ["Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]
     print(*ruim or ["a convidada morta foi e voltou com a equipe, morta e uma vez só"], sep="\n")
     saida = 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
-    return ressuscita(a, rota["chega"]) if a.tudo and not saida else saida
+    for perg in (False, True) if a.tudo else ():
+        saida = saida or ressuscita(a, rota["chega"], perg)
+    return saida
 
 
 if __name__ == "__main__":

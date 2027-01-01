@@ -119,6 +119,12 @@ def na_saga(destino, casos):
     return out
 
 
+def sem_arquivo(copia, raca):
+    """poderes de nascimento da raca que esta copia nao tem"""
+    tem = {p.name.lower() for p in (Path(copia) / "override").glob("[uU][vV][rR]*")}
+    return sorted({p for p in gr.natos(raca) if p.lower().startswith("uvr") and p.lower() + ".spl" not in tem})
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
@@ -153,13 +159,18 @@ def main(argv=None):
             b = ficha(FOTOS / nome)
             if b:
                 break
+        velha = sem_arquivo(a.copia, caso.split(":")[0])
+        if velha:  # 01/01/2027: a 18d acusou tres racas de nao ter o poder, e a copia era anterior a ele
+            print(f"{caso}: NAO MEDIDO nesta copia, montada antes destes poderes: {', '.join(velha)}", flush=True)
+            return None
         faltas = erros + (conferir(caso, b) if b else ["nenhum save: a criacao nao chegou ao fim"])
         print(f"{caso}: " + ("; ".join(faltas) or "igual ao livro"), flush=True)
         return bool(faltas)
     with ThreadPoolExecutor(a.juntas) as e:
-        ruins = sum(e.map(um, casos))
-    print(f"{len(casos)} criacao(oes), {ruins} com diferenca")
-    return int(bool(ruins))
+        res = list(e.map(um, casos))
+    ruins, velhos = sum(map(bool, res)), res.count(None)
+    print(f"{len(casos)} criacao(oes), {ruins} com diferenca, {velhos} sem medir")
+    return 1 if ruins else 2 if velhos else 0
 
 
 if __name__ == "__main__":

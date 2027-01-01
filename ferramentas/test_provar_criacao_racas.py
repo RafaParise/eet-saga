@@ -40,3 +40,11 @@ def test_poder_do_xama_no_nivel_1_e_da_classe_e_o_do_5_nao():
     import classes_do_livro as cl
     assert cl.sem_os_da_classe(["UVLGARS", "UVXA01"], 1) == ["UVLGARS"]
     assert cl.sem_os_da_classe(["UVXA01", "UVXA02"], 1) == ["UVXA02"] and cl.sem_os_da_classe(["UVXA02"], 5) == []
+
+
+def test_copia_anterior_ao_poder_nao_e_defeito(tmp_path):
+    import provar_criacao_racas as p
+    (tmp_path / "override").mkdir()
+    assert p.sem_arquivo(tmp_path, "hobgoblin") == ["UVRPHOB"]
+    (tmp_path / "override/uvrphob.SPL").write_bytes(b"")
+    assert p.sem_arquivo(tmp_path, "hobgoblin") == []

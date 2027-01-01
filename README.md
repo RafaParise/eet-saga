@@ -8,19 +8,19 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**45,9% concluído: 147 de 320 pedidos**
+**45,7% concluído: 147 de 321 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 147 | 45,9% |
+| ✅ Concluído | 147 | 45,7% |
 | 🧪 Provado em cópia | 38 | 11,8% |
-| 🔨 Em andamento | 128 | 40,0% |
-| 📋 Na fila | 4 | 1,2% |
+| 🔨 Em andamento | 128 | 39,8% |
+| 📋 Na fila | 5 | 1,5% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
-A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
+A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 84 ideias guardadas para a versão 2 e 3 pedidos encerrados.
 
 <details><summary><b>Por assunto</b></summary>
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 01/01 | 147 | 320 | 45,9% |
+| 01/01 | 147 | 321 | 45,7% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
@@ -205,7 +205,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Concha Divina** | O texto promete resistência que ela não dava | 10 de resistência a eletricidade, fogo, frio e ácido | 1175 | P154 🧪 |
 | **Alcance à vista** | A área das magias é uma opção escondida | Aparece ao mirar | opções | P158 ✅ |
 | **Magia desvairada sem estrago permanente** | Um surto podia trocar as cores do personagem quase para sempre | Passa em um dia, e as cores escolhidas voltam. As 54 magias de surto foram forçadas em jogo | 1140 | P146 ✅ |
-| **Transformações que voltam certas** | | Cada forma foi provada em jogo: ao voltar, corpo, itens e cores são os de antes | 3 | P145 ✅ |
+| **Transformações e ressurreição que voltam certas** | | Ao voltar de cada forma, corpo, itens e cores são os de antes (provado em jogo); o corpo escolhido volta também depois de ressuscitar | 3 | P145 ✅ |
 | **Feitiços úteis na dificuldade máxima** | Em Legado de Bhaal todo inimigo ganha 12 níveis, e Dormir deixa de funcionar contra qualquer um | Pegam as mesmas criaturas da dificuldade normal, e nenhuma a mais | 1250 | P181 🔨 |
 | **Terremoto** | A magia de 7º nível parecia não fazer nada | Conferida e provada em jogo | revisão | P162 ✅ |
 | **Magias repetidas** | | Lista das que são iguais entre os jogos, para escolher a melhor versão | [documento](docs/MAGIAS-IGUAIS.md) | P152 🔨 P153 🔨 |
@@ -227,7 +227,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Itens que os autores não terminaram** | Orgulho de Durlag incompleto; Medalhão Fantasma com descrição "(provisório)"; Anel das Tempestades só com nome e desenho; quatro Poções de Poder, a Pedra Fria, o diário da Vicross e a Carta do Traidor | Terminados, com história, efeito e preço | 870 900 1180 | P62 ✅ P109 ✅ |
 | **A carta de Garradun** | A versão aberta existe e nenhum caminho levava a ela | Abre ao usar | 800 | P22 ✅ |
 | **A descrição diz o número certo** | Textos que não batem com o efeito | Cada item diz o que faz | 1020 | P61 ✅ |
-| **Lâmina de Aihonen** | Só é +5 no Lago Dinneshere | +5 sempre, e o texto diz isso | 1090 | P161 ✅ |
+| **Lâmina de Aihonen** | O texto diz que só é +5 no Lago Dinneshere, mas o arquivo já dá +5 em todo lugar | O texto diz o que ela faz: +5 sempre | 1090 | P161 ✅ |
 | **Armas de arremesso em toda parte** | Raras, sobretudo no começo | Facas, machados, martelos e lanças em todas as lojas e nas estalagens que vendem armas | 100 710 | P27 ✅ |
 | **Machados de duas mãos** | Só no Icewind Dale | Na saga inteira | 200 | P17 ✅ |
 | **Únicos de verdade** | A loja vende de novo o item único que a equipe já tem | Sai das lojas, em todos os jogos | 300 830 | P28 ✅ |
@@ -277,7 +277,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 |---|---|---|---|
 | **Justiça Pálida, no Abismo de Dorn** | Pisar no lugar certo não abre a parede. A passagem só funciona depois da missão da Voz, e o jogo não avisa | Causa encontrada e [explicada passo a passo](docs/JUSTICA-PALIDA.md); é regra do original, não defeito | P170 ✅ |
 | **Trolls e revenants que não morrem** | Relato no Icewind Dale 1 convertido: caem e nunca morrem | Consertado: caem no golpe que os mataria | P169 ✅, componente 1310 |
-| **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Bloco do roteiro localizado; conserto por fazer | P169 ✅ P176 🔨 |
+| **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Consertado pelo componente 1590: os monstros voltam a nascer | P169 ✅ P176 🔨 |
 | **Chefes que somem ou não atacam** | Purvis, Vaarglan, a saída da casa do Malavon, o Templo de Tempus | Purvis e Malavon certos em jogo; os outros em prova | P169 ✅ |
 | **Save do começo da campanha** | O jogo gravava antes da abertura; carregar esse save começava tudo errado | A gravação espera a abertura acabar | P171 ✅, componente 1210 |
 | **Passagens entre os jogos** | Uma falha aqui custa a saga inteira | Provadas com a mesma equipe; revisão geral em curso | P82 🔨 |
@@ -318,7 +318,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
-| **Três golpes para toda arma de mão** | Cada arma usa só parte dos golpes que o motor sabe fazer | De cima, de revés e de ponta, sem mudar dano, acerto nem velocidade | 995 1060 | P118 ✅ |
+| **Três golpes para toda arma de mão** | Cada arma usa só parte dos golpes que o motor sabe fazer | De cima, de revés e de ponta, sem mudar dano, acerto nem velocidade. Doze armas sem desenho de estocada ficam com dois | 995 1060 | P118 ✅ |
 | **Flecha na corda** | O arco é só a vara | A flecha aparece ao puxar | 1070 | P105 ✅ P117 ✅ |
 | **Arma que acompanha a mão** | | 4,6 milhões de quadros conferidos, nenhum desalinhado sem motivo | [documento](docs/ANIMACOES.md) | P117 ✅ |
 | **Estilos de luta que compensam** | O escudo é quase obrigatório | Arma única, duas armas e duas mãos com os números do livro | 2120 | P313 🔨 |
@@ -523,6 +523,14 @@ Ainda sem lugar nas seções acima.
 - P398 🧪 Fúria Animal: a loucura volta como no Icewind Dale original (sorteio por rodada, ataca todos por 1 rodada)
 - P399 🧪 Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original
 - P400 🧪 Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original
+- P401 📋 Compensar, dentro das regras, o paladino ou o patrulheiro que cai por fazer coisa errada; dizer se há habilidades que só os caídos têm
+- P402 💡 VERSÃO 2: o paladino ou patrulheiro caído pode se aliar a um deus neutro ou mau que aceite paladinos ou patrulheiros, ou a um demônio, com mais classes dentro das regras, dos livros e dos manuais dos jogos
+- P403 💡 VERSÃO 2: o caído pode seguir sem patrono e sem poderes, caído mesmo, como os livros dizem
+- P404 💡 VERSÃO 2: mais classes de paladino negro, e o paladino caído que vira Guarda Negro com os poderes do caído
+- P405 💡 VERSÃO 2: patrulheiros malignos
+- P406 💡 VERSÃO 2: magos malignos, de magia negra
+- P407 💡 VERSÃO 2: bruxo (warlock) e outras classes malignas
+- P408 💡 VERSÃO 2: as classes malignas abertas a todos os tipos de raça e de personagem em que couber
 - Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem
 - Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
 - Componente 2820: Três feitiços do Icewind Dale 2 com a duração do jogo original (Vigor Troll, Perdição, Invocação de Monstro III)
@@ -543,10 +551,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 400 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 408 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 240 componentes, um a um |
 
-Em números: 1393 programas em Python e 4287 testes automáticos.
+Em números: 1394 programas em Python e 4297 testes automáticos.
 
 ## Como o trabalho é conferido
 

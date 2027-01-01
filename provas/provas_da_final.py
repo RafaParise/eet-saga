@@ -3,7 +3,7 @@
 
 Cada prova mede o que está INSTALADO: nada é posto pelo programa. Uma por vez, pela fila comum das partidas (~/.cache/eet-vaga.sh). Prova que já saiu 0 com o mesmo jogo não repete.
 Uso: python3 provas_da_final.py estado COPIA              o que passou, falhou e falta (só lê)
-     python3 provas_da_final.py rodar COPIA [NOME ...]     roda as que faltam, ou só as nomeadas (~45 min tudo; pôr por systemd-run)
+     python3 provas_da_final.py rodar COPIA [NOME ...]     roda as que faltam, ou só as nomeadas (~2 h tudo, metade dos ofícios; pôr por systemd-run)
 Saída 0 = todas em 0; 1 = alguma falhou; 2 = falta rodar
 """
 import hashlib
@@ -49,6 +49,8 @@ PROVAS = {  # nome: (pedido, programa, argumentos depois de COPIA e DESTINO; Non
     "morto-vale-1": ("P283", "provar_morto_na_viagem.py", ["--tudo"]),
     "morto-vale-2": ("P283", "provar_morto_na_viagem.py", ["--segunda", "--tudo"]),
     "morta-trono": ("P283", "provar_trono.py", ["--convidados", "--morta", "--instalado"]),
+    # 24 partidas, ~1 h: os quinze gestos no diario, e as folhas de foto para olhar. Em 30/12, na leva 15, deram 0
+    "oficios": ("P352 P353 P354 P355", EET / "provar_gestos.py", [*OITO, "--corpo", "0x6300,0x6302,0x6210", "--oficios", "todos", "--juntos", "2"]),
 }
 
 

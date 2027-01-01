@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 147 |
 | Provado em cópia | 38 |
 | Em andamento | 128 |
-| Na fila | 4 |
+| Na fila | 5 |
 | Aguarda decisão | 3 |
-| Guardado para a versão 2 | 77 |
+| Guardado para a versão 2 | 84 |
 | Encerrado | 3 |
-| **Total** | **400** |
+| **Total** | **408** |
 
 ## ✅ Concluído (147)
 
@@ -341,7 +341,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P394 | Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item) | Na versão final, por programa com saída 0: 100% dos .itm com decisão, texto igual ao efeito, 0 repetido sem motivo e 0 efeito sem função; trocado em loja, baú, criatura e roteiro, com partida |
 | P397 | Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também | Pelo menos 6 frentes vivas no EET, cada uma com tarefa própria que não disputa o jogo aberto, e a entrega de cada uma conferida; o celular com tarefa do EET ou o motivo medido de não valer |
 
-## 📋 Na fila (4)
+## 📋 Na fila (5)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -349,6 +349,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
+| P401 | Compensar, dentro das regras, o paladino ou o patrulheiro que cai por fazer coisa errada; dizer se há habilidades que só os caídos têm | Docs com o que os livros e os jogos oficiais dão ao paladino caído e ao patrulheiro caído (livro e página ou link), o que cabe no motor e o que não cabe, com o motivo; o que couber e respeitar a lei do equilíbrio na versão final, visto em partida: cair, receber, gravar, carregar e recuperar o título; a resposta às duas perguntas dele dada em palavras simples |
 
 ## 💬 Aguarda decisão (3)
 
@@ -358,7 +359,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
 
-## 💡 Guardado para a versão 2 (77)
+## 💡 Guardado para a versão 2 (84)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -439,6 +440,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P278 | Familiar guardado aparece no dono, como o texto dele diz (o pseudodragão com a cabeça para fora da bolsa é o exemplo): vale para todos os familiares em que couber | Docs com 100% dos familiares: o texto do item, onde aparece (ombro, bolsa, outro) ou o motivo de não aparecer; em jogo, foto de cada um guardado e solto, em corpo alto e baixo; some do corpo ao soltar |
 | P279 | Bolsa carregada por companheiro animal ou familiar aparece no corpo dele, como no personagem; arma e item equipados aparecem no corpo, e o que está só no inventário não aparece | Em jogo, foto de cada companheiro que pode carregar bolsa com e sem ela; programa em 0 para item equipado sem desenho no corpo e para item só guardado que apareça (fora bolsa, Boo e familiar, que são exceção pedida por ele) |
 | P280 | Modelos novos feitos para as duas formas de gráfico do jogo (a lisa e a de pixel, que ele mais usa), sem contorno preto desenhado | Programa em 0 para modelo novo com linha preta de contorno na arte; na versão final, foto de cada modelo novo nos dois modos, com o contorno do jogo desligado; o jogo já vem com o contorno desligado |
+| P402 | VERSÃO 2: o paladino ou patrulheiro caído pode se aliar a um deus neutro ou mau que aceite paladinos ou patrulheiros, ou a um demônio, com mais classes dentro das regras, dos livros e dos manuais dos jogos | Na versão 2: lista por programa dos patronos que os livros dão (deus, demônio ou diabo), com página ou link, e a classe ou kit de cada um; cada aliança feita em partida por um caído, com poderes, gravar, carregar e subir de nível em 0 erro; nada sem fonte |
+| P403 | VERSÃO 2: o caído pode seguir sem patrono e sem poderes, caído mesmo, como os livros dizem | Na versão 2: escolha de seguir caído vista em partida com paladino e patrulheiro: vira guerreiro do mesmo nível, sem os poderes do título, com a regra e a página em docs; gravar, carregar e subir de nível em 0 erro |
+| P404 | VERSÃO 2: mais classes de paladino negro, e o paladino caído que vira Guarda Negro com os poderes do caído | Na versão 2: lista com livro e página de cada paladino do mal que os livros e os jogos oficiais dão, com a decisão; cada um criado em partida, e o caído virando Guarda Negro com a tabela da fonte; gravar, carregar e subir ao nível máximo em 0 erro; nada sem livro ou jogo oficial como fonte; lei do equilíbrio respeitada |
+| P405 | VERSÃO 2: patrulheiros malignos | Na versão 2: lista com livro e página de cada patrulheiro do mal, com a decisão; cada um que entra criado em partida; gravar, carregar e subir ao nível máximo em 0 erro; nada sem livro ou jogo oficial como fonte; lei do equilíbrio respeitada |
+| P406 | VERSÃO 2: magos malignos, de magia negra | Na versão 2: lista com livro e página de cada mago do mal ou de magia negra, com a decisão; cada um que entra criado em partida, com as magias dele; gravar, carregar e subir ao nível máximo em 0 erro; nada sem livro ou jogo oficial como fonte; lei do equilíbrio respeitada |
+| P407 | VERSÃO 2: bruxo (warlock) e outras classes malignas | Na versão 2: lista com livro e página do bruxo, dos patronos dele e das outras classes malignas, com a decisão; cada uma que entra criada em partida; gravar, carregar e subir ao nível máximo em 0 erro; nada sem livro ou jogo oficial como fonte; lei do equilíbrio respeitada |
+| P408 | VERSÃO 2: as classes malignas abertas a todos os tipos de raça e de personagem em que couber | Na versão 2: tabela por programa de 100% das classes malignas por raça, com sim ou não e a fonte escrita: livro ou manual oficial de qualquer edição, ou jogo oficial, Baldur's Gate 3 incluído; a criação do personagem oferece o que a tabela diz, conferido por programa em 0; gravar, carregar e subir ao nível máximo em 0 erro; nada sem livro ou jogo oficial como fonte; lei do equilíbrio respeitada |
 
 ## ➖ Encerrado (3)
 

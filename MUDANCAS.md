@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P203 e P404 a P408: fala de 15h39 (qualquer classe, regras novas valem)
+- FALAS: registro em dia
+- Itens_sem_espaco: o que nenhum espaço aponta não cai do corpo, 0 de história; criação das racas diz NÃO MEDIDO em copia velha; P401 a P403 (caídos), queda do título aceita por ele
 - Recusa na hora e usa o save certo (P50)
 - Provar_descanso: com verba curta a lista que mistura quase nunca mistura; a prova calcula a chance antes de acusar (P239, P240)
 - P355 e P357: fotos olhadas, dois defeitos anotados
