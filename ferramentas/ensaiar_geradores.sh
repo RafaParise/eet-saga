@@ -7,7 +7,7 @@ O=$(realpath "$1"); shift; AQUI=$(cd "$(dirname "$0")/.." && pwd)
 case "$O" in */Jogos/_prova-*) ;; *) echo "so copia _prova-*"; exit 2;; esac
 C=$HOME/Jogos/_prova-ensaio-geradores; R=$HOME/.cache/eet-ensaio-geradores; mkdir -p "$R"
 [ ! -e "$C" ] || { echo "o clone ja existe: $C (outro ensaio rodando?)"; exit 2; }
-trap 'rm -rf -- "$C"' EXIT
+trap 'chmod -R u+w "$C"; rm -rf -- "$C"' EXIT  # o dw_lanthorn vem com pastas so de leitura
 cp -a --reflink=always "$O" "$C" || exit 2
 cp -r "$AQUI/mods/univo_eet/." "$C/univo_eet/"
 ORDEM=$(sed -n 's/^ORDEM="\([0-9 ]*\)".*/\1/p' "$AQUI/ferramentas/instalar_na_prova.sh")

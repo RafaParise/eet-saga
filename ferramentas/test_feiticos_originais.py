@@ -16,6 +16,18 @@ pytestmark = pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="pre
 VEM = (*fu.FURIAS, "sppr522b", "idwi019", "idwi805", "spwi614", "spwi812")
 
 
+def da_nevoa():
+    """o projetil da Nevoa da Morte do jogador: o numero da serie uvprNNN muda com a montagem"""
+    l = Leitor(COPIA)
+    b = l.ler("spwi614", "spl")
+    ids = {int(x[0], 0): x[1].lower() for y in l.ler("projectl", "ids").decode("latin-1").splitlines() if len(x := y.split()) == 2 and x[0][0].isdigit()}
+    o, n = struct.unpack_from("<IH", b, 0x64)
+    return sorted({ids[struct.unpack_from("<H", b, o + 40 * i + 0x26)[0] - 1] for i in range(n)})
+
+
+NEVOA = da_nevoa() if (COPIA / "chitin.key").exists() else []
+
+
 @pytest.fixture(scope="module")
 def jogo(tmp_path_factory):
     t, l = tmp_path_factory.mktemp("jogo"), Leitor(COPIA)
@@ -30,7 +42,8 @@ def jogo(tmp_path_factory):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
     for n in ("projectl", "missile", "splstate"):
         (t / f"override/{n}.ids").write_bytes(l.ler(n, "ids"))
-    (t / "override/uvpr023.pro").write_bytes(l.ler("uvpr023", "pro"))
+    for n in NEVOA:
+        (t / f"override/{n}.pro").write_bytes(l.ler(n, "pro"))
     for n in ("furia_animal", "feiticos_originais", "consertos_textos"):
         shutil.copy(RAIZ / f"mods/univo_eet/lib/{n}.tph", t / "univo_eet/lib")
     inc = "INCLUDE ~univo_eet/lib/feiticos_originais.tph~\n"
@@ -61,7 +74,7 @@ def test_de_novo_da_no_mesmo(jogo):
 
 def test_o_do_jogador_nao_muda(jogo):
     antes, _, um, _ = jogo[1]
-    for n in ("spwi614.spl", "spwi812.spl", "uvpr023.pro"):
+    for n in ("spwi614.spl", "spwi812.spl", *(f"{x}.pro" for x in NEVOA)):
         assert antes[n] == um[n], n
 
 

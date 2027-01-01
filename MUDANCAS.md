@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Ensaiar_geradores: apaga o clone mesmo com pasta so de leitura
+- 2745: o molde da Neblina Mental sai da Névoa da Morte, não do número uvpr023, que muda com a montagem
 - P84: ensaio dos geradores junto conforme a memória; borda da escola com --aplicar
 - P84: a retomada não refaz duas vezes o componente ja consertado
 - Junta pc-astrid-luth: título da Astrid, Vigilante de Helm (P385); cena do Luth e da Bodil espera leitura (P286, P362)

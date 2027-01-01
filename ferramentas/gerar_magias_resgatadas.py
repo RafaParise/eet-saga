@@ -44,7 +44,7 @@ PECAS = {"uvmmata": (5, 4, lambda ic: [dano(MAGICO, 3, 6) | {"resiste": 2}, e(13
          "uvmnebt": (4, 5, lambda ic: [e(206, res="uvmnebp", dur=180, resiste=2), e(321, res="uvmnebt", salva=FEITICO, resiste=1)]),
          "uvmnebr": (4, 5, lambda ic: [e(206, res="uvmnebt", dur=9, resiste=2), CHAMA("uvmnebp")]),
          "uvmnebp": (4, 5, pena)}  # {arquivo: (escola, nivel, efeitos)}
-NUVEM = ("uvmfneb", "uvpr023", 341, 90, 30)  # projetil, molde, raio de 20 pes, uma vez por rodada (90/15 s), 3 turnos
+NUVEM = ("uvmfneb", "spwi614", 341, 90, 30)  # projetil, magia que da o molde (Nevoa da Morte do jogador), raio de 20 pes, uma vez por rodada (90/15 s), 3 turnos
 
 M = []
 
@@ -70,6 +70,19 @@ magia("spwi804", "Neblina Mental", [(1, 5)], 4, 4, 3, 40,
       proj="uvmfneb", dur="3 turnos", area="Raio de 6 metros", salva="Feitiços anula", alcance="Visão do lançador")
 
 
+def molde_da_nuvem(magia, nomes, ler):
+    """(nome, .pro) do projetil da magia. O numero da serie uvprNNN muda com a montagem: era o 023 na leva e o 020 na do zero, e pelo numero a Neblina sairia com outra figura (01/01/2027)"""
+    o, n = struct.unpack_from("<IH", magia, 0x64)
+    usa = {nomes.get(struct.unpack_from("<H", magia, o + 40 * i + 0x26)[0] - 1, "") for i in range(n)}
+    if len(usa) != 1:
+        raise ValueError(f"a Nevoa da Morte usa {len(usa)} projeteis: {sorted(usa)}")
+    nome = usa.pop()
+    b = ler(nome, "pro") if nome else b""
+    if len(b) < 0x300 or b[0x21C:0x224].split(b"\0")[0].upper() != b"DFOGX":
+        raise ValueError(f"o projetil da Nevoa da Morte ({nome or 'nenhum'}) nao tem a figura DFOGX: o 2340 entrou antes?")
+    return nome, b
+
+
 class Resgate(gm.Gerador):
     def __init__(self, jogo, iwd2):
         super().__init__(jogo, iwd2)
@@ -83,7 +96,7 @@ class Resgate(gm.Gerador):
         self.estados = {}
         numeros = {x.split()[1].lower(): int(x.split()[0], 0) for x in self.l.ler("projectl", "ids").decode("latin-1").splitlines() if re.match(r"(0x)?[0-9a-f]+\s+\S", x, re.I)}
         nome, molde, raio, freq, vezes = NUVEM
-        b = bytearray(self.ler1(molde, "pro"))
+        b = bytearray(molde_da_nuvem(self.ler1(molde, "spl"), {v: k for k, v in numeros.items()}, self.ler1)[1])
         struct.pack_into("<H", b, 0x200, struct.unpack_from("<H", b, 0x200)[0] | 0x400)  # o desenho da nuvem se repete ate ela acabar, como na nevoa acida
         struct.pack_into("<HH", b, 0x204, raio, raio)
         struct.pack_into("<H", b, 0x210, freq)
