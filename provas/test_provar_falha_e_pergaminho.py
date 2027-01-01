@@ -62,3 +62,28 @@ def test_pergaminho_sem_habilidade_nao_derruba_a_busca():
     vazio[:4], vazio[0x1C] = b"ITM ", 11
     leitor = type("L", (), {"nomes": lambda s, e: ["vazio"], "ler": lambda s, n, e: bytes(vazio)})()
     assert p.de_cada_brilho(leitor) == {}
+
+
+def test_a_gestos_do_ramo_entra_no_lugar_da_do_lancador_e_so_ela():
+    assert p.troca_biblioteca("/c/convidados.so /c/gestos.so /c/quedas.so", "/ramo/gestos.so") == "/c/convidados.so /ramo/gestos.so /c/quedas.so"
+    with pytest.raises(SystemExit):
+        p.troca_biblioteca("/c/convidados.so", "/ramo/gestos.so")
+    falso = type("C", (), {"com_convidados": staticmethod(lambda jogo: {"LD_PRELOAD": "/c/gestos.so", "HOME": "h"})})
+    p.outra_gestos(falso, "/ramo/gestos.so")
+    assert falso.com_convidados("j") == {"LD_PRELOAD": "/ramo/gestos.so", "HOME": "h"}
+
+
+def test_brilho_nao_escolhe_a_magia_que_faz_uma_copia_de_quem_le():
+    def item(magia):
+        b = bytearray(0xE0)
+        b[:4], b[0x1C], b[0x68] = b"ITM ", 11, 1
+        b[0x64:0x68], b[0x6A:0x6E] = (0x72).to_bytes(4, "little"), (0xAA).to_bytes(4, "little")
+        b[0x72 + 0xC], b[0x72 + 0x1E], b[0xAA] = 5, 1, 146
+        b[0xAA + 0x14:0xAA + 0x14 + len(magia)] = magia
+        return bytes(b)
+
+    spl = bytearray(0xA0)
+    spl[0x22], spl[0x64], spl[0x72 + 0x12] = 13, 0x72, 9
+    tudo = {"a": item(b"SPWI703"), "b": item(b"SPWI999")}
+    leitor = type("L", (), {"nomes": lambda s, e: list(tudo), "ler": lambda s, n, e: tudo.get(n) or bytes(spl)})()
+    assert p.de_cada_brilho(leitor) == {13: ("b", "spwi999")}

@@ -3,13 +3,16 @@
 
 Casca da provar_gestos.py da EET, que ja mostrou o furto que da certo e o pergaminho do mago: troca so a pericia, a vitima, a classe e o pergaminho. Nada da EET e editado.
   falha      ladrao com 0 de Punga contra vitimas com 200 de defesa: o dado e o do motor (UVPERICIAS_DADO so manda na punga em combate, da pericias.so)
+  falha-antigo   o mesmo com um corpo do Baldur's Gate 1 (0x5600): ele nao tem pose de joelhos, so se curva
   cura       sacerdote, Curar Ferimentos Serios (scrl56, brilho 9): o diario diz que o pergaminho flutua, mas o anel amarelo o tapa (01/01/2027)
   sacerdote  sppr203c, com o mesmo brilho 14 da Armadura do mago: duas direcoes do pergaminho e depois da memoria
   ladrao     uvliber, que o proprio item libera ao ladrao e que tem conjuracao. Os de protecao (scrl07, 08, 09) saem na hora, sem conjurar: neles nao ha onde flutuar
   brilhos    um leitor e um pergaminho de cada brilho (0x22 da magia, 9 a 16), de lado: em qual deles o pergaminho se ve?
+PC_GESTOS_SO=arquivo prova uma gestos.so de outro ramo no lugar da do lancador. Nunca compilar o ramo pelo caminho normal: a biblioteca de ~/.cache/eet-convidados e a do jogo do Rafael.
 Uso: ~/.cache/eet-vaga.sh python3 provar_falha_e_pergaminho.py COPIA DESTINO PARTE[,PARTE...]     (~1 min cada, uma depois da outra)
 Saida 0 = o diario da biblioteca viu o que devia; 1 = viu outra coisa; 2 = sem prova. O diario NAO sabe se o brilho tapou o pergaminho: isso so a folha.png diz
 """
+import os
 import re
 import struct
 import subprocess
@@ -23,7 +26,9 @@ DIRECOES = 2
 # parte: (classe, corpo, pergaminho, magia dele)
 LEITURAS = {"cura": (3, 0x6000, "scrl56", "sppr401"), "sacerdote": (3, 0x6000, "sppr203c", "sppr203"), "ladrao": (4, 0x6300, "uvliber", "spwi917")}
 BRILHOS = range(9, 17)
-PARTES = ("falha", *LEITURAS, "brilhos")
+COPIA_DE_SI = {"spwi703"}  # Projetar Imagem passa o comando a copia: os brilhos seguintes sairam sem ninguem lendo (01/01/2027)
+FALHAS = {"falha": "0x6300", "falha-antigo": "0x5600"}
+PARTES = (*FALHAS, *LEITURAS, "brilhos")
 FURTOS = ("furta", "furta animal")
 
 
@@ -53,7 +58,7 @@ def de_cada_brilho(l):
                 continue
             magia = b[e + 0x14:e + 0x1C].split(b"\0")[0].decode("latin1").lower()
             s = l.ler(magia, "spl")
-            if s and struct.unpack_from("<H", s, struct.unpack_from("<I", s, 0x64)[0] + 0x12)[0] >= 5 and b[h + 0xC] in (1, 5):
+            if s and magia not in COPIA_DE_SI and struct.unpack_from("<H", s, struct.unpack_from("<I", s, 0x64)[0] + 0x12)[0] >= 5 and b[h + 0xC] in (1, 5):
                 achados.setdefault(struct.unpack_from("<H", s, 0x22)[0], []).append((b[h + 0xC] != 5, n.lower(), magia))
     return {g: min(achados[g])[1:] for g in BRILHOS if g in achados}
 
@@ -107,6 +112,24 @@ def julgar_falha(diario, virtude):
     return int(any(n != 1 for n in fez.values())), f"gesto no furto que falhou: {fez}"
 
 
+def troca_biblioteca(lista, so):
+    """a lista do LD_PRELOAD com a nossa no lugar da de mesmo nome"""
+    novo = " ".join(so if Path(x).name == Path(so).name else x for x in lista.split())
+    if so not in novo.split():
+        raise SystemExit(f"{so}: o lancador nao liga nenhuma {Path(so).name} nesta copia")
+    return novo
+
+
+def outra_gestos(crash_eet, so):
+    original = crash_eet.com_convidados
+
+    def com_convidados(*a, **k):
+        amb = original(*a, **k)
+        return {**amb, "LD_PRELOAD": troca_biblioteca(amb.get("LD_PRELOAD", ""), so)}
+
+    crash_eet.com_convidados = com_convidados
+
+
 def preparar_falha(pg):
     gente, oficio, ficha = pg.gente, pg.oficio, pg.pericias
 
@@ -130,11 +153,13 @@ def preparar_falha(pg):
 
 def jogar(copia, destino, parte):
     import provar_gestos as pg
+    if so := os.environ.get("PC_GESTOS_SO"):
+        outra_gestos(pg.crash_eet, str(Path(so).resolve(strict=True)))
     destino = destino / parte
     comum = [str(copia), str(destino), "--base", str(BASE), "--equipe", str(EQUIPE), "--juntos", "1"]
-    if parte == "falha":
+    if parte in FALHAS:
         preparar_falha(pg)
-        feito = pg.main([*comum, "--corpo", "0x6300", "--oficios", "falha"])
+        feito = pg.main([*comum, "--corpo", FALHAS[parte], "--oficios", "falha"])
     elif parte == "brilhos":
         itens = de_cada_brilho(pg.g.gm.Leitor(copia))
         novas = brilhos(pg, itens)
@@ -151,12 +176,12 @@ def jogar(copia, destino, parte):
         print("SEM PROVA: a biblioteca nao entrou")
         return 2
     v = destino / "UVVIRTUDE_LOG.txt"
-    if parte == "falha":
+    if parte in FALHAS:
         s, linha = julgar_falha(diario, v.read_text(errors="replace").splitlines() if v.is_file() else [])
     else:
         s, linha = julgar_brilhos(diario, len(itens)) if parte == "brilhos" else julgar_leitura(diario)
     print(f"{parte}: {linha}")
-    return s or (2 if feito and parte != "falha" else 0)
+    return s or (2 if feito and parte not in FALHAS else 0)
 
 
 def main(argv=None):
