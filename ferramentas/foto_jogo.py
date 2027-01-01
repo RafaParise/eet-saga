@@ -45,7 +45,8 @@ PERFIL = ".local/share/Baldur's Gate - Enhanced Edition Trilogy"
 ANOTA = '${UVABRIU_SO:+env LD_PRELOAD="$UVABRIU_SO"} '
 MENU = "log:Trilogy.v2 log:Trilogy.v2 log:Trilogy.v2 espera:6 tecla:Escape log:loaded.font.NORMAL espera:4 tecla:Escape espera:5"
 # 4 s entre "Um jogador" e "Novo jogo": com 2 s, em 25/12, quatro campanhas pararam nesse menu com a maquina cheia
-CRIAR = "clique:390,315 espera:4 clique:390,315 espera:4 clique:CHARGEN/IMPORT_BUTTON espera:1.5 clique:640,435 espera:2"  # ate a lista de importar
+# 9 s ate a tela de criacao: em 01/01/2027, com as bibliotecas do lancador ou a maquina cheia, ela abriu entre 4 e 8 s depois do clique; com 4 s o Importar caia no menu e a prova `equipe` ficou nele 18 vezes em 18
+CRIAR = "clique:390,315 espera:4 clique:390,315 espera:9 clique:CHARGEN/IMPORT_BUTTON espera:1.5 clique:640,435 espera:2"  # ate a lista de importar
 APARENCIA = "espera:2 clique:CHARGEN/APPEARANCE_BUTTON espera:1.2 clique:CHARACTER_PORTRAIT/DONE_BUTTON espera:1.2 clique:CHARACTER_COLOR/DONE_BUTTON espera:1.2 clique:CHARGEN/NAME_BUTTON espera:1.2"
 JOGAR = "clique:CHARGEN_NAME/DONE_BUTTON espera:1.5 clique:CHARGEN/chargenAcceptOrExport espera:2.5 clique:CHARGEN_DIFFICULTY/VENTURE_FORTH espera:4 tecla:Escape espera:4"
 FICHA = "clique:LEFT_SIDEBAR/16306 espera:2"

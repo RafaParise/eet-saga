@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Foto_jogo: 9 s até a tela de criação; com 4 s a prova equipe ficava no menu
+- P391: a prova dos estados so conta golpe do gênio (um lobo bateu no alvo) e da tempo ao bardo
 - Bateria: plano de bolso, Imoen no epilogo, feitiços originais, animais e sem flecha
 - Merge branch 'trab-tel-visao'
 - P166: a queda da fila suja so acontece carregando pelo console; o caso sai da bateria

@@ -8,7 +8,7 @@
          Quem ninguem da equipe ve volta 3 vezes mais devagar (31/12): a Bodhi fica ao lado do protagonista
   bardo  Eldoth na equipe, com arco e sem sair do lugar, 3 inimigos em fila: o velho atira no 3o mais perto, o novo no 1o; mandado cantar, o novo canta e atira
 O roteiro, a ficha e o feitico de antes saem da copia de seguranca do WeiDU (univo_eet/backup/2790), com outro nome.
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_estados.py COPIA DESTINO [--so-comparar]      ~2,5 min; COPIA ja com o 2790
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_estados.py COPIA DESTINO [--so-comparar]      ~3,5 min; COPIA ja com o 2790
 Saida 0 = tudo como a regra; 1 = algo diferente; 2 = falta prova.
 """
 import argparse
@@ -32,7 +32,8 @@ EQUIPE, NEUTRO, INIMIGO, VIDA = 2, 128, 255, 3000
 SCRIPTS = (0x248, 0x250, 0x258, 0x260, 0x268)
 SALVA = E("SaveGame(1)")
 SONDA = 'IF\n  True()\nTHEN\n  RESPONSE #100\n    SetGlobal("%s","GLOBAL",1)\nEND\n\n'
-CONTADOR = 'IF\n  AttackedBy([ANYONE],DEFAULT)\nTHEN\n  RESPONSE #100\n    IncrementGlobal("UVATACOU","GLOBAL",1)\nEND\n\n'
+# so o golpe do genio: em 01/01/2027 um lobo que passava bateu 4 vezes no alvo e a prova acusou o genio novo
+CONTADOR = 'IF\n  OR(2)\n    AttackedBy("uvqgv",DEFAULT)\n    AttackedBy("uvqgn",DEFAULT)\nTHEN\n  RESPONSE #100\n    IncrementGlobal("UVATACOU","GLOBAL",1)\nEND\n\n'
 CONTA = lambda nome: me.ef(265, 1, 1, rec=nome, alvo=1)  # noqa: E731
 
 
@@ -139,6 +140,7 @@ def montar(copia):
     return arq | {pi.AREA: bytes(are)}
 
 
+TIRO = 50000  # ele leva uns 15 s ate a 1a flecha: com 20 s o velho so comecava a mirar o 3o e saia 0, 0, 0 (01/01/2027, duas vezes)
 CENAS = {"v": 1, "n": 1, "c": 3}
 
 
@@ -156,13 +158,13 @@ def fases(caso):
         m, g = f"uvqm{caso}", f"uvqg{caso}"
         return [*comeco, (1500, nasce("uvqalvo", 810) + " " + nasce(f"uvqb{caso}", 300, 850)), (300, SALVA), *mago(m, True),
                 (300, "uvLog('antes ' .. uvLe('UVATACOU') .. '.')"), (13000, nasce(g, 890)), (300, "uvLog('atacou ' .. uvLe('UVATACOU') .. '.')"), (300, f"uvLog('nevoa ' .. uvLe('UVNEVOA{caso.upper()}') .. '.')"), (2500, SALVA), *fim]
-    atira = lambda i, s: [(300, E("ActionOverride(\"uvqeld\",ClearActions(Myself))")), (20000, E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",CLASS))')), (2500, SALVA), (200, f"uvLog('cena{i}.')")]  # noqa: E731
+    atira = lambda i, s: [(300, E("ActionOverride(\"uvqeld\",ClearActions(Myself))")), (TIRO, E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",CLASS))')), (2500, SALVA), (200, f"uvLog('cena{i}.')")]  # noqa: E731
     poe = lambda s, onde: E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",{onde}))')  # noqa: E731
     sonda = [(4000, poe("uvsclas", "CLASS") + " " + poe("uvsdef", "DEFAULT")), (500, "uvLog('ia ' .. tostring(game:GetPartyAI()) .. ' classe ' .. uvLe('UVSCLAS') .. ' padrao ' .. uvLe('UVSDEF') .. '.') if not game:GetPartyAI() then game:ToggleAI() end"),
              (4000, "uvLog('ligada')"), (500, "uvLog('ia ' .. tostring(game:GetPartyAI()) .. ' classe ' .. uvLe('UVSCLAS') .. ' padrao ' .. uvLe('UVSDEF') .. '.')"), (500, poe("", "DEFAULT"))]
     return [*comeco, (1500, nasce("uvqalvo", 810)), *mago("uvqmn", False), (300, some("uvqalvo")),
             (1500, nasce("uvqeld", 750)), (1500, E('ActionOverride("uvqeld",JoinParty())')), *sonda, (500, aplica("uvqpreso", "uvqeld")),
-            (800, " ".join(nasce(f"uvqi{i + 1}", 860 + 100 * i) for i in range(3))), *atira(1, "uvbardov"), *atira(2, "bdeldotc"),
+            (800, " ".join(nasce(f"uvqi{i + 1}", 860 + 60 * i) for i in range(3))), *atira(1, "uvbardov"), *atira(2, "bdeldotc"),
             (300, E('ActionOverride("uvqeld",SetGlobal("BDAI_SKILL_MODE","LOCALS",3))')), *[(3000, aplica("uvqcanta", "uvqeld"))] * 6, (300, "uvLog('cantou ' .. uvLe('UVCANTOU') .. '.')"), (2500, SALVA), *fim]
 
 
