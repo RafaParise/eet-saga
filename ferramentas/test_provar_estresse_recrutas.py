@@ -300,3 +300,46 @@ uvChama('entra', {'cernd'}) assert(not uvAnda(true)) uvJunta(false) assert(entro
 """)
     subprocess.run([luajit, tmp_path / "t.lua"], check=True)
     assert "cernd" in pe.ler_puladas(["bloco0", "dispensada entra cernd"])[1]
+
+
+def test_quem_voltou_nao_e_tirado_de_novo_na_mesma_ordem(tmp_path):
+    """ToB, semente 166 (01/01/2027): a Mazzy so tinha a resposta "fique", voltava, e a mesma vaga a tirava outra vez, 38 vezes"""
+    luajit = shutil.which("luajit")
+    if not luajit:
+        pytest.skip("sem luajit")
+    pega = pe.AJUDA[pe.AJUDA.index("function uvPega"):pe.AJUDA.index("uvPresas, uvTirou")]
+    (tmp_path / "t.lua").write_text("""
+uvTirei, uvN = {}, 152
+local gente, sel, aberta, saiu = {'TIAX', 'SCHAEL', 'VALYGA', 'YESLIC', 'DYNAHE', 'MAZZY'}, nil, true, {}
+function uvLog() end
+function Infinity_GetClockTicks() return 0 end
+function Infinity_IsMenuOnStack() return aberta end
+worldScreen = {
+  GetPickPartyPortrait = function(_, i) return gente[i + 1] or '' end,
+  IsPickPartyDoneButtonClickable = function() return #gente <= 5 end,
+  OnPickPartyPortraitButtonClick = function(_, i) sel = i + 1 end,
+  RemoveCharacterFromParty = function() saiu[#saiu + 1] = table.remove(gente, sel) end,
+  OnPickPartyDoneButtonClick = function() aberta = false end}
+""" + pega + """
+uvPega(5)
+assert(saiu[1] == 'MAZZY' and #saiu == 1, 'a primeira vez segue a vaga do plano')
+gente[#gente + 1], aberta = 'MAZZY', true   -- ela so pode ficar: volta e a janela reabre
+uvPega(5)
+assert(#saiu == 2 and saiu[2] ~= 'MAZZY', 'tirou a Mazzy de novo')
+gente[#gente + 1], aberta, uvN = 'AERIE', true, 160
+uvPega(4)
+assert(saiu[3] == 'MAZZY', 'em outra ordem ela pode sair: saiu ' .. saiu[3])
+for _ = 1, 8 do gente[#gente + 1], aberta = saiu[#saiu], true uvPega(4) end   -- todos voltaram: ainda tira alguem
+assert(#saiu == 11)
+"""
+    , encoding="utf-8")
+    subprocess.run([luajit, tmp_path / "t.lua"], check=True)
+
+
+def test_troca_so_a_campanha_do_save():
+    gam = b"GAMEV2.0" + bytes(0x84) + b"WORLDMAP" + b"SOA".ljust(8, b"\0") + b"resto"
+    novo = pe.na_campanha(gam, "TOB")
+    assert novo[0x94:0x9C] == b"TOB\0\0\0\0\0" and len(novo) == len(gam)
+    assert novo[:0x94] == gam[:0x94] and novo[0x9C:] == gam[0x9C:]
+    with pytest.raises(AssertionError):
+        pe.na_campanha(gam[:0x8C] + b"OUTROMAP" + gam[0x94:], "TOB")

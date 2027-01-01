@@ -108,3 +108,18 @@ def test_mesma_pessoa_volta_ao_rosto_dela_so_se_estiver_com_o_errado(pasta, monk
     assert [retrato(pasta, n) for n in (6, 0, 1)] == ["ret2l", "ret0l", "ret1l"]
     C.main([str(pasta), "--desfazer"])
     assert tudo(pasta) == antes
+
+
+def test_medio_que_falta_e_copia_do_grande(tmp_path, monkeypatch):
+    """P373: a conversa so desenha o M. Com L e sem M, copia; com M, nao mexe; sem L, pede desenho novo e fica como esta"""
+    T.jogo(tmp_path, monkeypatch, [(0, "sunas"), (1, "temms"), (2, "semls")], (), ["RET5"], extra=True)
+    ov = tmp_path / "override"
+    for i, n in enumerate(("sunas", "SUNAL", "temms", "temml", "temmm", "semls")):
+        (ov / f"{n}.bmp").write_bytes(T.bmp(T.desenho(60 + i)))
+    antes = tudo(tmp_path)
+    C.main([str(tmp_path), "--aplicar", "--sem-b"])
+    assert (ov / "SUNAM.BMP").read_bytes() == (ov / "SUNAL.bmp").read_bytes()
+    assert (ov / "temmm.bmp").read_bytes() == antes[Path("override/temmm.bmp")]
+    assert not [p for p in ov.iterdir() if p.name.lower() in ("semlm.bmp", "temmm.bmp") and p.name != "temmm.bmp"]
+    C.main([str(tmp_path), "--desfazer"])
+    assert tudo(tmp_path) == antes

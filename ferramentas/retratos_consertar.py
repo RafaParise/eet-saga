@@ -7,6 +7,7 @@ E  sai da lista da criacao todo rosto de personagem do jogo
 Quayle: o PPE traz um QUAYLEM.bmp (a gosma da criatura "Quaylem") que cai em cima do retrato medio do Quayle (base QUAYLE + M). A gosma ganha
    nome proprio e o retrato original, que esta nos arquivos do jogo, volta a valer
 C  Suna Seni, Dargab, duque Eltan e a Aerie vampira voltam a ter o rosto que a mesma pessoa usa nas outras fichas; o resto de C fica
+M  retrato pequeno (S) usado por ficha, com o grande (L) e sem o medio (M), ganha o M copiado do L: a tela de conversa so desenha o M (P373, Suna Seni)
 Nao mexe em A (o mesmo rosto em dois personagens).
 
 Uso: python3 ferramentas/retratos_consertar.py JOGO [--aplicar | --desfazer] [--sem-b] [--folha PASTA]
@@ -109,6 +110,12 @@ def planejar_quayle(f):
     return {"quaylem.bmp": dele, GOSMA + ".bmp": gosma, "quaylem.cre": bytes(ficha)}
 
 
+def planejar_medios(f):
+    """{arquivo: bytes} dos retratos medios que faltam, copia do grande; o que nao tem nem o grande pede desenho novo e fica de fora"""
+    bases = {p[:-1] for *_, p, _ in f.falam if p.endswith("s") and p in f.bmps} | {certo[:-1] for _, certo in MESMA.values() if certo.endswith("s") and certo in f.bmps}
+    return {b.upper() + "M.BMP": f.l.ler(b + "l", "bmp") for b in sorted(bases) if b + "l" in f.bmps and b + "m" not in f.bmps}
+
+
 def planejar(f, s, aparece, prontos=None, com_b=True):
     """{caminho relativo: bytes}, e um resumo"""
     prontos = PRONTOS if prontos is None else prontos
@@ -131,6 +138,8 @@ def planejar(f, s, aparece, prontos=None, com_b=True):
                 mesma.append(c)
     quayle = planejar_quayle(f)
     over |= quayle
+    medios = planejar_medios(f)
+    over |= medios
     saidas = {f"override/{f.l.over[n].name if n in f.l.over else n}": b for n, b in over.items()}
     ruins = {n for n, *_ in s["E"]}
     lua = f.pasta / "override" / R.LUA
@@ -154,7 +163,7 @@ def planejar(f, s, aparece, prontos=None, com_b=True):
         saidas["characters/" + arq] = bytes(d)
         trocados.append((arq, n))
     faltam = sorted({x[0] for x in s["D"]} - {a for a, _ in trocados})
-    return saidas, {"B": novos, "sem": sem, "D": trocados, "D sem escolha": faltam, "mais usado": collections.Counter(novos.values()).most_common(6), "E": sorted(ruins), "C": mesma, "quayle": bool(quayle)}
+    return saidas, {"B": novos, "sem": sem, "D": trocados, "D sem escolha": faltam, "mais usado": collections.Counter(novos.values()).most_common(6), "E": sorted(ruins), "C": mesma, "quayle": bool(quayle), "M": sorted(medios)}
 
 
 def gravar(pasta, saidas):
@@ -211,6 +220,7 @@ def main(argv=None):
     print(f"E {len(r['E'])} saem da lista da criacao: {' '.join(r['E'])}")
     print(f"C {len(r['C'])} fichas voltam ao rosto da mesma pessoa: {' '.join(r['C'])}")
     print("Quayle:", "o retrato medio volta e a gosma ganha nome proprio" if r["quayle"] else "nada a fazer")
+    print(f"M {len(r['M'])} retratos medios que faltavam, copia do grande: {' '.join(r['M'])}")
     if a.folha:
         antes = {c: (n, p) for c, n, _, _, p, _ in f.falam}
         U.folha(f, [(f"{c} {antes[c][0]}", [antes[c][1], novo]) for c, novo in r["B"].items()], a.folha / "conserto-B")

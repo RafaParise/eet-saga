@@ -4,11 +4,25 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P391: efeitos_que_fecham entra nas leituras da versão final
+- P391/P168: junta trab-tel-fecham, efeito que fecha o jogo e as 12 FONTES
+- Efeitos_que_fecham: valor de efeito que fecha o jogo pela IESDP (P391, P168); leva 21 em 0 de 317 mil
+- AUDITORIA-FINAL: a da noite de 01/01, medida na versão final antiga (76 de 87)
+- Fala de 01/01, 10h16, triada
+- P373: retrato médio que falta vira copia do grande (SUNAM), com teste
+- P82/P373: junta trab-tel-laco, despedidas no ToB na campanha certa
+- DESPEDIDAS-DO-TOB: visto em partida na campanha do ToB, 4 saidas de 4, saida 0
+- FALAS: as de 01/01, 10h
 - P82: junta pc-areas-certas, 1270 de 1270 áreas abertas
 - Dificuldade: dano extra de volta a 0 (ordem do Rafael); a trava so olha o jogo que usa aquele perfil
 - P82: o motor entrou nas 1270 áreas que a partida alcança
 - 2840 livre
+- DESPEDIDAS-DO-TOB: Caelar e Clara não chegam a Icewind Dale, 2840 dispensado
+- Recrutas: opção --campanha-do-tob; DESPEDIDAS-DO-TOB compara com o BG2 comprado
+- Despedidas_do_tob: le se cada recrutável consegue ir embora no ToB (47 saem, 0 presos)
 - Lacuna das despedidas do ToB
+- Provar_estresse_recrutas: quem voltou não sai de novo na mesma ordem (desfaz o 95f5141, causa errada)
+- Provar_estresse_recrutas: pergunta repetida leva outra resposta (38 vezes a mesma a Mazzy prendeu o ToB)
 - P82: o 'vi' pergunta ao jogo em que area o herói esta; morto, preso e area que nunca vai para o save saem pelo nome
 - As 541 áreas são partida emperrada, não visitada de verdade
 - Provar_classes_do_livro: conta pelo nome que ficou depois do 2750 (17 kits certos reprovavam); saves da leva 20 rejulgados, 60 classes em 0
@@ -455,7 +469,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Leva 13 montando
 - P355: que animais tem o que furtar (16 de 411 fichas que aparecem), por programa
 - Pedidos: estados acertados com o que ja foi provado em copia (P182, P183, P295 a P297, P352 a P355)
-- Bateria final le o conferidor das ações
+- Bateria final le o conferidor das acoes
 - P352: arrombar, entregar e apanhar; toda ação do executável classificada por programa (acoes_e_movimentos.py)
 - Gestos: funções divididas com virtude, desarme e perícias encadeiam no primeiro tique; feitico instantaneo acha o gesto (o sopro do discípulo); teste de disputa
 - P352: abrir porta e esconder-se; P356: arma guardada com o quadro certo em varinha, poção e gestos (o motor devolvia o tamanho do ciclo em um byte)
@@ -542,7 +556,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 2330 (P341): ataque a mais do arremesso so no arremesso, com estados livres procurados na hora; 2280 com 3 s; 2320 le nome com sinal
 - Pedidos: P343 e P344 em andamento
 - 2290 parte 2, Armadura em outro: magia, copia dos magos, pergaminho e texto; 13 de 13 em partida
-- 2320: projéteis e magias em poucas ações do WeiDU, em vez de duas por par
+- 2320: projéteis e magias em poucas acoes do WeiDU, em vez de duas por par
 - P344: desenho de cada magia ao lado do do Icewind Dale (305 diferentes, 8 arquivos faltam); P343: prova dos pares e documento
 - 2320 (P343): o elemento por cima do brilho da escola em todas as magias, montado do jogo na hora, com conferidor e teste no WeiDU
 - P343: os dezenove desenhos que faltavam, cada elemento com movimento próprio; 100 pares escola x elemento gerados e olhados
@@ -771,7 +785,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P276: livro de regras com o que já foi medido e as três decisões do Rafael; 16 pendências
 - Depois_da_leva.sh: textos, munição por último, conferencias e leituras numa rodada; mod univo_municao
 - Entra na leva de 28/12
-- P281: critério de pronto segue a escolha do Rafael (livro a risca); conferidor do teto do P300 anotado para a final
+- P281: criterio de pronto segue a escolha do Rafael (livro a risca); conferidor do teto do P300 anotado para a final
 - 2000: as cópias dos martelos do Norte a venda custam o mesmo que o original (uvj465 1830 -> 30, uvj466 3230 -> 52)
 - Queda do Cernd (iwd1, 27/12) resolvida: era da prova
 - Leva_quando_livre.sh: a leva se religa quando a partida e as remocoes acabarem
@@ -909,7 +923,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P175: quatro relatos públicos medidos (Graxa, diário da Hexxat, MSFM, BGGO); sobra o do Jan
 - P289: lista dos itens do Norte por programa (proposta); P275: prova do desarme nos outros quatro jogos
 - Decisão dele de 26/12, 23h55 (P293): a equipe pede a volta ao Luth; seção 13 das falas
-- Fala 32e261af inteira no histórico
+- Fala 32e261af inteira no historico
 
 ## 26/12/2026
 
@@ -928,13 +942,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Bloco 91: 1780 e 1790 na fila; desenho do desarme sem ladrão (P275)
 - 1790 no mod (interface nos Vales); fim da comedia nas viagens; fala da Marali; titulos dos diarios (P19, P50, P82, P286)
 - Bau do Luth aprovado: falas, consequencia e requisitos (P282, P287)
-- Histórico das falas em dia
+- Historico das falas em dia
 - Livro a risca na volta dos Vales; P289 (itens do Norte nas lojas); proposta do bau do Luth
 - Saque do Vale: o que e regra do livro e o que e licença nossa; pergunta com o Rafael
 - Provar_volta_mapa: a própria area não e destino; provar_cena_chegada olha a barra por 20 s (P284, P50)
 - Defeito aberto: a interface some sozinha na volta do Icewind Dale 1; não congelar
 - Luth Hornraven: texto final aprovado e revisado, consequencias pelos livros; P281 pela regra do Time Conduit
-- P287: transmutador, nome e encontro em 1281 aprovados; fala no histórico
+- P287: transmutador, nome e encontro em 1281 aprovados; fala no historico
 - P286 a P288: falas, cartas e regras de Luth Hornraven, com fontes; espera aprovacao
 - P50: chegada_do_vale.tph provado, a interface sumida volta em 2 de 2 (sem ele, some em 2 de 2); o contador da prova mede o buraco
 - 1780 (convidados sem nada nos Vales) no mod; bloco 91 curto, no lugar da corrente 17 a 90
@@ -976,7 +990,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P275 = A; pedidos P276 a P280; 1690 aceita as duas redacoes da morte; bloco 87
 - Univo P232: foto_diario.py compara a tela do diario com o save e fotografa as abas (ainda sem partida)
 - Univo P233: livro deixado no bau do palácio conta como perdido; a prova aceitava bau onde não se volta
-- Fala do P275 no histórico
+- Fala do P275 no historico
 - Bloco 86: candidata do 1700 montando, P275 (armadilhas sem ladrão) com proposta pelos livros
 - 1660 (bandos), 1700 (familiar entre os jogos) e 1710 (bau do Dragonspear) no mod, com portões e testes
 - Univo P153: programa e documento dos feitiços iguais em dia, saida 0 na candidata
@@ -1279,7 +1293,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Triagem da fala de continuar
 - P136: projeto no NVMe
 - P135 provado
-- P135: copia dos pedidos e do histórico em outro disco a cada commit
+- P135: copia dos pedidos e do historico em outro disco a cada commit
 - P133 e P134: racas novas com corpo de personagem e itens na escala delas; medido que os corpos de monstro não mostram equipamento
 - P131 e P132: Rupert pinta na hora ou vende a tinta com previa; P128 corrigido
 - P130 e regra geral: todos os itens com icone e boneco próprios; os casos citados são exemplos

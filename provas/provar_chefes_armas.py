@@ -588,17 +588,26 @@ def receita(teto):
     return "log:UVREF.salvo0[.] log:UVREF.salvo0[.] saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (teto // 40 + 3) + "foto:fim log:UVREF.fim saves:s1,0"
 
 
-def marca_legado(gam, liga):
-    """a mesma marca nas globais da partida: o jogo grava la a dificuldade em que ela comecou"""
-    b = bytearray(gam)
-    for m in re.finditer(rb"BD_NIGHTMARE_MODE\0", bytes(b)):
-        struct.pack_into("<i", b, m.start() + 0x28, int(liga))
+DIF_DOS_SAVES = 7  # 216 dos 236 saves dele no Legado (os outros trazem 6). Ate 01/01, 10h30, a prova levava 3, do save de partida
+
+
+def marca_legado(gam, liga, dif=None):
+    """a mesma marca nas globais da partida: o jogo grava la a dificuldade em que ela comecou. dif = o GAMEDIFFICULTY do save, que manda no controle da tela e nos roteiros do SCS: no Legado, o DIF_DOS_SAVES; fora dele None nao mexe"""
+    b, dif = bytearray(gam), DIF_DOS_SAVES if liga and dif is None else dif
+    for nome, v in ((rb"BD_NIGHTMARE_MODE\0", int(liga)), (rb"GAMEDIFFICULTY\0", dif)):
+        for m in re.finditer(nome, bytes(b)) if v is not None else ():
+            struct.pack_into("<i", b, m.start() + 0x28, v)
     return bytes(b)
 
 
+def pergunta_dificuldade():
+    """blocos que fazem o proprio motor dizer, no registro, o que os gatilhos de dificuldade respondem (UVDIF = o Difficulty(n) verdadeiro); os roteiros do SCS decidem por eles"""
+    return "".join(f'IF\n  Global("UVDIF","GLOBAL",0)\n  Difficulty({n})\nTHEN\n  RESPONSE #100\n    SetGlobal("UVDIF","GLOBAL",{n})\n    Continue()\nEND\n' for n in range(1, 6))
+
+
 def na_dificuldade(log, legado):
-    """o proprio jogo disse que estava na dificuldade pedida, com o dano extra dela (o registro de antes de 01/01 nao diz o dano)"""
-    return not re.search(r"UVREF dificuldade \d+ legado \d+ semdobro [^0]", log) and bool(re.search(r"UVREF dificuldade 5 legado 1\b" if legado else r"UVREF dificuldade 5(?! legado 1)\b", log))
+    """o proprio jogo disse que estava na dificuldade pedida, com o dano extra dela (o registro de antes de 01/01 nao diz o dano nem o UVDIF)"""
+    return (re.findall(r"m_sGlobalName=UVDIF,m_nValue=(\d+)", log) or ["5"])[-1] == "5" and not re.search(r"UVREF dificuldade \d+ legado \d+ semdobro [^0]", log) and bool(re.search(r"UVREF dificuldade 5 legado 1\b" if legado else r"UVREF dificuldade 5(?! legado 1)\b", log))
 
 
 def ler(log):
@@ -764,7 +773,7 @@ def main(argv=None):
                 preparo = [*preparo, *((magia, q) for q in (1, 2, 3, 4))]
             if f"uvbate{i}.bcs" not in postos:
                 postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia and w != ARCO, epico, PERSEGUE.get(c, ()) if novo else (), w == ARCO))
-                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.fe(fe) + tl.some(santo) + tl.revela(alvos, ve, depois=REVELA_DEPOIS.get(c, 0)) + tl.coragem(medo) if novo else "", atras, foge))
+                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: pergunta_dificuldade() + roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.fe(fe) + tl.some(santo) + tl.revela(alvos, ve, depois=REVELA_DEPOIS.get(c, 0)) + tl.coragem(medo) if novo else "", atras, foge))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}
             veste = [{**v, **calca} for v in EQUIPE.get(c, ({},) * (len(GENTE) + 1))]

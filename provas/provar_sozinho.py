@@ -287,8 +287,8 @@ def bloco(cond, acao):
     return "IF\n" + "".join(f"  {c}\n" for c in cond) + "THEN\n  RESPONSE #100\n" + "".join(f"    {a}\n" for a in acao) + "END\n"
 
 
-def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=(), procura=(), so=False, chao=None):
-    """o roteiro da pessoa. alvos = nomes internos a bater primeiro, na ordem (na equipe); sem eles, o mais perto. procura = nomes internos de quem seguir quando some da vista. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba. so = ninguem do lado dele: com a imunidade, o fogo vai tambem de perto"""
+def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=(), procura=(), so=False, chao=None, mira=()):
+    """o roteiro da pessoa. mira = nomes internos em quem a magia de ataque vai primeiro, enquanto estiverem a vista; so sem eles ela vai em quem esta mais perto. alvos = nomes internos a bater primeiro, na ordem (na equipe); sem eles, o mais perto. procura = nomes internos de quem seguir quando some da vista. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba. so = ninguem do lado dele: com a imunidade, o fogo vai tambem de perto"""
     espera = ['!GlobalTimerNotExpired("UVREZA","LOCALS")']
     marca = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
     viu, _, anda = tl.persegue(procura).partition("END\n")
@@ -313,11 +313,16 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None,
         out += bloco([vejo, visivel, *([f'!HasItem("{bomba}",Myself)'] if bomba else []), f'HasItem("{some}",Myself)', '!GlobalTimerNotExpired("UVSOME","LOCALS")'], ['SetGlobalTimer("UVSOME","LOCALS",TWO_ROUNDS)', f'UseItem("{some}",Myself)'])
     for i, m in de("luta"):
         out += bloco([f'HaveSpellRES("{m}")', vejo, *espera], [marca, *lanca(m, eu)])
+    for q in mira:
+        longe = f'!Range("{q}",18)'  # a explosao e em cima dele: a distancia que conta e a dele, e nao a de quem esta colado
+        for i, m in sorted(de("ele"), key=lambda z: z[1] not in EXPLODE):
+            out += bloco([f'HaveSpellRES("{m}")', f'See("{q}")', *(["OR(2)", longe, IMUNE] if so and m in FOGO else [longe] if m in EXPLODE else []), *espera], [marca, f'SpellRES("{m}","{q}")'])
     for i, m in sorted(de("ele"), key=lambda z: z[1] not in EXPLODE):
         out += bloco([f'HaveSpellRES("{m}")', vejo, *(["OR(2)", LONGE, IMUNE] if so and m in FOGO else [LONGE] if m in EXPLODE else []), *espera], [marca, f'SpellRES("{m}",{ele})'])
     if bomba:  # quem esta escondido bate primeiro
         out += bloco([vejo, "!StateCheck(Myself,STATE_INVISIBLE)", f'HasItem("{bomba}",Myself)', *espera], [marca, f'UseItem("{bomba}",{ele})'])
     acabaram = [] if perto else [z for _, m in de("ele") for z in (("OR(2)", f'!HaveSpellRES("{m}")', LONGE[1:], *(("OR(2)", f'!HaveSpellRES("{m}")', "!" + IMUNE) if so and m in FOGO else ())) if m in EXPLODE else (f'!HaveSpellRES("{m}")',))]  # o mago so ataca com a arma quando a magia de ataque acaba (30/12: ele se escudou ate o tempo estourar)
+    acabaram += [] if perto else [z for q in mira for _, m in de("ele") if m in EXPLODE for z in ("OR(3)", f'!HaveSpellRES("{m}")', f'!See("{q}")', f'Range("{q}",18)')]
     if perto or acabaram:
         for q in alvos:
             out += bloco([f'See("{q}")', f'!CheckSpellState("{q}",PROTECTION_FROM_MAGICAL_WEAPONS)', *acabaram], [f'AttackReevaluate("{q}",30)'])
@@ -530,6 +535,8 @@ def main(argv=None):
     ap.add_argument("--vezes", type=int, default=1)
     ap.add_argument("--juntos", type=int, default=2)
     ap.add_argument("--consumiveis", action="store_true", help="outra medida: com a protecao e as bombas de fogo que as lojas vendem (use outro DESTINO)")
+    ap.add_argument("--dif-do-save", type=int, help="o GAMEDIFFICULTY gravado no save da prova (os saves dele no Legado trazem 7)")
+    ap.add_argument("--mira-chefe", action="store_true", help="a magia de ataque vai primeiro no chefe, e nao em quem esta mais perto (use outro DESTINO)")
     ap.add_argument("--insano", action="store_true", help="dificuldade 5 da tela de opcoes, sem o Legado de Bhaal")
     ap.add_argument("--so-fichas", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
@@ -578,7 +585,7 @@ def main(argv=None):
                 if a.listar:
                     print(f"{x} {c} nivel {f[0x234]}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)} | sem uso: {' '.join(dict.fromkeys(q for v in tabelas_da_ficha(f)[1] for q in (res(m[:8]) for m in v[4]) if not uso_da(q)))}", flush=True)
                     continue
-                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1]))
+                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: pca.pergunta_dificuldade() + piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1], mira=nomes_de([postos[f"uvso{i:02d}0.cre"]]) if a.mira_chefe else ()))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
                 prepara = min(114 if a.consumiveis else 96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):
@@ -588,7 +595,7 @@ def main(argv=None):
                     cenas[nome] = [(fs[0][0], DIZ_DIFICULDADE + fs[0][1]), *fs[1:]]
                     t.por_base(d, bases[nome])
                     gam = d.v.gam_de(bases[nome])
-                    g = bytearray(d.v.montar(marca_legado(gam.read_bytes(), not a.insano), []))
+                    g = bytearray(d.v.montar(marca_legado(gam.read_bytes(), not a.insano, a.dif_do_save), []))
                     struct.pack_into("<II", g, struct.unpack_from("<I", g, 0x20)[0] + 4, len(g), len(f))
                     gam.write_bytes(bytes(g) + bytes(f))
         if a.listar:

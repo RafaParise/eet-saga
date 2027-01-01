@@ -384,3 +384,37 @@ def test_cinto_contra_o_golpe_de_quem_se_enfrenta():
     for contra, quer in ((0, "geral"), (1, "esmaga"), (8, "geral")):
         assert [n for _, n in p.guarda_roupa(its, lambda n, _: its[n], "MONK", 0x4000, set(), lambda d: True, contra=contra)] == [quer]
     assert set(p.GOLPE_DE) <= set(p.LUTAS)
+
+
+def test_mira_o_chefe_antes_de_quem_esta_mais_perto():
+    """01/01: o adivinho gastou os 17 feiticos nos monstros da umbria, mais perto, e o Malavon levou 0 e 17 de dano"""
+    m = [("SPWI304", "ele"), ("SPWI112", "ele")]
+    b = p.piloto(m, "POTN08", (), perto=False, so=True, mira=("UVALVO13",)).split("END\n")
+    onde = lambda feitico, alvo: next(i for i, x in enumerate(b) if f'SpellRES("{feitico}",{alvo})' in x)  # noqa: E731
+    chefe, perto = '"UVALVO13"', "NearestEnemyOf(Myself)"
+    assert max(onde(f, chefe) for f, _ in m) < min(onde(f, perto) for f, _ in m)  # tudo no chefe enquanto ele esta a vista; o resto so quando ele some
+    bola = b[onde("SPWI304", chefe)]
+    assert 'See("UVALVO13")' in bola and '!Range("UVALVO13",18)' in bola and p.LONGE not in bola  # a explosao e no chefe: a distancia que conta e a dele
+    assert "Range(" not in b[onde("SPWI112", chefe)]
+    assert 'OR(3)\n  !HaveSpellRES("SPWI304")\n  !See("UVALVO13")\n  Range("UVALVO13",18)\n' in b[-2]  # nao vai de cajado com fogo que ainda alcanca o chefe
+    assert p.piloto(m, "POTN08", (), perto=False, so=True) == p.piloto(m, "POTN08", (), perto=False, so=True, mira=())
+
+
+def test_o_save_do_legado_leva_a_dificuldade_dos_saves_dele():
+    """01/01: as lutas do Legado correram com GAMEDIFFICULTY 3 no save, e 216 dos 236 saves dele trazem 7; os roteiros do SCS decidem por esse valor"""
+    campo = lambda nome, v: nome.ljust(0x28, b"\0") + v.to_bytes(4, "little")  # noqa: E731
+    g = campo(b"BD_NIGHTMARE_MODE", 0) + campo(b"GAMEDIFFICULTY", 3)
+    dif = lambda b: int.from_bytes(b[-4:], "little")  # noqa: E731
+    assert dif(p.marca_legado(g, True)) == 7
+    assert p.marca_legado(g, False) == g  # fora do Legado, nao mexe
+    assert dif(p.marca_legado(g, True, 3)) == 3  # o de antes, para comparar
+
+
+def test_luta_do_legado_so_vale_com_a_resposta_do_motor():
+    """o valor do INI e lido antes de o save entrar: quem prova a dificuldade e o Difficulty(n) respondido pelo motor"""
+    diz = "UVREF dificuldade 5 legado 1 semdobro 0\n"
+    motor = "INFO: sAchieveID=NONE,m_sGlobalName=UVDIF,m_nValue=%d\n"
+    assert p.pca.na_dificuldade(diz + motor % 5, True)
+    assert not p.pca.na_dificuldade(diz + motor % 3, True)
+    q = p.pca.pergunta_dificuldade()
+    assert q.count("Continue()") == q.count("Difficulty(") == 5 and "Difficulty(5)" in q

@@ -54,7 +54,11 @@ function uvFala()  -- a resposta muda a cada passo: sempre a ultima prendeu a pa
 end
 -- com a janela "Remover membros" aberta o jogo fica parado, como para o jogador: solto, quem ainda vinha entrar entrava por cima dela, e o motor caiu (IWD2, 25/12)
 function uvSolta() if e:GetActiveEngine() == worldScreen and worldScreen:CheckIfPaused() and not Infinity_IsMenuOnStack('WORLD_PICKPARTY') then worldScreen:TogglePauseGame(true) end end
+uvTirei = {}  -- quem ja saiu pela janela em cada ordem (so os 8 primeiros: o motor devolve lixo depois do nome)
+-- Quem volta nao sai de novo na mesma ordem: a prova leva a equipe ao ToB sem trocar de campanha, entao a despedida da Mazzy e a do BG2 (MAZZYP), que do capitulo 19 em diante
+-- so tem "fique". Tirada sempre da mesma vaga, ela voltou 38 vezes, ate o prazo (semente 166, 01/01/2027). No jogo vale o 25dialog (MAZZY25P), que a deixa ir
 function uvPega(vaga)
+  uvTirei[uvN] = uvTirei[uvN] or {}
   local n = 0
   if Infinity_IsMenuOnStack('WORLD_PICKPARTY') then
     local q, quem = 0, ''
@@ -66,6 +70,11 @@ function uvPega(vaga)
     for i = 0, 6 do if worldScreen:GetPickPartyPortrait(i) ~= '' then ha[#ha+1] = i end end
     if #ha == 0 then break end
     local i = ha[(vaga + n) % #ha + 1]
+    for k = 0, #ha - 1 do
+      local j = ha[(vaga + n + k) % #ha + 1]
+      if not uvTirei[uvN][string.sub(worldScreen:GetPickPartyPortrait(j), 1, 8)] then i = j break end
+    end
+    uvTirei[uvN][string.sub(worldScreen:GetPickPartyPortrait(i), 1, 8)] = true
     uvLog('tirou ' .. uvN .. '.' .. n .. ' ' .. tostring(worldScreen:GetPickPartyPortrait(i)))
     worldScreen:OnPickPartyPortraitButtonClick(i)
     worldScreen:RemoveCharacterFromParty()
@@ -269,6 +278,14 @@ def roteiro_novo(l, nome):
     """{nivel de roteiro: arquivo} que o jogo da a pessoa antes do Trono de Bhaal: quem e do BG2 troca o dele pelo XXXX25 (ar4000 e ar4500); quem veio do BG1 e de Dragonspear perde todos (univo_continuidade, ar0406)"""
     novo = next((x for x in (nome[:4] + "25", nome[:5] + "25") if l.ler(x, "bcs")), None)  # a Hexxat e hexxa25
     return {"OVERRIDE": novo} if novo else {n: "" for n in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")}
+
+
+def na_campanha(gam, nome):
+    """o .gam com outra campanha (0x94, depois do nome do mapa-mundi): e ela que escolhe entre o pdialog e o 25dialog"""
+    b = bytearray(gam)
+    assert b[:4] == b"GAME" and b[0x8C:0x94] == b"WORLDMAP" and b[0x94:0x9C].rstrip(b"\0").isalnum(), "o .gam mudou de forma"
+    b[0x94:0x9C] = nome.encode().ljust(8, b"\0")
+    return bytes(b)
 
 
 def passagem(gente, no_save, postos, roteiros, base="BG2600"):
@@ -530,6 +547,7 @@ def main(argv=None):
     a.add_argument("--calma", type=int, default=1, help="repete a mesma sequencia N vezes mais devagar entre chegar e tirar")
     a.add_argument("--ate", type=int, default=BLOCOS, help="so os N primeiros blocos (achar onde quebra); a prova que vale e a inteira")
     a.add_argument("--so-comparar", action="store_true")
+    a.add_argument("--campanha-do-tob", action="store_true", help="o tob joga na campanha TOB: as despedidas sao as do 25dialog, como no jogo (sem isto, as do BG2)")
     a = a.parse_args(argv)
     l = Leitor(a.copia)
     fichas = {q.nome: q.arq for q in rn.casos(l, ap_.Auditoria(a.copia))}
@@ -547,7 +565,16 @@ def main(argv=None):
             gente = {q: fichas[q] for q in grupos[j]}
             antes = passagem(gente, no_save, lugares(l, "bg2600", POR_PARTIDA), {q: roteiro_novo(l, q) for q in gente}) if j == "tob" else ()
             casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), gente, planos[j][:a.ate], no_save, pedra, {q: nomes_de(l.ler(fichas[q], "cre"), l.tlk) for q in grupos[j]}, a.calma, antes)
-        r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=base, ganchos={**GANCHOS, **p.CAPITULO}, juntos=a.juntos, extra=AJUDA, prazo=1100)
+        lotes = [(base, casos)]
+        if a.campanha_do_tob and "tob" in casos:
+            outra = a.destino / "base-tob"
+            shutil.copytree(base, outra, dirs_exist_ok=True)
+            v.gam_de(outra).write_bytes(na_campanha(v.gam_de(base).read_bytes(), "TOB"))
+            lotes = [(base, {j: c for j, c in casos.items() if j != "tob"}), (outra, {"tob": casos["tob"]})]
+        r = {}
+        for b, cs in lotes:
+            if cs:
+                r |= p.rodar(a.copia, a.destino, cs, {j: passos(a.ate, a.calma) for j in cs}, base=b, ganchos={**GANCHOS, **p.CAPITULO}, juntos=a.juntos, extra=AJUDA, prazo=1100)
         for j, z in r.items():
             print(*(f"{j}: {x}" for x in z if x.startswith("ERRO")), sep="\n", end="\n" if any(x.startswith("ERRO") for x in z) else "")
     ruim = falta = 0
