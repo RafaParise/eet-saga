@@ -37,8 +37,8 @@ def cena(mago_v=4, mago_n=1, solto=4, nevoa=(3, 1), golpe=(20, 0), por_s=(4, 2),
     mem = lambda k: cre(400, [("SPWI604", int(i >= k)) for i in range(6)])  # noqa: E731
     saves, linhas = {}, {}
     for i, (v, m) in enumerate((("v", mago_v), ("n", mago_n))):
-        saves[v] = [(100, {f"uvqb{v}": cre(20)}), (130, {f"uvqb{v}": cre(20 + 30 * por_s[i]), f"uvqm{v}": mem(m), "uvqalvo": cre(3000)}), (145, {f"uvqg{v}": cre(30), "uvqalvo": cre(3000 - golpe[i])})]
-        linhas[v] = [f"nevoa {nevoa[i]}."]
+        saves[v] = [(100, {f"uvqb{v}": cre(20)}), (130, {f"uvqb{v}": cre(20 + 30 * por_s[i]), f"uvqm{v}": mem(m), "uvqalvo": cre(3000)}), (145, {f"uvqg{v}": cre(30), "uvqalvo": cre(3000)})]
+        linhas[v] = [f"nevoa {nevoa[i]}.", "antes 7.", f"atacou {7 + golpe[i]}."]
     hp, fila = [3000] * 3, []
     for tirou in (antes, agora, (cantando, 0, 0)):
         hp = [a - b for a, b in zip(hp, tirou)]
@@ -51,6 +51,7 @@ def test_julgar():
     assert cena() == [True] * 5
     assert cena(mago_n=3)[0] is False
     assert cena(mago_v=1)[0] is None and cena(solto=0)[0] is None  # sem o defeito no velho, ou com o mago calado, nada se prova
+    assert cena(golpe=(0, 0))[1] is None  # o velho tem de atacar em nevoa
     assert cena(golpe=(20, 5))[1] is False and cena(nevoa=(3, 2))[1] is False and cena(nevoa=(3, 0))[1] is None
     assert cena(por_s=(4, 4))[2] is False
     assert cena(agora=(0, 0, 30))[3] is False and cena(antes=(0, 0, 0))[3] is None

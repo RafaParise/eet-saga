@@ -2,9 +2,10 @@
 """provar_estados.py - P391, componente 2790, em partida: o roteiro muda de verdade com o estado que voltou? Antes e depois na mesma rodada, no lugar aberto (BG5600).
 
   mago   roteiro do SCS (dw#mg149), so com 6 Carne para Pedra na memoria, contra um da equipe: imune (Protecao contra Petrificacao), o velho repete e o novo para no 1o;
-         contra quem nao e imune e sempre passa na salvaguarda, o novo continua a lancar (controle: a pergunta nao calou o mago)
-  genio  Nazramu ferido: em nevoa, o velho repete o feitico e/ou golpeia; o novo faz a nevoa uma vez e ninguem perde vida enquanto ela dura
+         contra quem nao tem o estado mas nao vira pedra (efeito 101), o novo continua a lancar (controle: a pergunta nao calou o mago). O roteiro so petrifica quem tem salvaguarda acima de 6: alvo com 20
+  genio  Nazramu ferido: em nevoa, o velho ataca; o novo nao ataca enquanto ela dura. Conta ATAQUES (roteiro no alvo): em nevoa o golpe acerta com 0 de dano
   bodhi  vida que volta por segundo, com o anel dobrado e com um so
+         Quem ninguem da equipe ve volta 3 vezes mais devagar (31/12): a Bodhi fica ao lado do protagonista
   bardo  Eldoth na equipe, com arco e sem sair do lugar, 3 inimigos em fila: o velho atira no 3o mais perto, o novo no 1o; mandado cantar, o novo canta e atira
 O roteiro, a ficha e o feitico de antes saem da copia de seguranca do WeiDU (univo_eet/backup/2790), com outro nome.
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_estados.py COPIA DESTINO [--so-comparar]      ~2,5 min; COPIA ja com o 2790
@@ -18,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import classes_do_livro as cl  # noqa: E402
+import equipe_padrao as ep  # noqa: E402
 import estados_certos as ec  # noqa: E402
 import lugar_aberto as la  # noqa: E402
 import medir_estados as me  # noqa: E402
@@ -28,6 +30,8 @@ q, E = pi.q, pi.E
 EQUIPE, NEUTRO, INIMIGO, VIDA = 2, 128, 255, 3000
 SCRIPTS = (0x248, 0x250, 0x258, 0x260, 0x268)
 SALVA = E("SaveGame(1)")
+SONDA = 'IF\n  True()\nTHEN\n  RESPONSE #100\n    SetGlobal("%s","GLOBAL",1)\nEND\n\n'
+CONTADOR = 'IF\n  AttackedBy([ANYONE],DEFAULT)\nTHEN\n  RESPONSE #100\n    IncrementGlobal("UVATACOU","GLOBAL",1)\nEND\n\n'
 CONTA = lambda nome: me.ef(265, 1, 1, rec=nome, alvo=1)  # noqa: E731
 
 
@@ -92,8 +96,11 @@ def montar(copia):
     def cheio(n, lado):
         b = bytearray(boneco(n, lado))
         struct.pack_into("<HH", b, 0x24, VIDA, VIDA)
-        b[0x54:0x59] = bytes(5)  # passa em toda salvaguarda
+        b[0x54:0x59] = bytes([20] * 5)
+        if lado == EQUIPE:
+            nome_em(b, SCRIPTS[-1], "uvconta")
         return bytes(b)
+    baf = lambda texto: b"SC\n" + ep.compilar(copia, texto) + b"SC\n"  # noqa: E731
     arq = {f"{n}.cre": cheio(n, lado) for n, lado in {"uvqalvo": EQUIPE, "uvqi1": INIMIGO, "uvqi2": INIMIGO, "uvqi3": INIMIGO}.items()}
     mago = so_petrifica(l.ler("fsmage04", "cre"))
     for n, s in {"uvqmv": "uvmagov", "uvqmn": "dw#mg149"}.items():
@@ -115,6 +122,8 @@ def montar(copia):
     um = lambda *es: cl.cabeca([(1, b"".join(es))], alvo=5, alcance=1)  # noqa: E731
     arq["uvqcanta.spl"] = um(me.ef(326, ec.nomes(b)["BARD_SONG"], min(ec.linhas_do_estado(ec.linhas(b))), rec="uvqsim"))
     arq["uvqsim.spl"] = um(me.ef(265, 1, 1, rec="UVCANTOU"))
+    arq |= {"uvconta.bcs": baf(CONTADOR), "uvsclas.bcs": baf(SONDA % "UVSCLAS"), "uvsdef.bcs": baf(SONDA % "UVSDEF")}
+    arq["uvqfirme.spl"] = um(me.ef(101, 0, 134, 0, 600))
     arq["uvqpreso.spl"] = um(me.ef(126, 0, 1, 0, 600))
     are = bytearray(l.ler("bg5600", "are"))
     are[0x14] &= 0xFE
@@ -133,14 +142,17 @@ def fases(caso):
     comeco = la.fases(E("ActionOverride(Player1,JumpToPoint([150.850]))"))
 
     def mago(m, imune):
-        return [(800, aplica("spwi108", "uvqalvo") if imune else "uvLog('sem protecao')"), (28000, nasce(m, 1050)), (2500, SALVA), (500, some(m) + " uvLog('cena0.')")]
+        return [(800, aplica("spwi108", "uvqalvo") if imune else aplica("uvqfirme", "uvqalvo")), (28000, nasce(m, 1050)), (2500, SALVA), (500, some(m) + " uvLog('cena0.')")]
     if caso in "vn":
         m, g = f"uvqm{caso}", f"uvqg{caso}"
-        return [*comeco, (1500, nasce("uvqalvo", 810) + " " + nasce(f"uvqb{caso}", 1100, 800)), (300, SALVA), *mago(m, True),
-                (13000, nasce(g, 890)), (300, f"uvLog('nevoa ' .. uvLe('UVNEVOA{caso.upper()}') .. '.')"), (2500, SALVA), *fim]
+        return [*comeco, (1500, nasce("uvqalvo", 810) + " " + nasce(f"uvqb{caso}", 300, 850)), (300, SALVA), *mago(m, True),
+                (300, "uvLog('antes ' .. uvLe('UVATACOU') .. '.')"), (13000, nasce(g, 890)), (300, "uvLog('atacou ' .. uvLe('UVATACOU') .. '.')"), (300, f"uvLog('nevoa ' .. uvLe('UVNEVOA{caso.upper()}') .. '.')"), (2500, SALVA), *fim]
     atira = lambda i, s: [(300, E("ActionOverride(\"uvqeld\",ClearActions(Myself))")), (12000, E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",CLASS))')), (2500, SALVA), (200, f"uvLog('cena{i}.')")]  # noqa: E731
+    poe = lambda s, onde: E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",{onde}))')  # noqa: E731
+    sonda = [(4000, poe("uvsclas", "CLASS") + " " + poe("uvsdef", "DEFAULT")), (500, "uvLog('ia ' .. tostring(game:GetPartyAI()) .. ' classe ' .. uvLe('UVSCLAS') .. ' padrao ' .. uvLe('UVSDEF') .. '.') if not game:GetPartyAI() then game:ToggleAI() end"),
+             (4000, "uvLog('ligada')"), (500, "uvLog('ia ' .. tostring(game:GetPartyAI()) .. ' classe ' .. uvLe('UVSCLAS') .. ' padrao ' .. uvLe('UVSDEF') .. '.')"), (500, poe("", "DEFAULT"))]
     return [*comeco, (1500, nasce("uvqalvo", 810)), *mago("uvqmn", False), (300, some("uvqalvo")),
-            (1500, nasce("uvqeld", 750)), (1500, E('ActionOverride("uvqeld",JoinParty())')), (500, aplica("uvqpreso", "uvqeld")),
+            (1500, nasce("uvqeld", 750)), (1500, E('ActionOverride("uvqeld",JoinParty())')), *sonda, (500, aplica("uvqpreso", "uvqeld")),
             (800, " ".join(nasce(f"uvqi{i + 1}", 860 + 100 * i) for i in range(3))), *atira(1, "uvbardov"), *atira(2, "bdeldotc"),
             (300, E('ActionOverride("uvqeld",SetGlobal("BDAI_SKILL_MODE","LOCALS",3))')), *[(3000, aplica("uvqcanta", "uvqeld"))] * 6, (300, "uvLog('cantou ' .. uvLe('UVCANTOU') .. '.')"), (2500, SALVA), *fim]
 
@@ -171,15 +183,16 @@ def julgar(saves, linhas):
             (t0, a), (t1, b), (_, c) = s
             lanc[v] = lancou(b[f"uvqm{v}"]) if f"uvqm{v}" in b else None
             volta[v] = (vida(b[f"uvqb{v}"]) - vida(a[f"uvqb{v}"])) / (t1 - t0) if f"uvqb{v}" in a and f"uvqb{v}" in b else None
-            golpe[v] = vida(b["uvqalvo"]) - vida(c["uvqalvo"]) if "uvqalvo" in b and "uvqalvo" in c and f"uvqg{v}" in c else None
+            contas = [numero(linhas[v], x) for x in ("antes", "atacou")]
+            golpe[v] = contas[1] - contas[0] if None not in contas and f"uvqg{v}" in c else None
             nevoa[v] = numero(linhas[v], "nevoa")
     c = saves["c"]
     solto = lancou(c[0][1]["uvqmn"]) if c and "uvqmn" in c[0][1] else None
     falta = None in (lanc.get("v"), lanc.get("n"), solto)
     diz(None if falta or lanc["v"] < 2 or solto < 2 else lanc["n"] <= 1, f"mago contra imune: antes {lanc.get('v')} Carne para Pedra, agora {lanc.get('n')}; contra quem nao e imune {solto}")
     falta = None in (nevoa.get("v"), nevoa.get("n"), golpe.get("v"), golpe.get("n"))
-    diz(None if falta or not nevoa["n"] or not nevoa["v"] or (nevoa["v"] == 1 and golpe["v"] <= 0) else nevoa["n"] == 1 and golpe["n"] <= 0,
-        f"genio em nevoa: antes {nevoa.get('v')} vez(es) e {golpe.get('v')} de dano no alvo, agora {nevoa.get('n')} e {golpe.get('n')}")
+    diz(None if falta or not nevoa["n"] or not nevoa["v"] or golpe["v"] < 2 else nevoa["n"] == 1 and golpe["n"] <= 0,
+        f"genio em nevoa: antes {nevoa.get('v')} nevoa(s) e {golpe.get('v')} ataque(s), agora {nevoa.get('n')} e {golpe.get('n')}")
     falta = None in (volta.get("v"), volta.get("n"))
     diz(None if falta else 3.5 <= volta["v"] <= 4.5 and 1.5 <= volta["n"] <= 2.5, "Bodhi, vida por segundo: antes %s, agora %s" % tuple(None if volta.get(v) is None else round(volta[v], 1) for v in "vn"))
     perdas = [[vida(x[1][f"uvqi{i}"]) if f"uvqi{i}" in x[1] else None for i in (1, 2, 3)] for x in c[1:]]
@@ -216,7 +229,7 @@ def main(argv=None):
         diario.write_text("\n".join(f"{k}\t{x}" for k, xs in saiu.items() for x in xs), encoding="utf-8")
     linhas = {k: [x.split("\t", 1)[1] for x in diario.read_text(encoding="utf-8").splitlines() if x.startswith(k + "\t")] for k in "vnc"}
     for k, xs in linhas.items():
-        print(*(f"{k}: {x}" for x in xs if x.startswith(("ERRO", "nao"))), sep="\n", end="")
+        print("".join(f"{k}: {x}\n" for x in xs if x.startswith(("ERRO", "nao", "ia "))), end="")
     fim = julgar({k: ler(a.destino, k) for k in "vnc"}, linhas)
     for certo, texto in fim:
         print({True: "certo", False: "ERRADO", None: "SEM PROVA"}[certo], texto)
