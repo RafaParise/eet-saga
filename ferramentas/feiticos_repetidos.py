@@ -287,9 +287,34 @@ PREPARO = re.compile(r"dw#(cc|dt|ms|sq|tg)\d+b?$")
 SOBROU = "sai: peça de preparo do SCS que sobrou, sem criatura que a use; o jogo tem as outras do mesmo nome em uso"
 
 
+SOMBRA = re.compile(r"\buvd\d{3}(?=[a-z]?\b)")
+NOMES = Path(__file__).resolve().parent.parent / "docs/sombras-nomes.json"
+
+
+def pelo_dono(motivos, nomes, sombras):
+    """as sombras do 1250 (UVDnnn) sao numeradas na montagem, e o mesmo numero vira outro feitico se uma delas nao nasce. A lista foi escrita com os numeros de `nomes` ({numero: dono});
+    aqui cada um vira o numero que o mesmo dono tem neste jogo (`sombras`: {dono: [numeros]}, de univo_eet/dificuldade.json). Dono sem sombra aqui: sai da lista"""
+    agora = {f"{k}#{i}".lower(): n.lower() for k, v in sombras.items() for i, n in enumerate(v)}
+    de = {n: agora.get(d.lower()) for n, d in nomes.items()}
+    some = lambda t: any(de.get(x, x) is None for x in SOMBRA.findall(t))  # noqa: E731
+    troca = lambda t: SOMBRA.sub(lambda m: de.get(m[0], m[0]) or m[0], t)  # noqa: E731
+    out = dict(motivos)
+    for c in ("soltos", "nome_proprio"):
+        if c in motivos:
+            out[c] = {troca(n): troca(m) for n, m in motivos[c].items() if not some(n)}
+    if "grupos" in motivos:
+        out["grupos"] = {",".join(g): troca(m) for k, m in motivos["grupos"].items() if len(g := sorted(troca(x) for x in k.split(",") if not some(x))) > 1}
+    if "juntar" in motivos:
+        out["juntar"] = [g for v in motivos["juntar"] if len(g := [troca(x) for x in v if not some(x)]) > 1]  # sem ordenar: o primeiro e quem fica
+    return out
+
+
 def por_uso(motivos, r):
     """os motivos desta montagem: peca de preparo com nome sai se ninguem a usa e fica se alguem usa, diga a lista o que disser"""
     b = r["base"]
+    guia = Path(getattr(b, "pasta", "")) / "univo_eet/dificuldade.json"
+    if guia.is_file():
+        motivos = pelo_dono(motivos, json.loads(NOMES.read_text(encoding="utf-8")), json.loads(guia.read_text(encoding="utf-8"))["sombras"])
     fixos = {n: m for n, m in motivos.get("soltos", {}).items() if not PREPARO.match(n)}
     return motivos | {"soltos": fixos | {n: SOBROU for n in b.spl if PREPARO.match(n) and n not in r["vivo"] and b.nome(n)}}
 

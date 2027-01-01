@@ -137,3 +137,14 @@ def test_peca_de_preparo_do_scs_se_decide_pelo_uso_e_nao_pela_lista():
         nome = staticmethod(lambda n: "" if n == "dw#tg3b" else "Armadura")
     m = f.por_uso({"soltos": {"dw#cc10": "sai: lista velha", "dw#de12": "sai: sem nome"}, "x": 1}, {"base": B, "vivo": {"dw#cc10"}})
     assert set(m["soltos"]) == {"dw#tg2", "dw#de12"} and m["soltos"]["dw#tg2"].startswith("sai") and m["x"] == 1
+
+
+def test_sombra_se_decide_pelo_dono_e_nao_pelo_numero():
+    """01/01/2027: na _prova-zero duas sombras do 1250 nao nasceram, a numeracao UVDnnn andou, e a lista mandava tirar o Redemoinho no lugar da Palavra de Poder"""
+    nomes = {"uvd001": "BDSLEEP.spl#0", "uvd002": "PNULL.itm#0", "uvd003": "SPIN944.spl#0", "uvd004": "SPWI715.spl#0"}
+    aqui = {"BDSLEEP.spl": ["UVD001"], "SPIN944.spl": ["UVD002"], "SPWI715.spl": ["UVD003"]}
+    m = {"soltos": {"uvd003": "sai: em uso fica uvd004", "uvd003a": "sai: nível", "uvd002": "sai: vazio", "spin1": "sai"}, "juntar": [["uvd001", "uvd002"], ["spwi1", "uvd004", "uvd003"]],
+         "grupos": {"uvd003,uvd004": "fica"}, "familias": [{"padrao": "^uvp", "motivo": "x"}]}
+    assert f.pelo_dono(m, nomes, aqui) == {"soltos": {"uvd002": "sai: em uso fica uvd003", "uvd002a": "sai: nível", "spin1": "sai"}, "juntar": [["spwi1", "uvd003", "uvd002"]],  # a ordem diz quem fica: o primeiro
+                                           "grupos": {"uvd002,uvd003": "fica"}, "familias": [{"padrao": "^uvp", "motivo": "x"}]}
+    assert f.pelo_dono(m, nomes, {"BDSLEEP.spl": ["UVD001"], "PNULL.itm": ["UVD002"], "SPIN944.spl": ["UVD003"], "SPWI715.spl": ["UVD004"]})["soltos"] == m["soltos"]

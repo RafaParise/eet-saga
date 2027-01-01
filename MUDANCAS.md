@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Índice das quedas
+- 2750: a sombra UVDnnn se decide pelo dono, não pelo número, que muda a cada montagem (a zero parou nisso)
 - Aprovacoes do P374, da Astrid e dos prazos conferidas no historico
 - Guardar_pedidos: commit numa árvore de ramo também vai para o pacote dos dois discos
 - P409: corte da versão 1 separado por programa; o que o git não leva também vai para os dois discos

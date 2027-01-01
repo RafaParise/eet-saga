@@ -282,7 +282,7 @@ def planejar(jogo, motivos, saves):
             else:
                 donos[{"ficha": "cre", "item": "itm", "feitico": "spl", "tabela": "2da", "roteiro": "bcs", "conversa": "dlg"}.get(tipo, tipo)].add(dono)
     if resto := donos["projetil"] | donos["motor"] | donos["biblioteca"] | {x for x in donos["tela"] if isinstance(x, tuple)}:
-        raise NaoSei(f"uso que nao sei trocar: {sorted(resto)}")
+        raise NaoSei(f"uso que nao sei trocar: {sorted(resto, key=str)}")
     faz = {"cre": lambda n, d: ficha(d, muda), "itm": lambda n, d: com_efeitos(d, 0x38, muda, fora & apaga), "spl": lambda n, d: com_efeitos(d, 0x28, {a: q for a, q in muda.items() if a != n}, fora & apaga), "2da": lambda n, d: tabela(n, d, muda),
            "bcs": lambda n, d: roteiro(d, muda, acoes, gatilhos), "bs": lambda n, d: roteiro(d, muda, acoes, gatilhos), "dlg": lambda n, d: conversa(d, muda, simbolo), "eff": lambda n, d: eff(d, muda)}
     donos["eff"], donos["bs"] = set(b.eff), donos["bcs"]
