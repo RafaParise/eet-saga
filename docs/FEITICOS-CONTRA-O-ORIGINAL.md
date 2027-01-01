@@ -1,5 +1,7 @@
 # Quatro feitiços contra o jogo comprado (P154, 01/01/2027)
 
+**Decidido (01/01/2027): o Rafael disse sim aos três** (Fúria Animal, Névoa da Morte, Abi-Dalzim). Feito no componente 2830 (`lib/feiticos_originais.tph`); confere `feiticos_originais.py` e `furia_animal.py`. De fora, com motivo: a morte de plantas e elementais da água no Abi-Dalzim (`#WILT`, específico 150), porque na saga esse número é dos githyanki. Os números do `iwpr517` e o Escudo de Lathander ficam.
+
 Só leitura, na leva 20, contra o Icewind Dale 1 (EE) e o 2 comprados. Nada foi lançado em jogo. "Usa" = fichas e roteiros que citam o código. O sim do Rafael de 01/01 valeu para os três prazos do 2820, **não** para estes.
 
 | Feitiço | Original | O nosso | Usa | Se igualar |

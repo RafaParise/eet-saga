@@ -26,6 +26,8 @@ import texto_efeito as t  # noqa: E402
 
 NOME = {"contra magia": "Feitiço", "contra sopro": "Sopro", "contra morte": "Morte", "contra varinha": "Varinha", "contra petrificação": "Petrificação"}
 
+DO_2830 = {"idwi019": "uvnevo1", "iwpr517": "iwpr517b"}  # feitico: o arquivo que so existe com o 2830
+
 
 def tempo(s):
     """o prazo como a linha Duracao escreve"""
@@ -215,6 +217,8 @@ def decidir(jogo):
                 casos.append({"campo": k[0], "nome": k[1], "feiticos": [n], "texto": k[2], "arquivo": k[3], "destino": "motivo", "por": pq})
             else:
                 porf[n][k[0]] = (k[1], k[2], k[3])
+    de_cima = {n for n, sinal in DO_2830.items() if l.ler(sinal, "spl")}  # com o 2830 por cima, arquivo e texto destes sao dele: quem confere e o feiticos_originais.py e o furia_animal.py
+    porf = {n: cs for n, cs in porf.items() if n not in de_cima}
     J, N, out, ruim = None, None, {}, []
     for n, cs in sorted(porf.items()):
         texto = t.g.descricao(l, n)
@@ -246,7 +250,7 @@ def decidir(jogo):
         if resta:
             ruim.append((n, next(iter(cs.values()))[0], cs, resta))
         out[n] = dict(nome=next(iter(cs.values()))[0], campos={k: v[1:] for k, v in cs.items()}, troca=troca, junta=junta, inteiro=inteiro, antes=texto)
-    prontos = dict(dec.get("escrito", {}))
+    prontos = {n: x for n, x in dec.get("escrito", {}).items() if n not in de_cima}
     for n, y in dec.get("montado", {}).items():
         J, N = (J, N) if J else (pt.ler(jogo), json.loads(pt.NOMES.read_text("utf-8")))
         y = {"intervalo": 1} if y == "intervalo" else {} if y == 1 else y

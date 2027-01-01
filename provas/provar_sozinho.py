@@ -63,6 +63,7 @@ TIRA = {"bdashati": ("MINHP1",), "yaga01": ("SUREHP1", "INVULNER")}
 # o Malavon se desliga quando fica sem o que fazer (IWHIDEML.bcs) e so volta com os golens e o simulacro mortos; a historia o devolve com a marca FirstIwIHidden, que o impede de sumir de novo. 01/01: o adivinho matou os tres monstros e ficou em TEMPO ao lado dele, invisivel e com 260 de 260
 JA_FALOU = {"iwd1-meio": ('ActionOverride("UVALVO13",SetGlobal("FirstIwIHidden","LOCALS",1))',),
             "iwd2-meio": ('ActionOverride("UVALVO16",SetNumTimesTalkedTo(1))', 'ActionOverride("UVALVO16",SetGlobal("INITIALIZED_41SHERIN","LOCALS",1))')}
+GOLPE_DE = {"sod-meio": 1}  # como bate quem decide a luta (1 esmaga). A Ashatiel usa maca, e quem vai ao duelo sabe disso
 XPS = tuple(sorted({v[1] for v in LUTAS.values()}))
 GUARDA = 4  # o jogo so fica com as quatro ultimas gravacoes rapidas (30/12: dez degraus numa partida so deixaram quatro saves)
 DIFICULDADE, LEGADO, TETO_LEGADO, DIZ_DIFICULDADE, marca_legado = pca.DIFICULDADE, pca.LEGADO, pca.TETO_LEGADO, pca.DIZ_DIFICULDADE, pca.marca_legado
@@ -92,6 +93,7 @@ DE_MENU = {"UVMO04": ("UVMO04A", "uma", True), "UVMO06": ("UVMO06B", "luta", Fal
            "UVTH02": ("UVTH02A", "uma", False), "UVTH04": ("UVTH04A", "uma", True), "UVTH05": ("UVTH05D", "luta", False), "UVTH06": ("UVTH06C", "uma", True),  # Destreza; abrir a guarda; atordoar; matar
            "UVBM01": ("UVBM01A", "uma", False), "UVBM07": ("UVBM07C", "uma", False), "UVBM08": ("UVBM08B", "uma", False),  # urso; mata e campo (a BG2600 e ao ar livre); subterraneo
            "UVDV05": ("UVDV05A", "uma", False), "UVFI03": ("UVFI03A", "uma", False)}  # Inteligencia; Forca
+NO_CHAO = ("UVBM01A",)  # chama um companheiro: o jogador clica no chao. Em si mesmo o da leva 18 vinha e o do chao nao (31/12): so o chao prova o que o jogador tem
 DO_LIVRO = ("UVBM10",)  # Marca do Cacador: em si, uma hora. Fora: Sorte do adivinho e Pressagio (uma rodada, e a rodada ja foi gasta em usa-los), Voo nas sombras e Passo abundante (mudam de lugar)
 ESCOLA_PROIBIDA = {"DIVINER": 2}  # conjuracao: a oposta da adivinhacao (campo da escola na SPL: 1 abjuracao, 2 conjuracao...)
 CAPA, ANEL2, AMULETO, BOTAS, MOCHILA = 17, 5, 6, 8, 21
@@ -161,8 +163,8 @@ def com_itens(f, itens, efeitos=()):
     return bytes(f)
 
 
-def protege(d):
-    """quanto o item protege quem o veste: CA (10 menos a base, mais os bonus) e metade do bonus nos testes"""
+def partes(d, contra=0):
+    """(10 menos a CA que o item fixa, bonus de CA mais metade do bonus nos testes). contra = o tipo do golpe de quem se enfrenta (1 esmaga, 2 projetil, 4 fura, 8 corta): conta tambem o que so vale contra ele"""
     o, = struct.unpack_from("<I", d, 0x6A)
     ini, n = struct.unpack_from("<HH", d, 0x6E)
     base, soma = 0, 0.0
@@ -171,11 +173,16 @@ def protege(d):
         p1, p2 = struct.unpack_from("<ii", d, p + 4)
         if op == 0 and p2 == 16:
             base = max(base, 10 - p1)
-        elif op == 0 and p2 == 0:
+        elif op == 0 and (p2 == 0 or p2 & contra):
             soma += p1
         elif op == 325 and p2 == 0 or op in (33, 34, 35, 36, 37) and p2 == 0:
             soma += p1 / 2 if op == 325 else p1 / 10
-    return base + soma
+    return base, soma
+
+
+def protege(d, contra=0):
+    """quanto o item, sozinho, protege quem o veste"""
+    return sum(partes(d, contra))
 
 
 CLASSE_IDS = {"FIGHTER": (2, 203), "MONK": (20,), "THIEF": (4, 205), "BEASTMASTER": (12, 209), "RANGER": (12, 209), "PALADIN": (6, 207), "CLERIC": (3, 204), "DIVINER": (1, 202), "MAGE": (1, 202)}  # CLASS.IDS: a classe e o grupo dela
@@ -226,8 +233,9 @@ def dano(d):
     return d[o + 0x18] * (d[o + 0x16] + 1) / 2 + struct.unpack_from("<h", d, o + 0x1A)[0] + 2 * struct.unpack_from("<I", d, 0x60)[0]
 
 
-def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve, nota=dano):
-    """[(lugar, item)] o que mais protege em cada lugar, uma protecao so das que nao se somam, e a arma (o monge luta de punho)"""
+def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve, nota=dano, contra=0):
+    """[(lugar, item)] o conjunto que mais protege, com uma so das pecas que nao se somam, e a arma (o monge luta de punho).
+    01/01/2027: ia lugar por lugar, e a capa que nao se soma tirava do monge o anel +2, com outra capa quase igual sobrando"""
     por, arma = {}, None
     for n in sorted(nomes):
         d = ler(n, "itm")
@@ -236,21 +244,24 @@ def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve, nota=dano):
         cat, = struct.unpack_from("<H", d, 0x1C)
         if d[0x31] in fere.PERICIAS and serve(d) and (x := nota(d)) > (arma or (0,))[0]:
             arma = (x, n, bool(struct.unpack_from("<I", d, 0x18)[0] & 2))
-        elif cat in VAGA and (x := protege(d)) > 0:
+        elif cat in VAGA and (x := protege(d, contra)) > 0:
             por.setdefault(cat, []).append((x, n))
     if classe == "MONK":
         arma = None
-    out, sozinha = [], False
-    for cat, lista in sorted(por.items(), key=lambda z: -max(z[1])[0]):
-        if cat == 12 and (arma is None or arma[2]):
-            continue
-        livres = sorted(lista, reverse=True)
-        for lugar in VAGA[cat]:
-            x = next((z for z in livres if not (sozinha and z[1] in sozinhos)), None)
-            if x:
-                livres.remove(x)
-                sozinha |= x[1] in sozinhos
-                out.append((lugar, x[1]))
+    if arma is None or arma[2]:
+        por.pop(12, None)
+
+    def monta(unica):
+        """a roupa em que so `unica` (ou nenhuma) e das que nao se somam, e quanto ela protege: das CAs fixas (armadura, bracadeira) vale so a melhor"""
+        out, base, soma = [], 0, 0.0
+        for cat, lista in por.items():
+            livres = sorted((z for z in lista if z[1] == unica or z[1] not in sozinhos), key=lambda z: (z[1] == unica, z), reverse=True)
+            for lugar, (_, n) in zip(VAGA[cat], livres):
+                out.append((lugar, n))
+                fixa, mais = partes(ler(n, "itm"), contra)
+                base, soma = max(base, fixa), soma + mais
+        return base + soma, out
+    out = max((monta(u) for u in [None, *(n for v in por.values() for _, n in v if n in sozinhos)]), key=lambda z: z[0])[1]
     return out + ([(pca.ARMA1, arma[1])] if arma else [])
 
 
@@ -264,19 +275,19 @@ def uso_da(nome):
     return "eu" if nome in DO_LIVRO or any(nome in ms for d in (MAGIAS, DE_SACERDOTE) for ms in d.values()) else None
 
 
-def lanca(nome, alvo):
-    """as acoes que usam o poder: o de lista gasta a si mesmo (menos o que e a vontade) e lanca a escolha"""
+def lanca(nome, alvo, chao=None):
+    """as acoes que usam o poder: o de lista gasta a si mesmo (menos o que e a vontade) e lanca a escolha; a que chama companheiro vai no ponto `chao`"""
     if nome not in DE_MENU:
         return [f'SpellRES("{nome}",{alvo})']
     filho, _, livre = DE_MENU[nome]
-    return ([] if livre else [f'RemoveSpellRES("{nome}")']) + [f'ForceSpellRES("{filho}",{alvo})']
+    return ([] if livre else [f'RemoveSpellRES("{nome}")']) + [f'ForceSpellPointRES("{filho}",[{chao[0]}.{chao[1]}])' if chao and filho in NO_CHAO else f'ForceSpellRES("{filho}",{alvo})']
 
 
 def bloco(cond, acao):
     return "IF\n" + "".join(f"  {c}\n" for c in cond) + "THEN\n  RESPONSE #100\n" + "".join(f"    {a}\n" for a in acao) + "END\n"
 
 
-def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=(), procura=(), so=False):
+def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=(), procura=(), so=False, chao=None):
     """o roteiro da pessoa. alvos = nomes internos a bater primeiro, na ordem (na equipe); sem eles, o mais perto. procura = nomes internos de quem seguir quando some da vista. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba. so = ninguem do lado dele: com a imunidade, o fogo vai tambem de perto"""
     espera = ['!GlobalTimerNotExpired("UVREZA","LOCALS")']
     marca = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
@@ -291,7 +302,7 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None,
     for i, m in de("cura"):
         out += bloco([f'HaveSpellRES("{m}")', "HPPercentLT(Myself,50)", *espera], [marca, f'SpellRES("{m}",{eu})'])
     for i, m in de("uma"):
-        out += bloco([f'HaveSpellRES("{m}")', f'Global("UVU{i}","LOCALS",0)', *espera], [marca, f'SetGlobal("UVU{i}","LOCALS",1)', *lanca(m, eu)])
+        out += bloco([f'HaveSpellRES("{m}")', f'Global("UVU{i}","LOCALS",0)', *espera], [marca, f'SetGlobal("UVU{i}","LOCALS",1)', *lanca(m, eu, chao)])
     for i, m in de("eu"):  # vale uns dois minutos: so se repete depois disso
         out += bloco([f'HaveSpellRES("{m}")', ACABOU.get(m, f'!GlobalTimerNotExpired("UVM{i}","LOCALS")'), *espera], [marca, f'SetGlobalTimer("UVM{i}","LOCALS",120)', f'SpellRES("{m}",{eu})'])
     for i, m in de("antes"):
@@ -486,10 +497,10 @@ def travas(l):
             {z.split()[0].lower() for z in l.ler("itemexcl", "2da").decode("latin-1").splitlines()[3:] if z.split()})
 
 
-def montar_pessoa(c, f, tem, ler, alvo, momento, mascara, sozinhos, efeito, consumiveis=False, etapa="fim", nota=dano, fora=(), bebidas=None):
+def montar_pessoa(c, f, tem, ler, alvo, momento, mascara, sozinhos, efeito, consumiveis=False, etapa="fim", nota=dano, fora=(), bebidas=None, contra=0):
     """(ficha com as magias, roupa, magias do piloto, pocoes de antes, cura, bomba, itens rapidos, efeitos) da classe c. fora = magias que nao entram; bebidas = as pocoes, no lugar das da luta sozinho (na equipe todos bebem o mesmo)"""
     kit = mascara.get(c, 0x4000)
-    roupa = guarda_roupa(tem, ler, c, kit, sozinhos, lambda b: pca.fere_o_chefe(fere.ler_arma(b), alvo), nota)
+    roupa = guarda_roupa(tem, ler, c, kit, sozinhos, lambda b: pca.fere_o_chefe(fere.ler_arma(b), alvo), nota, contra)
     livro = {z: na_memoria([m for m in ms if m not in fora and (s := ler(m.lower(), "spl")) and s[0x25] != ESCOLA_PROIBIDA.get(c, -1)]) for z, ms in MAGIAS.items()} if c == "DIVINER" else {}
     f = com_magias(f, livro, DE_SACERDOTE if c == "BEASTMASTER" else {})
     if c == "THIEF":
@@ -561,13 +572,13 @@ def main(argv=None):
                 sys.exit(f"nao se alcanca {fora}: lugar ruim na prova")
             vence = VENCE.get(x) or f"SPRITE_IS_DEAD{morre or f'UVALVO{i}'}"
             for c in classes:
-                f, roupa, magias, antes, cura, bomba, rapidos, efs = montar_pessoa(c, fichas[c, xp], tem, ler, {**alvo, "res": {}} if x == "bg1-fim" else alvo, momento, mascara, sozinhos, efeito, a.consumiveis, x.split("-")[1])
+                f, roupa, magias, antes, cura, bomba, rapidos, efs = montar_pessoa(c, fichas[c, xp], tem, ler, {**alvo, "res": {}} if x == "bg1-fim" else alvo, momento, mascara, sozinhos, efeito, a.consumiveis, x.split("-")[1], contra=GOLPE_DE.get(x, 0))
                 f = bytearray(com_itens(f, [*((q, n, 0) for q, n in roupa), *rapidos], efs))
                 f[0x248:0x270] = f"UVS{i:02d}{CLASSES.index(c)}".encode().ljust(8, b"\0") + b"None\0\0\0\0" * 3 + b"BDDEFAI\0"
                 if a.listar:
                     print(f"{x} {c} nivel {f[0x234]}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)} | sem uso: {' '.join(dict.fromkeys(q for v in tabelas_da_ficha(f)[1] for q in (res(m[:8]) for m in v[4]) if not uso_da(q)))}", flush=True)
                     continue
-                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True))
+                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1]))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
                 prepara = min(114 if a.consumiveis else 96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):

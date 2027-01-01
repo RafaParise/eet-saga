@@ -30,7 +30,7 @@ RUINS, BONS, MORTO = ("uvqr0", "uvqr1", "uvqr2", "uvqr3"), ("uvqb0", "uvqb1", "u
 MEIO = (550, 250)
 LOUCOS = {f"uvqf{k:x}": "uvzfur1" for k in range(12)} | {f"uvqg{k}": "uvzfur0" for k in range(4)}
 SAVES_N, SAVES_F = 20, 16
-DEGRAUS = [0, 4, 12] + [12 + 16 * k for k in range(1, 16)]
+DEGRAUS = [0, 4, 12] + [12 + 16 * k for k in range(1, 16)]  # o motor da 17 pulsos para o 15 do projetil: 252 no fim (medido em 01/01/2027)
 
 
 def montar(copia):
@@ -47,7 +47,7 @@ def montar(copia):
         return bytes(f)
     arq = {f"{c}.cre": gente(c, pe.EQUIPE, 14) for c in NEVOA} | {f"uvqa{k}.cre": gente(f"uvqa{k}", pe.INIMIGO, salva=40) for k in (0, 1)}
     arq |= {f"{c}.cre": gente(c, pe.EQUIPE, n) for c, (_, n) in SECA.items()}
-    arq |= {f"{c}.cre": gente(c, pe.INIMIGO, salva=40) for c in RUINS} | {f"{c}.cre": gente(c, pe.INIMIGO, salva=-30) for c in BONS}
+    arq |= {f"{c}.cre": gente(c, pe.INIMIGO, salva=40) for c in RUINS} | {f"{c}.cre": gente(c, pe.INIMIGO, salva=0) for c in BONS}
     arq |= {f"{MORTO}.cre": gente(MORTO, pe.INIMIGO, salva=40, geral=4)} | {f"{c}.cre": gente(c, pe.NEUTRO) for c in LOUCOS}
     filho = bytearray(l.ler("iwpr517b", "spl"))
     fo = struct.unpack_from("<I", filho, 0x6A)[0]
@@ -93,8 +93,9 @@ def fases():
 
 
 def ler(pasta):
-    """[(relogio, {nome: ficha})] de cada save, na ordem"""
-    return [(sr.relogio(s), {q.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in risco.vivos(s)}) for s in sr.em_ordem(pasta.glob("000000001-*"))]
+    """[(relogio, {nome: ficha})] de cada save, na ordem. O jogo so guarda os quatro ultimos saves rapidos: a partida os recolhe de tres em tres, e o repetido conta uma vez"""
+    todos = {sr.relogio(s): s for s in pasta.glob("s*/000000001-*")}
+    return [(t, {q.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in risco.vivos(s)}) for t, s in sorted(todos.items())]
 
 
 def vida(f):
@@ -127,7 +128,7 @@ def julgar_n(s):
         if not agora:
             out.append((not any(perdas), f"nevoa de antes: perdas {perdas}"))
             continue
-        out.append((perdas[-1] in DEGRAUS[-3:] and set(perdas) <= set(DEGRAUS) and {4, 12} & set(perdas) != set(), f"nevoa de agora: perdas {perdas}; devia subir 4, 12, 28, e de 16 em 16 ate 220"))
+        out.append((perdas[-1] in DEGRAUS[-3:] and set(perdas) <= set(DEGRAUS) and {4, 12} & set(perdas) != set(), f"nevoa de agora: perdas {perdas}; devia subir 4, 12, 28, e de 16 em 16 ate 252"))
         pena = [sorted(falta(x[a], t, "uvznev1", {15, 44})) for t, x in s[3:]]
         out.append(([15, 44] in pena, f"nevoa de agora: Forca e Destreza a menos em {pena.count([15, 44])} dos saves"))
     return out
@@ -141,7 +142,7 @@ def julgar_f(s):
         k = int(spl[-1])
         fora += any(c not in g for _, g in s)
         conta[k] += sum(round((vida(a[c]) - vida(b[c])) / LOUCURA) for (_, a), (_, b) in zip(s, s[1:]) if c in a and c in b)
-        louco[k] += sum(3 in falta(g[c], t, ops={3}) for t, g in s if c in g)
+        louco[k] += sum(3 in falta(g[c], t, spl + "b", {3}) for t, g in s if c in g)  # o pai tambem traz um efeito 3, que nao e a loucura
     return [(None if fora else 1 <= conta[1] <= 24, f"Furia de agora: {conta[1]} loucuras em 12 criaturas, 15 sorteios de 5% cada (a conta da 9)"), (louco[1] > 0, f"Furia de agora: o estado de loucura aparece {louco[1]} vezes nos saves"),
             (conta[0] == 0 == louco[0], f"Furia de antes: {conta[0]} loucuras em 4 criaturas"), (True, f"criaturas que faltam em algum save: {fora}")]
 
@@ -165,10 +166,10 @@ def main(argv=None):
             shutil.copytree(q.p.BASE, base)
             gam = q.v.gam_de(base)
             gam.write_bytes(q.mm.forte(gam.read_bytes()))
-        passos = {c: la.VAZIA + "".join(f" log:UVREF.salva{k}[.]" * 2 + (f" foto:cena{k}" if k in (1, 3, 6, 10) else "") for k in range(n)) + " log:UVREF.salvo[.]" * 2 + " saves:s0,0 log:UVREF.fim" for c, n in (("n", SAVES_N), ("f", SAVES_F))}
+        passos = {c: la.VAZIA + "".join(f" log:UVREF.salva{k}[.]" * 2 + (f" foto:cena{k}" if k in (1, 3, 6, 10) else "") + (f" saves:s{k // 3},0" if k % 3 == 2 or k == n - 1 else "") for k in range(n)) + " log:UVREF.salvo[.]" * 2 + " log:UVREF.fim" for c, n in (("n", SAVES_N), ("f", SAVES_F))}
         saiu = q.p.rodar(a.copia, a.destino, fases(), passos, base=base, juntos=1, prazo=420, postos=q.p.quieto(a.copia) | {a.copia / "override" / n: d for n, d in montar(a.copia).items()})
         print("".join(f"{x}\n" for c in saiu for x in saiu[c] if x.startswith(("ERRO", "nao"))), end="")
-    fim = julgar_n(ler(a.destino / "n/s0")) + julgar_f(ler(a.destino / "f/s0"))
+    fim = julgar_n(ler(a.destino / "n")) + julgar_f(ler(a.destino / "f"))
     for certo, texto in fim:
         print({True: "certo", False: "ERRADO", None: "SEM PROVA"}[certo], texto)
     return 2 if any(x is None for x, _ in fim) else int(any(x is False for x, _ in fim))

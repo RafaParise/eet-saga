@@ -162,6 +162,8 @@ def test_poder_de_lista_gasta_o_poder_e_lanca_a_escolha():
     b = p.piloto([("UVMO04", p.uso_da("UVMO04")), ("UVBM01", p.uso_da("UVBM01")), ("UVTH05", p.uso_da("UVTH05")), ("UVBM10", p.uso_da("UVBM10"))], "POTN08", ())
     assert 'ForceSpellRES("UVMO04A",Myself)' in b and 'RemoveSpellRES("UVMO04")' not in b  # a vontade
     assert b.index('RemoveSpellRES("UVBM01")') < b.index('ForceSpellRES("UVBM01A",Myself)') and b.count("UVBM01A") == 1
+    no_chao = p.piloto([("UVBM01", "uma"), ("UVTH02", "uma")], "POTN08", (), chao=(300, 200))
+    assert 'ForceSpellPointRES("UVBM01A",[300.200])' in no_chao and 'ForceSpellRES("UVBM01A"' not in no_chao and 'ForceSpellRES("UVTH02A",Myself)' in no_chao
     golpe = next(x for x in b.split("END\n") if "UVTH05D" in x)
     assert "See(NearestEnemyOf(Myself))" in golpe and "UVU" not in golpe
     assert 'SpellRES("UVBM10",Myself)' in b
@@ -360,3 +362,24 @@ def test_vaga_que_sobra_leva_a_que_fere():
     assert p.na_memoria(["SPWI305", "SPWI304", "SPWI313"])[:5] == ["SPWI305", "SPWI304", "SPWI313", "SPWI304", "SPWI313"]
     assert p.na_memoria(["SPWI408", "SPWI412"]) == ["SPWI408", "SPWI412"]  # a Maldicao Maior nao fere: repete as duas, como antes
     assert set(p.FERE) <= set(p.CONTRA) and set(p.FOGO) <= set(p.EXPLODE)
+
+
+def test_a_capa_que_nao_se_soma_nao_tira_o_anel_melhor():
+    """01/01/2027: o monge vestia a capa unica +3 e ficava sem o anel +2, com outra capa +3 que se soma na mochila"""
+    its = {"capa_so": item(32, [(0, 3, 0), (325, 1, 0)]), "capa": item(32, [(0, 3, 0)]), "anel_so": item(10, [(0, 2, 0)]), "anel": item(10, [(0, 1, 0)])}
+    v = dict(p.guarda_roupa(its, lambda n, _: its[n], "MONK", 0x4000, {"capa_so", "anel_so"}, lambda d: True))
+    assert sorted(v.values()) == ["anel", "anel_so", "capa"]
+
+
+def test_ca_fixa_de_bracadeira_e_armadura_nao_se_soma():
+    """a armadura que nao se soma so ganha 1 sobre a bracadeira; o anel que nao se soma ganha 2"""
+    its = {"couro_so": item(2, [(0, 2, 16)]), "couro": item(2, [(0, 5, 16)]), "bracadeira": item(6, [(0, 3, 16)]), "anel_so": item(10, [(0, 2, 0)])}
+    v = dict(p.guarda_roupa(its, lambda n, _: its[n], "THIEF", 0x4000, {"couro_so", "anel_so"}, lambda d: True))
+    assert sorted(v.values()) == ["anel_so", "bracadeira", "couro"]
+
+
+def test_cinto_contra_o_golpe_de_quem_se_enfrenta():
+    its = {"esmaga": item(3, [(0, 4, 1)]), "geral": item(3, [(0, 3, 0)])}
+    for contra, quer in ((0, "geral"), (1, "esmaga"), (8, "geral")):
+        assert [n for _, n in p.guarda_roupa(its, lambda n, _: its[n], "MONK", 0x4000, set(), lambda d: True, contra=contra)] == [quer]
+    assert set(p.GOLPE_DE) <= set(p.LUTAS)
