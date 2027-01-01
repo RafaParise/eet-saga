@@ -19,7 +19,7 @@ Entrar prova que a área abre; não prova cada conversa, luta ou missão dela. A
 ## Passagens entre os jogos
 Caminho inteiro, por leitura: BP > BG1 sim, BG1 > SoD sim, SoD > BG2 sim, BG2 > ToB sim, BG1 > IWD1 sim, IWD1 > BG1 sim, BG2 > IWD2 sim, IWD2 > BG2 sim.
 
-## Missões que começam e nada marca como terminadas: 89
+## Missões que começam e nada marca como terminadas: 88
 O diário as mantém abertas. Não trava a partida. Comparadas com os jogos originais por `missoes_sem_fim.py`.
 
 ### Iguais ao jogo comprado, que também não as fecha: 74
@@ -98,7 +98,7 @@ O diário as mantém abertas. Não trava a partida. Comparadas com os jogos orig
 - Círculo do Druida da Sombra
 - Os Defensores Desesperados
 
-### De mod: anotação de poucas linhas, que o autor não fecha: 13
+### De mod: anotação de poucas linhas, que o autor não fecha: 10
 - Volte ao Palácio
 - Meus quartos no Palácio Ducal
 - Meu baú pessoal no Palácio Ducal
@@ -107,15 +107,16 @@ O diário as mantém abertas. Não trava a partida. Comparadas com os jogos orig
 - Refugiados do Extremo Norte
 - Uma lâmpada mágica?
 - Encontro com Volo
-- O covil de Sendai
-- Uma proposta de um mago
-- Ataque aos enclaves
 - Chumbra
 - Esses ataques ficam cada vez mais ferozes. Desta vez foram cinco ogros magos! E a recompensa que diziam ter si
 
-### O fecho existe no arquivo, mas a partida não chega nele: 2
-- Descobrir o que aconteceu com Montaron
-- Fugindo do andar de Carston
+### DEFEITO de mod: missão repetida, que toma a anotação da verdadeira e nunca fecha: 3
+- O covil de Sendai
+- Uma proposta de um mago
+- Ataque aos enclaves
+
+### O fecho existe no arquivo, mas a partida não chega nele: 1
+- Fugindo do andar de Carston: igual no BG2 comprado: o fecho esta na conversa GORLUM, que ninguem usa (a Maquina de Lum entra em cena com a GORLUM2)
 
 
 ## Áreas em que nenhuma prova entrou

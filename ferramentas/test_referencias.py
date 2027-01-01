@@ -60,7 +60,7 @@ class Falso:
         self.arqs = {"action.ids": IDS.encode(), **arqs}
         ori = original or {}
         ext = {v: k for k, v in r.TIPOS.items()}
-        self.jogo = types.SimpleNamespace(conteudo=lambda n, t: self.arqs["action.ids"] if t == 0x3F0 else ori.get(f"{n}.{ext.get(t)}"))
+        self.jogo = types.SimpleNamespace(conteudo=lambda n, t: self.arqs.get(f"{n}.ids", b"") if t == 0x3F0 else ori.get(f"{n}.{ext.get(t)}"))
         self.over = {}
         self.tlk = tlk or [""] + [f"texto {i}" for i in range(1, 50)]
 
@@ -143,6 +143,34 @@ class Conversa(unittest.TestCase):
         ex = self.ver(fala([(0, 1, 1)], [(0x11C, 0, 7, 0, "", 0)], ["AddJournalEntry(9,QUEST)"]))
         self.assertEqual(ex.diario[7], {("gorion.dlg", True)})
         self.assertEqual(ex.diario[9], {("gorion.dlg", False)})
+
+
+class MagiaPorNumero(unittest.TestCase):
+    """Montaron, 01/01/2027: quem fecha a missao nasce de uma magia chamada por simbolo (conversa) ou numero (roteiro)"""
+    def test_nome_do_arquivo(self):
+        self.assertEqual([r.nome_spl(n) for n in (1101, 2304, 3918, 4007, 0, 9001)], ["sppr101", "spwi304", "spin918", "spcl007", "", ""])
+
+    def test_so_a_acao_cujo_inteiro_e_a_magia(self):
+        ids = "31 Spell(O:Target*,I:Spell*Spell)\n30 SetGlobal(S:Name*,S:Area*,I:Value*)\n95 SpellPoint(P:Target*,I:Spell*Spell)\n331 SpellWait(S:RES*,I:Time*)\n"
+        self.assertEqual(r.acoes_de_magia(ids), {31, 95})
+
+
+class MagiaPorNumeroNaPartida(unittest.TestCase):
+    def test_conversa_e_roteiro_chegam_em_quem_a_magia_cria(self):
+        spl = bytearray(0x72 + 48)
+        spl[:8] = b"SPL V1  "
+        struct.pack_into("<I", spl, 0x6A, 0x72)
+        struct.pack_into("<H", spl, 0x70, 1)
+        struct.pack_into("<H", spl, 0x72, 135)
+        spl[0x72 + 0x14:0x72 + 0x1C] = b"harpass1"
+        cre = bytearray(0x2D4)
+        cre[:8], cre[0x2CC:0x2D4] = b"CRE V1.0", b"lyros\0\0\0"
+        base = {"spell.ids": b"3918 HARPASS_CHANGE\n", "spin918.spl": bytes(spl), "harpass1.cre": b"CRE V1.0" + bytes(0x2CC)}
+        fala_ = fala([(0, 1, 1)], [(0xC, 0, 0, 0, "", 0)], ["ForceSpell(Myself,HARPASS_CHANGE)"])
+        for arqs in ({"bg2600.are": are(atores=("lyros",)), "lyros.cre": bytes(cre), "lyros.dlg": fala_}, {"bg2600.are": are("rot"), "rot.bcs": bcs((113, "", "", 3918))}):
+            ex, pai = achados({**base, **arqs})
+            self.assertIn(("cre", "harpass1"), pai)
+            self.assertEqual(ex.achados, set())
 
 
 class Passagens(unittest.TestCase):

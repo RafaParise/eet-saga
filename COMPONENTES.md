@@ -253,3 +253,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2810 | Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu |
 | 2820 | Três feitiços do Icewind Dale 2 com a duração do jogo original (Vigor Troll, Perdição, Invocação de Monstro III) |
 | 2830 | Três feitiços do Icewind Dale com a força do jogo original (Fúria Animal, Névoa da Morte, Abi-Dalzim) |
+| 2840 | Diário do Trono de Bhaal sem missões repetidas: a anotação volta à missão do jogo, que pode ser concluída |

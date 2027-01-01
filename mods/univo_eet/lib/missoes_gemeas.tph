@@ -1,0 +1,8 @@
+// missoes_gemeas.tph - P82, componente 2840 (01/01/2027): o arestorationp cria com ADD_JOURNAL tres missoes do Trono de Bhaal cuja anotacao ja e de uma missao do jogo. No ui.menu cada anotacao
+// tem UMA dona e a ultima ganha: a anotacao some da missao certa e a gemea, que nada fecha, fica aberta no diario para sempre. Aqui a gemea sai e a anotacao volta a dona.
+// Acha pela anotacao, que e numero fixo do jogo; o da gemea muda a cada montagem. So sai missao que COMECA pela anotacao: a do jogo comeca por outra. Confere: missoes_gemeas.py JOGO
+COPY_EXISTING ~bgee.lua~ ~override~
+  PATCH_FOR_EACH uv_e IN 67465 57854 67722 BEGIN
+    REPLACE_TEXTUALLY ~[ %TAB%]*createQuest[ %TAB%]*([ %TAB%]*\([0-9]+\)[ %TAB%]*)[%WNL%]+[ %TAB%]*createEntry[ %TAB%]*([ %TAB%]*\1, -1, %uv_e%, {}, nil )[%WNL%]+\([ %TAB%]*createEntry[ %TAB%]*([ %TAB%]*\1, -1, [0-9]+, {}, nil )[%WNL%]+\)*~ ~~
+  END
+BUT_ONLY

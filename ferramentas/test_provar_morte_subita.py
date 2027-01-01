@@ -12,6 +12,10 @@ def test_julgar():
     assert m.julgar("poquelin-morte", LOG.replace("antes 1", "antes 0") % 0, "ID8013", {})[0] == 2
     assert m.julgar("irenicus-desintegrar", LOG % 1, "AR2900", {})[0] == 0
     assert m.julgar("irenicus-desintegrar", LOG % 0, "AR2900", {})[0] == 1
+    cena = "UVREF antes 1\nINFO: sAchieveID=NONE,m_sGlobalName=%s,m_nValue=1\n"  # a cena toma a tela e o UVREF fim nao sai
+    assert m.julgar("irenicus-desintegrar", cena % "SOA_COMPLETE", None, {})[0] == 0
+    assert m.julgar("irenicus-desintegrar", cena % "DEFEATEDJON", None, {})[0] == 2
+    assert m.julgar("isair-desintegrar", cena % "SOA_COMPLETE", None, {})[0] == 2
 
 
 OBJ = b'0 0 0 0 0 0 0 0 0 0 0 0 ""OB\n'

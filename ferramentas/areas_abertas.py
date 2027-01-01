@@ -25,6 +25,7 @@ REF = Path.home() / ".cache/eet-areas-abertas-ref.json"
 DOC = RAIZ / "docs/O-QUE-NAO-SE-TESTOU.md"
 CAMPANHA = (("bg", "Baldur's Gate 1"), ("bd", "Siege of Dragonspear"), ("oh", "Black Pits"), ("id", "Icewind Dale 1"), ("iw", "Icewind Dale 2"), ("ar", "Baldur's Gate 2 e Trono de Bhaal"))
 FIM = Path(__file__).resolve().parents[1] / "docs/missoes-sem-fim.json"
+MOTIVOS = FIM.with_name("missoes-sem-fim-motivos.json")  # "missao": por que o fecho nao se alcanca; "missao:entrada" e do missoes_sem_fim.py
 
 
 def areas_do_sav(caminho):
@@ -96,13 +97,14 @@ def campanha(a):
     return next((n for p, n in CAMPANHA if a.startswith(p)), "outras")
 
 
-def missoes_por_origem(missoes, como):
+def missoes_por_origem(missoes, como, motivos=None):
     """as linhas das missoes sem fim, separadas pelo que o missoes_sem_fim.py achou no jogo comprado"""
     grupos = [("Iguais ao jogo comprado, que também não as fecha", "igual ao original"), ("De mod: anotação de poucas linhas, que o autor não fecha", "de mod"),
+              ("DEFEITO de mod: missão repetida, que toma a anotação da verdadeira e nunca fecha", "gemea de mod"),
               ("O fecho existe no arquivo, mas a partida não chega nele", None), ("SEM OLHAR contra o original", "")]
     L = []
     for titulo, chave in grupos:
-        nomes = [t.strip()[:110] for _, t in missoes if (como.get(t.strip()) if como else "") == chave]
+        nomes = [t.strip()[:110] + (": " + motivos[str(q)] if str(q) in (motivos or {}) else "") for q, t in missoes if (como.get(t.strip()) if como else "") == chave]
         if nomes:
             L += [f"### {titulo}: {len(nomes)}", *(f"- {n}" for n in nomes), ""]
     return L
@@ -120,7 +122,7 @@ def documento(jogo, todas, fora, abertas, missoes, passagens, como=None):
     L += [f"| {n} | {a} | {b} |" for n, (a, b) in por.items() if b]
     L += ["", "## Passagens entre os jogos", "Caminho inteiro, por leitura: " + ", ".join(f"{x[0]} > {x[1]} {'sim' if x[2] else 'NÃO'}" for x in passagens) + ".", "",
           f"## Missões que começam e nada marca como terminadas: {len(missoes)}", "O diário as mantém abertas. Não trava a partida. Comparadas com os jogos originais por `missoes_sem_fim.py`.", ""]
-    L += missoes_por_origem(missoes, como or {})
+    L += missoes_por_origem(missoes, como or {}, json.loads(MOTIVOS.read_text("utf-8")) if MOTIVOS.exists() else {})
     L += ["", "## Áreas em que nenhuma prova entrou"]
     L += [f"- **{n}** ({b - a}): " + " ".join(sorted(x for x in nao if campanha(x) == n)) for n, (a, b) in por.items() if b > a]
     return "\n".join(L) + "\n"

@@ -527,6 +527,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
 - Componente 2820: Três feitiços do Icewind Dale 2 com a duração do jogo original (Vigor Troll, Perdição, Invocação de Monstro III)
 - Componente 2830: Três feitiços do Icewind Dale com a força do jogo original (Fúria Animal, Névoa da Morte, Abi-Dalzim)
+- Componente 2840: Diário do Trono de Bhaal sem missões repetidas: a anotação volta à missão do jogo, que pode ser concluída
 
 # Por dentro do projeto
 
@@ -541,9 +542,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 400 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 237 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 238 componentes, um a um |
 
-Em números: 1234 programas em Python e 4108 testes automáticos.
+Em números: 1236 programas em Python e 4118 testes automáticos.
 
 ## Como o trabalho é conferido
 

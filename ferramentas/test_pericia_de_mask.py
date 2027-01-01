@@ -20,7 +20,8 @@ def test_deus_com_pericia_se_reconhece_pelo_nome_ou_pelo_kit():
 
 
 def test_a_ficha_conta_os_pontos():
-    assert p.pericia({"UVPMAS15": 6, "UVPMAS5": 1, "UVKPEMAS": 3}) == 95 and p.pericia({"UVKPEMAS": 3}) == 0
+    kit = [(275, 5, 0, ""), (59, 5, 0, ""), (92, 5, 0, "")]
+    assert p.pericia([*kit, *[(91, 15, 0, "")] * 6, (91, 5, 0, "")]) == 95 and p.pericia(kit) == 0
 
 
 def test_coluna_zero_apaga_a_pericia():

@@ -59,9 +59,22 @@ def fecha(missao):
     return any(f for d in missao["e"].values() for f in d.values())
 
 
+def gemeas(saga):
+    """{missao: a outra} das que nada fecha e dividem anotacao com uma missao que fecha e vem ANTES no diario: o jogo guarda uma dona por anotacao e a ultima ganha
+    (initQuests do ui.menu), entao a anotacao some da missao certa e a gemea fica aberta para sempre (01/01/2027: o arestorationp em tres do Trono de Bhaal)"""
+    dona, out = {}, {}
+    for q, x in saga.items():
+        for e in x["e"]:
+            if e in dona and fecha(saga[dona[e]]) and not fecha(x):
+                out[q] = dona[e]
+            dona.setdefault(e, q)
+    return out
+
+
 def comparar(saga, orig):
-    """({missao: 'igual ao original' | 'o original fecha' | 'de mod'} das que comecam e nada fecha; [(missao, entrada, quem fechava)] dos fechos perdidos)"""
-    abertas = {q: "de mod" if q not in orig else "o original fecha" if fecha(orig[q]) else "igual ao original"
+    """({missao: 'igual ao original' | 'o original fecha' | 'de mod' | 'gemea de mod'} das que comecam e nada fecha; [(missao, entrada, quem fechava)] dos fechos perdidos)"""
+    dupla = gemeas(saga)
+    abertas = {q: ("gemea de mod" if q in dupla else "de mod") if q not in orig else "o original fecha" if fecha(orig[q]) else "igual ao original"
                for q, x in saga.items() if any(x["e"].values()) and not fecha(x)}
     perdidos = [(q, e, sorted(n for n, f in d.items() if f)) for q, x in sorted(orig.items()) for e, d in x["e"].items()
                 if any(d.values()) and not any(saga.get(q, {"e": {}})["e"].get(e, {}).values())]

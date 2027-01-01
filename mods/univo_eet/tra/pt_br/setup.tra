@@ -549,7 +549,7 @@ Volta à canção própria do Espadachim: enquanto ela durar, os aliados a 9 met
 Volta à canção própria do Bufão, que confunde os inimigos a 9 metros e, a partir do 15º nível, também os deixa lentos; no 20º, inconscientes. Toca-se uma canção por vez, com a habilidade Canção de Bardo.~
 @935 = ~Canção do Escaldo
 
-Volta à canção própria do Escaldo: os aliados a 9 metros ganham +2 para atingir, dano e CA; a partir do 15º nível, +4 e imunidade ao medo; no 20º, também a atordoamento e confusão. Toca-se uma canção por vez, com a habilidade Canção de Bardo.~
+Volta à canção própria do Escaldo: os aliados a 9 metros ganham +1 para atingir e no dano, +2 a partir do 8º nível e +3 a partir do 14º, e +1 de CA a partir do 3º. No 15º vem a imunidade ao medo; no 20º, também a atordoamento e confusão. Toca-se uma canção por vez, com a habilidade Canção de Bardo.~
 @936 = ~- Aprende também as seis canções dos bardos comuns, nos mesmos níveis (1º, 3º, 5º, 7º, 9º e 11º), e volta à canção própria quando quiser.~
 @937 = ~- Nenhuma.~
 @929 = ~Itens que o original deixou por terminar: as quatro Poções de Poder de classe, a Pedra Fria, o diário da Vicross e a Carta do Traidor~
@@ -999,3 +999,4 @@ Quem já foi exposta numa jaula aprendeu a não se deixar prender de novo. Duran
 @1692 = ~Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu~
 @1693 = ~Três feitiços do Icewind Dale 2 com a duração do jogo original (Vigor Troll, Perdição, Invocação de Monstro III)~
 @1694 = ~Três feitiços do Icewind Dale com a força do jogo original (Fúria Animal, Névoa da Morte, Abi-Dalzim)~
+@1695 = ~Diário do Trono de Bhaal sem missões repetidas: a anotação volta à missão do jogo, que pode ser concluída~

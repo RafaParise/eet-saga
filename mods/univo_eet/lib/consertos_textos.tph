@@ -1323,7 +1323,7 @@ Tempo de Lançamento: 5
 Área de Efeito: Raio de 1,8 metro
 Jogada de Salvamento: Anula
 
-Este feitiço faz uma criatura arder em chamas se falhar em uma Jogada de Salvamento contra Feitiço. A criatura queimará por 3d6 pontos de dano de fogo por rodada, e podagras de fogo saem do corpo do alvo, causando 1d6 pontos de dano de fogo a todas as criaturas num raio de 1,8 metro dela. As criaturas atingidas pelas chamas da vítima também devem fazer uma Jogada de Salvamento contra Feitiço para evitarem contrair a mortalha. A mortalha de fogo se dissipa se o lançador e o alvo não mais estiverem na mesma área. Este feitiço é particularmente útil contra bandos de trolls e salamandras do gelo.~
+Este feitiço faz uma criatura arder em chamas se falhar em uma Jogada de Salvamento contra Feitiço. A criatura queimará por 3d6 pontos de dano de fogo por rodada, e jatos de fogo saem do corpo do alvo, causando 1d6 pontos de dano de fogo a todas as criaturas num raio de 1,8 metro dela. As criaturas atingidas pelas chamas da vítima também devem fazer uma Jogada de Salvamento contra Feitiço para evitarem contrair a mortalha. A mortalha de fogo se dissipa se o lançador e o alvo não mais estiverem na mesma área. Este feitiço é particularmente útil contra bandos de trolls e salamandras do gelo.~
     PATCH_IF NOT (~%uv_novo%~ STRING_EQUAL ~%uv_antes%~) BEGIN SAY_EVALUATED 0x50 ~%uv_novo%~ END
   BUT_ONLY
 END

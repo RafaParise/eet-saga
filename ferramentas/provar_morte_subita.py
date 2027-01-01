@@ -4,7 +4,7 @@
 A vida minima segura o dano; nao segura morte, pedra, desintegracao nem aprisionamento. chefes_morte_subita.py achou tres casos sem saida: Poquelin (fim do Icewind Dale 1), o Irenicus do Inferno (fim do
 Baldur's Gate 2) e os gemeos Isair e Madae (fim do Icewind Dale 2). As magias da prova sao as do jogo SEM teste de resistencia, oito vezes, porque eles tem 50 a 60% de resistencia a magia.
   poquelin-desintegrar, poquelin-pedra, poquelin-morte, poquelin-prisao: ele esta na ID8013; certo = a equipe chega a Easthaven (ID1100)
-  irenicus-desintegrar, isair-desintegrar, isair-prisao, madae-desintegrar: criados na AR2900; certo = de pe depois das oito (so vale com o mesmo caso saindo 1 na copia sem o conserto)
+  irenicus-desintegrar, isair-desintegrar, isair-prisao, madae-desintegrar: criados na AR2900; certo = de pe depois das oito, ou, no Irenicus, a cena do fim do BG2 (SOA_COMPLETE) (so vale com o mesmo caso saindo 1 na copia sem o conserto)
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_morte_subita.py COPIA DESTINO --caso CASO [--so-comparar]     ~2 min cada
 Saida 0 = certo; 1 = ele caiu e a cena nao veio, ou o jogo caiu; 2 = sem prova
 """
@@ -69,6 +69,8 @@ def julgar(caso, log, area, variaveis):
         return 2, "SEM PROVA: ele nem estava la antes da magia"
     if caso.startswith("poquelin") and (area or "").upper() == "ID1100":
         return 0, "a cena veio"
+    if caso.startswith("irenicus") and "m_sGlobalName=SOA_COMPLETE,m_nValue=1" in log:
+        return 0, "ele caiu e a cena do fim do Baldur's Gate 2 veio"  # a cena toma a tela: a partida nao chega aos passos do fim (01/01/2027)
     if not re.search(r"UVREF fim\b", log):
         return (1, "ele caiu e o jogo prendeu, sem interface e sem cena") if caso.startswith("poquelin") else (2, "SEM PROVA: a partida parou antes do fim")
     if (m := re.search(r"UVREF depois (-?\d+)", log)) and m[1] == "1":

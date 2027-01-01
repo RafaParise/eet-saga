@@ -110,7 +110,8 @@ def main(argv=None):
     # o que cada item espera: dos proprios roteiros gerados, {item: {estado: loja}}
     t = gn.TPH.read_text(encoding="utf-8")
     dono, onde = {n: o for o, n in copias.items()}, {}
-    for loja, n in re.findall(r'AddStoreItem\("(\w+)","(uvj\d{3})",1,1\)', t):
+    # a quantidade vai multiplicada pelas cargas do item (651b50f)
+    for loja, n in re.findall(r'AddStoreItem\("(\w+)","(uvj\d{3})",\d+,1\)', t):
         onde.setdefault(dono[n], {})[loja] = loja
     itens = sorted({dono[n.lower()] for n in re.findall(r'Global\("UVNORTE1","GLOBAL",1\)[^\n]*\n(?:[^\n]*\n){0,5}?    SetGlobal\("(UVJ\d{3})"', t)})
     if not a.so_comparar:

@@ -4,6 +4,14 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- FALAS: fala das 10h29 registrada
+- P391/P154: junta trab-tel-visao: Visão de Longa Distância e raio do Guardião provados em partida, texto do Escaldo e da Mortalha de Fogo
+- P82: componente 2840, três missões repetidas do arestorationp saem do diario e a anotação volta a missão do jogo; missoes_gemeas.py nas leituras finais
+- P391, P176, P154: Visão de Longa Distância funciona e o raio do Guardião não derruba o jogo (partidas); Mortalha de Fogo sem podagras
+- P82: junta pc-missoes-sem-fim: das 88 missões abertas, 3 são defeito do arestorationp
+- P154/P84: 985 não repete linha de sub-raca que ja veio certa (a montagem do zero parou nele); P169 P275 P289 P50 P191: cinco provas da bateria das regras reprovavam o certo
+- P82: das 88 missões abertas, 3 são defeito do arestorationp (missão gemea toma a anotação); o alcance segue magia por número e a do Montaron fecha
+- Canção do Escaldo: o texto da habilidade diz os números que a canção da (P391); Blade e Skald contra o livro; prova da Visão e do raio do Guardião
 - P391: efeitos_que_fecham entra nas leituras da versão final
 - P391/P168: junta trab-tel-fecham, efeito que fecha o jogo e as 12 FONTES
 - Efeitos_que_fecham: valor de efeito que fecha o jogo pela IESDP (P391, P168); leva 21 em 0 de 317 mil

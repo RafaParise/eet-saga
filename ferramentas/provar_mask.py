@@ -14,11 +14,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provar_classes as pc  # noqa: E402
 import provar_desarme_jogos as dj  # noqa: E402
+import ver_ficha_raca as ver  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 v = pc.v
 CLERIGO, MASK = 3, 0x402E0000
-PONTOS = {"UVPMAS15": 15, "UVPMAS5": 5}
+PERICIA = 91  # efeito que soma em Achar e Desarmar Armadilhas
 DEVE = {"baixo": (1, 15), "meio": (3, 45), "fim": (8, 95), "recarga": (8, 95)}
 XP = (1, 3001, 110001)
 VAZIO = ((0,), 0, 0, "", {})
@@ -26,7 +27,8 @@ CASOS = tuple((nome, CLERIGO, kit, (0, 1), XP, (VAZIO,) * 3) for nome, kit in ((
 
 
 def pericia(efeitos):
-    return sum(PONTOS.get(r, 0) * n for r, n in efeitos.items())
+    """os pontos gravados na ficha; pelo efeito e nao pelo nome da magia, que o leitor das fichas so traz para os reforcos do 1280 (reprovava 95 certos como 0, 01/01/2027)"""
+    return sum(e[1] for e in efeitos if e[0] == PERICIA)
 
 
 def ajuste(ficha, ler):
@@ -48,7 +50,7 @@ def niveis(a):
     for quando, (nivel, deve) in DEVE.items():
         g = v.gam_de(v.ultimo(a.destino / "niveis/partida0" / quando)).read_bytes()
         for (nome, *_), (_, f), certo in zip(CASOS, v.criados(g), (deve, 0)):
-            tem = f[0x234], pericia(pc.reforcos(f))
+            tem = f[0x234], pericia(ver.resumo(f)["efeitos"])
             ruim += [f"{nome}, {quando}: nivel e pericia {tem}, esperava {(nivel, certo)}"] if tem != (nivel, certo) else []
     return ruim
 

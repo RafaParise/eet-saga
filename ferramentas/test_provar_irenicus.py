@@ -48,6 +48,10 @@ def test_a_arma_conta_o_acerto_e_tira_vida_por_efeito():
     struct.pack_into("<IHIHH", molde, 0x64, 0x72, 1, 0x72 + 56, 0, 1)
     b = i.arma(bytes(molde), 205)
     ops = [struct.unpack_from("<HBBii", b, 0x72 + 56 + 48 * k) for k in range(3)]
+    # a espada do jogo ganhou um segundo modo (01/01/2027): a arma da prova fica so com o primeiro
+    dois = bytearray(0x72 + 112 + 48)
+    struct.pack_into("<IHIHH", dois, 0x64, 0x72, 2, 0x72 + 112, 0, 1)
+    assert i.arma(bytes(dois), 205) == b and struct.unpack_from("<HI", b, 0x68) == (1, 0x72 + 56)
     assert len(b) == 0x72 + 56 + 48 * 3 and [(o[0], o[3]) for o in ops] == [(1, 2), (265, 1), (12, 205)] and ops[2][4] == i.VENENO
 
 

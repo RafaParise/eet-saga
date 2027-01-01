@@ -5,9 +5,11 @@
 
 A volta (ID0000) chama DestroyAllFragileEquipment(0) e TakeItemListParty com as listas iwdcrti1 e 2, que o univo_continuidade esvaziou para nada ser tomado.
 Uma partida, um suspeito por vez e um save depois de cada um: uma lista com um item que ninguem tem (controle), a lista vazia e o fragil.
-Saida 0 = nenhum tira nada; 1 = algum tirou; 2 = sem prova.
+O DestroyAllFragileEquipment leva tudo por natureza: so reprova se a volta (ID0000, IW0000) ou a ida ainda o chamar; o 1750 o tirou de la.
+Saida 0 = nada do que a volta chama tira item; 1 = algum tira; 2 = sem prova.
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -15,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prova_rapida as p  # noqa: E402
 import provar_estresse_itens as pe  # noqa: E402
 import provar_passagem as pas  # noqa: E402
+from lojas_itens import Leitor  # noqa: E402
 
 E = p.r.eval_
 CAB = "2DA V1.0\n*\n      ITEMS\n"
@@ -30,12 +33,17 @@ def fases():
     return [(ms, pe.SOLTA + x) for ms, x in [*fs, (3000, "uvLog('fim')")]]
 
 
-def julgar(lidas):
-    """(sem prova?, [quem tirou o que]); lidas = {passo: Counter dos itens da equipe}"""
+def chamam(ler):
+    """[roteiro das passagens do Icewind Dale que ainda chama DestroyAllFragileEquipment, acao 280]"""
+    return [n for n in ("id0000", "iw0000") if re.search(rb"(?m)^280OB", ler(n, "bcs"))]
+
+
+def julgar(lidas, chama=()):
+    """(sem prova?, [quem tirou o que]); lidas = {passo: Counter dos itens da equipe}; chama = roteiros que usam o fragil"""
     if any(n not in lidas for n, _ in PASSOS) or not all(lidas["antes"][i] for i in ITENS):
         return True, ["falta save, ou os itens da prova nao entraram na mochila"]
     nomes = [n for n, _ in PASSOS]
-    return False, [f"{b}: tirou {dict(lidas[a] - lidas[b])}" for a, b in zip(nomes, nomes[1:]) if lidas[a] - lidas[b]]
+    return False, [f"{b}: tirou {dict(lidas[a] - lidas[b])}" for a, b in zip(nomes, nomes[1:]) if lidas[a] - lidas[b] and (b != "fragil" or chama)]
 
 
 def main(argv=None):
@@ -61,7 +69,9 @@ def main(argv=None):
         if s:
             lidas[n], antes = pas.ler(s)["itens"], d
             print(n, sum(lidas[n].values()), "itens")
-    sem, ruim = julgar(lidas)
+    chama = chamam(Leitor(o.copia).ler)
+    print("chamam o fragil:", *chama or ["ninguem"])
+    sem, ruim = julgar(lidas, chama)
     print("SEM PROVA" if sem else "TIROU" if ruim else "nada foi tirado", *ruim, sep="\n  ")
     return 2 if sem else int(bool(ruim))
 

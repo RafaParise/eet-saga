@@ -33,7 +33,8 @@ class T(unittest.TestCase):
         for n, (_, prova, args) in r.PROVAS.items():
             if prova != "saga_racas":
                 t = (r.AQUI / f"provar_{prova}.py").read_text(encoding="utf-8")
-                for x in re.findall(r'add_argument\("(--[\w-]+)"[^\n]*required=True', t):
+                # --base e --equipe sem valor proprio tambem: a racas-livro quebrou na copia do save, sem --base (01/01/2027)
+                for x in re.findall(r'add_argument\("(--[\w-]+)"[^\n]*required=True', t) + re.findall(r'add_argument\("(--base|--equipe)"(?![^\n]*default)', t):
                     self.assertIn(x, args, n)
 
     def test_sem_motivo_repetido(self):

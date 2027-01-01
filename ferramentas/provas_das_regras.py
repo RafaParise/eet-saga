@@ -79,7 +79,7 @@ PROVAS = {
     "brilho-casos": ("P343", "brilho_pares", ["casos"]),
     "desenhos": ("P344", "desenhos", []),
     "gestos": ("P125 P356", "gestos", SAGA),
-    "racas-livro": ("P191 P304", "racas_livro", EQ),
+    "racas-livro": ("P191 P304", "racas_livro", SAGA),
     "sugestao-racas": ("P191", "sugestao_racas", []),
     "inimigos-raca": ("P191", "inimigos_raca", []),
     "gigantes": ("P122", "gigantes", SAGA),

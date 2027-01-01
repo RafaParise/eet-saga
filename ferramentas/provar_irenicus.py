@@ -87,10 +87,10 @@ def arma(espada, dano, ataques=2):
         b[o] = 0
     struct.pack_into("<I", b, 0x60, 6)
     ab, na, ef, _, _ = struct.unpack_from("<IHIHH", b, 0x64)
-    if na != 1 or ef != ab + 56:
+    if na < 1 or ef != ab + 56 * na:
         raise ValueError("espada de molde diferente do esperado")
-    del b[ef:]
-    struct.pack_into("<HH", b, 0x6E, 0, 1)
+    del b[ab + 56:]  # so o primeiro modo: a municao e o arremesso deram um segundo a espada do jogo
+    struct.pack_into("<HIHH", b, 0x68, 1, ab + 56, 0, 1)
     struct.pack_into("<h", b, ab + 0x14, 90)
     struct.pack_into("<HH", b, ab + 0x1E, 2, 1)
 

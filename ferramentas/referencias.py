@@ -56,6 +56,25 @@ PASSAGENS = [("BP", "BG1", ["uvbpbg1.bcs"]), ("BG1", "SoD", ["bg0125.are", "bdso
 PARTIDA = {"IWD1": "id1006", "IWD2": "iw1000"}
 
 
+RE_SPELL = re.compile(r"\b\w*Spell\w*\s*\(", re.I)
+GRUPO_SPL = {1: "sppr", 2: "spwi", 3: "spin", 4: "spcl"}
+
+
+def nome_spl(n):
+    """3918 -> spin918: a acao que chama a magia por numero ou por simbolo do spell.ids"""
+    return GRUPO_SPL[n // 1000] + f"{n % 1000:03d}" if n // 1000 in GRUPO_SPL else ""
+
+
+def acoes_de_magia(ids):
+    """numeros das acoes cujo 1o parametro inteiro e a magia (I:Spell*Spell), do action.ids"""
+    out = set()
+    for num, _nome, par in re.findall(r"^\s*(\d+)\s+(\w+)\s*\(([^)]*)\)", ids, re.M):
+        ints = re.findall(r"\bI:[^,]*", par, re.I)
+        if ints and re.search(r"\*\s*Spell\s*$", ints[0], re.I):
+            out.add(int(num))
+    return out
+
+
 def tabela_ids(t):
     """{nome da acao em minusculas: numero}, do action.ids"""
     out = {}
@@ -177,6 +196,8 @@ class Exame:
         ids = self.ler_ids("action")
         self.ids = tabela_ids(ids)
         self.com_texto = {x.lower() for x in re.findall(r"(\w+)\s*\(\s*S:", ids)}  # acoes em que o 1o parametro e texto
+        self.lanca = acoes_de_magia(ids)
+        self.magias = {x.lower(): int(n, 0) for n, x in re.findall(r"^\s*(0x[0-9a-fA-F]+|\d+)\s+(\S+)", self.ler_ids("spell"), re.M)}
         self.grupos = {y for x in l.ler("spawngrp", "2da").decode("latin-1").lower().splitlines()[2:3] for y in x.split()}  # encontro pode citar um grupo
         self.mapa = {}
         for m in l.nomes("wmp"):
@@ -331,6 +352,8 @@ class Exame:
         jor, feito = self.ids.get("addjournalentry"), self.ids.get("setquestdone")
         for num, i1, i2, tem_ponto, s1, s2 in acoes_bcs(self.l.ler(n, "bcs").decode("latin-1")):
             self.acao(quem, num, (s1, s2), False, viz, tem_ponto)
+            if num in self.lanca:
+                self.cita(quem, "", "spl", nome_spl(i1), None, viz)
             if num in (jor, feito):
                 self.diario[i1].add((quem, num == feito or i2 == 2))
 
@@ -359,6 +382,9 @@ class Exame:
                 if nome not in self.com_texto:
                     continue  # ForceSpell("jaheira", ...) e EscapeAreaObject("door01"): o texto e pessoa ou porta, nao arquivo
                 self.acao(quem, num, [x or "" for x in m.groups()[1:]], True, viz, bool(RE_PONTO.match(t[m.end():m.end() + 40])))
+            if RE_SPELL.search(t):  # ForceSpell(Myself,HARPASS_CHANGE): a magia que cria a pessoa que fecha a missao (01/01/2027, Montaron)
+                for x in re.findall(r"[\w#!-]+", t):
+                    self.cita(quem, "", "spl", nome_spl(self.magias.get(x.lower(), int(x) if re.fullmatch(r"[1-4]\d{3}", x) else 0)), None, viz)
             for m in RE_JOR.finditer(t):
                 self.diario[int(m[2])].add((quem, DIARIO[m[1].lower()] or (m[3] or "").lower() in ("quest_done", "2")))
 
