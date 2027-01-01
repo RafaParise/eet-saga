@@ -153,7 +153,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1820 | A interface não some mais nas conversas depois da volta de Icewind Dale 1 |
 | 1830 | No começo do Cerco de Dragonspear, o que os convidados levavam também fica guardado no baú do palácio |
 | 1840 | O tempo de execução de 26 magias é o do livro |
-| 1850 | A escola de cada magia e as escolas proibidas do mago especialista são as do livro |
+| 1850 | A escola de sete magias e as escolas proibidas do mago especialista são as do livro |
 | 1860 | Nove magias de proteção e utilidade duram o que o livro diz |
 | 1870 | Druida de 7º nível ou mais não cai no encanto de dríade, hamadríade e ninfa |
 | 1880 | Lutar com duas armas e arremessar com Força seguem o livro |
@@ -257,3 +257,8 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2850 | Carregar outro jogo, ou continuar o último, esquece as aparências e os talentos que ficaram por entregar no jogo de antes |
 | 2860 | Descrições de classe e de raça iguais em todos os jogos da saga (Baldur's Gate 1 e Dragonspear mostravam as regras antigas) |
 | 2865 | Escultura de feitiço só com magia que muda, descrição da Queimadura Solar e do Fogo das Fadas, e a Cadeia de Raios dos druidas barrada pela resistência à magia |
+| 2870 | Um pacote só para cada resistência, imunidade ou traço: as cópias iguais saem, e cada traço de raça fica separado |
+| 2880 | O hobgoblin e o kobold que o mago chama seguem lutando quando as flechas acabam |
+| 2890 | Figura certa em poderes que apareciam sem imagem, o título de classe do Montaron completo e a Vigilância da Astrid contra o sono certo |
+| 2900 | Levantar os Mortos e Ressurreição voltam a funcionar na equipe dentro do Icewind Dale |
+| 2920 | O item do Norte comprado some das outras lojas, a queda do paladino e do patrulheiro segue a regra do livro, e o diário da saga abre também na interface clássica |

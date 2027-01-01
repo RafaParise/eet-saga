@@ -140,3 +140,23 @@ def test_refinar_acha_o_topo_de_verdade_e_respeita_o_que_esta_fora():
         f, usa = q.refinar(ps, l, {p.kit: (None, [None] * len(q.VESTIR)) for p in ps}, 0, fora=frozenset(("item C3",)))
         usados = [x["nome"] for _, v in usa.values() for x in v if x]
         assert "C3" not in usados and len(usados) == len(set(usados)) and f == q.forca([p.medir() for p in ps])
+
+
+def test_as_partes_juntas_dizem_o_mesmo_que_a_conta_inteira(tmp_path, monkeypatch, capsys):
+    """01/01/2027: a conta dividida por momento. Morto e o que nao serve em momento nenhum: a parte sozinha nao julga"""
+    conta = lambda n, vale: ((1, 2), n, "BG2", [], ([], {"espada": 1.0}, {"espada": 1.0, "maca": vale}, {}, {}), {}, ([(1, 1)], 0))  # noqa: E731
+    feitas = {7: [conta(7, .5)], 10: [conta(10, .99)]}
+    monkeypatch.setattr(q, "um", lambda x: feitas[x[1]])
+    monkeypatch.setattr(q, "ProcessPoolExecutor", type("P", (), {"__init__": lambda s, *a, **k: None, "__enter__": lambda s: s, "__exit__": lambda s, *a: None, "map": lambda s, f, xs: map(f, xs)}))
+    a, b = tmp_path / "7.conta", tmp_path / "10.conta"
+    assert q.main(["j", "--momentos", "7"]) == 1 and "MORTO maca" in capsys.readouterr().out  # o momento 7 sozinho acusaria
+    assert q.main(["j", "--momentos", "7,10"]) == 0
+    inteira = capsys.readouterr().out
+    assert q.main(["j", "--momentos", "7", "--guardar", str(a)]) == 0
+    capsys.readouterr()
+    assert q.main(["--momentos", "7,10", "--juntar", str(a), str(b)]) == 2 and "falta o momento 10" in capsys.readouterr().out
+    assert q.main(["j", "--momentos", "10", "--guardar", str(b)]) == 0
+    capsys.readouterr()
+    assert q.main(["--momentos", "7,10", "--juntar", str(b), str(a)]) == 0 and capsys.readouterr().out == inteira
+    assert q.main(["outro", "--momentos", "10", "--guardar", str(b)]) == 0
+    assert q.main(["--momentos", "7,10", "--juntar", str(a), str(b)]) == 2 and "jogos diferentes" in capsys.readouterr().out

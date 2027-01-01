@@ -30,6 +30,12 @@ def test_forma_ignora_o_encanamento_e_guarda_o_que_a_forma_da():
     assert p.forma(um + Counter({((), ("poder dado", "spin160")): 3})) != p.forma(um + Counter({((), ("poder dado", "spin160")): 1}))
 
 
+def test_projetil_barrado_e_o_do_ids_sem_somar_um():
+    class Falso:
+        ids = {7: "AXE", 619: "uva06", 620: "uva07"}
+    assert [p.Jogo.barrado(Falso(), n) for n in (620, 7, 999)] == ["uva07", 7, 999]
+
+
 def test_imunidade_repetida_vale_uma():
     k = ((), ef(101, p2=45))
     assert p.sem_repetir(Counter({k: 2})) == p.sem_repetir(Counter({k: 1}))

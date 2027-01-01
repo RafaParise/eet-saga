@@ -313,9 +313,18 @@ def montado(l, n, dono):
 def trocados(jogo, nome="enxuga", componente=2750):
     """{nome que saiu: nome que ficou} desta instalacao, para o conferidor que guarda nome de antes; vazio se o componente nao entrou"""
     log, feito = Path(jogo) / "WeiDU.log", Path(jogo) / f"univo_eet/{nome}/enxuga.json"
-    if not feito.exists() or not log.exists() or f" #{componente} " not in log.read_text(encoding="utf-8", errors="replace"):
-        return {}
-    return json.loads(feito.read_text())["troca"]
+    troca = json.loads(feito.read_text())["troca"] if feito.exists() and log.exists() and f" #{componente} " in log.read_text(encoding="utf-8", errors="replace") else {}
+    if componente == 2750:  # o 2870 junta outra vez, por cima (P390): quem pergunta pelo feitico quer o nome que ficou no fim
+        depois = {n[:-4]: q for n, q in trocados(jogo, "enxuga_pacotes", 2870).items() if n.endswith(".spl")}
+        troca = {n: depois.get(q, q) for n, q in troca.items()} | {n: q for n, q in depois.items() if n not in troca}
+    return troca
+
+
+def vagas(jogo):
+    """{vaga de escolha: porta dela} que o 2870 criou nesta instalacao (P390); {} sem ele"""
+    log, feito = Path(jogo) / "WeiDU.log", Path(jogo) / "univo_eet/enxuga_pacotes/enxuga.json"
+    tem = feito.exists() and log.exists() and " #2870 " in log.read_text(encoding="utf-8", errors="replace")
+    return json.loads(feito.read_text(encoding="utf-8"))["vagas"] if tem else {}
 
 
 def nomes_velhos(jogo, nome="enxuga", componente=2750):
@@ -330,8 +339,10 @@ def sairam(jogo, nome="enxuga", componente=2750):
     """os nomes que este componente tirou da override desta instalacao (juntados ou sem uso); vazio se nao entrou"""
     log, feito = Path(jogo) / "WeiDU.log", Path(jogo) / f"univo_eet/{nome}/enxuga.json"
     if not feito.exists() or not log.exists() or f" #{componente} " not in log.read_text(encoding="utf-8", errors="replace"):
-        return set()
-    return set(json.loads(feito.read_text())["apaga"])
+        fora = set()
+    else:
+        fora = set(json.loads(feito.read_text())["apaga"])
+    return fora | {n[:-4] for n in sairam(jogo, "enxuga_pacotes", 2870) if n.endswith(".spl")} if componente == 2750 else fora
 
 
 def escrever(pasta, p, nome, ext, l):

@@ -17,6 +17,8 @@ from chave_jogo import K  # noqa: E402
 
 CRE, ITM = 0x3f1, 0x3ed
 NAO_CAI, LARGAVEL = 8, 4
+# lido um a um, sem chave nem item de missao: nao conserta nem acusa
+ESCRITOS = {("MALAVONS", "MISC50")}
 # lido em 01/01/2027 na leva 21: arma comum da lista de que o mod sorteia a da criatura (a escolhida vai para o espaco), flecha comum, armadura comum trocada, ouro
 COMUNS = set("AX1H04 BOW05 SW1H04 SW2H01 HAMM01 AROW01 AROW08 AROW09 AROW10 LEAT01 LEAT04 MISC07".split())
 
@@ -111,13 +113,15 @@ def main(a):
                 que = julga(item, lugar, [o for z in orig for o in de_fabrica(z, n) if o], d) or "igual ao original"
             else:
                 que = "sem espaco"
+            if (n, item) in ESCRITOS:
+                que = "escrito"
             if item in COMUNS and que in ("perdeu", "posto sem espaco"):
                 que = "comum"
             conta[que] = conta.get(que, 0) + 1
-            if "--tudo" in a or que not in ("sem importancia", "igual ao original", "comum"):
+            if "--tudo" in a or que not in ("sem importancia", "igual ao original", "comum", "escrito"):
                 print(f"{que:18} {n}: {item}")
     print(conta)
-    return 1 if set(conta) - {"sem importancia", "igual ao original", "ficha nova", "comum"} else 0
+    return 1 if set(conta) - {"sem importancia", "igual ao original", "ficha nova", "comum", "escrito"} else 0
 
 
 if __name__ == "__main__":

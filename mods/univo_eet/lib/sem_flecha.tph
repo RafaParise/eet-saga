@@ -1,0 +1,13 @@
+// sem_flecha.tph - P154 (telemetria, 01/01/2027): o hobgoblin e o kobold chamados pelo mago paravam de lutar quando a flecha acabava
+// A ficha dos dois diz 0 ataques por rodada. Com flecha o arco poe 2 e ninguem nota; sao 20 flechas (10 rodadas) e a Invocacao de Monstro III dura 13 ou mais. Com a espada na mao ficam nos 0.
+// O hobgoblin e o kobold comuns tem 1: os chamados passam a ter o mesmo. Com flecha nada muda (o arco continua pondo 2). Das 465 fichas que feitico ou item chama, so estas duas estavam assim em 01/01.
+// So mexe em ficha com 0: rodar duas vezes da no mesmo. Confere: sem_flecha.py JOGO. Em partida: provar_sem_flecha.py
+// A lista vem da copia, na hora (sem_flecha.py montar COPIA univo_eet/sem_flecha)
+INCLUDE ~univo_eet/sem_flecha/lista.tph~
+ACTION_PHP_EACH uv_sem_flecha AS uv_i => uv_quem BEGIN
+  COPY_EXISTING ~%uv_quem%.cre~ ~override~
+    PATCH_IF BYTE_AT 0x53 = 0 BEGIN
+      WRITE_BYTE 0x53 1
+    END
+  BUT_ONLY IF_EXISTS
+END

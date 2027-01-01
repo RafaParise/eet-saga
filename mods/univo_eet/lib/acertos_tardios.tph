@@ -1,0 +1,17 @@
+// acertos_tardios.tph - P138, P139 e P370 (telemetria, 01/01/2027), componente 2890: tres consertos do 2190, do 2730 e do 2740 para a montagem que ja os tinha, sem refazer o que veio depois deles
+// Numa montagem nova os tres ja saem certos da origem (classes_do_livro.py, toques.tph e poderes_dos_seis.tph), e aqui nada muda. Duas vezes da no mesmo. Confere: acertos_tardios.py JOGO e poderes_dos_seis.py JOGO
+// 1. Poder nosso com figura que o jogo nao tem (SPCL905C, SPCL908C, SPCL920C: 65 arquivos na leva 21, 17 ao alcance do jogador) fica com a do proprio botao
+// A lista vem da copia, na hora (acertos_tardios.py montar COPIA univo_eet/acertos_tardios): procurar aqui leria os 11.786 uv* do jogo, pacotes inclusive, e passava de 2 min
+DEFINE_ACTION_FUNCTION uv_figura STR_VAR poder = ~~ BEGIN
+  COPY_EXISTING ~%poder%.spl~ ~override~
+    READ_ASCII 0x3a uv_errada (8) NULL
+    READ_LONG 0x64 uv_onde
+    READ_ASCII (uv_onde + 4) uv_botao (8) NULL
+    PATCH_IF NOT FILE_EXISTS_IN_GAME ~%uv_errada%.bam~ AND FILE_EXISTS_IN_GAME ~%uv_botao%.bam~ BEGIN WRITE_ASCIIE 0x3a ~%uv_botao%~ #8 END
+  BUT_ONLY
+END
+INCLUDE ~univo_eet/acertos_tardios/lista.tph~
+// 2. o kit do Montaron na thiefscl e na clastext
+INCLUDE ~univo_eet/lib/kit_do_montaron.tph~
+// 3. a Vigilancia da Astrid e as sombras de sono desta montagem
+ACTION_IF FILE_EXISTS_IN_GAME ~uvs4p.spl~ BEGIN INCLUDE ~univo_eet/lib/sono_da_vigilancia.tph~ END

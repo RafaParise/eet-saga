@@ -1,0 +1,26 @@
+# Os 24 critérios "versão 1" das regras sem fim: cada um se mede? (telemetria, 01/01/2027, 18h)
+
+Lidos em `docs/corte-versao-1.json` da main. As leituras rodaram na `_prova-leva21`, que é de 01/01 às 04h26 e não tem o 2870 nem o 2880: a saída vale para ela, não para a versão final.
+Repetir tudo: `bash ferramentas/medir_criterios_v1.sh COPIA` (só lê; três por vez; saídas em `~/.cache/uvtel-eet/criterios`). Nenhuma partida foi jogada para esta lista.
+
+**O achado principal, CONSERTADO no mesmo dia:** 11 medidas citadas nos critérios não estavam em bateria nenhuma, e a final podia sair verde com elas em 1. Entraram todas na `provar_final.sh`, mais a `regras_mesa`, a `conta_do_mau` e a `conferir_componentes`. Ensaio com um `python3` de mentira: cada uma reprovada sozinha derruba a bateria. `test_criterios_na_bateria.py` reprova se uma medida citada nesta lista ficar de fora. A `cobertura_componentes` roda no `provar_final.sh resumo`, depois das partidas, porque lê o placar delas.
+
+| Pedido | Mede-se por programa? | Comando | Na leva 21 | O que falta |
+|---|---|---|---|---|
+| P19 | sim | `corrigir_textos.py JOGO --conferir`; `grafia_tlk.py JOGO --instalado` (univo-core); `gerar_itens_iwd2.py` da bateria | 1; 0; não rodei o terceiro | o 1 é esperado: as correções entraram às 11h29 e 13h51, depois da leva. Repetir na final. "Nomes" não diz qual programa: escrever |
+| P96 | em parte | `fichas_classes.py` (confere a ficha, não o jogo) + `classes_do_livro.py conferir JOGO` (o jogo) | 0 e 0 (60 fichas; 419 poderes) | nada |
+| P138 | sim | `auditar_feiticos.py JOGO`; em partida, `provar_estresse_feiticos.py` | 1: 17 ícones; 0 com o 2890 | nada na leva 21: o 2890 (e, em montagem nova, o 2190) troca a figura que nem o jogo original tem pela do botão; eram 65 poderes, 17 ao alcance do jogador. `magias_livro.py` dá 109 diferenças do livro: NÃO entra, o Rafael mandou não mexer (26/12) |
+| P139, P199, P322, P325 | sim | `fichas_classes.py`; `auditar_progressao.py JOGO`; em partida, `provar_progressao.py` (já na bateria) | 0; 1, e 0 com o 2890 | nada na leva 21. O kit do Montaron faltava na CLASTEXT e na THIEFSCL. Em partida, antes e depois do 2890: 25 pontos de ladrão por nível nos dois casos (40 no nível 1, 1165 no 46). A falta não tirava pontos dele |
+| P168 | sim | `cobertura_componentes.py JOGO --abertos ~/.cache/eet-p168/abertos --placar PASTA --conferir`; `conferir_componentes.py JOGO` | 1; depois da régua, 0 | a cobertura só vale depois da bateria na final. O 1 do outro era a régua: a tabela de Sabedoria diferente é a do livro, que o nosso 1730 põe por cima da do CDTWEAKS |
+| P174, P175, P176, P177 | em parte | `bugs_conhecidos.py conferir JOGO` | 0 (33 relatos) | O QUE SE PROVA: os 33 relatos de `docs/bugs-conhecidos.json` têm conserto posto ou motivo escrito, medidos no jogo. NÃO se prova que a lista tem todo defeito conhecido até 01/01. P177: a nota do pedido ainda cita 7 casos em partida |
+| P182 | sim | `atos_morais.py JOGO PASTA`; em partida, `provar_virtude.py` e `provar_troca.py` (nas baterias) | 0 (912 candidatas lidas; 339 pesam) | nada |
+| P276 | sim | `regras_livro.py JOGO` (na bateria); `regras_mesa.py` | 0; 1, e 0 com a decisão | nada: a Sabedoria contra magia mental ficou escrita para a versão 2 (EET, 01/01) |
+| P304, P320, P324, P341 | sim | `juiz_racas.py`, `juiz_classes.py`, `equipe_de_seis.py` (JOGO); em partida, `serie_equipe.sh` (univo-core) | 0; 0; 0 | O QUE SE PROVA: na conta, ninguém obrigatório nem morto; em partida, 11 de 12 combinações venceram 3 de 3 no Legado de Bhaal. NÃO se prova o adivinho contra os gêmeos (0 de 3): o controle com mago comum está com o univo-core, e o P324 espera por ele |
+| P309, P321 | sim | `equilibrio_de_itens.py` (já cobra `itens_dominados`), `armas_fora_da_curva.py`, `equipe_de_itens.py` (JOGO) | 0; 0; 0 (leva 21 com o 2890, 01/01, 19h18: nenhum obrigatório, nenhum tipo ou estilo morto) | `equipe_de_itens.py` leva 38 min e 4,7 GB no `provar_final.sh pesadas`, uma vez, na versão final; `testar_tudo.sh` e o `resumo` reprovam sem ela ou com ela de outra montagem. NÃO se prova em partida: é conta de papel. O piso de armas por perícia, do P309, não está no critério |
+| P314 | sim | `arma_que_fere.py JOGO` (univo-core) | 0 (124 s) | nada |
+| P332 | sim | `portas_do_mau.py PASTA`; `conta_do_mau.py JOGO PASTA` | 1, e 0 depois da régua; 0 | nada. As 8 conversas não fecham nada ao mau: o que faltava era só a marca da fala que sai uma vez (componente 2530). Lidas no texto e no arquivo original: abaixo de 7 de reputação o povo de Amkethran foge (as crianças viram hostis e saem da área), e o bom só ouve boatos, sem item, missão nem experiência. Os soldados das Docas só mudam de fala |
+| P336, P337 | sim | `magias_que_valem.py JOGO` | 0 (457 magias; 2 perdem, com motivo) | a bateria chamava só a `conferir_magias_que_valem.py`, que é OUTRA medida (proteções de fogo e frio); agora chama as duas. Para o P337, "não perder em tudo" não mede adivinhação em combate: citar também as provas `detectar`, `ver-longe` e `alinhamento` |
+
+`texto_do_jogo.py JOGO PASTA` (54 s) monta a PASTA das conversas que `portas_do_mau`, `conta_do_mau` e `atos_morais` leem.
+
+**Para decidir:** se P174 a P177 valem para a versão 1 com o que de fato se prova, escrito na linha deles.

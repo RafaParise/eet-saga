@@ -1,6 +1,8 @@
 import hashlib
 import io
+import shutil
 import struct
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -104,8 +106,67 @@ def test_as_dele_de_verdade():
     assert len(achados) == 6
 
 
+MENU = b"""`\r
+function getDialogPortrait()\r
+end
+`
+	button
+	{
+		area 71 132 56 86
+		bitmap lua "partyImport.character[1].portrait"
+		clickable lua "partyImport.character[1].name ~= ''"
+	}
+	button
+	{
+		area 452 40 61 91
+		clickable lua "worldScreen:GetPickPartyPortrait(7) ~= ''"
+		bitmap lua "worldScreen:GetPickPartyPortrait(7)"
+	}
+	button
+	{
+		area 689 116 24 39
+		bitmap res "gameSaves.files[currentPage + 1].portrait0"
+	}
+	button
+	{
+		area 38 238 132 99
+		bitmap res "gameSaves.files[currentPage + 2].screenshot"
+	}
+"""
+
+
+def test_miniatura_tem_a_proporcao_da_barra():
+    assert R.MINIATURA[0] / R.MINIATURA[1] == pytest.approx(R.BARRA[0] / R.BARRA[1], rel=0.01)
+
+
+def test_telas_do_pequeno():
+    assert len(R.conferir_telas(MENU)) == 4  # a funcao e as tres telas
+    b = R.telas(MENU)
+    assert R.conferir_telas(b) == [] and R.telas(b) == b
+    assert b'bitmap lua "uvRetratoM(worldScreen:GetPickPartyPortrait(7))"' in b and b'bitmap lua "uvRetratoM(partyImport.character[1].portrait)"' in b
+    assert b"clickable lua \"worldScreen:GetPickPartyPortrait(7) ~= ''\"" in b and b"area 688 116 25 27" in b and b"area 38 238 132 99" in b
+    # so mudou o que devia: tirando a funcao, o mesmo numero de linhas
+    assert b.replace(R.NO_M, b"").count(b"\n") == MENU.count(b"\n")
+
+
+@pytest.mark.parametrize("some", [b"GetPickPartyPortrait(7)\"", b"partyImport.character[1].portrait", b"portrait0"])
+def test_tela_que_sumiu_nao_passa(some):
+    assert any("nao foi achada" in x for x in R.conferir_telas(R.telas(MENU.replace(some, b'outra"' if some.endswith(b'"') else b"outra"))))
+
+
+def test_funcao_do_menu_em_lua(tmp_path):
+    lua = next((x for x in ("luajit", "lua", "lua5.1", "lua5.4") if shutil.which(x)), None)
+    if not lua:
+        pytest.skip("sem lua")
+    a = tmp_path / "a.lua"
+    a.write_bytes(b"ipairs = ipairs\nn = 0\nfunction Infinity_GetFilesOfType() n = n + 1 return {{'BLADEM'}, {'BLADES'}, {'SUNAS'}} end\n" + R.NO_M
+                  + b"assert(uvRetratoM('BLADES') == 'BLADEM' and uvRetratoM('blades') == 'bladeM' and uvRetratoM('SUNAS') == 'SUNAS' and uvRetratoM('') == '' and uvRetratoM(nil) == nil and uvRetratoM('BLADEL') == 'BLADEL' and n == 1)")
+    subprocess.run([lua, a], check=True)
+
+
 def test_ligar_troca_so_o_campo_pequeno_dos_seis(tmp_path, grandes):
     (tmp_path / "override").mkdir()
+    (tmp_path / "override/UI.menu").write_bytes(MENU)
     (tmp_path / "characters").mkdir()
 
     def ficha(peq, grande):
@@ -117,7 +178,7 @@ def test_ligar_troca_so_o_campo_pequeno_dos_seis(tmp_path, grandes):
     outro.write_bytes(ficha(b"AJANTISM", b"AJANTISL"))
     antes = outro.read_bytes()
     ims = {n: R.abrir(n, R.ORIGINAIS) for n in R.ROSTOS}
-    assert len(R.conferir_jogo(ims, tmp_path)) == 6 + 18
-    assert R.ligar(ims, tmp_path) == 24 and R.ligar(ims, tmp_path) == 0
+    assert len(R.conferir_jogo(ims, tmp_path)) == 6 + 4 + 18
+    assert R.ligar(ims, tmp_path) == 25 and R.ligar(ims, tmp_path) == 0
     assert R.conferir_jogo(ims, tmp_path) == [] and outro.read_bytes() == antes
     assert (tmp_path / "characters/BLADE.chr").read_bytes() == ficha(b"BLADES", b"BLADEL")

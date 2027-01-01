@@ -84,7 +84,7 @@ def main(a):
         return 0
     if a[:1] == ["enderecos"] and len(a) == 2:
         ruim = enderecos(Path(a[1]).read_bytes())
-        print(*(ruim or ["virtude: 5 funcoes e 5 chamadas no lugar"]), sep="\n")
+        print(*(ruim or [f"virtude: {len(re.findall(r', &[a-z]+_velha[}],', FONTE.read_text(encoding='utf-8')))} funcoes e {len(CHAMA)} chamadas no lugar"]), sep="\n")
         return int(bool(ruim))
     print(__doc__)
     return 2

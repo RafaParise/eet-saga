@@ -22,6 +22,7 @@ OUTRO = re.compile(r'ActionOverride\(\s*"?([^",]+)"?\s*,\s*((?:[^()"]|"[^"]*"|\(
 PERDE = ("some", "vai-embora")
 MOTIVO = {  # (conversa, pessoa): por que esta nao e perda; lido na leva 21 em 01/01/2027
     **dict.fromkeys([("koch", x) for x in ("alora", "safana", "viconi_")], "conversa de teste do jogo, que ninguem abre"),
+    ("aerie", "aerie"): "volta ao circo depois do Kalah: provado em partida (provar_aerie_recusada.py)",
     ("edwin_", "edwin_"): "a fala 14 pede False(): desligada pelo jogo",
     ("mincsj", "mincsj"): "nenhuma conversa leva a fala 6",
     ("bdjaheir", "bdjaheir"): "so na masmorra da Korlasz, onde a historia dispensa todos no fim",

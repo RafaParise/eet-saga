@@ -20,6 +20,7 @@ from lojas_itens import Leitor  # noqa: E402
 
 q, E = pi.q, pi.E
 VIDA = 1000
+PARTE = 4  # quem bate mesmo tira pelo menos 1/PARTE do que o controle tira; menos que isso e a ultima flecha ainda no ar (01/01: 6 contra 86)
 CASOS = {"hob": ("hobgobsu", None, 330, 250), "hobc": ("hobgobsu", 1, 620, 250), "kob": ("koboldsu", None, 330, 480), "kobc": ("koboldsu", 1, 620, 480)}  # {caso: (ficha, ataques trocados, x, y)}
 
 
@@ -74,8 +75,8 @@ def julgar(meio, fim):
         if not tirou[c + "c"] or tirou[c] is None:
             saida, diz = 2, "SEM PROVA"
         else:
-            diz = "certo" if tirou[c] > 0 else "ERRADO, para de bater"
-            saida = saida or int(tirou[c] <= 0)
+            diz = "certo" if tirou[c] * PARTE >= tirou[c + "c"] else "ERRADO, para de bater"
+            saida = saida or int(tirou[c] * PARTE < tirou[c + "c"])
         linhas.append(f"{CASOS[c][0]}: {diz}; sem flecha tirou {tirou[c]}, com 1 ataque na ficha {tirou[c + 'c']}")
     return saida, linhas
 

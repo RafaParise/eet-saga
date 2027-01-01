@@ -59,7 +59,7 @@ def test_junto_com_a_conta_de_virtude(tmp_path):
     nomes = sorted({k[0] for k in (*CADA, *EQUIPE)})
     antes = [(f"{n}.dlg", l.ler(n, "dlg")) for n in nomes] + [("xplist.2da", l.ler("xplist", "2da")), ("sarvie01.cre", l.ler("sarvie01", "cre"))]
     antes += [(f"{n}.bcs", l.ler(n, "bcs")) for n in ("baldur", "baldur25", "bdbaldur")]
-    ids = [(f"{n}.ids", l.ler(n, "ids")) for n in l.nomes("ids")]
+    ids = [(f"{n}.ids", l.ler(n, "ids")) for n in l.nomes("ids")] + [("xplevel.2da", l.ler("xplevel", "2da"))]  # o virtude.tph le a tabela desde o P401
     for i, ordem in enumerate(([v.ATOS.with_name("virtude.tph"), TPH], [TPH, v.ATOS.with_name("virtude.tph")])):
         t = tmp_path / str(i)
         t.mkdir()

@@ -38,6 +38,14 @@ def test_porta_fechada_fecha_o_que_depende_dela(tmp_path):
     assert not any(p["conversa"] == "c" for p in ps)
 
 
+def test_marca_da_fala_unica_nao_e_porta(tmp_path):  # 01/01/2027: 8 conversas pediam veredito so por ela
+    (tmp_path / "bcs.txt").write_text("")
+    fala = """a.dlg f0 IF ReputationGT(LastTalkedToBy,8) Global("%s","GLOBAL",0) DIZ Ola
+a.dlg f0 r1 IF  RESP oi FAZ SetGlobal("%s","GLOBAL",1) VAI FIM"""
+    conta = lambda n: len(m.portas(m.ler((fala % (n, n)).splitlines()), tmp_path)[0])  # noqa: E731
+    assert conta("UVF6D3E5968") == 0 and conta("UVF6D3E59") and conta("MISSAO")
+
+
 def test_marca_que_o_roteiro_tambem_da_nao_fecha(tmp_path):
     (tmp_path / "bcs.txt").write_text('z.bcs b1 IF True(0) THEN SetGlobal(1 0 0 0 0"GLOBALq" "")\n')
     ps, _ = m.portas(m.ler(CONVERSA), tmp_path)

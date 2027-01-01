@@ -3,10 +3,12 @@
 
 O que se vende e uma COPIA (uvj001...), e so ela leva a frase: no original, a equipe leria "saiu do Norte em 1323" com a peca na mao em 1281.
 O motor nao tem gatilho "a loja ainda tem o item". Por isso, uma variavel por item, UVJ001...:
-  0 nao veio | 11 a 14 a venda no BG1, SoD, BG2, ToB | 99 veio na volta, ou ja foi comprado
+  0 nao veio | 11 a 14 a venda no BG1, SoD, BG2, ToB | 98 veio na volta ou foi comprado, falta tirar das lojas | 99 resolvido
 Na volta, uma criatura invisivel (uvnorte) anota o que veio, da equipe e dos convidados, e so entao fecha a conta: UVNORTE1 = 1 (1a viagem), UVNORTE2 = 1 (2a). 5 = contando.
-Na area de cada loja, a cada 6 s, outra criatura (uvnortc) nasce ao lado do Player1, marca 99 no que a equipe ou um convidado comprou, poe em UVNORC o numero da area e some;
+Na area de cada loja, a cada 6 s, outra criatura (uvnortc) nasce ao lado do Player1, marca 98 no que a equipe ou um convidado comprou, poe em UVNORC o numero da area e some;
 so depois disso o que falta por nesta loja entra (AddStoreItem). O nao comprado passa assim ao jogo seguinte.
+Medido em partida (01/01/2027, provar_itens_do_norte.py): no roteiro dessas criaturas so a PRIMEIRA acao de um bloco do meio acontece. Por isso elas so marcam o 98, e quem tira (RemoveStoreItem) e poe o 99
+e o roteiro de cada area que vende o item, com Continue(), na entrada: a prateleira nunca se abre com um 98 nela.
 Medido em partida (sondar_gatilhos.py, 27/12/2026): o roteiro de AREA nao enxerga [FAMILIAR], so quem tem corpo na area; e Nearest([FAMILIAR]) nunca acha ninguem: o mais proximo e [FAMILIAR].
 Medido em partida (29/12/2026, sondar_estoque.py do univo-core): no AddStoreItem o estoque e a quantidade DIVIDIDA pelas cargas do 1o poder (1 de um item de 3 cargas da 0), e abrir a loja
 tira quem tem estoque 0 (sumiam 9 no Ribald e 20 em Saradush). Por isso a quantidade vai multiplicada pelas cargas; o ultimo numero nao muda nada nesses itens.
@@ -30,7 +32,7 @@ AREA = {"taerum": "bg3301", "ulgoth": "bg1001", "highhedg": "bg3202", "bdwaizah"
 VOLTA = {1: ("bg1001", "IWD1"), 2: ("ar0406", "IWD2")}
 PREFIXO = "uvj"  # uvn102 a uvn620 ja sao 114 magias nossas (achado do univo-core); o save guarda este nome: nao trocar depois de entrar na versao do Rafael
 FRASE1 = 1547  # a 1a frase no setup.tra
-PERTO = ["[FAMILIAR]", *(f"{q}Nearest([FAMILIAR])" for q in ("Second", "Third", "Fourth", "Fifth", "Sixth"))]  # dois convidados e os familiares da equipe
+PERTO = ["[FAMILIAR]", *(f"{q}Nearest([FAMILIAR])" for q in ("Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth"))]  # dois convidados e ate seis familiares sao oito aliados; com seis lugares, o mais longe ficava de fora e o unico dele ia a venda de novo (Duet, 30/12)
 
 
 def grupo(tipo):
@@ -99,21 +101,22 @@ def roteiros(out):
             if jogo not in x["jogos"]:
                 continue
             c, k = n[x["arquivo"]].upper(), iguais[x["arquivo"]]
-            tira = [f'RemoveStoreItem("{s}","{c.lower()}",1)' for s in onde[x["arquivo"]].values()] if v == 2 and "IWD1" in x["jogos"] else []
-            conta += bloco([g(f"UVNORTE{v}", 5), "!" + g(c, 99), *com_eles(k)], [g(c, 99, "SetGlobal"), *tira], False)
+            conta += bloco([g(f"UVNORTE{v}", 5), "!" + g(c, 99), "!" + g(c, 98), *com_eles(k)], [g(c, 98, "SetGlobal")], False)
         conta += bloco([g(f"UVNORTE{v}", 5)], [g(f"UVNORTE{v}", 1, "SetGlobal"), "DestroySelf()"], False)
     for x in venda:
         c = n[x["arquivo"]]
         abre = [g(f"UVNORTE{v}", 1) for v, (_, jogo) in VOLTA.items() if jogo in x["jogos"]]
+        # comprado num jogo, sai tambem da prateleira dos outros: a EET deixa voltar, e a copia do jogo anterior seguia la (Duet, 30/12)
+        some = [f'RemoveStoreItem("{q}","{c}",1)' for q in onde[x["arquivo"]].values()]
         for j, s in onde[x["arquivo"]].items():
             e = ESTADO[j]
             outros, tira = gem.get(x["arquivo"], ((), ()))
-            venda_aberta = [g(c.upper(), 10, "GlobalGT"), g(c.upper(), 99, "GlobalLT")]
+            venda_aberta = [g(c.upper(), 10, "GlobalGT"), g(c.upper(), 98, "GlobalLT")]
             if j == x["vende"]:  # uma vez por item, seja qual for a loja em que ele esta
-                compra += bloco([*venda_aberta, *com_eles([c])], [g(c.upper(), 99, "SetGlobal"), *(f'RemoveStoreItem("{q}","{i}",1)' for q, i in tira)], False)
-            t = ""
+                compra += bloco([*venda_aberta, *com_eles([c])], [g(c.upper(), 98, "SetGlobal")], False)
+            t = bloco([g(c.upper(), 98)], [g(c.upper(), 99, "SetGlobal"), *some, *(f'RemoveStoreItem("{q}","{i}",1)' for q, i in tira)])
             for i in outros:  # a equipe ja tem o mesmo unico com outro codigo
-                t += bloco([*venda_aberta, g(f"uv_ja_{i}", 1)], [g(c.upper(), 99, "SetGlobal"), f'RemoveStoreItem("{s}","{c}",1)'])
+                t += bloco([*venda_aberta, g(f"uv_ja_{i}", 1)], [g(c.upper(), 99, "SetGlobal"), *some])
             t += bloco([g("UVNORC", list(AREA.values()).index(AREA[s]) + 1), g(c.upper(), e, "GlobalLT"), *([f"OR({len(abre)})"] if len(abre) > 1 else []), *abre, *(g(f"uv_ja_{i}", 0) for i in outros)],
                        [g(c.upper(), e, "SetGlobal"), f'AddStoreItem("{s}","{c}",{QUANTOS.get(x["arquivo"], 1) * x["cargas"]},1)'])
             areas[AREA[s]] = areas.get(AREA[s], "") + t

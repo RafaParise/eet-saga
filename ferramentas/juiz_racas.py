@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import enxuga_pacotes  # noqa: E402
 
 ATR = ["Força", "Destreza", "Constituição", "Inteligência", "Sabedoria", "Carisma"]
 OP_ATR = {44: 0, 15: 1, 10: 2, 19: 3, 49: 4, 6: 5}
@@ -143,6 +144,7 @@ def ler_jogo(jogo, tracos=None):
             o, aj, so, so_aj = dict(olhos), list(base), {}, [0] * 6
             if int(sub) != 10:
                 efs = list(aud.efeitos(leitor.ler(("sr_" if int(sub) < 12 else "uvs_") + aud.ARQ[int(sub)], "spl")))
+                efs += [e for x in enxuga_pacotes.partes(jogo).get(("sr_" if int(sub) < 12 else "uvs_") + aud.ARQ[int(sub)], ()) for e in aud.efeitos(leitor.ler(x, "spl"))]  # P390: um pacote por traco
                 aplicar(o, aj, efs)
                 aplicar(so, so_aj, efs)
                 tracos[f"{nome}: {leitor.txt(int(rotulo)).strip()}"] = so | {a: v for a, v in zip(ATR, so_aj) if v}
@@ -161,6 +163,8 @@ def ler_jogo(jogo, tracos=None):
         for c in ("magia", "ladrao"):
             if (m := re.search(rf"{c} = '(\w+)'", bloco)):
                 aplicar(o, aj, aud.efeitos(leitor.ler(m[1].lower(), "spl")))
+        for x in re.findall(r"'(\w+)'", (re.search(r"tracos = \{([^}]*)\}", bloco) or ["", ""])[1]):  # P390: um pacote por traco
+            aplicar(o, aj, aud.efeitos(leitor.ler(x.lower(), "spl")))
         if "a céu aberto durante o dia" in t:
             o["sob o sol"] = -1
         if (m := re.search(r"Poderes(?: de oni)?: (?:usa )?(.*)", t)):

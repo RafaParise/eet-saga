@@ -57,9 +57,9 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 - Texto original reescrito. A mudança aparece como aviso no alto do personagem e na ficha.
 
 ### Decisão do Rafael: LIGADA (30/12/2026: "Pode fazer o que mais recomenda tem o meu sim")
-- **A queda do título é outra opção, "Queda do Paladino e do Patrulheiro", e nasce DESLIGADA** até o Rafael decidir (30/12/2026): o alinhamento muda e o paladino segue com os poderes; ligada, cai na hora quem já deixou o bem (`UVVIRTF`).
+- **A queda do título é outra opção, "Queda do Paladino e do Patrulheiro", e nasce LIGADA** (sim do Rafael em 01/01/2027): cai na hora quem já deixou o bem (`UVVIRTF`). Desligada, o alinhamento muda e o título fica. O que quem cai ganha em troca: `QUEM-CAI.md`.
 - A troca nasce ligada e se desliga em Todas as Opções, "Alinhamento Pelos Atos" (`virtude_troca.lua` põe `UVVIRTD` em 1). Desligada, a conta segue andando; o que já mudou fica.
-- Paladino que deixa de ser bom e ordeiro, e patrulheiro que deixa de ser bom, perdem o título, como o próprio jogo faz nas provas do Inferno (`ar2901.bcs`: `RemovePaladinHood`, `RemoveRangerHood`). A diferença a favor do jogador: o título volta quando os atos o trazem de volta (conta acima de 14 e reputação acima de 9). O título perdido no Inferno não volta por aqui.
+- Paladino que deixa de ser bom e ordeiro, e patrulheiro que deixa de ser bom, perdem o título, como o próprio jogo faz nas provas do Inferno (`ar2901.bcs`: `RemovePaladinHood`, `RemoveRangerHood`). A diferença a favor do jogador: o título volta quando os atos o trazem de volta (conta acima de 14, reputação acima de 9 e experiência que já pague o nível na tabela do título). O título perdido no Inferno não volta por aqui.
 - As outras classes e os kits não perdem poder: o jogo original não cobra. O item que recusa o novo lado passa a ser recusado (`ALINHAMENTO-PRESO.md`).
 - Prova em partida: `ferramentas/provar_troca.py`.
 - **O que a partida mostrou (30/12/2026):** paladino vira neutro ou mau e cai (o jogo escreve "Seus feitiços de sacerdote foram desativados"); volta ao bem e recupera o título e os poderes; patrulheiro igual; druida que vira bom não perde nada. **O item que recusa o novo lado e já está vestido continua vestido** (Carsomyr e o Medalhão da Purificação, no save).

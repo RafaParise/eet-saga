@@ -27,7 +27,19 @@ TIQUES = 200  # a conjuracao mais longa leva 100
 DIFERENTE = (.12, .05)  # corpo novo e antigo (13 a 16 poses ao todo); numero nosso: o teto do material no pior corpo e .14 e .056 (um milhao de tabelas, 30/12)
 OFICIO_DIFERENTE = (.08, .05)  # entre dois oficios: ninguem furta e procura armadilha no mesmo lugar, e o contexto ajuda
 AMOSTRA = ("CHMB1", "CHFB1", "CHFW2", "CDMB1", "CIMB2", "CEFW2", "VA4W1", "QDFC1", "QHMF4", "QIMC2")  # homem e mulher, alto e baixo, com e sem manto, novo e antigo
-ARQUIVO = {8: "SA", 9: "SX"}  # do gesto que usa pose de fora do CA
+ARQUIVO = {8: "SA", 9: "SX", 10: "G19", 11: "A5"}  # do gesto que usa pose de fora do CA; o 10 so o corpo novo tem, o 11 so o antigo usa
+
+
+def fora_do_ca(f, corpo, antigo, lado=""):
+    """{grupo: (quadros, ciclos a partir da direcao 0)} das poses de outro arquivo; {} no lugar do que o corpo nao tem"""
+    r = {}
+    for g, a in ARQUIVO.items():
+        if g != (10 if antigo else 11):
+            x = f.le(corpo + a + lado) or (f.le(corpo + "G1") if g == 10 else None)  # alguns corpos tem os onze grupos num G1 so
+            if x:
+                r[g] = x[0], x[1][81:90] if g == 10 else x[1], x[2]
+    return r
+
 FAMILIAS = ("mago", "sacerdote", "druida", "original")
 PERGUNTA = r"""
 #include "%s"
@@ -96,9 +108,7 @@ def silhuetas(f, corpo, antigo):
     """{(grupo, quadro): uma linha de pontos por direcao}"""
     import numpy as np
     por, r = 8 if antigo else 9, {}
-    for arq in ("CA", "SA", "SX"):
-        qs, cic = f.le(corpo + arq)[:2]
-        soma = {"SA": 8, "SX": 9}.get(arq, 0)
+    for soma, (qs, cic, _) in {0: f.le(corpo + "CA")[:3], **fora_do_ca(f, corpo, antigo)}.items():
         for g in range(1 if soma else len(cic) // por):
             for q in range(max(len(c) for c in cic[g * por:g * por + 5])):
                 t = np.zeros((5, 90, 100), bool)
@@ -186,9 +196,9 @@ def conferir(jogo):
         por = 8 if v else 9
         for lado in ("", "E") if v else ("",):
             cic = f.le(corpo + "CA" + lado)[1]
-            fora = {x: f.le(corpo + n + lado)[1] for x, n in ARQUIVO.items()}
+            fora = {x: y[1] for x, y in fora_do_ca(f, corpo, v, lado).items()}
             for d in (range(5, 8) if lado else range(5)) if v else range(9):  # o corpo antigo tem o lado esquerdo num arquivo e o direito no E
-                falta = {f"{n} {x}:{q}" for (n, a, l), (_, p, _) in gestos.items() if a == v for x, q in set(p) if (q >= len(fora[x][d]) if x in fora else x * por + d >= len(cic) or not len(cic[x * por + d]))}
+                falta = {f"{n} {x}:{q}" for (n, a, l), (_, p, _) in gestos.items() if a == v for x, q in set(p) if (x not in fora or d >= len(fora[x]) or q >= len(fora[x][d]) if x > 7 else x * por + d >= len(cic) or not len(cic[x * por + d]))}
                 if falta and len(cic) >= 8 * por:  # CMNK1 e MSKL1 param no ciclo 62: la a biblioteca deixa o do motor
                     ruim.append(f"{corpo}CA{lado}, direcao {d}: {sorted(falta)[0]} e mais {len(falta) - 1}")
     return ruim, conta
@@ -201,7 +211,7 @@ def folha(jogo, saida, corpo, d, oficios=False):
     f = g.Fonte(jogo)
     v = corpo + "SAE" in f.nomes
     gestos = pergunta()[0]
-    pal, arqs = f.le(corpo + "CA")[2], {x: f.le(corpo + ARQUIVO.get(x, "CA"))[:2] for x in range(10)}
+    pal, arqs = f.le(corpo + "CA")[2], {**{x: f.le(corpo + "CA")[:2] for x in range(8)}, **{x: y[:2] for x, y in fora_do_ca(f, corpo, v).items()}}
     cor, por = np.frombuffer(pal, np.uint8).reshape(256, 4)[:, [2, 1, 0]], 8 if v else 9
     nomes = [n for n, a, l in gestos if a == v and not l and (da_familia(n) == "oficio" or not oficios)]
     W, H, z = 64, 72, 2

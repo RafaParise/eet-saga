@@ -5,6 +5,8 @@ from pathlib import Path
 
 def test_toda_leitura_e_julgada():
     s = Path(__file__).with_name("provar_final.sh").read_text(encoding="utf-8")
+    s, resumo = s.split("\nresumo)", 1)
+    assert '"$Q"/*.saida >/dev/null && ruim=1' in resumo  # o resumo julga toda saida, e por isso a cobertura, que so roda nele, fica fora da conta
     rodam = set(re.findall(r"(?:^|[\s;&{])r ([a-z0-9-]+) python3", s, re.M))
     juiz = next(x for x in s.splitlines() if 'cat "$Q"/{' in x)
     julgadas = set(re.findall(r"\$Q/([a-z0-9-]+)\.saida", juiz)) | {y for x in re.findall(r"\{([a-z0-9,-]+)\}\.saida", juiz) for y in x.split(",")}

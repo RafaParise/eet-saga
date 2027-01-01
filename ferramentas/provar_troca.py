@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """provar_troca.py - P182 e P333, em partida, numa COPIA: a conta de virtude muda o alinhamento do heroi, com a queda do titulo so quando a opcao dela esta ligada, a volta, e a opcao que desliga a troca (30/12/2026)
 
-  paladino      leal e bom, de Carsomyr e Medalhao da Purificacao (este recusa neutro e mau): vira neutro e, de fabrica, NAO cai nem perde poder; ligada a queda, cai; volta ao bem e recupera; vira mau e cai; com a troca desligada nada muda; ligada outra vez, volta
-  patrulheiro   neutro e bom: vira neutro sem cair; ligada a queda, cai; volta e recupera
+  paladino      leal e bom, de Carsomyr e Medalhao da Purificacao (este recusa neutro e mau): com a queda desligada vira neutro e NAO cai nem perde poder; ligada, como nasce, cai; volta ao bem e recupera; vira mau e cai; com a troca desligada nada muda; ligada outra vez, volta
+  patrulheiro   neutro e bom: com a queda desligada vira neutro sem cair; ligada, cai; volta e recupera
   druida        neutro: vira bom sem perder nada (o jogo original so cobra de paladino e patrulheiro), e volta
 Tudo lido no save: alinhamento, marca de caido (0x200 paladino, 0x400 patrulheiro), magias e poderes, itens vestidos. O que os itens fazem e escrito, nao julgado: o motor manda.
 Uso: python3 ferramentas/provar_troca.py COPIA DESTINO [--caso paladino,patrulheiro,druida] [--por] [--so-comparar]     (~1 min 40 s por caso)
@@ -35,8 +35,8 @@ TROCA, QUEDA = ("Infinity_SetINIValue('Univo Fala', '%s', %%d)" % x for x in ("A
 # caso: (classe, alinhamento, [(item, casa)], [(parada, conta de virtude, opcao na tela, alinhamento esperado, marca de caido esperada)])
 CASOS = {
     "paladino": (6, LB, [("sw2h10", "SLOT_WEAPON"), ("z1amulcm", "SLOT_AMULET")],
-                 [("antes", None, None, LB, 0), ("semqueda", 12, None, LN, 0), ("neutro", None, QUEDA % 1, LN, 0x200), ("volta", 16, None, LB, 0), ("mau", 5, None, LM, 0x200), ("desligada", 16, TROCA % 0, LM, 0x200), ("ligada", None, TROCA % 1, LB, 0)]),
-    "patrulheiro": (12, NB, [], [("antes", None, None, NB, 0), ("semqueda", 11, None, N, 0), ("neutro", None, QUEDA % 1, N, 0x400), ("volta", 16, None, NB, 0)]),
+                 [("antes", None, None, LB, 0), ("semqueda", 12, QUEDA % 0, LN, 0), ("neutro", None, QUEDA % 1, LN, 0x200), ("volta", 16, None, LB, 0), ("mau", 5, None, LM, 0x200), ("desligada", 16, TROCA % 0, LM, 0x200), ("ligada", None, TROCA % 1, LB, 0)]),
+    "patrulheiro": (12, NB, [], [("antes", None, None, NB, 0), ("semqueda", 11, QUEDA % 0, N, 0), ("neutro", None, QUEDA % 1, N, 0x400), ("volta", 16, None, NB, 0)]),
     "druida": (11, N, [], [("antes", None, None, N, 0), ("bom", 16, None, NB, 0), ("volta", 11, None, N, 0)]),
 }
 
@@ -80,6 +80,7 @@ def novo(copia):
             (t / f"override/{n}.ids").write_bytes(l.ler(n, "ids"))
         for n in ROTEIROS:
             (t / f"override/{n}.bcs").write_bytes(l.ler(n, "bcs"))
+        (t / "override/xplevel.2da").write_bytes(l.ler("xplevel", "2da"))  # a volta do titulo pergunta por ela
         (t / "override/bddebug.dlg").write_bytes(l.ler("bddebug", "dlg"))  # o 2200 pula esta; sem conversa nenhuma o WeiDU para
         (t / "override/ui.menu").write_text(p.limpo((copia / "override/ui.menu").read_text(encoding="utf-8")), encoding="utf-8")
         w = [str(copia / "weidu"), "--game", ".", "--use-lang", "pt_BR", "--noautoupdate", "--no-exit-pause"]

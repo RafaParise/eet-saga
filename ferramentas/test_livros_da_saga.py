@@ -44,6 +44,7 @@ def lua(corpo):
     """roda o livros.lua com um diario de mentira, no mesmo formato do ui.menu"""
     base = """
 const = {ENTRY_TYPE_NONE = 0}
+ui2Ficha = print
 textos = {[1] = 'Missao do Portao\\nresto', [100] = 'a cem', [205] = 'a duzentos e cinco', [300] = 'solta do Vale', [3000001] = 'minha nota', [3000002] = 'nota no Vale', [3000003] = 'a primeira de todas'}
 function Infinity_FetchString(n) return textos[n] end
 function Infinity_GetScriptVarInt() return 9 end
@@ -95,6 +96,25 @@ def test_o_livro_abre_na_pedra_do_iwd2_e_nada_sai_dela():
     assert len(dentro) == 5 and all(a[0] >= x and a[1] >= y and a[0] + a[2] <= x + w and a[1] + a[3] <= y + h for a in dentro)
     titulo, icone, texto, resumo, pronto = dentro
     assert titulo[0] + titulo[2] <= icone[0] and titulo[1] + titulo[3] <= texto[1] and texto[1] + texto[3] <= resumo[1] and resumo[0] + resumo[2] <= pronto[0]
+
+
+def test_sem_a_interface_do_iwd2_o_livro_abre_no_pergaminho():
+    """Revisao do Duet de 27/12: na interface classica as artes UI2 nao existem, e a janela saia sem fundo, sem barra e sem botao"""
+    menu = (LIB / "livrosescuro.menu").read_text(encoding="utf-8")
+    assert re.findall(r"mosaic (\w+)", menu) == ["GUIJRNL"] and "UI2" not in menu and 'style "normal"' not in menu  # letra clara some no pergaminho
+    pecas = [tuple(map(int, a)) for a in re.findall(r"area (\d+) (\d+) (\d+) (\d+)", menu)][1:]
+    assert len(pecas) == 5 and all(a[0] + a[2] <= 864 and a[1] + a[3] <= 710 for a in pecas)
+    titulo, icone, resumo, texto, pronto = pecas
+    assert titulo[1] + titulo[3] <= icone[1] and icone[0] + icone[2] <= resumo[0] and max(icone[1] + icone[3], resumo[1] + resumo[3]) <= texto[1] and texto[1] + texto[3] <= pronto[1]
+    pedra = (LIB / "livros.menu").read_text(encoding="utf-8")
+    funcoes = lambda s: sorted(set(re.findall(r"uvLivro\w+", s)))  # noqa: E731
+    assert funcoes(menu) == funcoes(pedra)  # as duas mostram a mesma coisa
+
+
+def test_a_janela_e_a_da_interface_que_esta_no_jogo():
+    assert lua("\nuvLivroAbre(1) print(aberto) ui2Ficha = nil uvLivroAbre(1) print(aberto)") == ["UV_LIVRO", "UV_LIVRO_ESCURO"]
+    menus = LIB.parent.parent / "iwd2_ui/menus"
+    assert "\nfunction ui2Ficha" in (menus / "CHARACTER.menu").read_text(encoding="utf-8")  # o nome de que a escolha depende
 
 
 MAGO = """

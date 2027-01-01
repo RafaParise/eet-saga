@@ -45,10 +45,6 @@ def _ler_icone_diferente(nome):
     return bytes(b)
 
 
-def _ler_exato_72(nome):
-    return b"x" * 0x72
-
-
 def _txt_simples(num):
     return {100: "nome_ok", 200: "texto_ok", 999: "nome_errado", 888: "texto_errado"}.get(num, "")
 

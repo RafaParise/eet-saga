@@ -410,7 +410,7 @@ def medir(g, origem):
             d = g.l.ler(n, ext)
             texto = g.l.txt(struct.unpack_from("<i", d, 0x50)[0]) + "\n" + (g.l.txt(struct.unpack_from("<i", d, 0x54)[0]) if ext == "itm" else "") if ext != "eff" else ""
             mod, bif = origem.get(f"{n}.{ext}"), (n, TIPOS[ext]) in bifs
-            orig = ("jogo comprado" + (f", mudado por {mod}" if mod and f"{n}.{ext}" in g.l.over else "")) if bif else mod or "FALTA ORIGEM"
+            orig = ("jogo comprado" + (f", mudado por {mod}" if mod and f"{n}.{ext}" in g.l.over else "")) if bif else mod or ("univo_eet" if n.startswith("uv") else "FALTA ORIGEM")  # uv*: nome so nosso; a lista de origens nao anda a cada componente
             aspecto = (struct.unpack_from("<H", d, 0x1C)[0], bytes(d[0x22:0x24]).strip(b"\0 ").decode("latin1")) if ext == "itm" else tuple(sorted({r for *_, c, _ in g.spl(n)[1]["niveis"] if (r := gm.raio(g.l, g.ids["projectl"], c["proj"]))[0]})) if ext == "spl" else ()  # anel nao entra na vaga do amuleto, e o desenho no corpo e outro
             todos = g.spl(n)[1]["globais"] + [x for *_, y in g.spl(n)[1]["niveis"] for x in y] if ext == "spl" else g.item(n)["veste"] if ext == "itm" else []
             resto = g.resto(todos, n)
@@ -463,13 +463,21 @@ def familia(p, m):
     return None
 
 
+def decidido(nomes, m):
+    """o motivo escrito do grupo; o que restou de um grupo ja decidido segue a decisao dele"""
+    return next((q for k, q in m.get("grupos", {}).items() if nomes <= set(k.split(","))), None)
+
+
 def dividido(v, m):
     """[(motivo, quem fica, pendentes)]: quem tem motivo fica; dos que sobram, so pode restar um. Familia marcada "junta" e proposta ainda por fazer"""
     fam = {p["codigo"]: familia(p, m) for p in v}
-    inteiro = m.get("grupos", {}).get(",".join(p["codigo"] for p in v))
+    inteiro = decidido({p["codigo"] for p in v}, m)
     if inteiro:
         return [inteiro], []
-    livres = [p for p in v if not fam[p["codigo"]] or fam[p["codigo"]].get("junta")]
+    livres = [p for p in v if (not fam[p["codigo"]] or fam[p["codigo"]].get("junta")) and (p["quem"] or not p["origem"].startswith("jogo comprado"))]  # sem uso e do .bif comprado: nao ha o que tirar
+    dos_livres = decidido({p["codigo"] for p in livres}, m) if len(livres) > 1 else None
+    if dos_livres:
+        return sorted({f["motivo"] for f in fam.values() if f and not f.get("junta")} | {dos_livres}), []
     pend = [livres] if len(livres) > 1 else []
     return sorted({f["motivo"] for f in fam.values() if f and not f.get("junta")}), pend
 
@@ -532,6 +540,19 @@ def lim(x, n):
 DURA = {1: "permanente", 9: "permanente", 2: "enquanto vestido"}
 
 
+def avisos(v):
+    """o que os arquivos de um grupo repetido tem de diferente fora do traco: com aviso, o grupo fica (decisao de 31/12)"""
+    sao, out = {p["codigo"] for p in v}, []
+    if len({tuple(p["na_hora"]) for p in v}) > 1:
+        out.append("na hora de aplicar, só alguns também fazem: " + ", ".join(sorted({x for p in v for x in p["na_hora"]} - set.intersection(*(set(p["na_hora"]) for p in v)))))
+    if len({tuple(p["tempo"]) for p in v}) > 1:
+        out.append("o permanente é gravado de dois jeitos (tempo): " + ", ".join(f"{p['codigo']} {'/'.join(map(str, p['tempo']))}" for p in v) + "; ver se alguém conta com tirar o efeito depois")
+    out += [f"{p['codigo']} é tirado por {', '.join(x)}" for p in v if (x := [x for x in p["tirado_por"] if x not in sao][:4])]
+    if len({tuple(p["marcas"]) for p in v}) > 1:
+        out.append("marcas que os roteiros e outros poderes leem são diferentes (efeito/valor/marca): " + ", ".join(f"{p['codigo']} {' '.join(p['marcas']) or 'nenhuma'}" for p in v))
+    return out
+
+
 def documento(g, ps, fora, m, textos, estouro):
     gs, out = grupos(ps), []
     div = [(v, *dividido(v, m)) for v in gs]
@@ -548,7 +569,7 @@ def documento(g, ps, fora, m, textos, estouro):
         q = fica(v)
         saem = [p for p in v if p is not q]
         proposta = next((f for p in v if (f := familia(p, m)) and f.get("junta")), None)
-        cuidado = "; ".join(filter(None, ["na hora de aplicar, só alguns também fazem: " + ", ".join(sorted({x for p in v for x in p["na_hora"]} - set.intersection(*(set(p["na_hora"]) for p in v)))) if len({tuple(p["na_hora"]) for p in v}) > 1 else "", proposta["junta"] if proposta and proposta.get("junta") else "", "o permanente é gravado de dois jeitos (tempo): " + ", ".join(f"{p['codigo']} {'/'.join(map(str, p['tempo']))}" for p in v) + "; ver se alguém conta com tirar o efeito depois" if len({tuple(p["tempo"]) for p in v}) > 1 else "", *(f"{p['codigo']} é tirado por {', '.join(fora_)}" for p in v if (fora_ := [x for x in p["tirado_por"] if x not in {y["codigo"] for y in v}][:4])), "marcas que os roteiros e outros poderes leem são diferentes (efeito/valor/marca): " + ", ".join(f"{p['codigo']} {' '.join(p['marcas']) or 'nenhuma'}" for p in v) if len({tuple(p["marcas"]) for p in v}) > 1 else ""]))
+        cuidado = "; ".join(filter(None, [proposta["junta"] if proposta and proposta.get("junta") else "", *avisos(v)]))
         out.append(f"| `{q['codigo']}` | {lim(' '.join(p['codigo'] for p in saem), 400)} | {lim(q['proposto'], 200)} | {lim(' / '.join(sorted({p['nome'] or '(sem nome)' for p in v})), 120)} | {donos({x for p in saem for x in p['quem']})[0]} | {lim(cuidado, 200)} |")
     out += ["", "## Repetidos que ficam, e por quê", "", "| Pacotes | Nome proposto | Motivo |", "|---|---|---|"]
     out += [f"| {lim(' '.join(p['codigo'] for p in v), 300)} ({len(v)}) | {lim(v[0]['proposto'], 160)} | {'; '.join(q)} |" for v, q, _ in div if q]

@@ -1,0 +1,73 @@
+// sono_da_vigilancia.tph - P370 (telemetria, 01/01/2027): a Vigilancia da Astrid (uvs4p) barra as sombras de sono do 1250 (UVDnnn), e so elas
+// Os numeros das sombras saem na montagem (gerar_dificuldade.py): escritos a mao, na _prova-zero eles andaram, e a Vigilancia barrava Dissipar Magia e deixava passar o Sono. Aqui nenhum numero e escrito.
+// Sombra de sono = faz dormir (39) e pergunta se o alvo e elfo (a regra do poderes_dos_seis.py), mais a que o BDSLEEP lanca. Usado pelo 2740 e pelo 2890. Ja certo = nao muda nada.
+// Precisa do 206 contra o BDSLEEP ja posto no uvs4p: os novos sao copias dele
+ACTION_CLEAR_ARRAY uv_vg_elfo
+ACTION_CLEAR_ARRAY uv_vg_sono
+ACTION_CLEAR_ARRAY uv_vg_tem
+ACTION_IF FILE_EXISTS_IN_GAME ~splprot.2da~ BEGIN
+  COPY_EXISTING - ~splprot.2da~ ~override~
+    READ_2DA_ENTRIES_NOW uv_vg_p 4
+    FOR (uv_i = 0; uv_i < uv_vg_p; ++uv_i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_vg_p uv_i 1 uv_x
+      READ_2DA_ENTRY_FORMER uv_vg_p uv_i 2 uv_y
+      PATCH_IF (~%uv_x%~ STRING_EQUAL_CASE ~0x10c~ OR ~%uv_x%~ STRING_EQUAL ~268~) AND (~%uv_y%~ STRING_EQUAL ~2~ OR ~%uv_y%~ STRING_EQUAL ~3~) BEGIN SET $uv_vg_elfo(~%uv_i%~) = 1 END
+    END
+END
+COPY_EXISTING_REGEXP GLOB ~^uvd[0-9][0-9][0-9]\.spl$~ ~override~
+  SET uv_dorme = 0
+  SET uv_pergunta = 0
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0x64 uv_h
+    READ_SHORT 0x68 uv_hn
+    READ_LONG 0x6a uv_f
+    FOR (uv_i = 0; uv_i < uv_hn; ++uv_i) BEGIN
+      READ_SHORT (uv_h + uv_i * 40 + 0x1e) uv_en
+      READ_SHORT (uv_h + uv_i * 40 + 0x20) uv_e0
+      FOR (uv_j = uv_e0; uv_j < uv_e0 + uv_en; ++uv_j) BEGIN
+        READ_SHORT (uv_f + uv_j * 48) uv_op
+        READ_LONG (uv_f + uv_j * 48 + 8) uv_b
+        PATCH_IF uv_op = 39 BEGIN SET uv_dorme = 1 END
+        PATCH_IF uv_op = 318 OR uv_op = 324 BEGIN PATCH_IF VARIABLE_IS_SET $uv_vg_elfo(~%uv_b%~) BEGIN SET uv_pergunta = 1 END END
+      END
+    END
+  END
+  PATCH_IF uv_dorme AND uv_pergunta BEGIN TO_UPPER SOURCE_RES SET $uv_vg_sono(~%SOURCE_RES%~) = 1 END
+BUT_ONLY
+ACTION_IF FILE_EXISTS_IN_GAME ~bdsleep.spl~ BEGIN
+  COPY_EXISTING - ~bdsleep.spl~ ~override~
+    READ_LONG 0x64 uv_h
+    READ_SHORT 0x68 uv_hn
+    READ_LONG 0x6a uv_f
+    FOR (uv_i = 0; uv_i < uv_hn; ++uv_i) BEGIN
+      READ_SHORT (uv_h + uv_i * 40 + 0x1e) uv_en
+      READ_SHORT (uv_h + uv_i * 40 + 0x20) uv_e0
+      FOR (uv_j = uv_e0; uv_j < uv_e0 + uv_en; ++uv_j) BEGIN
+        READ_ASCII (uv_f + uv_j * 48 + 20) uv_r (8) NULL
+        PATCH_IF ~%uv_r%~ STRING_MATCHES_REGEXP ~^uvd[0-9][0-9][0-9]$~ = 0 BEGIN TO_UPPER uv_r SET $uv_vg_sono(~%uv_r%~) = 1 END
+      END
+    END
+END
+COPY_EXISTING ~uvs4p.spl~ ~override~
+  READ_LONG 0x64 uv_h
+  READ_LONG 0x6a uv_f
+  READ_SHORT (uv_h + 0x1e) uv_en
+  READ_SHORT (uv_h + 0x20) uv_e0
+  SET uv_errado = 0
+  FOR (uv_j = uv_e0; uv_j < uv_e0 + uv_en; ++uv_j) BEGIN
+    READ_SHORT (uv_f + uv_j * 48) uv_op
+    READ_ASCII (uv_f + uv_j * 48 + 20) uv_r (8) NULL
+    PATCH_IF uv_op = 206 BEGIN
+      PATCH_IF ~%uv_r%~ STRING_MATCHES_REGEXP ~^uvd[0-9][0-9][0-9]$~ = 0 BEGIN
+        TO_UPPER uv_r
+        PATCH_IF VARIABLE_IS_SET $uv_vg_tem(~%uv_r%~) OR NOT VARIABLE_IS_SET $uv_vg_sono(~%uv_r%~) BEGIN SET uv_errado = 1 END
+        SET $uv_vg_tem(~%uv_r%~) = 1
+      END
+    END
+  END
+  PATCH_PHP_EACH uv_vg_sono AS uv_r => uv_x BEGIN PATCH_IF NOT VARIABLE_IS_SET $uv_vg_tem(~%uv_r%~) BEGIN SET uv_errado = 1 END END
+  PATCH_IF uv_errado BEGIN
+    PATCH_PHP_EACH uv_vg_tem AS uv_r => uv_x BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = 206 STR_VAR match_resource = EVAL ~%uv_r%~ END END
+    PATCH_PHP_EACH uv_vg_sono AS uv_r => uv_x BEGIN LPF CLONE_EFFECT INT_VAR match_opcode = 206 STR_VAR match_resource = ~BDSLEEP~ resource = EVAL ~%uv_r%~ END END
+  END
+BUT_ONLY

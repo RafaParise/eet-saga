@@ -5,14 +5,16 @@ Tudo sai dos originais grandes (BASE.jpg), nunca do .bmp de 210x330: quatro dos 
 L (210x330) = quase a imagem toda, sem deformar. M (169x266) = busto. S (54x84) = o rosto enche o quadro e vai ESTICADO de proposito:
 a barra da equipe desenha o arquivo inteiro numa caixa de 47x51 (medido em jogo, provar_tamanho_retrato.py) e devolve a proporcao certa.
 O S so serve para a barra se o campo pequeno da ficha terminar em S (o equipe_padrao.py grava assim nos seis).
-PRECO (visto em jogo): a miniatura do save usa o mesmo arquivo na proporcao normal, e la o S esticado sai comprido. Escolhida a caixa cheia em 31/12 (a estreita deixa tarja preta dos lados da barra); para trocar: MOSTRA["S"] = TAMANHOS["S"] antes de recortar.
+As outras telas que desenham o S numa caixa de proporcao normal mostravam o rosto comprido (P136 do univo-core, 01/01/2027: o Rafael viu). telas() ajusta o ui.menu do jogo: quem sai da equipe e importar equipe
+desenham o M; a miniatura do save, que o motor copia do S, ganha caixa na proporcao da barra. Preco: na miniatura do save, companheiro fora dos seis sai achatado como ja sai na barra.
+Escolhida a caixa cheia na barra em 31/12 (a estreita deixa tarja preta dos lados).
 As caixas do rosto (testa ao queixo, bochecha a bochecha) foram marcadas a olho e valem so para aquele arquivo: trocou o .jpg, a digital nao bate e o programa recusa.
 Quem usa: retratos_da_equipe.recortar(bytes do .bmp dele) devolve {S, M, L: bmp}, como o recortar() do retratos.py, ou None se a imagem nao e de um dos seis (ai vale o recorte de la).
 Uso: python3 retratos_da_equipe.py --saida PASTA       escreve os 18 .bmp
      python3 retratos_da_equipe.py --conferir PASTA    os 18 de um override: formato, medida, rosto inteiro, centrado e grande, sem distorcao, pontos certos
-     python3 retratos_da_equipe.py --ligar JOGO        num jogo ja montado: os 18 no override e o campo pequeno das seis fichas prontas em S. So isso: o equipe_padrao.py
+     python3 retratos_da_equipe.py --ligar JOGO        num jogo ja montado: os 18 no override, o campo pequeno das seis fichas prontas em S e o ui.menu pelas telas(). So isso: o equipe_padrao.py
                                                        refaria a ficha inteira e apagaria a marca UVSEIS do 2660. Rodar duas vezes da no mesmo
-     python3 retratos_da_equipe.py --conferir-jogo JOGO   os 18 e as seis fichas
+     python3 retratos_da_equipe.py --conferir-jogo JOGO   os 18, as seis fichas e o ui.menu
      python3 retratos_da_equipe.py --folha ARQ.png --antes PASTA    antes e depois, como cada tela mostra
      --originais PASTA    onde estao os BASE.jpg (padrao: ~/Projetos-locais/retratos-equipe, fora do git)
 Saida 0 = certo; 1 = reprovou; 2 = falta dado
@@ -20,6 +22,7 @@ Saida 0 = certo; 1 = reprovou; 2 = falta dado
 import argparse
 import hashlib
 import io
+import re
 import struct
 import sys
 from pathlib import Path
@@ -167,11 +170,62 @@ def fichas(jogo):
     return out
 
 
+# a lista de arquivos se le uma vez so: estas telas chamam a funcao a cada quadro
+MINIATURA = (25, 27)  # a moldura da tela de salvar, medida na foto: 24,5 x 27, na proporcao da barra com 0,5% de folga. A caixa velha, 24 x 39, vazava por cima dela
+NO_M = b'''function uvRetratoM(n)
+	if type(n) ~= 'string' or n:sub(-1):upper() ~= 'S' then return n end
+	if not uvTemM then
+		uvTemM = {}
+		for _, x in ipairs(Infinity_GetFilesOfType('BMP')) do uvTemM[x[1]:upper()] = true end
+	end
+	local m = n:sub(1, -2) .. 'M'
+	return uvTemM[m:upper()] and m or n
+end
+'''
+ANCORA = b"function getDialogPortrait()"
+PEQUENOS = {"quem sai da equipe": rb'(bitmap\s+lua\s+")(worldScreen:GetPickPartyPortrait\(\d\))(")', "importar equipe": rb'(bitmap\s+lua\s+")(partyImport\.character\[\d\]\.portrait)(")'}
+SAVE = re.compile(rb'(area\s+)(\d+)\s+(\d+)\s+(\d+)\s+(\d+)(\s+bitmap\s+res\s+"gameSaves\.files\[[^\]]*\]\.portrait\d")')
+
+
+def telas(b):
+    """o ui.menu com as telas do S na proporcao certa; rodar de novo nao muda nada"""
+    if ANCORA in b and b"function uvRetratoM(" not in b:
+        b = b.replace(ANCORA, NO_M + ANCORA, 1)
+    for achar in PEQUENOS.values():
+        b = re.sub(achar, rb"\1uvRetratoM(\2)\3", b)
+
+    def caixa(m):
+        x, y, w, h = (int(m[i]) for i in range(2, 6))
+        return m[0] if (w, h) == MINIATURA else m[1] + b"%d %d %d %d" % (x - (MINIATURA[0] - w), y, *MINIATURA) + m[6]
+    return SAVE.sub(caixa, b)
+
+
+def conferir_telas(b):
+    """[defeitos] do ui.menu: tela que mudou de forma tambem e defeito, porque ninguem sabe o que ela desenha"""
+    ruim = [] if b.count(b"function uvRetratoM(") == 1 else ["ui.menu: falta a funcao uvRetratoM"]
+    for nome, achar in PEQUENOS.items():
+        if re.search(achar, b):
+            ruim.append(f"ui.menu, {nome}: desenha o S numa caixa de proporcao normal (rosto comprido)")
+        elif not re.search(achar.replace(b'")(', b'")uvRetratoM\\(('), b.replace(b')"', b'"')):
+            ruim.append(f"ui.menu, {nome}: a tela nao foi achada")
+    saves = [(int(m[4]), int(m[5])) for m in SAVE.finditer(b)]
+    if not saves:
+        ruim.append("ui.menu, salvar e carregar: a tela nao foi achada")
+    if n := sum(x != MINIATURA for x in saves):
+        ruim.append(f"ui.menu, salvar e carregar: {n} miniatura(s) fora da moldura (rosto comprido)")
+    return ruim
+
+
+def menu(jogo):
+    return next((p for p in (Path(jogo) / "override").iterdir() if p.name.lower() == "ui.menu"), None)
+
+
 def conferir_jogo(ims, jogo):
     f = fichas(jogo)
     ruim = [f"{n}: {q} ficha(s) pronta(s), o certo e 1" for n in ROSTOS if (q := sum(x[3] == n for x in f)) != 1]
     ruim += [f"{p.name}: a barra usa {b[o:o + 8]!r}, nao {n}S" for p, b, o, n in f if b[o:o + 8].rstrip(b"\0").upper() != f"{n}S".encode()]
-    return ruim + conferir(ims, Path(jogo) / "override")
+    m = menu(jogo)
+    return ruim + (conferir_telas(m.read_bytes()) if m else ["ui.menu: falta no override"]) + conferir(ims, Path(jogo) / "override")
 
 
 def ligar(ims, jogo):
@@ -180,6 +234,7 @@ def ligar(ims, jogo):
     ja = {p.name.upper(): p for p in over.iterdir()}
     novos = [(ja.get(f"{q}{t}.BMP", over / f"{q}{t}.bmp"), bmp(desenhar(im, ROSTOS[q], t))) for q, im in ims.items() for t in TAMANHOS]
     novos += [(p, b[:o] + f"{q}S".encode().ljust(8, b"\0") + b[o + 8:]) for p, b, o, q in fichas(jogo)]
+    novos += [(m, telas(m.read_bytes()))] if (m := menu(jogo)) else []
     for p, b in novos:
         if not p.is_file() or p.read_bytes() != b:
             tmp = p.with_name(p.name + ".novo")

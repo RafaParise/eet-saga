@@ -9,6 +9,8 @@ import struct
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ARQ = {1: "aasim", 2: "tiefl", 3: "drow", 4: "ewild", 5: "dwgld", 6: "duerg", 7: "hlstr", 8: "hlgho", 9: "svirf", 11: "emoon", 12: "sol", 13: "bosq", 14: "avar",
        15: "escu", 16: "leve", 17: "roch", 18: "mlua", 19: "mbos", 20: "mdro", 21: "omon", 22: "ocin"}
 ATRIBUTO = {6: "Carisma", 10: "Constituição", 15: "Destreza", 19: "Inteligência", 44: "Força", 49: "Sabedoria"}
@@ -80,7 +82,9 @@ def repetidas(texto):
 
 
 def main(argv=None):
+    import enxuga_pacotes  # aqui dentro: o juiz_racas.py le os dois
     jogo = Path((argv or sys.argv[1:])[0])
+    tracos = enxuga_pacotes.partes(jogo)
     ov = {p.name.lower(): p for p in (jogo / "override").iterdir()}
     tlk = (jogo / "lang/pt_BR/dialog.tlk").read_bytes()
     base, = struct.unpack_from("<I", tlk, 14)
@@ -100,7 +104,7 @@ def main(argv=None):
     ruim = [f"sub-raca {n} da tela sem magia conhecida" for n in tabela if n not in ARQ] + [f"sub-raca {n} fora da tela" for n in ARQ if n not in tabela]
     for n in sorted(tabela.keys() & ARQ.keys()):
         nome = ("sr_" if n < 12 else "uvs_") + ARQ[n]
-        lista = list(efeitos(ov[nome + ".spl"].read_bytes()))
+        lista = [e for x in (nome, *tracos.get(nome, ())) for e in efeitos(ov[x + ".spl"].read_bytes())]  # P390: o pacote da sub-raca e um por traco
         ruim += [f"{nome}: {x}" for x in comparar(lista, fala(tabela[n]), nomes(lista)) + repetidas(fala(tabela[n]))]
     print(*ruim, f"{len(tabela)} sub-racas, {len(ruim)} diferencas", sep="\n")
     return int(bool(ruim))

@@ -132,3 +132,42 @@ def test_convidado_so_se_ve_de_uma_criatura():
     blocos = dict(re.findall(r"<<<<<<<< \.\.\./uvn-(\w+)\.baf\n(.*?)>>>>>>>>", t, re.S))
     assert sorted(n for n, b in blocos.items() if "[FAMILIAR]" in b) == ["uvnortc", "uvnorte"]
     assert all('Global("UVNORC","GLOBAL",' in q for n, b in blocos.items() if n not in ("uvnorte", "uvnortc") for q in b.split("\nEND") if "AddStoreItem" in q)
+
+
+def test_comprado_sai_de_todas_as_lojas_e_ninguem_da_equipe_fica_de_fora():
+    """Duet, 30/12/2026: a copia do jogo anterior seguia a venda depois da compra, e com seis familiares e dois convidados o mais longe nao era olhado"""
+    t = TPH.read_text(encoding="utf-8")
+    poe, tira = {}, {}
+    for s, c in re.findall(r'AddStoreItem\("(\w+)","(uvj\d{3})"', t):
+        poe.setdefault(c, set()).add(s)
+    compra = t[t.index(".../uvn-uvnortc.baf"):].split(">>>>>>>>")[0]
+    for b in compra.split("\nEND"):
+        if m := re.search(r'PartyHasItem\("(uvj\d{3})"\)', b):
+            assert b.count("HasItem(") == 11 and "OR(11)" in b, m[1]
+            tira[m[1]] = []
+    blocos = dict(re.findall(r"<<<<<<<< \.\.\./uvn-(\w+)\.baf\n(.*?)>>>>>>>>", t, re.S))
+    for area, x in blocos.items():
+        for b in x.split("\nEND"):
+            if m := re.search(r'^\s*IF\n  Global\("(UVJ\d{3})","GLOBAL",98\)\nTHEN\n  RESPONSE #100\n    SetGlobal\("\1","GLOBAL",99\)\n(.*)\n    Continue\(\)$', b, re.S):
+                c = m[1].lower()
+                tira[c].append((area, {s for s, i in re.findall(r'RemoveStoreItem\("(\w+)","(\w+)"', m[2]) if i == c}))
+    assert len(poe) == 754 and {c: sorted(a for a, _ in q) for c, q in tira.items()} == {c: sorted(AREA[s] for s in q) for c, q in poe.items()}  # cada area tira o que ela vende
+    assert [c for c, q in tira.items() if any(s != poe[c] for _, s in q)] == []  # e de todas as lojas de uma vez
+
+
+def test_a_criatura_so_marca():
+    """medido em partida (01/01/2027): na criatura da conta so a primeira acao do bloco acontece; quem tira da loja e o roteiro da area, com Continue()"""
+    t = TPH.read_text(encoding="utf-8")
+    blocos = dict(re.findall(r"<<<<<<<< \.\.\./uvn-(\w+)\.baf\n(.*?)>>>>>>>>", t, re.S))
+    for q in ("uvnorte", "uvnortc"):
+        assert "RemoveStoreItem" not in blocos[q] and not re.search(r'SetGlobal\("UVJ\d{3}","GLOBAL",99\)', blocos[q])
+        for b in blocos[q].split("\nEND"):
+            if "UVJ" in b:
+                assert len(b.split("RESPONSE #100\n")[1].splitlines()) == 1, b
+    # o bloco tem de ficar falso depois de marcar: com so o "!99", a criatura marcava o 98 do mesmo item para sempre e a conta nunca fechava (partida de 01/01/2027, 17h31)
+    for b in blocos["uvnorte"].split("\nEND"):
+        if m := re.search(r'SetGlobal\("(UVJ\d{3})","GLOBAL",98\)', b):
+            assert f'!Global("{m[1]}","GLOBAL",99)\n  !Global("{m[1]}","GLOBAL",98)\n' in b, m[1]
+    assert all(f'GlobalLT("{c}","GLOBAL",98)' in b for b in blocos["uvnortc"].split("\nEND") for c in re.findall(r'SetGlobal\("(UVJ\d{3})"', b))
+    assert all("Continue()" in b for a, x in blocos.items() if a not in ("uvnorte", "uvnortc") for b in x.split("\nEND") if "StoreItem" in b)
+    assert not re.search(r'GlobalLT\("UVJ\d{3}","GLOBAL",99\)', t)  # o 98 (comprado, falta tirar) conta como vendido

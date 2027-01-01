@@ -14,3 +14,14 @@ def test_juiz():
 
 def test_so_a_recusa_manda_embora():
     assert "EscapeArea()" in str(m.fases("recusa")) and "EscapeArea()" not in str(m.fases("fica"))
+
+
+def test_espera_mais_do_que_as_fases_levam_ate_o_meio():
+    """01/01/2027, rodada 6: as fases levam 52 s ate o `meio`, e o passo `log` desiste aos 45: falta save nos dois casos"""
+    from pathlib import Path
+    import re
+    texto = Path(m.__file__).read_text()
+    n = re.search(r"espera:(\d+) log:UVREF.meio", texto)
+    fases = m.fases("recusa")
+    ate = next(k for k, (_, x) in enumerate(fases) if "'meio'" in x)
+    assert n and 45 + int(n[1]) >= sum(ms for ms, _ in fases[1:ate + 1]) / 1000 + 5

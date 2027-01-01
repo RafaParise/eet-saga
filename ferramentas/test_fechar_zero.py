@@ -1,5 +1,6 @@
 """fechar_zero.sh: a marca so nasce com tudo em 0 (copia e mods de mentira, ferramentas trocadas por recibos)"""
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -8,13 +9,15 @@ S = Path(__file__).with_name("fechar_zero.sh")
 POR = 'C=$1; echo por >> "$(dirname "$0")/chamadas"; mkdir -p "$1/override"; cp "$(dirname "$0")/../mods/univo_eet/lib/m_uvtale.lua" "$1/override/"; cp "$(dirname "$0")/../mods/univo_eet/lib/m_uvtale.lua" "$1/univo_eet/lib/"; shift; for n in "$@"; do echo "~UNIVO_EET/UNIVO_EET.TP2~ #0 #$n // x" >> "$C/WeiDU.log"; done\n'
 PY = "import sys, pathlib\np = pathlib.Path(__file__)\nopen(p.with_name('chamadas'), 'a').write(p.stem + ' ' + ' '.join(a for a in sys.argv[1:] if a[0] != '/') + '\\n')\nsys.exit(%d)\n"
 
+TP2 = "".join(f"BEGIN @1 DESIGNATED {n} LABEL ~x~\n" for n in re.search(r'(?m)^POR_CIMA="([\d ]+)"', S.read_text())[1].split())
+
 
 def cena(t, montagem="FIM saida 0", menu=0, textos=0, grafia=0, velho=False, apar="a"):
     f, m, c = t / "f", t / "mods", t / "Jogos/_prova-x"
     for d in (f, m / "univo_eet/lib", m / "univo_aparencia", c / "override", c / "univo_eet/lib"):
         d.mkdir(parents=True)
-    (m / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\nBEGIN @2 DESIGNATED 2860 LABEL ~y~\nBEGIN @3 DESIGNATED 2865 LABEL ~z~\n")
-    (c / "univo_eet/univo_eet.tp2").write_text("BEGIN @1 DESIGNATED 2850 LABEL ~x~\nBEGIN @2 DESIGNATED 2860 LABEL ~y~\nBEGIN @3 DESIGNATED 2865 LABEL ~z~\n")
+    (m / "univo_eet/univo_eet.tp2").write_text(TP2)
+    (c / "univo_eet/univo_eet.tp2").write_text(TP2)
     (m / "univo_eet/lib/m_uvtale.lua").write_text("novo")
     (c / "univo_eet/lib/m_uvtale.lua").write_text("antigo")
     (m / "univo_aparencia/m_uvapar.lua").write_text("a")

@@ -45,7 +45,7 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 | Invocação de Animal I `sppr402` | o texto dizia 2 ou 3 | CORRIGIDO em `correcoes_tlk.json`: 1 ou 2 (10 lançamentos limpos na leva 20: 5 com 1, 5 com 2) |
 | Invocação de Animal II `sppr501`, III `sppr602`, Conjurar Animais `sppr604` | 1 a 3, 2 ou 3, 1 ou 2 | CERTOS, nenhum fora do texto (01/01, `provar_animais.py`, saída 0): II deu 1 duas vezes e 2 cinco (3 não saiu); III deu 2 quatro vezes e 3 uma; Conjurar deu 2 nas seis |
 | Invocação de Monstro I a VII, Convocar Sombra, Espreitador, Inseto Gigante | contagem do texto contra o efeito 331 | CERTO por leitura: 2d3, 1d6, 1d4, 1d3, 1d3, 1d3, 1d2; 3; 2; 1 mais 1d2 |
-| Hobgoblin e kobold invocados `hobgobsu`, `koboldsu` | a ficha diz 0 ataques por rodada | com o arco, certo: ele põe 2 (efeito 1). SUSPEITA: são 20 flechas (10 rodadas) e a Invocação III dura 13 ou mais; depois sobra a espada, com 0 ataques. Falta a partida |
+| Hobgoblin e kobold invocados `hobgobsu`, `koboldsu` | a ficha diz 0 ataques por rodada | com o arco, certo: ele põe 2 (efeito 1). Mas são 20 flechas (10 rodadas) e a Invocação III dura 13 ou mais; depois sobra a espada, com 0 ataques. DEFEITO, 3 partidas em 3 (01/01): sem flecha o hobgoblin tirou 4 a 6 e o kobold 0; com 1 ataque na ficha, 74 a 89 e 34 a 40. Conserto: componente 2880 |
 
 **PROVA-DA-SAGA (P176).** Lidos os relatos que tocam o que está instalado:
 
@@ -53,7 +53,7 @@ Das 67 `entrada-duet/FONTES-*.md`, 12 não apareciam em documento nenhum da EET 
 |---|---|
 | A1, Dorn recusado volta com a fala do BG2 | não se aplica: a recusa grava `DORNP_`, a fala do BG1 |
 | A2, EET 210, postura do Defensor Anão | consertado: `consertos_relatos.tph`, e o `bugs_conhecidos.py` confere (eet-210) |
-| A8, Imoen some no fim do SoD com "ToB-Style NPCs" | Causa de 2017 consertada no EET. O EndlessBG1 destrói a Imoen no fim do BG1, mas o `BD0103` cria outra (`bdimoen`) e o registro antigo fica no save com área vazia. 1ª partida: o epílogo a trouxe nos três casos ("Ei! Aqui!"); a conversa não abriu NEM no controle, porque a prova deixava o herói longe. Refazendo com ele ao lado |
+| A8, Imoen some no fim do SoD com "ToB-Style NPCs" | Causa de 2017 consertada no EET. O EndlessBG1 destrói a Imoen no fim do BG1, mas o `BD0103` cria outra (`bdimoen`) e o registro antigo fica no save com área vazia. 1ª partida: o epílogo a trouxe nos três casos ("Ei! Aqui!"); a conversa não abriu NEM no controle, porque a prova deixava o herói longe. Refeita com ele ao lado (01/01, rodada 5): controle e `fora` andam (BD_PLOT 665); `membro` parou, mas a prova pulava o palácio (BD0103, plot 54), que cria a Imoen nova. Com essa passagem (rodada 9): `fora` anda e `membro` para de novo (660; 2 em 2), mesmo com a Imoen do palácio respondendo lá. Partindo do SAVE feito no palácio, como quem joga (rodada 11): `fora` e `membro` andam (665, Imoen na área). NÃO é defeito: era a prova, que mandava tudo numa partida só |
 | A12 e A13, textos 31809 e 262086 | certos: `BPENDA` usa 231809 e `MOVIDESC` usa 62086 |
 | A14 e A15, o Plano de Bolso some ao recarregar | CERTO em partida (01/01, leva 20, `provar_plano_de_bolso.py`): a carga TIRA mesmo o poder (com a variável em 0 ele não volta) e o `baldur25` o devolve, um só, pronto e funcionando; vale também para o save feito dentro do Plano. Falta só um detalhe: na 2ª visita o jogo recusou a gravação logo na chegada; repetindo 19 s depois |
 | A17, Minsc ou Dynaheir morto no acampamento | certo na `BD1000`: as condições do conserto estão lá |
@@ -127,11 +127,11 @@ Nomes errados achados no caminho, CORRIGIDOS em `correcoes_tlk.json`: 269185 "Go
 
 As cinco suspeitas da revisão continuam por medir em jogo.
 
-**DUET-RECRUTAMENTO-SEM-PROVA.** O item 4, recusar o convite, não tinha prova nenhuma. Novo `ferramentas/recusas_de_recrutavel.py`: segue cada "não" até o fim da conversa e diz o que a pessoa faz. Na leva 21, 198 conversas com convite; em 11 casos alguém vai embora, e 10 têm motivo escrito no programa. Sobra um:
+**DUET-RECRUTAMENTO-SEM-PROVA.** O item 4, recusar o convite, não tinha prova nenhuma. Novo `ferramentas/recusas_de_recrutavel.py`: segue cada "não" até o fim da conversa e diz o que a pessoa faz. Na leva 21, 198 conversas com convite; em 11 casos alguém vai embora, e os 11 têm motivo escrito no programa. O último foi provado em partida:
 
 | Caso | Pedido | Situação |
 |---|---|---|
-| Aerie, na tenda, com o Kalah vivo: "Estou indo embora" (falas 3 e 50) | P35, P151 | NA FILA: `provar_aerie_recusada.py`. O roteiro da AR0607 a chama de volta depois do Kalah; falta ver se acha quem saiu por `EscapeArea`. Se não achar, o conserto é ela ficar no lugar, como na resposta "espere aqui" |
+| Aerie, na tenda, com o Kalah vivo: "Estou indo embora" (falas 3 e 50) | P35, P151 | CERTO em partida (01/01, leva 20, `provar_aerie_recusada.py`): recusada, ela sai, e o roteiro da AR0607 a traz de volta ao circo depois do Kalah, igual a quem respondeu "espere aqui" |
 
 Sem prova ainda, do mesmo arquivo: briga entre dois quando um é convidado, quem espera quando a saga troca de jogo, romance com dispensa no meio, casal com uma vaga só, morto enquanto espera.
 **CONSERTO-PAGINAS-DA-MORTE** já está aplicado no `univo_vidente` (@623). **DUVIDAS-P293 e REGRAS-QUE-FALTAM** são do univo-core; não conferidas aqui. **DUET-MODS-HISTORIA 1 a 5** são conteúdo novo: versão 2.

@@ -13,9 +13,12 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 DECISAO = {"igual": "igual ao livro", "tabela": "comparada casa por casa", "motor": "o motor não permite", "jogo": "fica como no jogo original", "mesa": "não se aplica ao jogo",
-           "gosto": "**o Rafael decide**", "outro pedido": "coberta por outro pedido", "medir": "**por medir**"}
+           "gosto": "**o Rafael decide**", "outro pedido": "coberta por outro pedido", "medir": "**por medir**",
+           "depois": "fica para a versão 2 (P409)"}
 CAPITULOS = {1: "Atributos", 2: "Raças", 3: "Classes", 4: "Tendência", 5: "Perícias", 6: "Dinheiro e equipamento", 7: "Magia", 8: "Experiência", 9: "Combate", 10: "Tesouro", 11: "Encontros",
              12: "Personagens do mestre", 13: "Visão e luz", 14: "Tempo e movimento"}
+
+DO_RAFAEL = {3: "Decisão do Rafael confirmada em 28/12/2026 (P322 a P325): todas as classes e kits refeitos, com BG3 também como fonte; o número original pode mudar quando a regra de livro escolhida der outro. Fontes lidas até agora: `KITS-PESQUISA.md`."}  # decisoes dele que o --md apagava, por estarem so no arquivo gerado
 
 
 def problemas(d):
@@ -35,14 +38,14 @@ def problemas(d):
 def markdown(d):
     n = collections.Counter(x["decisao"] for v in d["paginas"].values() for x in v)
     out = ["# Livro de regras da saga (P276)", "", "Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados: `docs/regras-mesa.json`.", "",
-           "Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.",
+           "Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). Classes, kits e habilidades (decisão do Rafael, 28/12/2026): onde a 2ª edição deixa uma escolha dominada por outra, vale também o que a edição mais nova dá, convertido para os números da 2ª, com livro e página. O enredo original não muda.",
            "As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.", "",
            f"{len(d['indice'])} páginas de regra no índice do livro, {sum(n.values())} regras: " + ", ".join(f"{n[k]} {re.sub('[*]', '', DECISAO[k])}" for k in DECISAO if n[k]) + ".", ""]
     por = collections.defaultdict(list)
     for p, c in d["indice"].items():
         por[c].append(p)
     for c in sorted(por):
-        out += [f"## {c}. {CAPITULOS[c]}", "", "| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |", "|---|---|---|---|---|"]
+        out += [f"## {c}. {CAPITULOS[c]}", *([DO_RAFAEL[c]] if c in DO_RAFAEL else []), "", "| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |", "|---|---|---|---|---|"]
         for p in por[c]:
             u = "https://adnd2e.fandom.com/wiki/" + p.replace(" ", "_").replace("(", "%28").replace(")", "%29")
             out += ["| " + " | ".join(str(v).replace("|", "/") for v in (f"[{x['regra']}]({u})", x["livro"], x["jogo"], DECISAO[x["decisao"]], x["medida"])) + " |" for x in d["paginas"].get(p, [])]

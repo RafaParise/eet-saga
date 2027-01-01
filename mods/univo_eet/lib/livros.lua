@@ -117,5 +117,5 @@ end
 function uvLivroAbre(n)
 	uvLivroAtual = n
 	uvLivroMonta(n)
-	Infinity_PushMenu('UV_LIVRO')
+	Infinity_PushMenu(ui2Ficha and 'UV_LIVRO' or 'UV_LIVRO_ESCURO') -- ui2Ficha so existe com a interface do Icewind Dale 2; sem ela as artes da outra janela nao existem
 end

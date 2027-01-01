@@ -63,6 +63,10 @@ class Jogo:
             self.nomes[ids] = {int(x.split()[0], 0): x.split()[1].upper() for x in t if re.match(r"\s*(0x[0-9a-fA-F]+|\d+)\s+\S", x)}
         return self.nomes[ids].get(n, str(n))
 
+    def barrado(self, n):
+        """o do efeito 83: o numero do PROJECTL.IDS, sem o +1 do campo da habilidade (EET, 01/01/2027: flecha comum, 284 no campo e 283 na magia que barra). Posto por mod (o jogo original vai ate 318), o numero muda a cada montagem, o nome nao"""
+        return self.ids[n] if n > 400 and n in self.ids else n
+
     def filtro(self, i, p1, fundo=0):
         """a linha da SPLPROT e o numero do estado mudam entre os jogos: vale o que ela pergunta, pelo nome"""
         if not 0 <= i < len(self.linhas) or fundo > 8:  # so para laco: com teto baixo sobrava o NUMERO da linha, e a marca mudava com qualquer mod que pusesse linha antes (1250, 26/12)
@@ -141,8 +145,8 @@ class Jogo:
                     continue
             elif e["op"] in (177, 283):
                 p1, p2 = self.nome_de(QUEM.get(p2, ""), p1) if p1 else 0, p2 if p1 else 0
-            elif e["op"] == 83 and p2 > 400 and p2 in self.ids:  # projetil posto por mod (o jogo original vai ate 318): o numero muda a cada montagem, o nome nao
-                p2 = self.ids[p2]  # o 83 guarda o numero do PROJECTL.IDS; so o campo da habilidade soma 1 (01/01/2027)
+            elif e["op"] == 83:
+                p2 = self.barrado(p2)
             elif e["op"] == 328:
                 p2 = self.nome_de("splstate", p2)
                 p1 = 0 if e["esp"] == 1 else p1  # no modo 1 so conta o estado

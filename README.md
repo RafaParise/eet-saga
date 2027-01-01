@@ -16,9 +16,9 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 148 | 44,7% |
 | 🧪 Provado em cópia | 41 | 12,3% |
-| 🔨 Em andamento | 135 | 40,7% |
+| 🔨 Em andamento | 134 | 40,4% |
 | 📋 Na fila | 4 | 1,2% |
-| 💬 Aguarda decisão | 3 | 0,9% |
+| 💬 Aguarda decisão | 4 | 1,2% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 85 ideias guardadas para a versão 2 e 5 pedidos encerrados.
 
@@ -536,7 +536,7 @@ Ainda sem lugar nas seções acima.
 - P411 🔨 Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar | resposta 4 de 01/01/2027
 - P412 🔨 Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos e cabem no lugar e na história | resposta 5 de 01/01/2027
 - P413 ➖ Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | resposta 7 de 01/01/2027
-- P414 🔨 Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | resposta 9 de 01/01/2027
+- P414 💬 Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | resposta 9 de 01/01/2027
 - P415 🔨 Olhos acesos mais brilhantes e evidentes, como os da Caelar, nos seis e em qualquer personagem que tenha | resposta 11, foto A, de 01/01/2027
 - P416 💡 VERSÃO 2: modelo único para cada um dos seis, parecido com o retrato (Valkyrja com o nariz e as sardas dela; Bodil com presas e dreads de fios vermelhos; Elowen com o galho na cabeça; roupas do retrato), em opções por classe (guerreiro, mago, clérigo, ladrão, bardo para o Rafael e assim por diante) para ele escolher | resposta 11 de 01/01/2027
 - P417 ➖ Comando terminais com o visual do painel de telemetria do celular (barrinhas, elementos do Univo) e os dados dele gravados no banco da telemetria | resposta 12 de 01/01/2027
@@ -553,6 +553,11 @@ Ainda sem lugar nas seções acima.
 - Componente 2850: Carregar outro jogo, ou continuar o último, esquece as aparências e os talentos que ficaram por entregar no jogo de antes
 - Componente 2860: Descrições de classe e de raça iguais em todos os jogos da saga (Baldur's Gate 1 e Dragonspear mostravam as regras antigas)
 - Componente 2865: Escultura de feitiço só com magia que muda, descrição da Queimadura Solar e do Fogo das Fadas, e a Cadeia de Raios dos druidas barrada pela resistência à magia
+- Componente 2870: Um pacote só para cada resistência, imunidade ou traço: as cópias iguais saem, e cada traço de raça fica separado
+- Componente 2880: O hobgoblin e o kobold que o mago chama seguem lutando quando as flechas acabam
+- Componente 2890: Figura certa em poderes que apareciam sem imagem, o título de classe do Montaron completo e a Vigilância da Astrid contra o sono certo
+- Componente 2900: Levantar os Mortos e Ressurreição voltam a funcionar na equipe dentro do Icewind Dale
+- Componente 2920: O item do Norte comprado some das outras lojas, a queda do paladino e do patrulheiro segue a regra do livro, e o diário da saga abre também na interface clássica
 
 # Por dentro do projeto
 
@@ -567,9 +572,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 421 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 241 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 246 componentes, um a um |
 
-Em números: 1409 programas em Python e 4342 testes automáticos.
+Em números: 1422 programas em Python e 4418 testes automáticos.
 
 ## Como o trabalho é conferido
 

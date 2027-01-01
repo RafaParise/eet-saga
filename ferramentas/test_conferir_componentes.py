@@ -32,6 +32,14 @@ def test_tabela_do_mod_compara_celula_e_nao_espaco():
     assert f(J({"x.2da": d2("A B", "1 2 4")}, {"m/x.2da": d2("A B", "1 2 3")}))
 
 
+def test_sabedoria_vale_a_do_mod_ou_a_do_livro_inteira():
+    mod = [f"{n} 3 2 1 2 0 0 0" for n in range(18, 26)]
+    livro = {19: "3 2 2 1 0 0 0", 20: "3 3 2 2 0 0 0", 21: "3 3 3 2 1 0 0", 22: "3 3 3 3 2 0 0", 23: "4 3 3 3 2 1 0", 24: "4 3 3 3 3 2 0", 25: "4 3 3 3 3 3 1"}
+    novo = mod[:1] + [f"{n} {v}" for n, v in livro.items()]
+    f = lambda ls: c.sabedoria(J({"mxsplwis.2da": d2("1 2 3 4 5 6 7", *ls)}, {"cdtweaks/2da/mxsplwis.2da": d2("1 2 3 4 5 6 7", *mod)}))  # noqa: E731
+    assert f(mod) == [] and f(novo) == [] and f(novo[:-1] + mod[-1:]) and f(["18 9 9 9 9 9 9 9", *novo[1:]])
+
+
 def test_ladrao_aceita_o_laco_da_tela_nova_e_reprova_o_clique_simples():
     pts = {"thiefskl.2da": d2("START_POINTS LEVEL_POINTS", "THIEF 40 25")}
     laco = "for i = 1, 5 do createCharScreen:OnThiefSkillPlusMinusButtonClick(v.id, cellNumber == 2) end"

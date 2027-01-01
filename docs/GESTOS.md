@@ -19,6 +19,7 @@ Lido no executável em 29/12/2026 (`ghidra-decompila PROJETO NOME SAIDA ENDERECO
 - 16 direções (as novas têm 9 e o resto é espelho): o lado direito tem desenho próprio, nos arquivos terminados em `E`. Direção ímpar só existe andando, no `W2`. Grupos do `G1`: 0 anda, 1 e 3 em guarda, 2 parado, 5 dano, 6 e 7 queda.
 - De costas e do lado direito, o escudo fica atrás do corpo. O `GD` deles tem 32 ciclos.
 - A conta de quadros sai do corpo, não da arma: o mangual e a funda antigos (`F2`, `FS`) têm outra. 1688 de 1692 arquivos de corpo batem com o elmo; os outros 4 são do Elminster.
+- **O quadro do motor passa do fim do movimento durante um gesto** (39 num movimento de 26, medido em partida em 01/01/2027). O motor não mostra isso no corpo, mas na fila do `GD` o número seguinte já é o movimento vizinho: a arma guardada pulava 14 pontos por um tique. `ate_o_fim`, em `gestos.c`, prende o quadro ao último. A foto quase nunca pega um tique: julgar pelo diário.
 
 ## Distância das costas
 Medida em cada conjunto (`Fonte.dorso`, a mediana dos corpos que o usam): vai de 0,05 da altura da cabeça (mulher humana) a 0,39 (anão antigo). O número único servia ao anão novo, e na elfa e no humano a espada flutuava longe das costas (visto em partida em 29/12).
@@ -52,6 +53,10 @@ A lâmina do machado comum é branca e, no corpo baixo, parece um remendo da rou
 - Fala do Rafael: "deve ficar flutuando em baixo do feitiço". Primeira versão: na mão, de perfil, tapado pelo brilho (`p357/c`). Agora: aberto para quem olha a tela, maior (20 pontos, ciclo 16 do desenho), embaixo do brilho e, com a pessoa de costas, ao lado dela.
 - O brilho do motor fica à mesma altura do chão em corpo alto e baixo (33 pontos; de costas, 50): o lugar é fixo por direção (`EMBAIXO`), sem depender da mão. Medido em `p357/c` (humano) e `p357/d` (anão).
 - Ele some quando a ação da pessoa muda, e não só quando a pose acaba: em `p357/d`, no anão, a magia da memória começou colada na anterior e herdou o pergaminho.
+- **Brilhos que descem até o pé (01/01/2027):** o pergaminho era tapado pelo anel amarelo do brilho 9 e pela nuvem do 13 (palavra 0x22 da magia), que chegam à altura do pé. Nesses dois ele desce 28 pontos (`DESCE`, lido da própria magia ao começar o movimento). O 10, o 11, o 12 e o 14 já o deixavam ver e não mudaram.
+- **Ele some ao ser lido.** Fonte: *Dungeon Master's Guide* da 2ª edição, "Use of Scroll Spells": "the writing completely and permanently disappears from the scroll" (https://adnd2e.fandom.com/wiki/Scrolls_(DMG), transcrição; falta conferir a página no livro impresso).
+- **Quem lê:** provado com mago, sacerdote (`sppr203c`) e ladrão (`uvliber`).
+- **Seis não mostram pergaminho flutuando,** porque saem na hora, sem conjuração: `scrl07`, `scrl08`, `scrl09`, `scrl5w`, `scrl5y` e `scrl6s`. Neles só aparece a pose de ler.
 
 ## Arremesso (P298 e P347), lido no executável em 29/12
 - `CItem::Equip` passa ao `EquipWeapon` os seis números do ataque (+0x2C): cima, revés, estocada, flecha, virote, bala. **Os três primeiros em zero = o corpo faz pose de arco, besta ou funda e a arma não aparece na mão.** Assim vinham 25 armas jogadas do jogo (17 com desenho: 14 adagas e 3 machados), todas com a marca de bala.
@@ -73,7 +78,7 @@ A lâmina do machado comum é branca e, no corpo baixo, parece um remendo da rou
 - **De onde se lê:** magia em curso em `sprite+0x4ac8` (`CSpell`: +0 recurso, +8 nome), `GetCasterType` 0x2b9f50, `GetNotUsableBy` 0x2b9df0, `GetSchool` 0x2ba1f0; classe em `sprite+0x3b`.
 - **Conferir:** `gestos_de_conjurar.py conferir JOGO` pergunta ao próprio C e cobre 100% das magias e dos corpos. Ver: `gestos_de_conjurar.py folha`, e em partida `provar_gestos.py --conjurar`.
 
-Notação: `G:A-B` quadros A a B do grupo G do `CA` (8 = `SA`, 9 = `SX`); `/N` cada um dura N tiques; `G:A*N` parado; `‖` repete daí em diante (no código é `|`).
+Notação: `G:A-B` quadros A a B do grupo G do `CA` (8 = `SA`, 9 = `SX`, 10 = `G19`, 11 = `A5`); `/N` cada um dura N tiques; `G:A*N` parado; `‖` repete daí em diante (no código é `|`).
 
 | gesto | conjurar, corpo novo | lançar | conjurar, corpo antigo | lançar |
 |---|---|---|---|---|
@@ -125,13 +130,14 @@ Notação: `G:A-B` quadros A a B do grupo G do `CA` (8 = `SA`, 9 = `SX`); `/N` c
 ## Ofícios (P352 a P355), escritos em 30/12
 - **O que o motor faz:** nada no corpo. `PickPockets` 0x445340, `RemoveTraps` 0x4464a0, `PickLock` 0x4481d0, `UseContainer` (embutida na `ExecuteAction`; o gancho fica na `CGameContainer::OpenContainer` 0x19be90, que recebe `sprite+0x30`), `UseDoor` 0x41d9c0 e `Hide` 0x444d10 decidem num instante e a pessoa fica parada. Procurar armadilha e achar ilusão são um modo só (`sprite+0x3a11` = 2; 1 canção, 3 furtivo, 4 expulsar, 5 dança), que o `CheckModal` 0x42d630 resolve uma vez a cada 100 tiques, quando o relógio e o número da pessoa coincidem na centena.
 - **O que foi feito:** um gesto por ofício (`gestos.c`, tabela `OFICIO`), só no desenho. Furtar, desarmar, abrir fechadura, abrir porta, mexer num baú e esconder-se começam quando a função do motor responde que acabou (com sucesso ou não): chance, tempo e som são os dele. Os modos começam na mesma batida do motor e só em quem está parado. Quem sabe procurar armadilha e achar ilusão alterna os dois, uma rodada cada. Andar, golpear, levar dano ou conjurar tiram o gesto na hora.
-- **Furtar animal:** decide-se pela ficha do alvo (`GENERAL.IDS`, 2 = animal): o ladrão se abaixa.
+- **Furtar animal:** decide-se pela ficha do alvo (`GENERAL.IDS`, 2 = animal): o ladrão se abaixa. Refeito em 01/01/2027, porque na folha ele ficava em pé. Dois grupos novos na lista, só deste ofício: 10 = `G19`, ciclos 81 em diante (o começo da queda: nos quadros 2 e 3 ele está de joelhos com a mão à frente; do 4 em diante cai, e não se usa) e 11 = `A5` (a estocada do corpo antigo, que sem arma na mão é alguém curvado de braço estendido). Trinta e dois corpos novos (`Y09W` a `Y16B`) têm os onze grupos num `G1` só, e de lá sai a mesma pose.
+- **Arma ao furtar animal:** no corpo novo ela acompanha o corpo nas costas ou na cintura, porque a fila do `GD` já tem esses quadros. No antigo o `A5` não está na fila, e a arma e o escudo somem durante o gesto (28 tiques, menos de dois segundos).
 - **Sopro:** a magia que se chama "sopro" no jogo está em `uvsopro.txt`, gerado por programa (`gestos.py`, `sopros`): 33 em 30/12, entre elas as seis do discípulo de dragão. Enche o peito enquanto dura o tempo de conjurar e se inclina no lançamento. Só o corpo muda: o projétil é o do motor.
 - **Fonte:** os livros não descrevem movimento nenhum destes. As poses são nossa escolha.
 - **Provado em partida (30/12):** `provar_gestos.py --oficios`, três corpos (0x6300, 0x6302, 0x6210), com as cinco bibliotecas ligadas: os quinze gestos no diário e nas folhas de foto. Porta, baú e dança só pelo clique do mouse, porque nenhuma ação de roteiro os começa.
 - **Gancho morto:** uma função pode existir no executável sem ninguém a chamar, quando o compilador a copia para dentro de quem a usa. Foi o caso da `UseContainer`. O `test_bibliotecas.py` reprova todo gancho de entrada sem chamada nem tabela.
 - **Limite:** ao arrombar e ao entregar por ordem de roteiro, a pessoa não se vira para o alvo; o motor não a vira, e o gesto só mexe no desenho.
-- **Corpo antigo:** não tem pose agachada em `CA`, `SA` nem `SX`; ali ele se inclina.
+- **Corpo antigo:** não há pose de joelhos em arquivo nenhum. Medido em 01/01/2027 nos 166 com figura, de frente: a mais baixa de todas (`CA`, `SA`, `SX`, `A1` a `A9`) é sempre a do `A5`. Ao furtar animal ele dobra os joelhos e se curva (`A5`, uns 20% mais baixo de frente); visto de costas, quase não se vê a diferença de altura, só a inclinação. É limite do desenho original. Todos têm o `A5` e o `A5E`, e todo elmo também.
 - **Conferir:** `gestos_de_conjurar.py conferir JOGO` (todo quadro existe em todo corpo jogável; distância mínima entre dois ofícios 0,08 no corpo novo e 0,05 no antigo). Ver: `folha --oficios`, e em partida `provar_gestos.py --oficios todos`.
 
 - **Funções divididas:** `virtude.c` (furto), `desarme.c` (armadilha) e `pericias.c` (esconder-se) também trocam funções destas, e só entram se acharem os bytes do motor. A `gestos.c` troca as dela no primeiro tique do jogo e chama a que já estiver lá (`entra_tarde`); um teste reprova disputa nova.
@@ -147,7 +153,7 @@ Notação: `G:A-B` quadros A a B do grupo G do `CA` (8 = `SA`, 9 = `SX`); `/N` c
 | desarma | 8:0*2 8:2*5 8:3*4 8:2*5 8:3*4 8:2*5 8:3*4 8:2*5 8:0*2 | 5:3*4 0:3*4 5:3*5 0:3*4 5:3*5 0:3*4 |
 | abre fechadura | 1:1*2 0:10*6 0:12*4 0:14*6 0:12*4 0:10*6 0:12*4 1:1*2 | 0:0*6 1:1*4 0:0*6 1:1*4 0:0*6 1:1*4 |
 | furta | 1:1*2 1:4*3 1:3*9 1:4*3 0:8*5 1:1*2 | 1:1*3 1:2*3 0:3*9 1:1*5 |
-| furta animal | 1:7*2 1:5*12 1:6*8 1:5*4 1:7*2 | 8:0*2 8:2*3 8:3*14 8:2*3 8:0*2 |
+| furta animal | 10:0*2 10:1*2 10:2*3 10:3*14 10:2*3 10:1*2 10:0*2 | 11:0*2 11:2*2 11:3*5 11:5*5 11:3*5 11:5*4 11:2*3 11:0*2 |
 | mexe no bau | 9:11*2 9:12*4 0:12*8 9:12*4 0:12*7 | 1:2*2 1:3*5 0:0*5 1:3*5 0:0*5 |
 | abre porta | 8:3*2 8:4*9 8:5*3 | 1:1*3 0:7*10 1:1*2 |
 | esconde-se | 8:9*3 8:10*3 8:11*20 8:10*3 | 1:1*8 8:0*18 1:1*4 |

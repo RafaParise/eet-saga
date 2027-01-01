@@ -2081,6 +2081,43 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/acertos_da_zero/lista.tph~ @3
 
 INCLUDE ~univo_eet/lib/acertos_da_zero.tph~
 
+// P390 (01/01/2027): um pacote so por resistencia, imunidade ou traco, e um traco por pacote nas racas. A pasta nasce na instalacao (enxuga_pacotes.py gerar), depois de todos os que mexem em feitico, ficha ou tabela. Confere: pacotes_de_resistencia.py JOGO e enxuga_pacotes.py conferir JOGO; antes e depois: soma_pacotes.py
+BEGIN @1698 DESIGNATED 2870 LABEL ~univo_eet-um-pacote-por-traco~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/enxuga_pacotes/enxuga.tph~ @3
+
+INCLUDE ~univo_eet/enxuga_pacotes/enxuga.tph~
+
+// P154 (telemetria, 01/01/2027): criatura chamada com 0 ataques na ficha parava de lutar quando a flecha acabava. A lista nasce na instalacao (sem_flecha.py montar), depois dos que trocam nome de ficha (2750, 2870). Confere: sem_flecha.py JOGO. Prova: provar_sem_flecha.py COPIA DESTINO
+BEGIN @1699 DESIGNATED 2880 LABEL ~univo_eet-sem-flecha~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/sem_flecha/lista.tph~ @3
+
+INCLUDE ~univo_eet/lib/sem_flecha.tph~
+
+// P138, P139 e P370 (telemetria, 01/01/2027): figura de poder que o jogo nao tem, o kit do Montaron fora de duas tabelas e a Vigilancia da Astrid barrando a sombra errada, na montagem que ja tinha o 2190, o 2730 e o 2740. Na nova nao muda nada. Depois do 2870, que junta feiticos. Confere: acertos_tardios.py JOGO
+BEGIN @1700 DESIGNATED 2890 LABEL ~univo_eet-acertos-tardios~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/acertos_tardios/lista.tph~ @3
+
+INCLUDE ~univo_eet/lib/acertos_tardios.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P283 (univo-core, 01/01/2027): no Icewind Dale ninguem se levantava dos mortos, e a Bodil perdia o 236. Depois do 2740. Mexe no baldur.bcs e no bdbaldur.bcs. Confere: vale_levanta.py JOGO
+BEGIN @1704 DESIGNATED 2900 LABEL ~univo_eet-vale-levanta~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~baldur.bcs~ AND FILE_EXISTS_IN_GAME ~bdbaldur.bcs~ @3
+
+INCLUDE ~univo_eet/lib/vale_levanta.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P89, P289 e P401 (telemetria, 01/01/2027): o que mudou no 1760, no 1970 e no 2200 depois de instalados, na montagem que ja os tinha. Na nova nao muda nada. Depois do 2900, que tambem mexe no baldur.bcs. Confere: por_cima.py JOGO
+BEGIN @1750 DESIGNATED 2920 LABEL ~univo_eet-por-cima~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/por_cima/lista.tph~ @3
+
+INCLUDE ~univo_eet/lib/por_cima.tph~
+
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~

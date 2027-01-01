@@ -94,6 +94,7 @@ OUTER_PATCH ~0123456789ABCDEF~ BEGIN READ_ASCII uv_alto uv_h1 (1) READ_ASCII uv_
 OUTER_SET uv_texto = RESOLVE_STR_REF(@1681)
 APPEND ~kitlist.2da~ ~%uv_kit% UVMONT %uv_baixo% %uv_misto% %uv_texto% CLABUVMO %uv_pericias% 0x00004000 4 0x000040%uv_h1%%uv_h2%~
 APPEND ~kit.ids~ ~0x40%uv_h1%%uv_h2% UVMONT~
+INCLUDE ~univo_eet/lib/kit_do_montaron.tph~ // as duas que faltavam (P139, 01/01/2027); o 2890 usa a mesma
 
 // 2. o poder da Aerie: por 3 rodadas, as marcas que o proprio jogo olha antes de a Teia (132) e o Emaranhar (133) prenderem alguem
 COPY_EXISTING ~uvpasso.spl~ ~override/uvtaer.spl~

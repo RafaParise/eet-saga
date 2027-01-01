@@ -1,0 +1,89 @@
+// por_cima.tph - P89, P289 e P401 (telemetria, 01/01/2027), componente 2920: o que mudou no 1760, no 1970 e no 2200 depois de instalados, sem refazer o que veio depois deles
+// Numa montagem nova os tres ja saem certos da origem, a lista vem vazia e aqui nada muda. Duas vezes da no mesmo. Confere: por_cima.py JOGO
+// A lista, os roteiros do Norte e a parte 5 do virtude.tph sao tirados do proprio mod na hora (por_cima.py montar COPIA univo_eet/por_cima): nenhum texto deles esta repetido aqui.
+// Corta pelos bytes do roteiro compilado, sem descompilar: o bloco dos outros nao passa por conversao. Fora do esperado, PARA com erro.
+
+// 1. Areas do Norte (1970): os blocos dele sao os primeiros do roteiro. Saem os velhos, entram os novos no mesmo lugar.
+DEFINE_ACTION_FUNCTION uv_cima_area INT_VAR velho = 0 tudo = 0 STR_VAR area = ~~ BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%area%.bcs~ BEGIN FAIL ~por_cima: falta o roteiro %area%~ END
+  OUTER_SET uv_cortou = 0
+  COPY_EXISTING ~%area%.bcs~ ~override~
+    COUNT_REGEXP_INSTANCES ~^[0-9]+ 98 [01] 0 0 "GLOBALUVJ~ uv_98
+    PATCH_IF uv_98 = 0 BEGIN
+      SET uv_f = tudo ? BUFFER_LENGTH : RINDEX_BUFFER(~"GLOBALUV\(NORTE[0-9]\|J[0-9][0-9][0-9]\)"~)
+      PATCH_IF uv_f < 0 BEGIN PATCH_FAIL ~por_cima: %area% sem nenhum bloco do Norte~ END
+      SET uv_f = tudo ? BUFFER_LENGTH - 3 : INDEX_BUFFER(~^RS%LNL%CR%LNL%~ uv_f) + 6
+      READ_ASCII 0 uv_cabeca (3)
+      PATCH_IF NOT ~%uv_cabeca%~ STR_EQ ~SC%LNL%~ OR uv_f < 9 BEGIN PATCH_FAIL ~por_cima: %area% com outro formato~ END
+      READ_ASCII 3 uv_trecho (uv_f - 3)
+      INNER_PATCH ~%uv_trecho%~ BEGIN COUNT_REGEXP_INSTANCES ~^CR%LNL%CO%LNL%~ uv_n END
+      PATCH_IF uv_n != velho BEGIN PATCH_FAIL ~por_cima: %area% com %uv_n% blocos do Norte no alto, esperava %velho%~ END
+      DELETE_BYTES 3 (uv_f - 3)
+      SET uv_cortou = 1
+    END
+  BUT_ONLY
+  ACTION_IF uv_cortou BEGIN EXTEND_TOP ~%area%.bcs~ ~univo_eet/por_cima/%area%.baf~ END
+END
+
+// 2. Conta de virtude (2200): os 23 blocos dela ficam juntos no meio do roteiro de cada campanha. Saem, a parte 5 do virtude.tph poe os novos no alto, e eles descem para o lugar de onde os velhos sairam
+DEFINE_ACTION_MACRO uv_cima_virtude BEGIN
+  ACTION_CLEAR_ARRAY uv_onde
+  ACTION_CLEAR_ARRAY uv_tam
+  ACTION_FOR_EACH uv_rot IN baldur baldur25 bdbaldur BEGIN
+    COPY_EXISTING ~%uv_rot%.bcs~ ~override~
+      SET uv_ja = INDEX_BUFFER(~"GLOBALUVVIRTE"~)
+      PATCH_IF uv_ja < 0 BEGIN
+        SET uv_a = INDEX_BUFFER(~"GLOBALUVVIRT0"~)
+        SET uv_f = RINDEX_BUFFER(~"GLOBALUVVIRTQ"~)
+        PATCH_IF uv_a < 0 OR uv_f < uv_a BEGIN PATCH_FAIL ~por_cima: %uv_rot% sem a conta de virtude~ END
+        SET uv_a = RINDEX_BUFFER(~^CR%LNL%CO%LNL%~ uv_a)
+        SET uv_f = INDEX_BUFFER(~^RS%LNL%CR%LNL%~ uv_f) + 6
+        READ_ASCII uv_a uv_trecho (uv_f - uv_a)
+        INNER_PATCH ~%uv_trecho%~ BEGIN COUNT_REGEXP_INSTANCES ~^CR%LNL%CO%LNL%~ uv_n END
+        PATCH_IF uv_n != 23 BEGIN PATCH_FAIL ~por_cima: %uv_rot% com %uv_n% blocos da virtude, esperava 23~ END
+        DELETE_BYTES uv_a (uv_f - uv_a)
+        COUNT_REGEXP_INSTANCES ~"GLOBALUVVIRT[0VMDFQPW]"~ uv_n
+        PATCH_IF uv_n != 0 BEGIN PATCH_FAIL ~por_cima: %uv_rot% tem bloco da virtude fora do lugar~ END
+        SET $uv_onde(~%uv_rot%~) = uv_a
+        SET $uv_tam(~%uv_rot%~) = BUFFER_LENGTH
+      END
+    BUT_ONLY
+  END
+  INCLUDE ~univo_eet/por_cima/virtude_parte5.tph~
+  ACTION_PHP_EACH uv_onde AS uv_rot => uv_a BEGIN
+    OUTER_SET uv_t = $uv_tam(~%uv_rot%~)
+    COPY_EXISTING ~%uv_rot%.bcs~ ~override~
+      SET uv_n = BUFFER_LENGTH - uv_t
+      PATCH_IF uv_n < 9 BEGIN PATCH_FAIL ~por_cima: os blocos novos da virtude nao entraram no %uv_rot%~ END
+      READ_ASCII 3 uv_trecho (uv_n)
+      DELETE_BYTES 3 uv_n
+      INSERT_BYTES uv_a uv_n
+      WRITE_ASCIIE uv_a ~%uv_trecho%~
+    BUT_ONLY
+  END
+END
+
+// 3. A tela: a linha da queda (2200), que nasce ligada, e a janela do livro para a interface classica (1760)
+DEFINE_ACTION_MACRO uv_cima_queda BEGIN
+  INCLUDE ~univo_eet/por_cima/queda.tph~
+  COPY_EXISTING ~ui.menu~ ~override~
+    COUNT_REGEXP_INSTANCES ~'Queda do Titulo', [01]},~ uv_n
+    PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~por_cima: ui.menu com %uv_n% linhas da queda do titulo, esperava 1~ END
+    SET uv_a = INDEX_BUFFER(~{'Queda do Paladino e do Patrulheiro'~)
+    SET uv_f = INDEX_BUFFER(~'Queda do Titulo', [01]},~)
+    SET uv_q = INDEX_BUFFER(~[%WNL%]~ uv_a)
+    PATCH_IF uv_a < 0 OR uv_f < uv_a OR uv_q < uv_f BEGIN PATCH_FAIL ~por_cima: a linha da queda do titulo mudou de forma~ END
+    SET uv_f = uv_f + 22
+    DELETE_BYTES uv_a (uv_f - uv_a)
+    INSERT_BYTES uv_a (STRING_LENGTH ~%uv_queda%~)
+    WRITE_ASCIIE uv_a ~%uv_queda%~
+  BUT_ONLY
+END
+DEFINE_ACTION_MACRO uv_cima_janela BEGIN
+  COPY_EXISTING ~ui.menu~ ~override~
+    COUNT_REGEXP_INSTANCES ~UV_LIVRO_ESCURO~ uv_n
+    PATCH_IF uv_n = 0 BEGIN APPEND_FILE TEXT ~univo_eet/lib/livrosescuro.menu~ END
+  BUT_ONLY
+END
+
+INCLUDE ~univo_eet/por_cima/lista.tph~

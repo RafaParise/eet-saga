@@ -1,0 +1,17 @@
+// vale_levanta.tph - P283 (univo-core, 01/01/2027): no Icewind Dale ninguem da equipe se levantava dos mortos. Prova: provar_levanta_onde.py (univo-core) e vale_levanta.py JOGO
+// O bloco do Icewind Dale comprado que zera o SPECIFIC dos seis corre fora de combate enquanto algum deles nao tem NONE. Com um morto ele corre sem parar, e a ficha refeita deixa de ser
+// "morto" para a Levantar os Mortos (a splprot pede GENERAL 3). O mesmo bloco apagava o 236 da Bodil (2740), dado uma vez so: no Vale o Desafio da Tribo deixava de poupa-la.
+// Aqui ele vira seis, um por pessoa: so mexe em quem esta de pe, e nunca no 236. E a Bodil que ja o perdeu num save o recebe de volta.
+// Os tres roteiros do mundo tem o bloco: baldur, baldur25 (Trono de Bhaal) e bdbaldur (Dragonspear).
+ACTION_FOR_EACH uv_mundo IN baldur baldur25 bdbaldur BEGIN
+  ACTION_IF NOT FILE_CONTAINS_EVALUATED (~%uv_mundo%.bcs~ ~UV_VALE_LEVANTA~) BEGIN
+    COPY_EXISTING ~%uv_mundo%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES ~CombatCounter(0)[%TAB%%WNL% ]+OR(6)[%TAB%%WNL% ]+!Specifics(Player1,NONE)~ uv_n
+        PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~vale_levanta.tph: esperava 1 bloco do SPECIFIC no %uv_mundo%, achei %uv_n%~ END
+        REPLACE_TEXTUALLY ~CombatCounter(0)\([%TAB%%WNL% ]+OR(6)[%TAB%%WNL% ]+!Specifics(Player1,NONE)\)~ ~Global("UV_VALE_LEVANTA","GLOBAL",-1) CombatCounter(0)\1~
+      END
+    BUT_ONLY
+    EXTEND_TOP ~%uv_mundo%.bcs~ ~univo_eet/lib/vale_levanta.baf~
+  END
+END

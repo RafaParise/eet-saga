@@ -4,66 +4,136 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Passada_por_cima.sh: os que faltam na zero, com textos, retratos, grafia e leituras; a marca exige 2870 a 2920
+- Merge branch 'main' into junta-final
+- 2920: teste nas duas ordens com o 2900, que põe blocos no alto dos três roteiros
+- Merge branch 'junta-final' into trab-tel-visao
+- Partidas_por_cima.sh executável
+- P89, P289 e P401: componente 2920, o que mudou no 1760, no 1970 e no 2200 por cima, sem refazer o resto; leitura na bateria e as duas partidas prontas
 - Test_poderes_de_criaturas numa copia de antes do conserto: na congelada era pulado
 - Testes sem a _prova-poderes
+- Merge commit '1b20b8b' into junta-final
+- P283: o 2900 cobre também o baldur25.bcs (Trono de Bhaal), que tem o mesmo bloco; o conferidor olha os três
 - 11 GB livres
 - Ele aprovou: Cadeia de Raios pelo livro e os rascunhos do PC Linux; rascunhos conferidos, com saves dentro
 - P411: fala do Oswald aprovada pelo Rafael
+- Merge commit '42e64b2' (P283) into junta-final: componente 2900, no Icewind Dale a equipe volta a se levantar dos mortos
 - Testes de verdade; P283 refeito como 2900
+- P419: recrutáveis ligados na montagem e nas leituras; P410 a P420 com prova ou motivo escrito
+- Merge commit '16d8160' into junta-final
+- Junta junta-final no trab-tel-visao: a mesma régua do efeito 83, com o teste daqui e os motivos de la
+- Merge commit '83d969d' into junta-final
+- Poderes_de_classe: o efeito 83 guarda o número do PROJECTL.IDS sem somar 1; as marcas de três poderes com o nome certo do projétil
+- Merge commit '131e81b' into junta-final
+- P355: a arma guardada não sai mais do corpo quando o quadro do motor passa do fim do movimento (ate_o_fim); P357: brilho 15 visto sozinho, pergaminho visivel
 - P283 com causa; correção sobre a Cadeia de Raios
+- P283: componente 2900, no Icewind Dale a equipe volta a se levantar dos mortos, e a Bodil guarda o 236
+- Testar_tudo: os testes dos scripts rodam de verdade (395 dos 529 saiam 0 sem executar nada); dois testes velhos desde o P401 e uma função repetida consertados
 - Zero: nomes de antes do 2865 nas reguas, motivos com fonte (a Cadeia de Raios do druida muda o original: Player's Handbook, cap. 9), fala curta meio traduzida
+- P309 e P321: 0 obrigatório e 0 morto na leva 21; a bateria reprova sem a conta pesada ou com ela de outra montagem; prazo medido; a prova da queda (P401) entra na lista
 - P421: documento para o Rafael ler vai para ~/Documentos, em Word (para_ler.py); a fala do Oswald esta la
 - 80 leituras da zero em 0
 - P411: fala do Oswald escrita, para o Rafael ler; não instalada
+- Merge commit '8efc96b' into junta-final
+- Merge branch 'main' into junta-final: componente 2865
 - Componente 2865: janelas da Escultura, descrição da Queimadura Solar e do Fogo das Fadas, Cadeia de Raios dos druidas com resistência a magia (P138, P84, P319)
+- P419: retrato pequeno de todo recrutável na proporção da barra (retratos_recrutaveis.py); 236 fichas, só os 8 bytes do campo, provado em espelho da leva 21
 - Reguas pelo nome, não pelo número (a linha da dificuldade e 224 na montagem do zero); 76 textos misturados repostos na zero, iguais aos da leva 21
+- P419: a prova chega à tela de carregar (dois cliques na confirmação); foto de salvar e carregar conferida
 - FALAS em dia: ele concorda com a regra de nunca contrariar os livros (P420, P413, P418)
 - Instalar_mods: traduzir antes de corrigir (66 textos misturados na zero); P420 diz que edição vale; canção sem imunidade a medo
 - FALAS em dia
 - P413 fechado: Elowen sem repelir mortos-vivos, pela regra do livro
 - P420: nunca contrariar as regras; Astrid pelo talento, Elowen volta a esperar
+- P309 e P321: a conta da equipe com itens dividida por momento, no modo pesadas; prazo estourado e sem resultado, dito pelo momento. P138 e P139 fechados com o 2890 na leva 21
 - Troca do título 38 de 38
+- P419: os retratos dos seis certos em toda tela (quem sai, importar, salvar e carregar), com prova em partida
 - P397: fila do notebook e do celular reposta com trabalho do EET
 - Aviso cru consertado
+- P401: o aviso da queda sem número (a foto mostrou o nome da variavel cru)
 - Elowen sim (P413); Astrid e os mortos-vivos respondida com fonte
 - P414: os três cuidados para a canção não somar com a do jogo
+- QUEM-CAI pela regra do livro: o nível fica, a experiência se ajusta
+- Prova da queda em partida
 - As 12 respostas do Rafael: P410 a P417, cena do Luth com a Bodil aprovada, corte da versão 1 em dia
 - Índice das quedas
+- Merge commit 'e2e329f' into junta-final
+- Kit_do_montaron: o comentário diz o que a thiefscl e
+- Merge commit '2c502b0' into junta-final
+- Livro de regras: as decisões do Rafael saem do gerador, e o --md não as apaga mais
 - 2750: a sombra UVDnnn se decide pelo dono, não pelo número, que muda a cada montagem (a zero parou nisso)
+- P138, P139 e P370: componente 2890, os acertos tardios (figura que não existe, kit do Montaron nas duas tabelas, Vigilância pelas sombras de sono desta montagem); o conferidor cobra também a sombra barrada sem ser sono
+- P276: a Sabedoria contra magia mental fica escrita para a versão 2 (corte do P409)
+- P409: as medidas dos criterios entram na bateria, com teste; P139 kit do Montaron na CLASTEXT e na THIEFSCL; P138 figura que não existe; P332 e P168 eram a régua
+- Medir_criterios_v1.sh executável
+- P409: os 24 criterios da versão 1 medidos um a um na leva 21; 11 medidas fora de toda bateria
+- P289: a criatura so marca 98; quem tira da loja e o roteiro da area (falta a partida)
+- Final: le itens sem espaço e cores que fecham o jogo
+- P401: a prova do caído conta os 110% de experiência do Humano; 10 de 10
+- Desfaz 7819cfa (P289): tirar antes de marcar faz a criatura recomeçar o bloco para sempre, e as lojas não recebem o resto
 - Aprovacoes do P374, da Astrid e dos prazos conferidas no historico
+- P401: a prova do caído entra na bateria das regras
 - Guardar_pedidos: commit numa árvore de ramo também vai para o pacote dos dois discos
+- P289: o comprado saia da conta mas não da loja; tirar antes de marcar o 99 (o bloco final trocava a fila da criatura)
 - P409: corte da versão 1 separado por programa; o que o git não leva também vai para os dois discos
 - P409: corte da versão 1, opção A (fala e4ac9b03); perguntas pendentes juntas
+- Junta: 2870 antes do 2880, e a linha das saidas inteira
+- Junta caídos, pc-gestos, pacotes e trab-tel-visao, para a main depois da marca zero-pronta
+- Merge branch 'pacotes' into junta-final
+- Merge branch 'pc-gestos' into junta-final
+- Merge branch 'caídos' into junta-final
 - Cores_que_fecham: 18 mil efeitos de cor lidos, nenhum com lugar ou gradiente que fecha o jogo
+- P401 e P333, no ramo: quem cai sobe pela tabela do guerreiro e o kit para de proibir item; a queda nasce ligada; o título so volta com a experiência paga. Falta a partida
 - P203 e P404 a P408: fala de 15h39 (qualquer classe, regras novas valem)
 - FALAS: registro em dia
 - Itens_sem_espaco: o que nenhum espaço aponta não cai do corpo, 0 de história; criação das racas diz NÃO MEDIDO em copia velha; P401 a P403 (caídos), queda do título aceita por ele
 - Recusa na hora e usa o save certo (P50)
 - Provar_descanso: com verba curta a lista que mistura quase nunca mistura; a prova calcula a chance antes de acusar (P239, P240)
+- P390: prova em partida das vagas de escolha, e as portas param de escrever o nome no painel
+- P355 e P357: quem furta animal se abaixa; o pergaminho desce nos brilhos 9 e 13
+- P154: componente 2880 (quem o mago chama segue lutando sem flecha) no ramo, com a lista gerada na instalação; P50: a Imoen no epilogo anda partindo do save do palácio, era a prova
 - P355 e P357: fotos olhadas, dois defeitos anotados
 - Falas em dia
+- P154: a lista de quem para sem flecha sai da copia na hora (sem_flecha.py montar), provado em partida: 5 contra 89 e 0 contra 34
+- P390: as leituras entendem o 2870 (portas das vagas, um pacote por traço), e a grafia do poder não separa mais o mesmo traço
+- P154: o hobgoblin e o kobold chamados seguem lutando sem flecha (sem_flecha.tph, ainda sem número de componente); juiz aperta; P35: Aerie recusada volta ao circo, provado
+- Provar_imoen_epilogo --recarga: parte do save do palácio, como quem joga o Siege inteiro; imoen_no_save.py diz onde esta cada IMOEN2 e quem levou a marca
 - P84: a montagem do zero não para mais nos arcos das racas que o 1070 ja pôs (são nossos)
+- Provar_aerie_recusada: espera mais do que as fases levam, com teste; FONTES: Imoen membro para também passando pelo palácio
+- Provar_imoen_epilogo: passa pelo palácio, que cria a Imoen nova; sem isso o caso membro parava por culpa da prova
 - Queda do controle da prova da quedas.so fechada
+- Junta a main (2850) no ramo dos pacotes
+- P390: componente 2870, um pacote por traço, com as leituras dele e a cadeia de nomes do 2750
 - P89: componente 2850 (carregar ou continuar outro jogo esquece o que ficou por entregar), provado em partida; P154: Invocação de Animal I diz 1 ou 2
+- P390 parte 2 (frente do notebook): juntar os pacotes repetidos e separar um traço por pacote nas racas; vaga reconhecida pelo menu que tira (inimigo predileto do patrulheiro) e ajuste de ladrão da raça
 - Provas: o convidado so obedece com o roteiro automatico ligado (convite-tela) e o bardo para de atirar antes do save; mapa dos pedidos em dia, P390 com 387 grupos por juntar
+- Provar_entrega_esquecida: a partida do Continuar espera mais do que as fases levam, com teste da conta
+- Merge branch 'main' into trab-tel-visao
 - P86: componente 2860, as descrições de classe e de raça do BG1 e do Dragonspear dizem a regra da saga (61 de 82 eram as velhas); regras_iguais.py na bateria; o fechar_zero põe 2850 e 2860 juntos
 - Descrições de classe sem a linha de lixo: o 2150 e o 2160 montavam o nome da variavel com uma uv_l que outro componente deixava na memória; teste contra o padrao (P19 P327 P329)
 - Provar_estados: o contador de golpes conta de novo (inimigo de fora se ve no save) e o bardo atira sem o modo de cantar, que igualava velho e novo (P391)
 - Provar_equipe: poder que a tabela do kit da na entrada e certo, na conta exata; a mais ou faltando reprova (P38 P39)
+- Provar_entrega_esquecida: o perfil da prova leva o nome do último save, sem ele o Continuar fica apagado
 - Demora da criação: faltava a grafia do override na copia; o fechar_zero passa a aplicar
 - As 14 reprovam a função que devolve nada ou vazio
 - Provar_volta_no_caminho: a novata não entra duas vezes e fofoca de outros dois não conta como resposta (P166)
 - Fechar_zero.sh: a marca traz a linha que a bateria das regras espera
 - Trocar_final.py: figura que foi para pacote e copia que nos tiramos não travam a troca; save que usa o que saiu trava
 - Fechar_zero.sh: da montagem acabada até a marca zero-pronta, com teste; onde_demora.sh: pilhas do motor durante uma espera
+- Provar_sem_flecha: espera em pedaços; desistia 1 s antes do fim
 - Leituras da leva 21 lidas: motivo das três Furias Animais iguais
 - 2830: os degraus da Névoa barram com o 318, sem procurar nome que não tem (a queda da aura); a conferência aceita os dois (P391, P400)
+- P89: componente 2850 (entrega esquecida) com leitura na bateria; o livro da saga escolhe a janela ao abrir, e reinstalar a interface não a troca
+- P89: a entrega esquecida vira arquivo próprio (entrega_esquecida.tph), que entra por cima de montagem pronta; miniatura nas três telas
+- Junta a main: area da prova sem inimigos sorteados
 - Provas na area aberta sem o roteiro dela: os inimigos sorteados (P239) punham lobos na cena do gênio e do bardo (P391)
+- P154: Invocação de Animal I diz 1 ou 2, como vem em partida; as outras três conferidas e certas
+- P89, P85: Continuar também esquece a entrega do jogo de antes (também na interface clássica); o diario da saga tem janela própria na interface clássica, com provas em partida na fila
 - Queda da lista de sons diagnosticada (motor)
 - Junta trab-tel-visao: carregar esquece o que ficou por entregar, filtro dos talentos, recusas de recrutável (P35, P151)
 - FONTES-SEM-USO: páginas da morte ja aplicadas
 - P35, P151: recusas_de_recrutavel.py diz quem some quando leva um não no convite; prova da Aerie recusada no circo
-- P324: placar solo no Legado registrado, criterio mantido; teste de batidas vindo das frentes
+- P324: placar solo no Legado registrado, critério mantido; teste de batidas vindo das frentes
 - Provas escolhem o mago e os arquivos pelo conteúdo, não pelo nome que o SCS sorteia (P391, P84)
 - Interface: carregar outro jogo esquece o que estava por entregar
 - Provar_final: sub-racas-texto so conta onde o 2460 esta posto
@@ -77,7 +147,6 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P391: a prova dos estados so conta golpe do gênio (um lobo bateu no alvo) e da tempo ao bardo
 - Bateria: plano de bolso, Imoen no epilogo, feitiços originais, animais e sem flecha
 - P166: a queda da fila suja so acontece carregando pelo console; o caso sai da bateria
-- Merge branch 'main' into trab-tel-visao
 - P176: Plano de Bolso volta depois da carga, provado; raio na Dynaheir fechado; ler_roteiro.py descompila sem escrever no jogo
 - P50, P176: Imoen chega pela porta do BD6000, sem salto depois; Plano de Bolso grava duas vezes na segunda visita
 - Ensaiar_geradores: apaga o clone mesmo com pasta so de leitura
@@ -494,9 +563,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Merge branch 'fada' into racas-junta
 - P355: mais 135 fichas de animal com a página do livro (311 de 411), e tesouro de toca separado do que o bicho leva no corpo
 - 2560: o traje que guerreiro nenhum veste fica como estava (Kensai que vira mago)
-- P341: componente 2560, voltam as proibicoes de kit que nove itens do BG1 perderam na fusao, e o Kensai não veste armadura nem escudo
+- P341: componente 2560, voltam as proibições de kit que nove itens do BG1 perderam na fusao, e o Kensai não veste armadura nem escudo
 - Merge branch 'trab-mau' into trab-armas-equipe
-- P341: conferidor das proibicoes de kit que a fusao dos jogos perdeu; medidor mais rápido e item de dono único fora
+- P341: conferidor das proibições de kit que a fusao dos jogos perdeu; medidor mais rápido e item de dono único fora
 - P341: armas, estilos e itens de vestir na conta da equipe de seis (equipe_de_itens.py), com testes
 - P318: os seis retratos das racas novas, olhados um a um, com pedido, semente, estilo e veto de cada um
 - Gerar_retratos: estilo e veto por item da lista
@@ -529,7 +598,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Quedas da _prova-poderes fechadas, P317 provado em copia
 - P318: retratos das racas novas na lista da criação (componente 4), falta desenhar e olhar
 - P339: nota do pedido com os números certos
-- P339: o que o Cespenar forja fica a venda (menos os dois acima da régua), gemeos viram um so, e o conferidor acusa nome repetido na própria lista
+- P339: o que o Cespenar forja fica a venda (menos os dois acima da régua), gêmeos viram um so, e o conferidor acusa nome repetido na própria lista
 - Refazer_aparencia: tira os quatro componentes numa chamada so do WeiDU (cada chamada remontava 144)
 - Duas quedas fechadas
 - P306, P307: componente 2530, cada fala sorteada sai uma vez so (gerador do parise-linux); entra na leva 16
@@ -892,7 +961,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P276: livro de regras com o que já foi medido e as três decisões do Rafael; 16 pendências
 - Depois_da_leva.sh: textos, munição por último, conferencias e leituras numa rodada; mod univo_municao
 - Entra na leva de 28/12
-- P281: criterio de pronto segue a escolha do Rafael (livro a risca); conferidor do teto do P300 anotado para a final
+- P281: critério de pronto segue a escolha do Rafael (livro a risca); conferidor do teto do P300 anotado para a final
 - 2000: as cópias dos martelos do Norte a venda custam o mesmo que o original (uvj465 1830 -> 30, uvj466 3230 -> 52)
 - Queda do Cernd (iwd1, 27/12) resolvida: era da prova
 - Leva_quando_livre.sh: a leva se religa quando a partida e as remocoes acabarem
@@ -995,14 +1064,14 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - O 1940 fica
 - Onde ler as viagens e as 23 provas
 - Leva 1930, 1940 e 1950 por cima; o que fazer depois do FIM
-- 1930 reduzido ao provado (Poquelin e gemeos), 1940 Escape na viagem, 1950 veu do convidado morto; por_por_cima.sh; bateria com as bibliotecas do jogo
+- 1930 reduzido ao provado (Poquelin e gêmeos), 1940 Escape na viagem, 1950 veu do convidado morto; por_por_cima.sh; bateria com as bibliotecas do jogo
 - Ordem das provas da final
 - As provas usam a principal
 - Biblioteca dos convidados: familiar com retrato e classe de gente não toma mais a vaga (P228)
 - Convidados desarmados com a biblioteca (1780) e trava da volta (1820) no mod e na congelada; 1930 provado so no Poquelin, Irenicus não tem o defeito
 - 1920 provado em partida; prova da morte subita pula o filme e protege o herói; 1a rodada lida
 - Prova da mina clica em Pronto na tela do capítulo; com o 1920 o capítulo 5 abriu
-- 1930 cobre também os gemeos Isair e Madae; chefes_morte_subita le a vida pelo nome em outro roteiro (76 chefes); prova com oito casos
+- 1930 cobre também os gêmeos Isair e Madae; chefes_morte_subita le a vida pelo nome em outro roteiro (76 chefes); prova com oito casos
 - P285: veredito que faltava (Mordida-gelada)
 - P285: prazos em dias lidos dos roteiros (62 com perda), missões exclusivas sem os falsos de sequência e o veredito de cada candidata
 - Montagem: tira antes so o que esta por cima da pintura e da bolsa (poupa ~26 min); queda das 02h14 era da prova do bau

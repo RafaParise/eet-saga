@@ -17,6 +17,7 @@ def test_saidas():
     assert m.julgar(cheio, v(1000, 1000, 960, 970))[0] == 2  # o controle tambem nao bateu: a cena falhou
     assert m.julgar(cheio, v(1000, 940, 960, None))[0] == 2
     assert m.julgar(cheio, v(950, 940, None, 970))[0] == 2
+    assert m.julgar(cheio, v(994, 914, 960, 970))[0] == 1  # 01/01, rodada 8: 6 contra 86 e a ultima flecha, nao luta
 
 
 def ficha(itens):

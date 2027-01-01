@@ -766,7 +766,7 @@ Desvantagens:
 @1522 = ~No começo do Cerco de Dragonspear, o que os convidados levavam também fica guardado no baú do palácio~
 @1523 = ~Quem acha armadilhas por magia, item ou dom também tenta desarmar, e Dissipar Magia desfaz as mágicas~
 @1524 = ~O tempo de execução de 26 magias é o do livro~
-@1525 = ~A escola de cada magia e as escolas proibidas do mago especialista são as do livro~
+@1525 = ~A escola de sete magias e as escolas proibidas do mago especialista são as do livro~
 @1526 = ~Nove magias de proteção e utilidade duram o que o livro diz~
 @1527 = ~Druida de 7º nível ou mais não cai no encanto de dríade, hamadríade e ninfa~
 @1528 = ~Lutar com duas armas e arremessar com Força seguem o livro~
@@ -1002,7 +1002,12 @@ Quem já foi exposta numa jaula aprendeu a não se deixar prender de novo. Duran
 @1695 = ~Diário do Trono de Bhaal sem missões repetidas: a anotação volta à missão do jogo, que pode ser concluída~
 @1696 = ~Carregar outro jogo, ou continuar o último, esquece as aparências e os talentos que ficaram por entregar no jogo de antes~
 @1697 = ~Descrições de classe e de raça iguais em todos os jogos da saga (Baldur's Gate 1 e Dragonspear mostravam as regras antigas)~
+@1698 = ~Um pacote só para cada resistência, imunidade ou traço: as cópias iguais saem, e cada traço de raça fica separado~
+@1699 = ~O hobgoblin e o kobold que o mago chama seguem lutando quando as flechas acabam~
+@1700 = ~Figura certa em poderes que apareciam sem imagem, o título de classe do Montaron completo e a Vigilância da Astrid contra o sono certo~
 @1701 = ~Escultura de feitiço só com magia que muda, descrição da Queimadura Solar e do Fogo das Fadas, e a Cadeia de Raios dos druidas barrada pela resistência à magia~
+@1704 = ~Levantar os Mortos e Ressurreição voltam a funcionar na equipe dentro do Icewind Dale~
+@1750 = ~O item do Norte comprado some das outras lojas, a queda do paladino e do patrulheiro segue a regra do livro, e o diário da saga abre também na interface clássica~
 @1702 = ~Queimadura Solar
 (Evocação)
 

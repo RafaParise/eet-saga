@@ -1,0 +1,151 @@
+// vale_levanta.baf - gerado por pessoa: o SPECIFIC volta a NONE no Vale so em quem esta de pe e nao tem o 236; e a Bodil (UVSEIS 6) que o perdeu o recebe de volta
+IF
+  Global("PARTY_IN_ICEWIND_DALE","GLOBAL",1)
+  CombatCounter(0)
+  InParty(Player1)
+  !StateCheck(Player1,STATE_REALLY_DEAD)
+  !Specifics(Player1,NONE)
+  !Specifics(Player1,236)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Player1,NONE)
+    Continue()
+END
+
+IF
+  InParty(Player1)
+  !StateCheck(Player1,STATE_REALLY_DEAD)
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player1,GlobalGT("UVPODER","LOCALS",0))
+  !Specifics(Player1,236)
+THEN
+  RESPONSE #100
+    ActionOverride(Player1,ChangeSpecifics(Myself,236))
+    Continue()
+END
+
+IF
+  Global("PARTY_IN_ICEWIND_DALE","GLOBAL",1)
+  CombatCounter(0)
+  InParty(Player2)
+  !StateCheck(Player2,STATE_REALLY_DEAD)
+  !Specifics(Player2,NONE)
+  !Specifics(Player2,236)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Player2,NONE)
+    Continue()
+END
+
+IF
+  InParty(Player2)
+  !StateCheck(Player2,STATE_REALLY_DEAD)
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player2,GlobalGT("UVPODER","LOCALS",0))
+  !Specifics(Player2,236)
+THEN
+  RESPONSE #100
+    ActionOverride(Player2,ChangeSpecifics(Myself,236))
+    Continue()
+END
+
+IF
+  Global("PARTY_IN_ICEWIND_DALE","GLOBAL",1)
+  CombatCounter(0)
+  InParty(Player3)
+  !StateCheck(Player3,STATE_REALLY_DEAD)
+  !Specifics(Player3,NONE)
+  !Specifics(Player3,236)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Player3,NONE)
+    Continue()
+END
+
+IF
+  InParty(Player3)
+  !StateCheck(Player3,STATE_REALLY_DEAD)
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player3,GlobalGT("UVPODER","LOCALS",0))
+  !Specifics(Player3,236)
+THEN
+  RESPONSE #100
+    ActionOverride(Player3,ChangeSpecifics(Myself,236))
+    Continue()
+END
+
+IF
+  Global("PARTY_IN_ICEWIND_DALE","GLOBAL",1)
+  CombatCounter(0)
+  InParty(Player4)
+  !StateCheck(Player4,STATE_REALLY_DEAD)
+  !Specifics(Player4,NONE)
+  !Specifics(Player4,236)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Player4,NONE)
+    Continue()
+END
+
+IF
+  InParty(Player4)
+  !StateCheck(Player4,STATE_REALLY_DEAD)
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player4,GlobalGT("UVPODER","LOCALS",0))
+  !Specifics(Player4,236)
+THEN
+  RESPONSE #100
+    ActionOverride(Player4,ChangeSpecifics(Myself,236))
+    Continue()
+END
+
+IF
+  Global("PARTY_IN_ICEWIND_DALE","GLOBAL",1)
+  CombatCounter(0)
+  InParty(Player5)
+  !StateCheck(Player5,STATE_REALLY_DEAD)
+  !Specifics(Player5,NONE)
+  !Specifics(Player5,236)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Player5,NONE)
+    Continue()
+END
+
+IF
+  InParty(Player5)
+  !StateCheck(Player5,STATE_REALLY_DEAD)
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player5,GlobalGT("UVPODER","LOCALS",0))
+  !Specifics(Player5,236)
+THEN
+  RESPONSE #100
+    ActionOverride(Player5,ChangeSpecifics(Myself,236))
+    Continue()
+END
+
+IF
+  Global("PARTY_IN_ICEWIND_DALE","GLOBAL",1)
+  CombatCounter(0)
+  InParty(Player6)
+  !StateCheck(Player6,STATE_REALLY_DEAD)
+  !Specifics(Player6,NONE)
+  !Specifics(Player6,236)
+THEN
+  RESPONSE #100
+    ChangeSpecifics(Player6,NONE)
+    Continue()
+END
+
+IF
+  InParty(Player6)
+  !StateCheck(Player6,STATE_REALLY_DEAD)
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",6))
+  TriggerOverride(Player6,GlobalGT("UVPODER","LOCALS",0))
+  !Specifics(Player6,236)
+THEN
+  RESPONSE #100
+    ActionOverride(Player6,ChangeSpecifics(Myself,236))
+    Continue()
+END
+

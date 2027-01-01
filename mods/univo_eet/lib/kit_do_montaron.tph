@@ -1,0 +1,65 @@
+// kit_do_montaron.tph - P139 (telemetria, 01/01/2027): o kit UVMONT (2730) nas duas tabelas que faltavam: a coluna dele na thiefscl (quanto vale, em %, cada ponto de ladrao; igual ao guerreiro e ladrao)
+// e a linha dele na clastext (o nome e o texto da ficha). O numero e os textos saem da kitlist. Usado pelo 2730 e, nas montagens que ja tinham o 2730 sem isto, pelo 2890.
+// So poe o que falta: com as duas no lugar, ou sem o kit, nao muda nada.
+OUTER_SET uv_mkit = 0 - 1
+COPY_EXISTING - ~kitlist.2da~ ~override~
+  COUNT_2DA_COLS uv_colunas
+  READ_2DA_ENTRIES_NOW uv_mt uv_colunas
+  FOR (i = 0; i < uv_mt; ++i) BEGIN
+    READ_2DA_ENTRY_FORMER uv_mt i 1 uv_x
+    PATCH_IF ~%uv_x%~ STRING_EQUAL_CASE ~UVMONT~ BEGIN
+      READ_2DA_ENTRY_FORMER uv_mt i 0 uv_mkit
+      READ_2DA_ENTRY_FORMER uv_mt i 2 uv_mbaixo
+      READ_2DA_ENTRY_FORMER uv_mt i 3 uv_mmisto
+      READ_2DA_ENTRY_FORMER uv_mt i 4 uv_mtexto
+    END
+  END
+ACTION_IF uv_mkit > 0 BEGIN
+  OUTER_SPRINT uv_coluna ~$ $ UVMONT~
+  OUTER_SET uv_tem = 0
+  COPY_EXISTING - ~thiefscl.2da~ ~override~
+    COUNT_2DA_COLS uv_colunas
+    READ_2DA_ENTRIES_NOW uv_ms uv_colunas
+    // o cabecalho tem uma casa a menos que as linhas: a coluna do FIGHTER_THIEF nelas e a casa dele no cabecalho mais 1
+    SET uv_qual = 0 - 1
+    SET uv_n = 0
+    SPRINT uv_cabeca ~~
+    REPLACE_EVALUATE ~^\([ %TAB%]*MAGE[ %TAB%]+FIGHTER[ %TAB%][^%WNL%]*\)~ BEGIN SPRINT uv_cabeca ~%MATCH1%~ END ~%MATCH1%~
+    INNER_PATCH ~%uv_cabeca% ~ BEGIN
+      REPLACE_EVALUATE ~\([^ %TAB%]+\)[ %TAB%]+~ BEGIN
+        PATCH_IF ~%MATCH1%~ STRING_EQUAL_CASE ~FIGHTER_THIEF~ BEGIN SET uv_qual = uv_n END
+        PATCH_IF ~%MATCH1%~ STRING_EQUAL_CASE ~UVMONT~ BEGIN SET uv_tem = 1 END
+        SET uv_n = uv_n + 1
+      END ~%MATCH1% ~
+    END
+    PATCH_IF uv_qual < 0 OR uv_n != uv_colunas - 1 BEGIN PATCH_FAIL ~kit_do_montaron: thiefscl.2da com outro cabecalho (%uv_n% nomes, %uv_colunas% colunas)~ END
+    FOR (i = 0; i < uv_ms; ++i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_ms i (uv_qual + 1) uv_x
+      SPRINT uv_coluna ~%uv_coluna% %uv_x%~
+    END
+  ACTION_IF uv_tem = 0 BEGIN APPEND_COL ~thiefscl.2da~ ~%uv_coluna%~ END
+
+  OUTER_SPRINT uv_linha ~~
+  OUTER_SET uv_tem = 0
+  COPY_EXISTING - ~clastext.2da~ ~override~
+    COUNT_2DA_COLS uv_colunas
+    READ_2DA_ENTRIES_NOW uv_mc uv_colunas
+    PATCH_IF uv_colunas != 10 BEGIN PATCH_FAIL ~kit_do_montaron: clastext.2da com %uv_colunas% colunas~ END
+    FOR (i = 0; i < uv_mc; ++i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_mc i 0 uv_x
+      PATCH_IF ~%uv_x%~ STRING_EQUAL_CASE ~UVMONT~ BEGIN SET uv_tem = 1 END
+      PATCH_IF ~%uv_x%~ STRING_EQUAL_CASE ~ASSASSIN~ BEGIN
+        SPRINT uv_linha ~UVMONT~
+        FOR (j = 1; j < uv_colunas; ++j) BEGIN
+          READ_2DA_ENTRY_FORMER uv_mc i j uv_x
+          PATCH_IF j = 2 BEGIN SPRINT uv_x ~%uv_mkit%~ END
+          PATCH_IF j = 3 BEGIN SPRINT uv_x ~%uv_mbaixo%~ END
+          PATCH_IF j = 4 BEGIN SPRINT uv_x ~%uv_mtexto%~ END
+          PATCH_IF j = 5 BEGIN SPRINT uv_x ~%uv_mmisto%~ END
+          SPRINT uv_linha ~%uv_linha% %uv_x%~
+        END
+      END
+    END
+  ACTION_IF ~%uv_linha%~ STR_EQ ~~ BEGIN FAIL ~kit_do_montaron: clastext.2da sem a linha ASSASSIN~ END
+  ACTION_IF uv_tem = 0 BEGIN APPEND ~clastext.2da~ ~%uv_linha%~ END
+END

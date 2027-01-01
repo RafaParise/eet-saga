@@ -2,7 +2,7 @@
 """equipe_do_save.py - a equipe de um save do Rafael: classe, nivel, vida, o que veste, o que leva e as magias preparadas. So le (univo-core, 30/12/2026)
 
 Serve para o piloto das provas do Legado de Bhaal copiar quem ja venceu. Os nomes de item e magia saem do jogo indicado em --jogo.
-Uso: python3 equipe_do_save.py PASTA_DO_SAVE... [--jogo ~/Jogos/_prova-luth6]      Saida 0 = leu; 2 = pasta sem .gam
+Uso: python3 equipe_do_save.py PASTA_DO_SAVE... [--jogo ~/Jogos/_prova-leva21]      Saida 0 = leu; 2 = pasta sem .gam
 """
 import argparse
 import collections
@@ -68,7 +68,7 @@ class Nomes:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("saves", type=Path, nargs="+")
-    ap.add_argument("--jogo", type=Path, default=Path.home() / "Jogos/_prova-luth6")
+    ap.add_argument("--jogo", type=Path, default=Path.home() / "Jogos/_prova-leva21")
     a = ap.parse_args(argv)
     nome, s = Nomes(a.jogo), 0
     for p in a.saves:

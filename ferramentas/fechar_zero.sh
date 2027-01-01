@@ -2,7 +2,7 @@
 # fechar_zero.sh COPIA TUDO: o que falta entre a montagem do zero acabada e a marca "zero-pronta", que solta a auditoria e as provas (01/01/2027).
 # Antes era uma lista de seis passos na memoria de quem estivesse na sessao. Nada aqui reinstala a interface: isso apagaria a chamada dos retratos dos convidados e a ficha das racas novas.
 #   1 espera TUDO dizer "FIM saida 0"; parada de montagem = saida 3
-#   2 espera os de POR_CIMA (2850, 2860 e 2865) estarem no univo_eet.tp2 da main (quem junta o ramo e gente; o 2850 com a rodada 7 em 0)
+#   2 espera os de POR_CIMA estarem no univo_eet.tp2 da main (quem junta o ramo e gente; o 2850 com a rodada 7 em 0)
 #   3 poe por cima, de uma vez, os que a copia ainda nao tem
 #   4 fonte das telas igual ao do projeto; menu conferido; textos aplicados e conferidos de novo; grafia do override; fonte velho na copia = nenhum
 # So cria ~/.cache/eet-por-cima/zero-pronta com tudo em 0. Rodar de novo retoma. Desfazer: apagar a marca (e a COPIA-antes volta os de POR_CIMA).
@@ -11,7 +11,7 @@ set -u
 [ $# = 2 ] && [[ $(realpath "$1") == */Jogos/_prova-* ]] || { echo "uso: fechar_zero.sh ~/Jogos/_prova-X TUDO.txt"; exit 2; }
 F=$(cd "$(dirname "$0")" && pwd); G=${FECHAR_FERRAMENTAS:-$F}; N=${FECHAR_MODS:-$F/../mods}; M=$N/univo_eet; C=$(realpath "$1"); T=$2; MARCA=${FECHAR_MARCA:-$HOME/.cache/eet-por-cima/zero-pronta}; P=${FECHAR_PAUSA:-10}
 parou() { echo "$(date +%T) PAROU: $*"; exit 1; }
-POR_CIMA="2850 2860 2865"
+POR_CIMA="2850 2860 2865 2870 2880 2890 2900 2920"
 falta() { for n in $POR_CIMA; do grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$n " "$C/WeiDU.log" || echo "$n"; done; }
 echo "$(date +%T) espera a montagem"
 until grep -qE '^FIM saida|PAROU|montagem saida [1-9]' "$T" 2>/dev/null; do sleep "$P"; done

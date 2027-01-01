@@ -97,6 +97,11 @@ class Montagem:
             raise SystemExit(f"falta a magia {nome}")
         return b
 
+    def do_livro(self, livro, figura):
+        """a figura grande da magia; os poderes originais (SPCL905, SPCL908) citam uma que o jogo nunca teve: vale a do botao"""
+        nome = livro.split(b"\0")[0].decode("latin-1")
+        return livro if not nome or self.l.ler(nome.lower(), "bam") else figura
+
     def efeitos_de(self, spl, dur):
         b = self.magia(spl)
         h, _, e = struct.unpack_from("<IHI", b, 0x64)
@@ -325,7 +330,7 @@ class Montagem:
         icone, proj = self.magia(p.icone), self.numero(eu, p.projetil)
         marcas = 0x2004000 | (0x400 if p.hostil else 0)
         figura = icone[struct.unpack_from("<I", icone, 0x64)[0] + 4:][:8]
-        self.spl[eu] = (cabeca(degraus, p.alvo if alvo is None else alvo, p.alcance, proj, p.vel, marcas, icone[0x3A:0x42], figura), base)
+        self.spl[eu] = (cabeca(degraus, p.alvo if alvo is None else alvo, p.alcance, proj, p.vel, marcas, self.do_livro(icone[0x3A:0x42], figura), figura), base)
 
     def linha(self, kit, celulas):
         """celulas: {nivel: [celula]}; uma linha da tabela por uso repetido no mesmo nivel"""
@@ -857,6 +862,7 @@ def por_cabeca(b):
 FOGO_E_FRIO = {b"sppr210", b"sppr223", b"spwi232", b"sppr749", b"spwi731", b"sppr306", b"spwi319", b"spwi320"}
 DESENHO_DEPOIS = {140, 141, 215}  # o que os componentes seguintes mudam no desenho. Outro nome de proposito: chamado DESENHO, apagava o de cima, e a Evasao anunciava "Ganhou Habilidade Passiva" a cada nivel (30/12)
 SO_CITA_OU_MOSTRA = DESENHO | DESENHO_DEPOIS | {172, 206, 318, 321, 324}  # dois feiticos juntados pelo 2750 podem diferir no aviso e em quem citam
+SO_CALA = {169, 267}  # o icone e a mensagem do mal que a imunidade ja barra: o 2870 juntou UVDR05A a uma magia comprada que tambem os cala
 DO_ORC = b"uvrporm"  # o 2460 o poe embaixo de cada efeito que mata: derruba o orc que o vigor segurava (poderes_racas.MATA_ORC)
 DO_2290 = {28, 30, 84, 85, 206, 321, 326}
 
@@ -907,10 +913,24 @@ class DepoisDoEnxuga:
             self.troca, self.tirados = {novo(a): novo(b) for a, b in self.troca.items()}, {novo(a) for a in self.tirados}
         self.itens, self.itens_fora = (enxuga.trocados(jogo, "enxuga_itens", 2770), enxuga.sairam(jogo, "enxuga_itens", 2770)) if jogo else ({}, set())
         self.eff_fora = enxuga.sairam(jogo, "enxuga_efeitos", 2780) if jogo else set()  # .eff que ninguem chamava
+        self.vagas = enxuga.vagas(jogo) if jogo else {}
 
     def celula(self, c):
         """GA_UVBM10 -> GA_UVRN15, quando o 2750 juntou os dois"""
         return c[:3] + self.troca.get(c[3:].lower(), c[3:]).upper() if c[:3].upper() in ("GA_", "AP_") else c
+
+    def sem_porta(self, efs):
+        """P390: o 2870 deu as vagas de escolha um pacote so. A vaga agora abre fechando as portas das outras, e o pacote chama a UVPORTAS no lugar de tirar o menu pelo nome.
+        Para comparar com a ficha: fora o que e so porta, e tirar o menu de QUALQUER vaga vale o mesmo que chamar as portas (que so o menu certo sai, quem confere e o soma_pacotes.py)"""
+        if not self.vagas:
+            return efs
+        out, vagas, portas = [], {v.encode() for v in self.vagas}, {p.encode() for p in self.vagas.values()}
+        for e in efs:
+            op, n = int.from_bytes(e[:2], "little"), e[20:28].split(b"\0")[0].lower()
+            if op == 321 and n in vagas or op == 206 and n in portas:
+                continue
+            out.append(b"porta" if op == 172 and n in vagas or op == 146 and n == b"uvportas" else e)
+        return out
 
     def arquivo(self, b, ext):
         """o arquivo com os nomes que ficaram"""
@@ -959,8 +979,8 @@ def conferir(l, jogo=None):
 
         def faz(b):
             """o que ficou no lugar foi julgado igual pela cadeia inteira (feiticos_repetidos.py), com outros nomes por dentro: ali basta que faca os mesmos efeitos"""
-            efs = limpos(enx.arquivo(b, "spl"))
-            return sorted(e[:2] for e in efs if int.from_bytes(e[:2], "little") not in SO_CITA_OU_MOSTRA) if junto else efs
+            efs = enx.sem_porta(limpos(enx.arquivo(b, "spl")))
+            return sorted(e[:2] for e in efs if int.from_bytes(e[:2], "little") not in SO_CITA_OU_MOSTRA | SO_CALA) if junto else efs
         if len(no) < 0x72 or faz(no) not in (faz(x.spl[n][0]) for x in contas if n in x.spl):
             ruim.append(f"{n}.spl: falta ou e outro")
     ruim += [f"{musica}: a magia nao leva {eu}" for musica, eu, _ in m.cantos if not all(any(e[20:28].split(b"\0")[0].lower() == eu.encode() for e in h) for h in por_cabeca(l.ler(musica, "spl")))]

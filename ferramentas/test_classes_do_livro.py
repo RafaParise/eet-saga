@@ -69,6 +69,12 @@ def test_poder_dado_de_novo_a_cada_nivel_nao_aparece_na_tela():
     assert not ruins, ruins
 
 
+def test_figura_que_o_jogo_nao_tem_vira_a_do_botao():  # 01/01/2027: 17 poderes citavam SPCL905C, SPCL908C e SPCL920C, que nem o jogo original tem
+    l = type("L", (), {"ler": lambda s, n, t: b"BAM" if (n, t) == ("spwi101c", "bam") else b""})()
+    f = lambda nome: c.Montagem.do_livro(type("M", (), {"l": l})(), nome.ljust(8, b"\0"), b"SPCL905B")  # noqa: E731
+    assert f(b"SPCL905C") == b"SPCL905B" and f(b"SPWI101C") == b"SPWI101C" and f(b"") == b"\0" * 8
+
+
 @PRECISA
 def test_icone_da_acao_livre_so_onde_ela_acaba():
     m = c.montar(Leitor(COPIA))
@@ -550,3 +556,17 @@ def test_a_morte_do_orc_posta_pelo_2460_nao_conta():
     mata, orc, outro = ((op, r) for op, r in ((55, ""), (326, "UVRPORM"), (326, "UVOUTRO")))
     le = lambda *e: c.sem_o_posto_depois(c.so_efeitos(_magia(*e)), {c.DO_ORC})  # noqa: E731
     assert le(mata, orc) == le(mata) != le(mata, outro)
+
+
+def test_vaga_com_porta_vale_o_menu_tirado_pelo_nome():
+    """P390: o 2870 trocou "tira o menu da vaga 06" por "chama as portas"; a conferencia cobrava 1.074 arquivos certos"""
+    import types
+
+    import classes_do_livro as c
+    e = lambda op, rec: bytes([op & 255, op >> 8]) + bytes(18) + rec.ljust(8, b"\0") + bytes(20)  # noqa: E731
+    faz = lambda vagas, *efs: c.DepoisDoEnxuga.sem_porta(types.SimpleNamespace(vagas=vagas), list(efs))  # noqa: E731
+    v, imune = {"uvpm04": "uvporta1", "uvpm06": "uvporta2"}, e(206, b"SPPR502")
+    assert faz(v, e(172, b"UVPM06"), imune) == faz(v, e(146, b"UVPORTAS"), imune) == [b"porta", imune]
+    assert faz(v, e(321, b"UVPM04"), e(206, b"UVPORTA2"), e(214, b"X")) == [e(214, b"X")]
+    assert faz(v, imune) != faz(v, e(172, b"UVPM06"), imune), "quem nao tira menu nenhum continua diferente"
+    assert faz({}, e(172, b"UVPM06")) == [e(172, b"UVPM06")]

@@ -37,8 +37,10 @@ def lua(magia, area=None, globais=(), bodil=False, matar=True):
     return ida.r.MOTOR + "uvP = {\n" + "".join(f"  {{{ms}, function() {ida.p.PRONTO}{z} end}},\n" for ms, z in fs) + "}\n"
 
 
-def passos():
-    return (ida.v.ABRE + "log:UVREF.morreu[.] espera:1 saves:morreu,1 log:UVREF.voltou[.] foto:voltou espera:1 saves:voltou,2 log:UVREF.fim").split()
+def passos(fotos=0):
+    """fotos = quantas tirar enquanto a magia sai, uma a cada 3 s: o texto de combate (quem bateu em quem) só existe na tela"""
+    meio = "".join(f"espera:3 foto:meio-{k:02} " for k in range(1, fotos + 1))
+    return (ida.v.ABRE + f"log:UVREF.morreu[.] espera:1 saves:morreu,1 {meio}log:UVREF.voltou[.] foto:voltou espera:1 saves:voltou,2 log:UVREF.fim").split()
 
 
 def equipe(save):
@@ -179,6 +181,7 @@ def main(argv=None):
     ap.add_argument("--roteiro", type=Path, help="este baldur.bcs, baldur25.bcs ou bdbaldur.bcs (vale o nome do arquivo) no lugar do da cópia durante a partida (o que um componente instalou)")
     ap.add_argument("--bodil", action="store_true", help="a vaga 2 recebe a marca da Bodil (UVSEIS 6), e a saída diz o SPECIFIC dela no fim: 236 = o Desafio da Tribo a poupa")
     ap.add_argument("--ja-mortos", action="store_true", help="a equipe é a do próprio SAVE, já morta: ninguém é morto de novo (save antigo aberto depois do conserto)")
+    ap.add_argument("--fotos", type=int, default=0, help="fotos no meio da cena, uma a cada 3 s (12 cobrem as quatro magias)")
     ap.add_argument("--campanha", default="", help="a campanha gravada no save, que escolhe o roteiro do mundo: C#STSD = bdbaldur.bcs (Dragonspear), TOB = baldur25.bcs")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
@@ -200,7 +203,7 @@ def main(argv=None):
         muda = (lambda b: sem_bloco(b, a.sem_bloco)) if a.sem_bloco else (lambda b: com_guarda(b, a.com_guarda)) if a.com_guarda else (lambda b: a.roteiro.read_bytes()) if a.roteiro else None
         try:
             with roteiro_trocado(a.copia, muda, a.roteiro.name.lower() if a.roteiro else "baldur.bcs"):
-                ida.p.jogar(argparse.Namespace(copia=a.copia, destino=a.destino, base=base, equipe=a.save if a.ja_mortos else ida.equipe()), lua(a.magia, a.area, quer, a.bodil, not a.ja_mortos), passos(), 4)
+                ida.p.jogar(argparse.Namespace(copia=a.copia, destino=a.destino, base=base, equipe=a.save if a.ja_mortos else ida.equipe()), lua(a.magia, a.area, quer, a.bodil, not a.ja_mortos), passos(a.fotos), 4)
         except SystemExit as e:  # cópia ocupada sai com 1, que aqui quer dizer "não voltou" (01/01/2027)
             print("SEM PROVA: a partida não aconteceu:", e)
             return 2

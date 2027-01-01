@@ -14,14 +14,17 @@ LIMITES: imunidade, poder de apertar, dano so contra uma raca, defesa que a arma
 a busca troca uma peca, uma pessoa ou um item entre duas pessoas por vez, de quatro ordens de partida, e depois desmancha e refaz pedacos da roupa (refinar): acha um topo bom, nao prova que e o maior. Vestir a mesma equipe em
 outra ordem variava 10%; com o refino, menos de 1% (medido no nivel 16 da _prova-2610, tres sementes): o que ficar a menos de 1 ponto do limite nao esta decidido. E conta de papel: escolhe o que ver em partida.
 Uso: python3 ferramentas/equipe_de_itens.py JOGO [--momentos 7,10,12,16,20,30] [--md ARQ]      so em copia sem o Luth; saida 0 = nada obrigatorio nem morto
+     ... JOGO --momentos 7 --guardar ARQ      uma parte: so calcula. Depois, --juntar ARQ ARQ ... julga todas juntas (2 = falta momento)
 """
 import argparse
 import multiprocessing
 import os
+import pickle
 import random
 import re
 import struct
 import sys
+import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -742,6 +745,7 @@ def um(x):
 
 
 FORK = multiprocessing.get_context("fork")
+MOMENTOS = "7,10,12,16,20,30"
 VAGAS = FORK.BoundedSemaphore(int(os.environ.get("EET_VAGAS") or max(2, (os.cpu_count() or 4) // 2)))  # metade da maquina livre: ha montagem e partida ao lado (EET_VAGAS=4 deixa mais)
 
 
@@ -791,14 +795,46 @@ def dizer(contas):
     return l, len(ob) + len(mortos)
 
 
+def juntar(arqs, quais):
+    """(contas na ordem dos momentos, o que falta ou '')"""
+    jogos, tem = set(), {}
+    for p in arqs:
+        if p.exists():
+            jogo, d = pickle.loads(p.read_bytes())  # so as contas que o --guardar escreveu aqui
+            jogos.add(jogo)
+            tem |= d
+    falta = [n for n in quais if n not in tem]
+    if falta:
+        return [], "falta o momento " + ", ".join(map(str, falta))
+    return [c for n in quais for c in tem[n]], "" if len(jogos) == 1 else "contas de jogos diferentes: " + ", ".join(sorted(jogos))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("jogo")
-    ap.add_argument("--momentos", default="7,10,12,16,20,30")
+    ap.add_argument("jogo", nargs="?")
+    ap.add_argument("--momentos", default=MOMENTOS)
+    ap.add_argument("--guardar", type=Path, help="so calcula e guarda a conta crua destes momentos; quem julga e o --juntar (morto so se sabe com todos)")
+    ap.add_argument("--juntar", type=Path, nargs="+", help="julga as contas guardadas; saida 2 se falta algum dos --momentos ou se sao de jogos diferentes")
     ap.add_argument("--md", type=Path)
     a = ap.parse_args(argv)
-    with ProcessPoolExecutor(6, mp_context=FORK) as p:
-        contas = [c for cs in p.map(um, [(a.jogo, int(n)) for n in a.momentos.split(",")]) for c in cs]
+    quais, t0 = [int(n) for n in a.momentos.split(",")], time.monotonic()
+    if a.juntar:
+        contas, falta = juntar(a.juntar, quais)
+        if falta:
+            print("SEM RESULTADO: " + falta)
+            return 2
+    else:
+        if not a.jogo:
+            ap.error("falta o JOGO")
+        with ProcessPoolExecutor(6, mp_context=FORK) as p:
+            partes = list(p.map(um, [(a.jogo, n) for n in quais]))
+        contas = [c for cs in partes for c in cs]
+        if a.guardar:
+            novo = a.guardar.with_suffix(".parte")  # troca de nome no fim: conta cortada no meio nunca parece inteira
+            novo.write_bytes(pickle.dumps((str(Path(a.jogo).resolve()), dict(zip(quais, partes)))))
+            novo.rename(a.guardar)
+            print(f"guardados os momentos {a.momentos}: {len(contas)} contas em {time.monotonic() - t0:.0f} s; quem julga e o --juntar")
+            return 0
     l, ruins = dizer(contas)
     print("\n".join(l))
     if a.md:

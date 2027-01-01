@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 import equipe_padrao as q
+import poderes_dos_seis as ps
 from lojas_itens import Leitor
 
 COPIA = Path(os.environ.get("EET_COPIA", Path.home() / "Jogos/_prova-l18t"))
@@ -39,8 +40,11 @@ def feito(tmp_path_factory):
     q.gravar_tlk(t / "lang/pt_BR/dialog.tlk", lingua, falas[:2000])
     (t / "lang/en_US").symlink_to("pt_BR")
     (t / "override/spwi413a.spl").write_bytes(l.ler("spwi413a", "spl"))
-    for a in ("poderes_dos_seis.tph", "poderes_dos_seis.baf"):
+    for a in ("poderes_dos_seis.tph", "poderes_dos_seis.baf", "sono_da_vigilancia.tph"):
         shutil.copy(LIB / a, t / "univo_eet/lib")
+    for n in ("bdsleep", *(n.lower() for n in l.nomes("spl") if ps.SOMBRA.fullmatch(n.upper()))):  # as sombras do 1250 desta copia
+        (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
+    (t / "override/splprot.2da").write_bytes(l.ler("splprot", "2da"))
     for a in ("trigger.ids", "action.ids", "object.ids", "boolean.ids"):
         (t / "override" / a).write_bytes(l.ler(a[:-4], "ids"))
     (t / "override/baldur.bcs").write_bytes(b"SC\nSC\n")
@@ -104,6 +108,10 @@ def test_o_que_a_passiva_barra(feito):
     barra = lambda n: {x[6] for x in efeitos(feito[0][n]) if x[0] == 206}  # noqa: E731
     assert all(efeitos(feito[0][f"uvs{i}p"])[-1][:1] + efeitos(feito[0][f"uvs{i}p"])[-1][6:7] == (206, f"UVS{i}P") for i in range(1, 7))  # pedida duas vezes, vale uma; no fim, senao barra o resto dela mesma
     assert {"SPWI116", "SPPR102", "BDSLEEP"} < barra("uvs4p") and {"SPPR105", "SPIN688"} < barra("uvs2p") and barra("uvs1p") == {"UVS1P"}
+    elfo, l = ps.linhas_de_elfo(feito[2].ler("splprot", "2da").decode("latin1")), feito[2]  # as sombras de sono, todas e so elas, pelo que fazem: o numero muda a cada montagem
+    e = {n.upper(): list(ps.efeitos(l.ler(n, "spl"))) for n in l.nomes("spl") if ps.SOMBRA.fullmatch(n.upper())}
+    sono = {n for n, x in e.items() if any(y[0] == 39 for y in x) and any(y[0] in (318, 324) and y[4] in elfo for y in x)} | {y[5] for y in ps.efeitos(l.ler("bdsleep", "spl")) if ps.SOMBRA.fullmatch(y[5])}
+    assert len(sono) >= 4 and {x for x in barra("uvs4p") if ps.SOMBRA.fullmatch(x)} == sono
 
 
 def test_dissipar_tira_magia_e_nao_tira_passiva(feito):

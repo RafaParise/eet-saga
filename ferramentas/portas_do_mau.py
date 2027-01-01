@@ -19,6 +19,7 @@ from pathlib import Path
 
 RE_T = re.compile(r'(!?)([A-Za-z_][A-Za-z_0-9]*)\(((?:"[^"]*"|[^()"])*)\)')
 RE_L = re.compile(r"^(\S+)\.dlg f(\d+)(?: r(\d+))? IF (.*?) ?(DIZ|RESP) (.*)$")
+SO_LEMBRA = re.compile(r'SetGlobal\("UVF[0-9A-F]{8}","GLOBAL",1\)', re.I)  # a fala que sai uma vez so (componente 2530): a marca so diz que foi dita, nada se perde sem ela
 HEROI = {"lasttalkedtoby", "player1", "protagonist", "lasttalkedtoby(myself)"}
 PERFIS = {"bom18": ("GOOD", 18), "mau10": ("EVIL", 10), "bom1": ("GOOD", 1), "mau1": ("EVIL", 1), "neutro10": ("NEUTRAL", 10)}
 TIPOS = [("companheiro", r"joinparty"), ("loja", r"startstore"), ("item", r"giveitem|createitem|giveitemcreate"), ("ouro", r"givegold|givepartygold"), ("experiencia", r"addexperience|addxp"),
@@ -200,7 +201,7 @@ def portas(g, pasta):
     out = []
     for a, b in (("bom18", "mau1"), ("mau1", "bom18"), ("bom18", "mau10"), ("mau10", "bom18"), ("bom18", "bom1"), ("bom1", "bom18")):
         for (c, acao), (f, r) in al[a][0].items():
-            if (c, acao) not in al[b][0]:
+            if (c, acao) not in al[b][0] and not SO_LEMBRA.fullmatch(acao):
                 out.append({"de": a, "para": b, "conversa": c, "tipo": tipo(acao), "acao": acao, "fala": f, "resposta": r, "condicao": (g[c, f][0] + " | " + g[c, f][2][r][0]).strip(" |"), "texto": (g[c, f][2][r][1] or g[c, f][1])[:200]})
     return out, al
 

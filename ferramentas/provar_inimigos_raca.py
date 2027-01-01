@@ -12,6 +12,7 @@ import re
 import sys
 from pathlib import Path
 
+import enxuga_pacotes as ep
 import provar_talentos as t
 
 p, v, mm, r, E = t.p, t.v, t.mm, t.r, t.E
@@ -49,7 +50,7 @@ def nomes(x):
     raise ValueError("faltam nomes")
 
 
-def gente(x, molde):
+def gente(x, molde, tracos={}):  # noqa: B006
     """({arquivo: bytes}, [criar], [magias], [ataques])"""
     arq, cria, da, bate = {}, [], [], []
     for i, ((_, quem, alvo, _), (_, fala)) in enumerate(zip(casos(), nomes(x))):
@@ -62,8 +63,8 @@ def gente(x, molde):
                 t.struct.pack_into("<II", b, 8, fala, fala)
             arq[n + ".cre"] = bytes(b)
             cria.append(E(f'ActionOverride(Player1,CreateCreature("{n}",[{px + dx}.{py}],0))'))
-            for magia in magias:
-                da.append(E(f'ActionOverride("{n}",ApplySpellRES("{magia}",Myself))'))
+            for acao in ep.com_tracos([f'ApplySpellRES("{magia}",Myself)' for magia in magias], tracos):  # P390: um pacote por traco
+                da.append(E(f'ActionOverride("{n}",{acao})'))
         bate.append(E(f'ActionOverride("uvi{i:02d}a",Attack("uvi{i:02d}b"))'))
     return arq, cria, da, bate
 
@@ -112,7 +113,7 @@ def main(argv=None):
         ap.error("so em copia _prova-*")
     x = mm.gm.Leitor(o.copia)
     if not o.so_comparar:
-        arq, *passos = gente(x, mm.alvo(x, "a"))
+        arq, *passos = gente(x, mm.alvo(x, "a"), ep.partes(o.copia))
         base = o.destino / "base"
         r.shutil.rmtree(base, ignore_errors=True)
         r.shutil.copytree(p.BASE, base)

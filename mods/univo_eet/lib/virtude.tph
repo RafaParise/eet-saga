@@ -2,8 +2,9 @@
 // (https://www.pocketplane.net/virtue/), relida e reescrita: o bom comeca em 14, o neutro em 11, o mau em 7; abaixo de 7 vira mau, de 9 a 12 neutro, acima de 14 bom. Ordem e caos nao mudam.
 // Fontes de cada peso: docs/ALINHAMENTO-POR-ESCOLHA.md. A reputacao, os companheiros, os precos e os textos originais ficam como estao. Morte e furto entram pela virtude.so (ferramentas/virtude.py).
 // A troca de alinhamento nasce LIGADA (sim do Rafael, 30/12/2026). Desliga em Todas as Opcoes, 'Alinhamento Pelos Atos': a virtude_troca.lua poe UVVIRTD em 1. A conta e os avisos valem sempre.
-// QUEDA DO TITULO, outra opcao, nasce DESLIGADA (o Rafael ainda nao decidiu, 30/12/2026): UVVIRTF em 1 liga. Paladino que deixa de ser leal e bom e patrulheiro que deixa de ser bom perdem o titulo, como o proprio jogo faz nas provas do Inferno (ar2901.bcs), e o recuperam ao voltar. As outras classes ficam: o jogo original nao cobra delas.
-// UVVIRTQ: acabou de trocar. UVVIRTP: titulo tirado por NOS (1 paladino, 2 patrulheiro); so esse volta. A marca anda na fila do heroi junto com a perda: fila apagada por uma ordem do jogador perde as duas, e o bloco tenta de novo (UVVIRTW).
+// QUEDA DO TITULO, outra opcao, nasce LIGADA (sim do Rafael, 01/01/2027, P333): UVVIRTF em 0 desliga. Paladino que deixa de ser leal e bom e patrulheiro que deixa de ser bom perdem o titulo, como o proprio jogo faz nas provas do Inferno (ar2901.bcs), e o recuperam ao voltar. As outras classes ficam: o jogo original nao cobra delas. Quem cai fica no nivel, com a experiencia ajustada a do guerreiro daquele nivel, e dali sobe pela tabela do guerreiro (virtude.so, P401); por isso o titulo so volta quando a experiencia ja paga aquele nivel na tabela do proprio titulo, ou cair e voltar daria niveis de graca.
+// UVVIRTQ: acabou de trocar. UVVIRTP: titulo tirado por NOS ou ja perdoado numa conversa do jogo e a espera da experiencia (1 paladino, 2 patrulheiro); so esse volta. A marca anda na fila do heroi junto com a perda: fila apagada por uma ordem do jogador perde as duas, e o bloco tenta de novo (UVVIRTW).
+// UVVIRTE (o perdao espera), UVVIRTX (experiencia que a queda levou) e UVVIRTR (quem devolve e este roteiro, que ja fez a conta): a biblioteca so as le e escreve se existirem; UVVIRTI as cria uma vez.
 // Rodar duas vezes da no mesmo: cada passo procura UVVIRT antes de escrever.
 
 // 1. Resposta que ja mexe na reputacao soma o mesmo na conta; a conta Good do Icewind Dale 2, que ninguem lia, soma junto, uma vez por escolha como la.
@@ -57,6 +58,8 @@ IF Global("UVVIRT0","GLOBAL",0) Alignment(Player1,%uv_m%) THEN RESPONSE #100
   SetGlobal("UVVIRT0","GLOBAL",1) IncrementGlobal("UVVIRT","GLOBAL",%uv_n%) IncrementGlobal("UVVIRTV","GLOBAL",%uv_n%) Continue() END~
 END
 OUTER_SPRINT uv_baf ~%uv_baf%
+IF Global("UVVIRTI","GLOBAL",0) THEN RESPONSE #100
+  SetGlobal("UVVIRTI","GLOBAL",1) IncrementGlobal("UVVIRTP","GLOBAL",0) SetGlobal("UVVIRTE","GLOBAL",0) SetGlobal("UVVIRTX","GLOBAL",0) SetGlobal("UVVIRTR","GLOBAL",0) Continue() END
 IF GlobalGT("UVVIRT","GLOBAL",20) THEN RESPONSE #100 SetGlobal("UVVIRT","GLOBAL",20) Continue() END
 IF Global("UVVIRT0","GLOBAL",1) GlobalLT("UVVIRT","GLOBAL",1) THEN RESPONSE #100 SetGlobal("UVVIRT","GLOBAL",1) Continue() END
 IF GlobalsGT("UVVIRT","UVVIRTV") THEN RESPONSE #100 IncrementGlobal("UVVIRTV","GLOBAL",1) SetGlobal("UVVIRTM","GLOBAL",1) Continue() END
@@ -81,15 +84,35 @@ OUTER_SET uv_cai1 = RESOLVE_STR_REF(~Você não é mais bom e ordeiro. O título
 OUTER_SET uv_cai2 = RESOLVE_STR_REF(~Você não é mais bom. O título de patrulheiro se perdeu até que seus atos o tragam de volta.~)
 OUTER_SET uv_volta1 = RESOLVE_STR_REF(~Seus atos trouxeram de volta o título de paladino.~)
 OUTER_SET uv_volta2 = RESOLVE_STR_REF(~Seus atos trouxeram de volta o título de patrulheiro.~)
+OUTER_SET uv_espera1 = RESOLVE_STR_REF(~O título de paladino foi perdoado, mas só volta quando a sua experiência pagar o nível atual na tabela dele. Subir de nível antes disso aumenta a espera.~)
+OUTER_SET uv_espera2 = RESOLVE_STR_REF(~O título de patrulheiro foi perdoado, mas só volta quando a sua experiência pagar o nível atual na tabela dele. Subir de nível antes disso aumenta a espera.~)
+OUTER_SET uv_perde = RESOLVE_STR_REF(~Quem perde o título segue como guerreiro do mesmo nível: a experiência que passava da de um guerreiro desse nível se perdeu.~)
+OUTER_SPRINT uv_baf ~%uv_baf%
+IF GlobalGT("UVVIRTX","GLOBAL",0) THEN RESPONSE #100 DisplayStringNoName(Player1,%uv_perde%) SetGlobal("UVVIRTX","GLOBAL",0) Continue() END~
 ACTION_FOR_EACH uv_k IN 1 2 BEGIN
+  ACTION_IF uv_k = 1 BEGIN OUTER_SPRINT uv_linha ~PALADIN~ END ELSE BEGIN OUTER_SPRINT uv_linha ~RANGER~ END
+  OUTER_SPRINT uv_paga ~~
+  COPY_EXISTING - ~xplevel.2da~ ~override~
+    COUNT_2DA_COLS uv_cols
+    READ_2DA_ENTRIES_NOW uv_xp uv_cols
+    FOR (uv_i = 0; uv_i < uv_xp; ++uv_i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_xp uv_i 0 uv_quem
+      PATCH_IF ~%uv_quem%~ STR_EQ ~%uv_linha%~ BEGIN
+        FOR (uv_n = 2; uv_n < uv_cols AND uv_n <= 40; ++uv_n) BEGIN
+          READ_2DA_ENTRY_FORMER uv_xp uv_i uv_n uv_q
+          PATCH_IF uv_q > 0 BEGIN SPRINT uv_paga ~%uv_paga% OR(2) LevelLT(Player1,%uv_n%) !XPLT(Player1,%uv_q%)~ END
+        END
+      END
+    END
   ACTION_IF uv_k = 1 BEGIN OUTER_SPRINT uv_hood ~Paladin~ OUTER_SPRINT uv_classe ~Class(Player1,PALADIN_ALL) !Kit(Player1,Blackguard)~ OUTER_SPRINT uv_lado ~LAWFUL_GOOD~ END
   ELSE BEGIN OUTER_SPRINT uv_hood ~Ranger~ OUTER_SPRINT uv_classe ~Class(Player1,RANGER_ALL) !Class(Player1,CLERIC_RANGER)~ OUTER_SPRINT uv_lado ~MASK_GOOD~ END
-  OUTER_SET uv_c = EVAL ~uv_cai%uv_k%~ OUTER_SET uv_v = EVAL ~uv_volta%uv_k%~
+  OUTER_SET uv_c = EVAL ~uv_cai%uv_k%~ OUTER_SET uv_v = EVAL ~uv_volta%uv_k%~ OUTER_SET uv_e = EVAL ~uv_espera%uv_k%~
   OUTER_SPRINT uv_baf ~%uv_baf%
+IF Global("UVVIRTE","GLOBAL",%uv_k%) THEN RESPONSE #100 SetGlobal("UVVIRTE","GLOBAL",0) DisplayStringNoName(Player1,%uv_e%) Continue() END
 IF Global("UVVIRTF","GLOBAL",1) Global("UVVIRTQ","GLOBAL",1) Global("UVVIRTP","GLOBAL",0) Global("Abyss%uv_hood%Gone","GLOBAL",0) !GlobalTimerNotExpired("UVVIRTW","GLOBAL") %uv_classe% !Alignment(Player1,%uv_lado%) THEN RESPONSE #100
   SetGlobalTimer("UVVIRTW","GLOBAL",12) ActionOverride(Player1,Remove%uv_hood%Hood()) ActionOverride(Player1,SetGlobal("UVVIRTP","GLOBAL",%uv_k%)) ActionOverride(Player1,DisplayStringNoName(Myself,%uv_c%)) Continue() END
-IF Global("UVVIRTP","GLOBAL",%uv_k%) Global("Abyss%uv_hood%Gone","GLOBAL",0) !GlobalTimerNotExpired("UVVIRTW","GLOBAL") Alignment(Player1,%uv_lado%) ReputationGT(Player1,9) THEN RESPONSE #100
-  SetGlobalTimer("UVVIRTW","GLOBAL",12) ActionOverride(Player1,Regain%uv_hood%Hood()) ActionOverride(Player1,SetGlobal("UVVIRTP","GLOBAL",0)) ActionOverride(Player1,DisplayStringNoName(Myself,%uv_v%)) Continue() END~
+IF Global("UVVIRTP","GLOBAL",%uv_k%) Global("Abyss%uv_hood%Gone","GLOBAL",0) !GlobalTimerNotExpired("UVVIRTW","GLOBAL") Alignment(Player1,%uv_lado%) ReputationGT(Player1,9)%uv_paga% THEN RESPONSE #100
+  SetGlobalTimer("UVVIRTW","GLOBAL",12) ActionOverride(Player1,SetGlobal("UVVIRTR","GLOBAL",1)) ActionOverride(Player1,Regain%uv_hood%Hood()) ActionOverride(Player1,SetGlobal("UVVIRTR","GLOBAL",0)) ActionOverride(Player1,SetGlobal("UVVIRTP","GLOBAL",0)) ActionOverride(Player1,DisplayStringNoName(Myself,%uv_v%)) Continue() END~
 END
 OUTER_SPRINT uv_baf ~%uv_baf%
 IF Global("UVVIRTQ","GLOBAL",1) OR(3) GlobalGT("UVVIRTP","GLOBAL",0) Alignment(Player1,MASK_GOOD) !Class(Player1,PALADIN_ALL) OR(3) GlobalGT("UVVIRTP","GLOBAL",0) Alignment(Player1,MASK_GOOD) !Class(Player1,RANGER_ALL) THEN RESPONSE #100 SetGlobal("UVVIRTQ","GLOBAL",0) Continue() END~
@@ -113,7 +136,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~ui.menu~ BEGIN
     PATCH_IF uv_ja = 0 BEGIN
       REPLACE_TEXTUALLY ~ui2Todas = {~ ~ui2Todas = {
 	{'Alinhamento Pelos Atos', 'O que o seu personagem diz e faz muda o alinhamento dele.\n\nDesligada: a virtude continua contada, mas o alinhamento não muda mais. O que já mudou fica.', -555, 0, 0, 0, 'Univo Fala', 'Alinhamento Pelos Atos', 1},
-	{'Queda do Paladino e do Patrulheiro', 'O paladino que deixa de ser leal e bom, e o patrulheiro que deixa de ser bom, perdem o título e os poderes dele até voltarem ao bem.\n\nVem desligada: o alinhamento muda, mas o título fica.', -556, 0, 0, 0, 'Univo Fala', 'Queda do Titulo', 0},~
+	{'Queda do Paladino e do Patrulheiro', 'O paladino que deixa de ser leal e bom, e o patrulheiro que deixa de ser bom, perdem o título e os poderes dele até voltarem ao bem. Enquanto isso seguem como guerreiros: ficam no mesmo nível, com a experiência ajustada à de um guerreiro daquele nível, sobem pela tabela do guerreiro e usam os itens que o kit proibia.\n\nO título volta quando a experiência já paga o nível pela tabela do próprio título. Desligada: o alinhamento muda, mas o título fica.', -556, 0, 0, 0, 'Univo Fala', 'Queda do Titulo', 1},~
     END
   BUT_ONLY
 END

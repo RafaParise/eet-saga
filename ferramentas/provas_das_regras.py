@@ -58,6 +58,7 @@ PROVAS = {
     "monstro-do-guia": ("P395", "monstro_do_guia", []),
     "prazos-originais": ("P154", "prazos_originais", []),
     "entrega-esquecida": ("P89", "entrega_esquecida", ["--instalado"]),
+    "livros-classica": ("P85 P233", "livros", ["--classica"]),
     # pericias
     "busca": ("P329", "busca", EQ),
     "punga": ("P330", "punga", EQ),
@@ -73,6 +74,10 @@ PROVAS = {
     "virtude": ("P333 P182 P331", "virtude", []),
     "paga": ("P331 P333", "paga", []),
     "troca": ("P182 P333", "troca", []),
+    "caido": ("P401 P333", "caido", []),
+    "queda": ("P401 P333", "queda", []),
+    "retratos-telas": ("P419 P373", "retratos_telas", []),
+    "retratos-recrutaveis": ("P419", "retratos_recrutaveis", []),
     "cores": ("P183", "cores", []),
     # desenho, corpo e movimento
     "aparencia": ("P98", "aparencia", BASE),
@@ -82,6 +87,7 @@ PROVAS = {
     "gestos": ("P125 P356", "gestos", SAGA),
     "racas-livro": ("P191 P304", "racas_livro", SAGA),
     "sugestao-racas": ("P191", "sugestao_racas", []),
+    "vagas": ("P390", "vagas", SAGA),
     "inimigos-raca": ("P191", "inimigos_raca", []),
     "gigantes": ("P122", "gigantes", SAGA),
     "modelos": ("P393", "modelos", []),

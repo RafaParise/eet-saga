@@ -150,3 +150,15 @@ def test_copia_que_ninguem_da_sai_da_faxina_em_vez_de_mudar_de_nome():
     assert muda == {"velho": "novo"} and mortos == {"uvlaat"}
     faxina = spl((321, 0, 0, "UVLAGO"), (321, 0, 0, "UVLAAT"), (321, 0, 0, "VELHO"))
     assert recs(x.com_efeitos(faxina, 0x28, muda, mortos)) == [(321, "uvlago"), (321, "novo")]
+
+
+def test_quem_pergunta_pelo_2750_recebe_o_nome_que_ficou_no_2870(tmp_path):
+    import json
+    for nome, troca, apaga in (("enxuga", {"a": "b"}, ["a"]), ("enxuga_pacotes", {"b.spl": "c", "d.spl": "c", "x.itm": "y"}, ["b.spl", "x.itm"])):
+        (tmp_path / "univo_eet" / nome).mkdir(parents=True)
+        (tmp_path / "univo_eet" / nome / "enxuga.json").write_text(json.dumps({"troca": troca, "apaga": apaga}))
+    log = tmp_path / "WeiDU.log"
+    log.write_text("~UNIVO_EET/UNIVO_EET.TP2~ #0 #2750 // x\n")
+    assert x.trocados(tmp_path) == {"a": "b"} and x.sairam(tmp_path) == {"a"}
+    log.write_text(log.read_text() + "~UNIVO_EET/UNIVO_EET.TP2~ #0 #2870 // y\n")
+    assert x.trocados(tmp_path) == {"a": "c", "b": "c", "d": "c"} and x.sairam(tmp_path) == {"a", "b"}

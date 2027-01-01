@@ -41,6 +41,10 @@
   {
    "padrao": "^uv(f2g|f3g|flg|svr)\\d$",
    "motivo": "o mesmo poder lança todas de uma vez para somar, e cada uma barra a si mesma: com um nome só, somaria uma vez em vez de todas"
+  },
+  {
+   "padrao": "^(sr_|uvs_)",
+   "motivo": "o nome é o registro da sub-raça: o roteiro a põe, e a troca de sub-raça a tira, pelo nome; desde o P390 o arquivo só leva o ícone e a marca"
   }
  ],
  "grupos": {

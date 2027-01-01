@@ -14,8 +14,8 @@ def ef(op, p1=0, p2=0, rec="", **k):
     return {"op": op, "alvo": 1, "p1": p1, "p2": p2, "tempo": 9, "resist": 0, "dur": 0, "prob": (0, 100), "rec": rec, "dados": (0, 0), "save": 0, "bonus": 0, "esp": 0, **k}
 
 
-def pac(cod, *efs, barra=False):
-    return {"codigo": cod, "ext": "spl", "barra_a_si": barra, "formas": [(1, list(efs))]}
+def pac(cod, *efs, barra=False, quem=(("ficha", "x"),), origem="univo_eet"):
+    return {"codigo": cod, "ext": "spl", "barra_a_si": barra, "formas": [(1, list(efs))], "quem": list(quem), "origem": origem}
 
 
 @pytest.fixture(scope="module")
@@ -29,6 +29,16 @@ def test_numero_que_barra_a_si_fica_e_imunidade_junta():
     assert m.dividido([pac("uvaa01", soma, barra=True), pac("uvbb01", soma, barra=True), pac("spcl900", soma)], mot) == (["multiclasse"], [])
     assert len(m.dividido([pac("uvaa01", imune, barra=True), pac("uvbb01", imune, barra=True)], mot)[1][0]) == 2
     assert len(m.dividido([pac("spcl900", soma), pac("spcl901", soma), pac("uvaa01", soma, barra=True)], mot)[1][0]) == 2
+
+
+def test_traco_de_raca_nao_cobra_o_feitico_igual_nem_a_copia_comprada_sem_uso():
+    """01/01/2027: com o 2870 posto, 18 grupos diziam "falta juntar": o traco da raca e um feitico que se lanca, e 3 itens do .bif que ninguem mais usa"""
+    mot, f = {"familias": [{"padrao": r"^uvtrc\d{3}$", "motivo": "raca"}], "grupos": {"spin1,spin2,spin3": "nome"}}, ef(44, 1)
+    assert m.dividido([pac("spin1", f), pac("uvtrc009", f)], mot) == (["raca"], [])
+    assert m.dividido([pac("spin1", f), pac("spin2", f), pac("uvtrc009", f)], mot) == (["nome", "raca"], [])
+    assert m.dividido([pac("spin1", f), pac("outro", f), pac("uvtrc009", f)], mot)[1], "sem motivo escrito continua cobrado"
+    assert m.dividido([pac("anel1", f), pac("anel2", f, quem=(), origem="jogo comprado, mudado por x")], {})[1] == []
+    assert m.dividido([pac("anel1", f), pac("anel2", f, quem=())], {})[1], "copia nossa sem uso sai"
 
 
 def test_texto_diz_numero():

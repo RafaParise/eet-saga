@@ -7,8 +7,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gestos_de_conjurar as c  # noqa: E402
 
-# quadros por grupo do CA e, no fim, os do SA e do SX (8 e 9), medidos nos 680 corpos em 29 e 30/12
-NOVO, VELHO = (56, 10, 29, 20, 94, 8, 20, 7, 14, 14), (34, 6, 11, 8, 7, 8, 8, 8, 12, 12)
+# quadros por grupo do CA e, no fim, os do SA e do SX (8 e 9), medidos nos 680 corpos em 29 e 30/12; 10 e 11, so de quem furta animal: do G19 servem os 4 primeiros (depois ele cai), e do A5 os 12
+NOVO, VELHO = (56, 10, 29, 20, 94, 8, 20, 7, 14, 14, 4, 0), (34, 6, 11, 8, 7, 8, 8, 8, 12, 12, 0, 12)
 
 JOGO = Path.home() / "Jogos" / "_prova-congelada"
 
@@ -93,6 +93,51 @@ def test_oficios(tudo):
         subprocess.run(["gcc", "-w", "-o", d + "/p", d + "/p.c"], check=True)
         r = subprocess.run([d + "/p"], capture_output=True, text=True, check=True).stdout
     assert r == "canta,procura armadilha,procura armadilha,procura armadilha,acha ilusao,acha ilusao,-,expulsa mortos-vivos,danca,-,"
+
+
+def do_c(corpo):
+    """o que imprime um programinha que inclui a biblioteca inteira"""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "p.c").write_text(c.PERGUNTA.split("int main")[0] % c.FONTE + "int main(void) { " + corpo + " return 0; }", encoding="utf-8")
+        subprocess.run(["gcc", "-w", "-o", d + "/p", d + "/p.c"], check=True)
+        return subprocess.run([d + "/p"], capture_output=True, text=True, check=True).stdout
+
+
+def test_so_quem_furta_animal_se_abaixa_por_outro_arquivo(tudo):
+    """P355: "se abaixa". A conjuracao nao sabe desenhar os grupos 10 e 11 (o poe so troca SA e SX)"""
+    assert {(n, v) for (n, v, _), x in tudo[0].items() if max(g for g, _ in x[1]) > 9} == {("oficio furta animal", 0), ("oficio furta animal", 1)}
+
+
+def test_pergaminho_abaixo_do_brilho_que_desce():
+    """P357: o anel do brilho 9 e a nuvem do 13 chegam a altura do pe (0); ali o alto do pergaminho, de 20 pontos, fica do pe para baixo. Os que ja se viam nao mudam"""
+    r = [int(x) for x in do_c('for (int b = 0; b < 20; b++) printf("%d ", desce(b)); for (int d = 0; d < 9; d++) printf("%d ", EMBAIXO[d][1]);').split()]
+    brilho, lugar = r[:20], r[20:]
+    assert [b for b, x in enumerate(brilho) if x] == [9, 13]
+    for b in (9, 13):
+        assert all(y + brilho[b] - 10 >= -2 for y in lugar[:5]), (b, lugar)  # de frente e de lado; de costas o brilho do motor esta 17 pontos mais alto
+        assert all(y + brilho[b] - 10 >= -17 for y in lugar[5:]), (b, lugar)
+
+
+def test_quadro_que_passou_do_fim_vale_o_ultimo():
+    """P355: durante o gesto o quadro do motor passa do fim do movimento (39 de 26 em p355-p357/d, 01/01/2027), e a arma guardada saia com a posicao do movimento vizinho, 14 pontos ao lado do corpo"""
+    r = do_c('int q[][2] = {{0, 26}, {25, 26}, {26, 26}, {39, 26}, {5, 0}, {0, 1}}; for (int i = 0; i < 6; i++) printf("%d ", ate_o_fim(q[i][0], q[i][1]));').split()
+    assert r == ["0", "25", "25", "25", "5", "0"]
+    assert "int q = ate_o_fim(QUADRO(corpo), comprimento(corpo, CICLO(corpo)))" in Path(c.FONTE).read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(not JOGO.exists(), reason="sem o jogo")
+def test_quem_furta_animal_fica_mais_baixo(tudo):
+    """de frente para a tela: a altura da pose mais demorada contra a de quem esta parado (corpo novo de joelhos, com arquivo dividido ou nao; antigo so curvado)"""
+    import guardadas
+    import numpy as np
+    f = guardadas.Fonte(str(JOGO))
+    for corpo, limite in (("CHMT1", .6), ("CDFB1", .65), ("CHMB1", .6), ("QDFC1", .88), ("CMNK1", .88)):
+        v = corpo + "SAE" in f.nomes
+        s, passos = c.silhuetas(f, corpo, v), tudo[0]["oficio furta animal", int(v), 0][1]
+        alto = lambda k: 75 - np.nonzero(s[k][1].reshape(90, 100).any(1))[0].min()
+        assert alto(max(set(passos), key=passos.count)) <= limite * alto((1, 0)), corpo
 
 
 def test_quem_vira_a_cabeca_esta_parado():

@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import enxuga_pacotes as ep  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_classes as pc  # noqa: E402
 import provar_progressao as g  # noqa: E402
@@ -25,8 +26,8 @@ GENTE = {"humano": (1, (), 110, 110, [110]), "aasimar": (1, ('SetGlobal("SUBRACE
          "goblin": (1, ('ApplySpellRES("UVRGOB",Myself)',), 110, 100, []), "kobold": (1, ('ApplySpellRES("UVRKOB",Myself)',), 110, 100, [])}
 
 
-def fases():
-    da = [(200, eval_(f'ActionOverride("{v.MARCA}{i}",{acao})')) for i, x in enumerate(GENTE.values()) for acao in x[1]]
+def fases(jogo):
+    da = [(200, eval_(f'ActionOverride("{v.MARCA}{i}",{acao})')) for i, x in enumerate(GENTE.values()) for acao in ep.com_tracos(x[1], ep.partes(jogo))]
     le = [x for i in range(1, len(GENTE) + 1) for x in ((800, "e:SelectEngine(characterScreen)"), (1000, f"Infinity_OnPortraitLClick({i})"),
           (1600, f"uvLog('ficha {i} ' .. string.gsub(characters[currentID].classlevel.first.details, '\\n', ' '))"), (500, "e:SelectEngine(worldScreen)"))]
     return [(800, "uvLog('comeca')"), (6000, "uvLog('humanos')"), (3500, eval_("SaveGame(1)")), *da, (8000, "uvLog('racas')"), (200, eval_("AddexperienceParty(6000)")), (3000, "uvLog('pontos')"),
@@ -67,7 +68,7 @@ def main(argv=None):
         shutil.copytree(a.base, pasta)
         gam = v.gam_de(pasta)
         gam.write_bytes(v.montar(gam.read_bytes(), fichas))
-        for linhas in p.rodar(a.copia, a.destino, {"xp": fases()}, {"xp": "log:UVREF.pontos foto:fim log:UVREF.acabou saves:save,2"}, base=pasta).values():
+        for linhas in p.rodar(a.copia, a.destino, {"xp": fases(a.copia)}, {"xp": "log:UVREF.pontos foto:fim log:UVREF.acabou saves:save,2"}, base=pasta).values():
             # a ficha aberta por comando, sem o clique, desenha um quadro antes de o motor escolher a pessoa; com o clique (provar_subraca.py) o log sai limpo
             erros = [x for x in linhas if x.startswith("ERRO") and "attributeItems" not in x and "argument #1 to 'ipairs'" not in x]
             ruins += len(erros)

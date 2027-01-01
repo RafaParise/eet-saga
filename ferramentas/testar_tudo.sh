@@ -25,12 +25,13 @@ espera_livre() { # filas antigas e o jogo aberto pelo Rafael: espera ate 12 h, n
     systemctl --user --quiet is-active eet-bat-m eet-bat-n eet-bat-o && dele=1
     [ $dele = 0 ] && return 0; sleep 30; done; return 1; }
 [ -d "$JOGO" ] || { echo "sem o jogo em $JOGO"; exit 2; }
-[ "${1:-}" = --se-mudou ] && [ -z "$(faltam)" ] && { echo "nada mudou: todas as provas valem"; exit 0; }
+[ "${1:-}" = --se-mudou ] && [ -z "$(faltam)" ] && bash ferramentas/provar_final.sh pesadas falta > /dev/null && { echo "nada mudou: todas as provas valem"; exit 0; }
 ruim=0; : > "$T.novo"
 diz() { echo "$(date +%H:%M) $*" | tee -a "$T.novo"; }
 passo() { local n=$1 s; shift; "$@" > "$Q/tudo-$n.txt" 2>&1; s=$?; [ $s = 0 ] && diz "$n: passou" || { diz "$n: FALHOU (saida $s; $Q/tudo-$n.txt)"; ruim=1; }; return $s; }
 espera_livre || { diz "maquina ocupada por 12 h: nada foi testado"; mv "$T.novo" "$T"; exit 2; }
-testes() { printf '%s\n' ferramentas/test_*.py | xargs -P 4 -I{} sh -c 'timeout 300 python3 "$1" >"$2/teste-$(basename "$1").txt" 2>&1 || { echo "falhou: $1"; exit 1; }' _ {} "$Q"; }
+# prazo 900 s: test_classes_do_livro levou 223 com a maquina cheia. Pelo pytest, que roda os dois estilos: "python3 arquivo" saia 0 sem executar nada em 395 dos 529 (01/01/2027). Arquivo sem teste nenhum sai 5 e reprova. Cada um com a sua pasta temporaria: juntos, um apagava a do outro
+testes() { mkdir -p "$Q/testes-tmp"; printf '%s\n' ferramentas/test_*.py | xargs -P 4 -I{} sh -c 'n=$(basename "$1"); timeout 900 python3 -m pytest -q -p no:cacheprovider --basetemp "$2/testes-tmp/$n" "$1" >"$2/teste-$n.txt" 2>&1 || { echo "falhou: $1"; exit 1; }' _ {} "$Q"; }
 passo testes-dos-scripts testes
 passo leituras bash ferramentas/provar_final.sh leitura
 for vez in 1 2; do
@@ -49,7 +50,10 @@ if faltam | grep -qw quadros; then # mede quadros por segundo: sozinha, com a ma
   python3 ferramentas/igualar_copia.py "$JOGO" "$(copia m)" --aplicar >> "$Q/tudo-copias.txt" 2>&1
   passo quadros env COPIA="$(copia m)" bash ferramentas/provar_final.sh jogo quadros
 fi
-espera_livre && passo campanhas bash ferramentas/provar_final.sh jogo campanhas
+if espera_livre; then passo campanhas bash ferramentas/provar_final.sh jogo campanhas
+  # a conta da equipe com itens leva a maquina inteira: so se ainda nao vale para o jogo de agora, e por ultimo
+  bash ferramentas/provar_final.sh pesadas falta > /dev/null || passo pesadas bash ferramentas/provar_final.sh pesadas
+else diz "campanhas e pesadas: SEM PROVA, maquina ocupada por 12 h"; ruim=1; fi
 resto=$(faltam); [ -z "$resto" ] && diz "provas em jogo: todas valem" || { diz "provas em jogo que NAO passaram: $resto"; ruim=1; }
 passo auditoria python3 ferramentas/auditar_tudo.py
 [ $ruim = 0 ] && diz "RESULTADO: tudo passou" || diz "RESULTADO: ha falha (linhas acima)"

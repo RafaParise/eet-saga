@@ -131,5 +131,7 @@ COPY_EXISTING ~ui.menu~ ~override~
   uv_texto = INDEX_BUFFER (~uvLivroNaMao and uvLivroNaMao() then return 'Abrir~)
   uv_acao = INDEX_BUFFER (~uvLivroNaMao and uvLivroNaMao() then return uvLivroAbre~)
   PATCH_IF uv_onde < 0 OR uv_texto < 0 OR uv_acao < 0 BEGIN PATCH_FAIL ~ui.menu sem a tela de descricao conhecida~ END
+  // as duas janelas vao sempre; o livros.lua abre a da interface que estiver no jogo. Escolher aqui dava a errada quando a interface era reinstalada depois (iwd2_ui.py instalar)
   APPEND_FILE TEXT ~univo_eet/lib/livros.menu~
+  APPEND_FILE TEXT ~univo_eet/lib/livrosescuro.menu~
 BUT_ONLY

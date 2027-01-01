@@ -3,11 +3,10 @@
 Gerado por `ferramentas/portas_do_mau.py` (nao editar a mao; vereditos em `docs/portas-do-mau-motivos.json`). Compara o bom com reputacao 18, o mau com 10 e com 1, e o bom com 1, no grafo inteiro das conversas.
 Limite: so conversas. Guardas, precos e companheiro infeliz moram no motor e nos roteiros (abaixo).
 
-## Fechado ao mau ou ao mal-afamado: 30 conversas
+## Fechado ao mau ou ao mal-afamado: 29 conversas
 
 | Conversa | Veredito | O que e | O que deixa de acontecer |
 |---|---|---|---|
-| slilmat | defeito, consertado | UB 24: o mau convence o sacerdote e nao recebia os itens de Yoshimo. yoshimo_ao_mau.tph os entrega, como no outro arquivo do mesmo autor | itens: U!SBOOK1, U!SWAKIZ, U!SBOOK2, U!SBOOK3 |
 | corneil | recompensa ou missao a menos | original do BG2: abaixo de 4 nao se compra a licenca dos Magos Encapuzados (5.000), e a que havia caduca (baldur.bcs). Outro caminho: vencer os magos | marca 2 |
 | jatermin | recompensa ou missao a menos | original do BG2: Elminster so perdoa a Jaheira e da o broche (MISC5X) a quem tem boa reputacao; o resto da missao e igual | marca 1; itens: MISC5X |
 | laurel | recompensa ou missao a menos | original do BG1: abaixo de 8 a paladina ataca, em vez de chamar para os gibberlings | marca 2, luta 1 |
@@ -23,22 +22,22 @@ Limite: so conversas. Guardas, precos e companheiro infeliz moram no motor e nos
 | bdikros | so a fala muda | despedida com nota de diario so do bom | diario 1 |
 | bdisabel | so a fala muda | idem | diario 1 |
 | bdpritch | so a fala muda | nota de diario de uma fala do bom | diario 1 |
-| bdsemahl | so a fala muda | a porta e do bom: so ele mata o Semahl por ser monstro | marca 1, luta 1 |
+| bdsemahl | so a fala muda | a porta e do bom: so ele mata o Semahl por ser monstro | marca 2, luta 1 |
 | bdvoghil | so a fala muda | nota de diario de uma despedida | diario 1 |
 | bdwynan | so a fala muda | nota de diario de uma fala do bom | diario 1 |
 | bharval | so a fala muda | culto dos Sem Olhos: o clerigo leal e bom ou neutro e mandado a Helm; o mau recebe a mesma missao de Talos (bhnalla f16) | marca 1 |
-| bheren | so a fala muda | a porta e do bom: com 8 ou mais o Bheren nao paga a capa (CLCK01) e tira 1 de reputacao; abaixo de 8 ele paga | reputacao 1 |
+| bheren | so a fala muda | a porta e do bom: com 8 ou mais o Bheren nao paga a capa (CLCK01) e tira 1 de reputacao; abaixo de 8 ele paga | reputacao 1, marca 1 |
 | bhoisig | so a fala muda | idem, de Helm para Lathander | marca 1 |
 | daldwin | so a fala muda | conta de Lei do Icewind Dale 2; o mau move a mesma conta com outra fala | marca 1 |
 | damelia | so a fala muda | idem: 274072 no lugar de 274073 | diario 1 |
 | darundel | so a fala muda | comentario do Keldorn | marca 1 |
 | dornj | so a fala muda | idem, dita pelo Dorn | diario 1 |
-| flamen | so a fala muda | suborno do guarda do Punho Flamejante: a fala exige 9 ou mais; abaixo disso ele tem outra fala | reputacao 1 |
+| flamen | so a fala muda | suborno do guarda do Punho Flamejante: a fala exige 9 ou mais; abaixo disso ele tem outra fala | reputacao 1, marca 1 |
 | imoen2_ | so a fala muda | idem, dita pela Imoen | marca 1 |
 | jaheij | so a fala muda | idem, dita pela Jaheira | diario 1 |
 | minscj | so a fala muda | elogio do Minsc; com reputacao baixa ele reclama, em duas falas | marca 2 |
 
-## So o mau ou o mal-afamado: 61 conversas
+## So o mau ou o mal-afamado: 64 conversas
 
 | Conversa | Fala | O que acontece |
 |---|---|---|
@@ -73,21 +72,22 @@ Limite: so conversas. Guardas, precos e companheiro infeliz moram no motor e nos
 | bmazzy | f87 | marca 1, luta 1 |
 | bounha | f4 | marca 1 |
 | celogan | f75 | luta 2 |
+| cerndj | f111 | experiencia 6 |
 | cordyr | f3 | itens: SCRL1F |
-| daldwin | f18 | marca 2 |
+| daldwin | f18 | marca 3 |
 | damelia | f8 | diario 1 |
 | darundel | f59 | marca 1 |
-| daslave1 | f6 | marca 1, reputacao 1 |
+| daslave1 | f1 | marca 3, reputacao 1 |
 | dhailee | f47 | marca 2, diario 1 |
 | dornj | f1527 | diario 1 |
 | dornp | f13 | marca 1 |
 | dwylf | f38 | marca 1 |
 | entill | f2 | luta 1 |
 | firkra02 | f34 | experiencia 6, marca 2, diario 2; itens: clck20 |
-| garren | f60 | luta 1 |
+| garren | f59 | marca 1, luta 1 |
 | gormad1 | f41 | luta 1 |
 | hprelate | f61 | marca 1, luta 1 |
-| imoen2_ | f47 | marca 2 |
+| imoen2_ | f47 | marca 3 |
 | jaheij | f65 | diario 1 |
 | jaheirap | f16 | luta 1 |
 | laurel | f0 | luta 1 |
@@ -95,12 +95,14 @@ Limite: so conversas. Guardas, precos e companheiro infeliz moram no motor e nos
 | mazzyj | f164 | luta 1 |
 | minscj | f13 | marca 2 |
 | montaj | f46 | marca 1, diario 1 |
+| naliaj | f280 | experiencia 6 |
 | quaylj | f186 | marca 1, experiencia 1, diario 1 |
 | raelis | f78 | marca 2; itens: misc8f |
+| sartem01 | f19 | marca 1 |
 | shandal | f3 | luta 1 |
 | shandal2 | f14 | marca 1 |
-| uddemon | f8 | marca 2; itens: HALB06 |
-| uhmay01 | f143 | reputacao 1, ouro 2, marca 2 |
+| uddemon | f8 | experiencia 6, marca 2; itens: HALB06 |
+| uhmay01 | f143 | reputacao 1, marca 4, ouro 2 |
 | vai | f8 | luta 1 |
 | valygarj | f75 | luta 1 |
 

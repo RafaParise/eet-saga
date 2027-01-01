@@ -55,6 +55,14 @@ def igual_2da(final, fonte):
     return lambda j: [] if j.t(final) == tabela(j.mod(fonte)) else [f"{final}.2da difere de {fonte}"]
 
 
+def sabedoria(j):
+    """a do cdtweaks, ou ela com as linhas da Tabela 5 do livro que o nosso 1730 poe por cima (19 a 25; quem cobra o 1730 e o regras_livro.py)"""
+    cs, ls = tabela(j.mod("cdtweaks/2da/mxsplwis.2da"))
+    tph = (Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/tabelas_do_livro.tph").read_text(encoding="utf-8")
+    livro = {k: v.split() for k, v in re.findall(r"~(\d+)~ => ~([\d ]+)~", tph.split("uv_sab BEGIN")[1].split("\nEND")[0])}
+    return [] if j.t("mxsplwis") in ((cs, ls), (cs, ls | livro)) else ["mxsplwis.2da nao e a do cdtweaks nem a do livro (1730)"]
+
+
 def iguais(prefixo):
     """todo arquivo da pasta do mod esta no jogo, byte a byte"""
     def f(j):
@@ -177,7 +185,7 @@ EFEITOS = {
     "CDTWEAKS:140": ("o guincho certo do Boo", lambda j: [] if j.ler("gam_48.wav") == j.mod("cdtweaks/wav/gam_48.wav") else ["gam_48.wav nao e o do mod"]),
     "CDTWEAKS:150": ("item de nome próprio sem o +N", sem_mais),
     "CDTWEAKS:2211": ("grão-mestria pelas regras do Baldur's Gate 2", lambda j: igual_2da("wspecial", "cdtweaks/2da/bg2_wspecial.2da")(j) + igual_2da("wspatck", "cdtweaks/2da/bg2_wspatck.2da")(j)),
-    "CDTWEAKS:2581": ("magias a mais por Sabedoria", igual_2da("mxsplwis", "cdtweaks/2da/mxsplwis.2da")),
+    "CDTWEAKS:2581": ("magias a mais por Sabedoria", sabedoria),
     "CDTWEAKS:2360": ("toda raça em toda classe simples", livre(("MAGE", "FIGHTER", "CLERIC", "THIEF", "BARD", "PALADIN", "DRUID", "RANGER", "SORCERER", "MONK", "SHAMAN"))),
     "CDTWEAKS:2380": ("toda raça em todo kit", livre(None)),
     "CDTWEAKS:2371": ("classe dupla para quem não é humano", livre(("DUALCLASS",))),

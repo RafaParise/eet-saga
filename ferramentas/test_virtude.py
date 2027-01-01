@@ -38,7 +38,7 @@ def pronto(tmp_path_factory):
     dlg["bddebug"] = l.ler("bddebug", "dlg")
     antes = {f"{n.lower()}.dlg": b for n, b in dlg.items()}
     antes |= {f"{n}.bcs": l.ler(n, "bcs") for n in ("baldur", "baldur25", "bdbaldur", "ar2900", "ar2008", "murder1", "id1006")}
-    ids = [(f"{n}.ids", l.ler(n, "ids")) for n in l.nomes("ids")]
+    ids = [(f"{n}.ids", l.ler(n, "ids")) for n in l.nomes("ids")] + [("xplevel.2da", l.ler("xplevel", "2da"))]
     brinquedo(t, [TPH], antes.items(), ids)
     (t / "m/lib/virtude_atos.tph").write_bytes(v.ATOS.read_bytes())
     return t, antes, *instalar(t, 0, 1)
@@ -94,6 +94,8 @@ def test_regua_e_inferno(pronto):
             assert len(tira) == len(volta) == 1, (n, hood)
             assert f"!Alignment(Player1,{lado})" in tira[0][0] and 'Global("UVVIRTQ","GLOBAL",1)' in tira[0][0] and f'ActionOverride(Player1,SetGlobal("UVVIRTP","GLOBAL",{k}))' in tira[0][1]
             assert ' Global("UVVIRTF","GLOBAL",1) ' in f" {tira[0][0]} ", "a queda so existe com a opcao dela ligada"
+            paga = re.findall(r"OR\(2\) LevelLT\(Player1,(\d+)\) !XPLT\(Player1,(\d+)\)", volta[0][0])
+            assert [int(a) for a, _ in paga] == list(range(2, 41)) and dict(paga)["9"] == "300000" and dict(paga)["18"] == "3000000", (n, hood, paga[:3])  # a tabela do titulo, nao a do guerreiro
             assert "UVVIRTF" not in volta[0][0] and 'SetGlobal("UVVIRTF"' not in s
             assert f'Global("UVVIRTP","GLOBAL",{k})' in volta[0][0] and f"!Alignment(Player1,{lado})" not in volta[0][0] and all(f'Global("Abyss{hood}Gone","GLOBAL",0)' in c for c, _ in tira + volta), "so volta o titulo que nos tiramos, e nunca o do Inferno"
     s = re.sub(r"\s+", " ", baf(t, "ar2900"))
@@ -126,9 +128,24 @@ def test_nome_que_o_jogo_le():
     assert "m_uvtroc" in nomes and all(len(n) <= 8 for n in nomes if "%" not in n), nomes
 
 
-def test_a_queda_do_titulo_nasce_desligada():
-    """30/12/2026: o Rafael disse sim a troca de alinhamento, nao a queda do paladino; ela e outra opcao e vem desligada"""
+def test_a_queda_do_titulo_nasce_ligada():
+    """01/01/2027 (fala 94ae3ae0): o Rafael aceitou a queda, que e da regra; ela continua sendo opcao, para quem quiser desligar"""
     t = (MOD / "lib/virtude.tph").read_text(encoding="utf-8")
-    assert re.findall(r"'Univo Fala', '([^']+)', ([01])\}", t) == [("Alinhamento Pelos Atos", "1"), ("Queda do Titulo", "0")]
+    assert re.findall(r"'Univo Fala', '([^']+)', ([01])\}", t) == [("Alinhamento Pelos Atos", "1"), ("Queda do Titulo", "1")]
     lua = (MOD / "lib/virtude_troca.lua").read_text(encoding="utf-8")
-    assert "{ 'Alinhamento Pelos Atos', 1, 'UVVIRTD', 0 }, { 'Queda do Titulo', 0, 'UVVIRTF', 1 }" in lua
+    assert "{ 'Alinhamento Pelos Atos', 1, 'UVVIRTD', 0 }, { 'Queda do Titulo', 1, 'UVVIRTF', 1 }" in lua
+
+
+def test_quem_cai_segue_a_tabela_do_guerreiro():
+    """P401, 01/01/2027: o que a virtude.so da a quem cai e so o que o livro da (tabela do guerreiro e fim das proibicoes do titulo), a caido de verdade, e nunca especializacao"""
+    import provar_caido as c
+    import auditar_progressao as au
+    x = au.Auditoria(COPIA)
+    assert c.esperado(x, "FIGHTER") > c.esperado(x, "PALADIN") == c.esperado(x, "RANGER")
+    for k in ("paladino", "arqueiro"):
+        caido, em_pe = c.CASOS[k], c.CASOS[k + "-em-pe"]
+        assert caido[0] == em_pe[0] and caido[2] == em_pe[2] and caido[3] and not em_pe[3], "o controle so difere na marca e no alinhamento"
+        n = c.esperado(x, caido[4])
+        assert all(t for t, _ in c.julgar(k, (n, caido[3], {c.PLACAS} if caido[5] else set()), n))
+        assert not all(t for t, _ in c.julgar(k, (n - 1, caido[3], {c.PLACAS}), n))
+    assert c.julgar("paladino", None, 18)[0][0] is None

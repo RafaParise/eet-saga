@@ -2,9 +2,10 @@
 """poderes_dos_seis.py - P370 e P378, componente 2740: o que so cada um dos seis tem esta no jogo, chega a pessoa certa e cobre a regra inteira. So le.
 
 Confere: as 18 pecas e as 3 que entregam o feitico no nivel 3; a marca UVSEIS nas seis fichas; a entrega nos roteiros do mundo; nenhuma outra ficha, item ou tabela de classe da uma delas; o SPECIFIC 236 (a Bodil) livre;
-a Vigilancia da Astrid barra TODA magia de sono do jogo (faz dormir e pergunta se o alvo e elfo) e o Passo da Mata da Elowen toda magia que prende e se chama Emaranhar ou Crescimento de Plantas.
+a Vigilancia da Astrid barra TODA magia de sono do jogo (faz dormir e pergunta se o alvo e elfo), e nenhuma sombra UVDnnn que nao seja sono, e o Passo da Mata da Elowen toda magia que prende e se chama Emaranhar ou Crescimento de Plantas.
 Uso: python3 ferramentas/poderes_dos_seis.py JOGO      Saida 0 = tudo certo
 """
+import re
 import struct
 import sys
 from pathlib import Path
@@ -15,7 +16,8 @@ from lojas_itens import Leitor  # noqa: E402
 
 FICHAS = "OBBLADE", "OCTOTEMI", "ODSHADOW", "OEPRIEST", "OFSORCER", "OGBERSER"
 PECAS = {f"UVS{i}{x}" for i in range(1, 7) for x in "HFP"} | {"UVS1G", "UVS2G", "UVS4G"}  # G: o feitico de tres deles, so no nivel 3
-SONO_SEM_ELFO = {"BDSLEEP", "UVD001"}  # o Sono do cerco: magia, mas o autor nao perguntou pela raca
+SONO_SEM_ELFO = {"BDSLEEP"}  # o Sono do cerco: magia, mas o autor nao perguntou pela raca; a sombra que ele lanca entra junto
+SOMBRA = re.compile(r"UVD\d{3}")  # as do 1250: o numero muda a cada montagem
 PLANTAS = "emaranhar", "crescimento de plantas"
 
 
@@ -42,6 +44,8 @@ def conferir(jogo):
         if not d or len(d) < 0x72:
             continue
         N, e = n.upper(), list(efeitos(d))
+        if N == "BDSLEEP":
+            sono |= {x[5] for x in e if SOMBRA.fullmatch(x[5])}
         if N in PECAS:
             barra[N] = {x[5] for x in e if x[0] == 206}
             continue
@@ -54,6 +58,7 @@ def conferir(jogo):
     ruins += [f"falta {x}.spl" for x in sorted(PECAS - set(barra))]
     ha = {n.upper() for n in l.nomes("spl")}
     ruins += [f"a Vigilancia nao barra {x}" for x in sorted((sono & ha) - barra.get("UVS4P", set()))] + [f"o Passo da Mata nao barra {x}" for x in sorted(planta - barra.get("UVS2P", set()))]
+    ruins += [f"a Vigilancia barra {x}, que nao e sono" for x in sorted(x for x in barra.get("UVS4P", set()) - sono if SOMBRA.fullmatch(x))]
     for i, f in enumerate(FICHAS, 1):
         c = jogo / "characters" / f"{f}.chr"
         d = c.read_bytes() if c.exists() else b""

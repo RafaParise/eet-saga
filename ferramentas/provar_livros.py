@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """provar_livros.py - P233, numa COPIA com os livros instalados: cada jogo entrega o diario dele, e o livro mostra as anotacoes certas
 
-  python3 provar_livros.py COPIA DESTINO [--so-comparar]     ~4 min
+  python3 provar_livros.py COPIA DESTINO [--so-comparar] [--classica]     ~4 min
 
 Entra numa area de cada um dos sete jogos, anota no diario tres missoes de cada jogo (mais uma nota do jogador e uma anotacao emendada por ele), grava, abre a mochila, clica em
 "Abrir o diario" na descricao do livro de Shadows of Amn e passa os sete livros na tela, com foto de cada. O diario do jogo NAO e aberto antes: o livro tem de se virar sozinho.
 O que cada livro mostrou se compara com o diario do save, pela tabela instalada.
+--classica: a partida roda na interface de antes (a que o iwd2_ui guardou ao entrar: menu e artes), com a janela que o componente 1760 poe nela; a foto tem de ter fundo.
 Saida 0 = certo; 1 = livro que faltou, veio repetido ou mostrou anotacao errada; 2 = sem prova.
 """
 import argparse
@@ -23,6 +24,7 @@ import prova_rapida as p  # noqa: E402
 import provar_cancoes as can  # noqa: E402
 import provar_diario_iwd as di  # noqa: E402
 import provar_estresse_itens as pe  # noqa: E402
+import provar_talentos_menu as tm  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 from matriz_mods import JOGOS, jogo_da_area  # noqa: E402
 
@@ -92,10 +94,10 @@ def fases(blocos):
     return [*fs, (4000, "uvLog('fim')")]
 
 
-def passos():
+def passos(botao="uvTintaUsa", janela="UV_LIVRO"):
     vai = "".join(f"log:UVREF.lugar.{k} " * 2 for k in range(1, len(AREAS) + 1))
-    return (vai + f"log:UVREF.ganhou.7 saves:s,1 log:UVREF.abra {f.MOCHILA} espera:3 foto:mochila log:UVREF.botao espera:2 foto:descricao clique:ITEM_DESCRIPTION/uvTintaUsa espera:2 foto:clicado "
-            + "".join(f"log:UVREF.tela.{n} espera:1 foto:livro{n} " for n in range(1, 8)) + "log:UVREF.fim clique:UV_LIVRO/DONE_BUTTON espera:1.5 foto:fechado")
+    return (vai + f"log:UVREF.ganhou.7 saves:s,1 log:UVREF.abra {f.MOCHILA} espera:3 foto:mochila log:UVREF.botao espera:2 foto:descricao clique:ITEM_DESCRIPTION/" + botao + " espera:2 foto:clicado "
+            + "".join(f"log:UVREF.tela.{n} espera:1 foto:livro{n} " for n in range(1, 8)) + "log:UVREF.fim clique:" + janela + "/DONE_BUTTON espera:1.5 foto:fechado")
 
 
 def na_mochila(save):
@@ -145,11 +147,23 @@ def julgar(linhas, diario, mochila, fx, paginas=None):
     return ruim
 
 
+def classica(copia):
+    """{arquivo: bytes}: a interface de antes do iwd2_ui, com a janela do livro posta pelo WeiDU"""
+    guarda = copia / "iwd2_ui/backup/0"
+    menu = (guarda / "ui.menu").read_text(encoding="utf-8", errors="surrogateescape")
+    um, dois, fora = tm.no_weidu(copia, menu, "livros_saga.tph", {n: (tm.it.LIB / n).read_text(encoding="utf-8") for n in ("livros.menu", "livrosescuro.menu")})
+    if um != dois or fora != menu.encode("utf-8", "surrogateescape"):
+        sys.exit("ERRADO: reinstalar soma, ou desinstalar nao devolve o ui.menu")
+    lua = next(x for x in (copia / "override").iterdir() if x.name.lower() == "m_uvlivr.lua")
+    return {copia / "override" / x.name: x.read_bytes() for x in guarda.iterdir() if x.suffix.lower() in (".mos", ".bam", ".png")} | {copia / "override/ui.menu": um, lua: (tm.it.LIB / "livros.lua").read_bytes()}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--so-comparar", action="store_true")
+    ap.add_argument("--classica", action="store_true")
     o = ap.parse_args(argv)
     l = Leitor(o.copia)
     fx = s.lida(l.over[s.TABELA].read_text(encoding="utf-8")) if s.TABELA in l.over else sys.exit("esta copia nao tem os livros instalados")
@@ -164,7 +178,7 @@ def main(argv=None):
         shutil.rmtree(base, ignore_errors=True)
         o.destino.mkdir(parents=True, exist_ok=True)
         d.marcar(can.BASE, base)
-        r = p.rodar(o.copia, o.destino, {"livros": fases(roteiro_do_mago(refs, paginas))}, {"livros": passos()}, base=base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=600)
+        r = p.rodar(o.copia, o.destino, {"livros": fases(roteiro_do_mago(refs, paginas))}, {"livros": passos(*(("itemDescRightButtonText", "UV_LIVRO_ESCURO") if o.classica else ()))}, base=base, ganchos={**GANCHOS, **({"name 'UV_LIVRO_ESCURO'": "uvTick()"} if o.classica else {})}, extra=LUA, juntos=1, prazo=600, postos=(lambda: classica(o.copia.resolve())) if o.classica else None)
         log.write_text("\n".join(r["livros"]), encoding="utf-8")
     linhas = log.read_text(encoding="utf-8").splitlines()
     save = pe.novo_em(o.destino / "livros/s", None) if (o.destino / "livros/s").is_dir() else None

@@ -51,7 +51,7 @@ def main(argv=None):
     a.add_argument("copia", type=Path)
     a.add_argument("destino", type=Path)
     o = a.parse_args(argv)
-    passos = "log:UVREF.meio saves:meio,0 log:UVREF.coroa foto:circo saves:coroa,0 log:UVREF.fim"
+    passos = "espera:20 log:UVREF.meio saves:meio,0 log:UVREF.coroa foto:circo saves:coroa,0 log:UVREF.fim"
     o.destino.mkdir(parents=True, exist_ok=True)
     p.rodar(o.copia.resolve(), o.destino, {c: fases(c) for c in CASOS}, dict.fromkeys(CASOS, passos), base=boo.base_bg2(o.destino / "000000007-Base"), juntos=1)
     vistos = {}

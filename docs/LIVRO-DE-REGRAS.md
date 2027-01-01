@@ -5,7 +5,7 @@ Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados
 Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). Classes, kits e habilidades (decisão do Rafael, 28/12/2026): onde a 2ª edição deixa uma escolha dominada por outra, vale também o que a edição mais nova dá, convertido para os números da 2ª, com livro e página. O enredo original não muda.
 As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
 
-115 páginas de regra no índice do livro, 150 regras: 22 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 21 fica como no jogo original, 33 não se aplica ao jogo, 34 coberta por outro pedido, 1 por medir.
+115 páginas de regra no índice do livro, 150 regras: 22 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 21 fica como no jogo original, 33 não se aplica ao jogo, 34 coberta por outro pedido, 1 fica para a versão 2 (P409).
 
 ## 1. Atributos
 
@@ -24,7 +24,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [círculo máximo, chance de aprender e magias por círculo](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [imunidade a ilusões, 19 ou mais](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | imune às ilusões do 1º ao 7º círculo | não existe: a Cegueira (ilusão do 1º círculo) pegou em quem tem 19 | fica como no jogo original | medido em partida, 28/12: SPWI106 com salvamento impossível num guerreiro de Inteligência 19; fica como no original |
 | [magias a mais do sacerdote](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | tabela da página | igual com o componente 1730 | comparada casa por casa | regras_livro.py |
-| [salvamento contra magia mental pela Sabedoria](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | -6 a +4 | sem coluna na tabela do jogo | **por medir** | ver se cabe como efeito permanente só contra magia mental |
+| [salvamento contra magia mental pela Sabedoria](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | -6 a +4 | sem coluna na tabela do jogo | fica para a versão 2 (P409) | o jogo não tem coluna para isso; falta ver se cabe como efeito permanente só contra magia mental |
 | [chance de falha do sacerdote com Sabedoria de 9 a 12](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | 20% a 5% | não há: a chance de falha de magia só vem de efeito (armadura, maldição, item) | fica como no jogo original | lido no executável (28/12/2026): CGameSprite::Spell |
 | [reação](https://adnd2e.fandom.com/wiki/Charisma_%28PHB%29) | tabela da página | diferente, mantida por causa da história (P87) | comparada casa por casa | regras_livro.py |
 | [número de seguidores e lealdade](https://adnd2e.fandom.com/wiki/Charisma_%28PHB%29) | regra de mesa | a equipe do jogo é de seis e quem sai ou fica é a história de cada um | não se aplica ao jogo | não há o que medir |
@@ -47,7 +47,6 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 
 ## 3. Classes
 Decisão do Rafael confirmada em 28/12/2026 (P322 a P325): todas as classes e kits refeitos, com BG3 também como fonte; o número original pode mudar quando a regra de livro escolhida der outro. Fontes lidas até agora: `KITS-PESQUISA.md`.
-
 
 | Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
 |---|---|---|---|---|

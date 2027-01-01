@@ -143,10 +143,11 @@ Astrid o faz a partir do nível 3. Pode ser usado uma vez por dia.~ END
 LAF uv_ps_efeito INT_VAR op = 0 a = 1 b = 0 dura = 60 STR_VAR arq = ~uvs4f~ END
 LAF uv_ps_efeito INT_VAR op = 325 a = 1 b = 0 dura = 60 STR_VAR arq = ~uvs4f~ END
 LAF uv_ps_magia INT_VAR alvo = 5 STR_VAR arq = ~uvs4p~ icone = ~SPPR107~ END
-// sono magico = faz dormir (39) e pergunta se o alvo e elfo, que resiste a sono e nao a pancada; mais o BDSLEEP e o UVD001, o Sono do cerco. Fora: veneno drow, gas e desmaio de roteiro. Confere: poderes_dos_seis.py JOGO
-ACTION_FOR_EACH uv_x IN ~SPWI116~ ~SPPR102~ ~SPPR512~ ~IBODHI6~ ~IDIN169~ ~IDIN178X~ ~IWIN169~ ~UVBA056~ ~UVD044~ ~UVD053~ ~UVD054~ ~UVD075~ ~UVD076~ ~UVD081~ ~UVOSON~ ~UVW116~ ~BDSLEEP~ ~UVD001~ BEGIN
+// sono magico = faz dormir (39) e pergunta se o alvo e elfo, que resiste a sono e nao a pancada; mais o BDSLEEP, o Sono do cerco. As sombras do 1250 (UVDnnn) entram pelo sono_da_vigilancia.tph, nunca por numero. Fora: veneno drow, gas e desmaio de roteiro. Confere: poderes_dos_seis.py JOGO
+ACTION_FOR_EACH uv_x IN ~SPWI116~ ~SPPR102~ ~SPPR512~ ~IBODHI6~ ~IDIN169~ ~IDIN178X~ ~IWIN169~ ~UVBA056~ ~UVOSON~ ~UVW116~ ~BDSLEEP~ BEGIN
   LAF uv_ps_efeito INT_VAR op = 206 em = 1 a = 0 - 1 quando = 9 STR_VAR arq = ~uvs4p~ res = EVAL ~%uv_x%~ END
 END
+INCLUDE ~univo_eet/lib/sono_da_vigilancia.tph~
 
 // ---------------------------------------------------------------- Kaira
 LAF uv_ps_magia STR_VAR arq = ~uvs5h~ icone = ~SPPR404~ nome = ~Voz na Mente~ texto = ~Alcance: 9 metros

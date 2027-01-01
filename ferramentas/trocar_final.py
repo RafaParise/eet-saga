@@ -32,7 +32,7 @@ def arquivos(raiz):
     return {x for d, _, fs in os.walk(raiz) for f in fs if not DESINSTALAR.match(x := os.path.relpath(os.path.join(d, f), raiz).lower())}
 
 
-RETIRAM = ("2750", "2770", "2780")   # univo_eet: um feitico so de cada, um item so de cada, efeito que nunca agia
+RETIRAM = ("2750", "2770", "2780", "2870")   # univo_eet: um feitico so de cada, um item so de cada, efeito que nunca agia, um pacote por traco
 TIPOS = {".bam": 0x3e8, ".itm": 0x3ed, ".spl": 0x3ee}   # Infinity Engine Structures Description Project, tipos de recurso
 SAVES = Path.home() / ".local/share/Baldur's Gate - Enhanced Edition Trilogy/save"
 
