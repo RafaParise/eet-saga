@@ -580,7 +580,7 @@ def main(argv=None):
     ap.add_argument("--dif-do-save", type=int, help="o GAMEDIFFICULTY gravado no save da prova (os saves dele no Legado trazem 7)")
     ap.add_argument("--mira-chefe", action="store_true", help="a magia de ataque vai primeiro no chefe, e nao em quem esta mais perto (use outro DESTINO)")
     ap.add_argument("--gole-cortado", action="store_true", help="controle: o piloto de antes de 01/01/2027, em que outro bloco do roteiro podia cancelar a pocao")
-    ap.add_argument("--pelas-costas", action="store_true", help="o ladrao escondido vai para as costas do alvo antes de bater (em prova: use outro DESTINO)")
+    ap.add_argument("--de-frente", action="store_true", help="controle: o ladrao escondido de antes de 01/01/2027, 14h50, que batia de onde chegasse (4 apunhaladas em 56 golpes escondidos; indo para as costas, 5 em 6)")
     ap.add_argument("--bebe-com", type=int, default=50, metavar="N", help="bebe a pocao de cura abaixo de N%% da vida (em prova: use outro DESTINO)")
     ap.add_argument("--baixa-rm", action="store_true", help="com --mira-chefe: o adivinho leva e lanca primeiro o feitico que baixa a Resistencia a Magia do chefe, as vezes que a ficha dele pedir (use outro DESTINO)")
     ap.add_argument("--insano", action="store_true", help="dificuldade 5 da tela de opcoes, sem o Legado de Bhaal")
@@ -634,7 +634,7 @@ def main(argv=None):
                 if a.listar:
                     print(f"{x} {c} nivel {f[0x234]}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)} | sem uso: {' '.join(dict.fromkeys(q for v in tabelas_da_ficha(f)[1] for q in (res(m[:8]) for m in v[4]) if not uso_da(q)))}", flush=True)
                     continue
-                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: pca.pergunta_dificuldade() + (str if a.gole_cortado else sem_corte)(piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1], mira=nomes_de([postos[f"uvso{i:02d}0.cre"]]) if a.mira_chefe else (), costas=a.pelas_costas, metade=a.bebe_com)))
+                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: pca.pergunta_dificuldade() + (str if a.gole_cortado else sem_corte)(piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0], procura=nomes_de(postos[f"uvso{i:02d}{j}.cre"] for j in range(len(quem))), so=True, chao=pca.palco()[1], mira=nomes_de([postos[f"uvso{i:02d}0.cre"]]) if a.mira_chefe else (), costas=not a.de_frente, metade=a.bebe_com)))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
                 prepara = min(114 if a.consumiveis else 96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):

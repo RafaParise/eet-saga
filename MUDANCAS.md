@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P355 e P357: fotos olhadas, dois defeitos anotados
+- Falas em dia
 - P84: a montagem do zero não para mais nos arcos das racas que o 1070 ja pôs (são nossos)
 - Queda do controle da prova da quedas.so fechada
 - P89: componente 2850 (carregar ou continuar outro jogo esquece o que ficou por entregar), provado em partida; P154: Invocação de Animal I diz 1 ou 2

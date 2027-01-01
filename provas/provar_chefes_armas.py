@@ -490,7 +490,7 @@ def da_classe(so, classe, f, tem, ler, alvo, momento, ca, travas, efeito, alvos,
     f[0x248:0x270] = vez.encode().ljust(8, b"\0") + b"None\0\0\0\0" * 4
     todas = [so.res(m[:8]) for v in so.tabelas_da_ficha(f)[1] for m in v[4]]
     preparo = 6 * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4
-    joga = tl.reencontro(meio) + tl.espera() + tl.recua([cura]) + bebe_forca(forca) + so.piloto(magias, cura, antes, classe != "DIVINER", some=so.SOME[0] if classe == "THIEF" else None, alvos=alvos, chao=meio) + volta(*meio)
+    joga = tl.reencontro(meio) + tl.espera() + tl.recua([cura]) + bebe_forca(forca) + so.piloto(magias, cura, antes, classe != "DIVINER", some=so.SOME[0] if classe == "THIEF" else None, alvos=alvos, chao=meio, costas=True) + volta(*meio)
     return bytes(f), joga, f"{classe} nivel {f[0x234]}, TAC0 {tac0}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)}", preparo
 
 

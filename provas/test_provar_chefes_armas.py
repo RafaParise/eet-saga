@@ -508,3 +508,15 @@ def test_nenhum_gole_da_equipe_pode_ser_cortado():
     assert all((linhas[i - 1], linhas[i + 1]) == ("SetInterrupt(FALSE)", "SetInterrupt(TRUE)") for i in usos)
     fonte = open(p.__file__, encoding="utf-8").read()  # todo roteiro de gente da equipe passa pelo compila
     assert fonte.count("= compila(lambda: ") == 5 and not [x for x in fonte.splitlines() if '"uv' in x and "d.compilar(" in x]
+
+
+def test_na_equipe_o_ladrao_tambem_vai_para_as_costas_e_so_ele(monkeypatch):
+    """P324, 01/01/2027: sozinho ele ja ia (5 apunhaladas em 6 golpes escondidos, contra 4 em 56); dentro da equipe ainda batia de onde chegasse"""
+    import provar_sozinho as so
+    monkeypatch.setattr(so, "montar_pessoa", lambda c, f, *a, **k: (f, [], [], [], "POTN52", None, [], []))
+    monkeypatch.setattr(so, "com_itens", lambda f, itens, efs: f)
+    monkeypatch.setattr(so, "tabelas_da_ficha", lambda f: (0, []))
+    joga = lambda c: p.da_classe(so, c, bytes(0x300), set(), None, {}, 10, 0, ({}, ()), None, ("KieranNye",), (600, 600), (), 0, ())[1]  # noqa: E731
+    ladrao = joga("THIEF")
+    assert "MoveToObjectOffset(" in ladrao and ladrao.index("MoveToObjectOffset(") < ladrao.index('AttackReevaluate("KieranNye"')
+    assert all("MoveToObjectOffset(" not in joga(c) for c in ("FIGHTER", "MONK", "BEASTMASTER", "DIVINER"))
