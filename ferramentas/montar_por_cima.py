@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """montar_por_cima.py - a montagem do zero, parte 2 (P84): da base do montar_do_zero.sh ate a candidata inteira, numa copia nova (01/01/2027).
 
-O plano sai do WeiDU.log da LEVA provada, do 970 em diante: nenhuma lista escrita a mao, e componente novo na leva entra sozinho. Tres diferencas, de proposito:
+O plano sai do WeiDU.log da LEVA provada, do 970 em diante: nenhuma lista escrita a mao, e componente novo na leva entra sozinho. Quatro diferencas, de proposito:
   sub-racas   ja estao na base, no lugar do Subrace: aqui nao se repetem
   1300        na leva ficou depois da municao por ter sido reposto; aqui entra no lugar dele na ORDEM do instalar_na_prova.sh (fora dela, tiraria os de cima)
   municao     entra depois dos corpos (aparencia e modelos), porque e desenhada em cima deles
+  item, bolsa entram depois da aparencia, que eles exigem (na leva ficaram embaixo porque ela foi refeita por cima)
 Antes do WeiDU vem o que os nossos scripts gravam por fora dele e receita nenhuma chamava: menu, equipe do Rafael, retratos, vozes, sons. Sem isso a montagem "da certo" e sai sem eles.
 No fim: textos, guia, depois_da_leva.sh (todas as leituras), ordem contra a leva e comparar_copias.py (o que a copia tem de diferente da leva, para ler).
 
@@ -56,6 +57,10 @@ def alvo(lista, ordem):
         r.remove(("univo_municao", 0))
         corpos = [i for i, x in enumerate(r) if x == ("univo_modelos", 0) or (x[0] == APARENCIA and x[1] < 4)]
         r.insert(max(corpos) + 1, ("univo_municao", 0))
+    pintura = [x for x in r if x[0] in ("univo_item", "univo_bolsa")]  # o item exige a aparencia 0 e mexe na janela da 1; a bolsa exige o item. Na leva eles sobraram embaixo porque ela foi refeita (ensaio de 01/01/2027)
+    if (APARENCIA, 3) in r and pintura:
+        r = [x for x in r if x not in pintura]
+        r[r.index((APARENCIA, 3)) + 1:r.index((APARENCIA, 3)) + 1] = pintura
     return r
 
 

@@ -72,6 +72,13 @@ def ficha(d, nome, lado, troca=None, vida=None, scripts=None):
     return bytes(b)
 
 
+def depressa(d):
+    """5 ataques por rodada, no velho e no novo: com 1, a janela dava 0 a 3 golpes e a cena ficava sem prova por acaso (31/12)"""
+    b = bytearray(d)
+    b[0x53] = 5
+    return bytes(b)
+
+
 def so_petrifica(d):
     """na memoria, so os lugares do 6o circulo, todos com Carne para Pedra"""
     b = bytearray(d)
@@ -108,13 +115,13 @@ def montar(copia):
         arq[f"{n}.cre"] = ficha(mago, n, INIMIGO, {"dw#mg149": s}, (400, 400), ("dw#mg149",))
     genio = l.ler("bdnazram", "cre")
     for n, s in {"uvqgv": "uvgeniov", "uvqgn": "bddjinno"}.items():
-        arq[f"{n}.cre"] = ficha(genio, n, INIMIGO, {"bddjinno": s}, (30, 83))
+        arq[f"{n}.cre"] = depressa(ficha(genio, n, INIMIGO, {"bddjinno": s}, (30, 83)))
     for n, d in {"uvqbv": guardado(copia, "c6bodhi.cre"), "uvqbn": l.ler("c6bodhi", "cre")}.items():
         arq[f"{n}.cre"] = ficha(d, n, NEUTRO, vida=(20, 183), scripts=())
     bardo = bytearray(ficha(l.ler("eldoth", "cre"), "uvqeld", NEUTRO, vida=(400, 400), scripts=()))
     bardo[0x52] = 256 - 20
     struct.pack_into("<h", bardo, struct.unpack_from("<I", bardo, 0x2B8)[0] + 4, -1)  # de escudo nao se puxa o arco (31/12: preso no lugar com a espada, 0 golpe)
-    arq["uvqeld.cre"] = bytes(bardo)
+    arq["uvqeld.cre"] = depressa(bardo)
     arq["uvmagov.bcs"] = guardado(copia, "dw#mg149.bcs")
     arq["uvgeniov.bcs"] = l.ler("bddjinno", "bcs").replace(b"BDGASFOR", b"UVGASFOR")
     arq["uvbardov.bcs"] = guardado(copia, "bdeldotc.bcs")
@@ -149,7 +156,7 @@ def fases(caso):
         m, g = f"uvqm{caso}", f"uvqg{caso}"
         return [*comeco, (1500, nasce("uvqalvo", 810) + " " + nasce(f"uvqb{caso}", 300, 850)), (300, SALVA), *mago(m, True),
                 (300, "uvLog('antes ' .. uvLe('UVATACOU') .. '.')"), (13000, nasce(g, 890)), (300, "uvLog('atacou ' .. uvLe('UVATACOU') .. '.')"), (300, f"uvLog('nevoa ' .. uvLe('UVNEVOA{caso.upper()}') .. '.')"), (2500, SALVA), *fim]
-    atira = lambda i, s: [(300, E("ActionOverride(\"uvqeld\",ClearActions(Myself))")), (12000, E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",CLASS))')), (2500, SALVA), (200, f"uvLog('cena{i}.')")]  # noqa: E731
+    atira = lambda i, s: [(300, E("ActionOverride(\"uvqeld\",ClearActions(Myself))")), (20000, E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",CLASS))')), (2500, SALVA), (200, f"uvLog('cena{i}.')")]  # noqa: E731
     poe = lambda s, onde: E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",{onde}))')  # noqa: E731
     sonda = [(4000, poe("uvsclas", "CLASS") + " " + poe("uvsdef", "DEFAULT")), (500, "uvLog('ia ' .. tostring(game:GetPartyAI()) .. ' classe ' .. uvLe('UVSCLAS') .. ' padrao ' .. uvLe('UVSDEF') .. '.') if not game:GetPartyAI() then game:ToggleAI() end"),
              (4000, "uvLog('ligada')"), (500, "uvLog('ia ' .. tostring(game:GetPartyAI()) .. ' classe ' .. uvLe('UVSCLAS') .. ' padrao ' .. uvLe('UVSDEF') .. '.')"), (500, poe("", "DEFAULT"))]

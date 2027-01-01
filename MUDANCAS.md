@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Montagem do zero: item e bolsa depois da aparencia, que eles exigem (pararia no meio; achado no ensaio)
+- Retratos: os seis ja gravados pela equipe ficam (a montagem do zero parava aqui; achado no ensaio)
+- Prova dos estados: gênio e bardo com 5 ataques por rodada, para a cena não ficar sem prova por acaso
 - Juntar depois da leva 21
 - Montagem do zero: trava de disco por passo
 - Passivas: efeito 326 dito como condição; tabela refeita na leva 20 (60 classes e kits, 0 a olhar)

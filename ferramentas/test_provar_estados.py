@@ -67,3 +67,9 @@ def test_todo_estado_que_voltou_e_medido():
     d = json.loads((Path(__file__).resolve().parent.parent / "docs/estados-fontes.json").read_text(encoding="utf-8"))
     voltam = {x for r in d["volta"] if not set(r["arquivos"]) & set(me.MARCAS) for x in r["estados"]} | set(d["canta"])
     assert voltam == {x for xs in me.POSTOS.values() for x in xs}
+
+
+def test_depressa_muda_so_os_ataques_por_rodada():
+    d = bytes(range(256)) * 3
+    x = p.depressa(d)
+    assert x[0x53] == 5 and [i for i in range(len(d)) if d[i] != x[i]] == [0x53]

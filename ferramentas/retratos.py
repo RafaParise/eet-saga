@@ -360,11 +360,14 @@ def gravar(jogo, novos, arquivos, escolha):
         saidas[f"{ov}/{atual.name if atual else c + '.cre'}"] = bytes(d)
     for r, p in arquivos.items():
         saidas[f"{ov}/{r}.bmp"] = p.read_bytes()
+    eq = pasta / ".equipe-padrao.json"  # os seis ja gravados por equipe_padrao.py, no recorte deles (P373): esses ficam
+    eq = json.loads(eq.read_text(encoding="utf-8")) if eq.exists() else {}
+    da_equipe = {Path(x).stem.lower() for x in (eq["arquivos"] if isinstance(eq, dict) and eq else eq) if x.lower().endswith(".bmp")}
     for _, _, bmps in escolha:
         for r, b in bmps.items():
             if r not in jogo.bmps:
                 saidas[f"{ov}/{r}.bmp"] = b
-            elif impressao(jogo.leitor.ler(r, "bmp")) != impressao(b):
+            elif r not in da_equipe and impressao(jogo.leitor.ler(r, "bmp")) != impressao(b):
                 raise SystemExit(f"ja existe outro {r}.bmp no jogo: troque o nome")
     linhas = "".join(f"\t{{'{n}', {s}}},\n" for n, s, _ in escolha)
     saidas[f"{ov}/{LUA}"] = f"-- retratos.py: so rostos que nenhum personagem usa\nportraits =\n{{\n{linhas}}}\n".encode()

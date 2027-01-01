@@ -5,6 +5,7 @@ import struct
 import sys
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -99,6 +100,20 @@ def test_conferir_acusa_lista_com_rosto_de_personagem(tmp_path, monkeypatch):
     rodar(p, "--aplicar")
     (p / "override" / R.LUA).write_text("portraits =\n{\n\t{'GEMEO', 1},\n}\n")
     assert rodar(p, "--conferir") == 1
+
+
+def test_retrato_da_equipe_ja_gravado_fica(tmp_path, monkeypatch):
+    """a montagem do zero poe a equipe antes: o recorte dela vale, e outro dono do mesmo nome continua parando tudo"""
+    p = montar(tmp_path, monkeypatch)
+    dela = {x: bmp("outro recorte", (210, 330)) for x in ("EUS", "EUM", "EUL")}
+    for x, b in dela.items():
+        (p / f"override/{x}.bmp").write_bytes(b)
+    with pytest.raises(SystemExit):
+        rodar(p, "--aplicar")
+    (p / ".equipe-padrao.json").write_text('{"arquivos": ["characters/EU.chr", "override/EUS.bmp", "override/EUM.bmp", "override/EUL.bmp"]}')
+    assert rodar(p, "--aplicar") == 0
+    assert {f.name: f.read_bytes() for f in (p / "override").iterdir() if f.name.lower().startswith("eu")} == {f"{x}.bmp": b for x, b in dela.items()}
+    assert "'EU'" in (p / "override" / R.LUA).read_text()
 
 
 def test_recorte_nos_tres_tamanhos_sem_esticar():

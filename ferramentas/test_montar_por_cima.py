@@ -13,6 +13,8 @@ LOG = """~EET/EET.TP2~ #0 #0 // x
 ~UNIVO_EET/UNIVO_EET.TP2~ #0 #1290 // x
 ~UNIVO_EET/UNIVO_EET.TP2~ #0 #1350 // x
 ~UNIVO_SUBRACAS/UNIVO_SUBRACAS.TP2~ #0 #0 // x
+~UNIVO_ITEM/UNIVO_ITEM.TP2~ #0 #0 // x
+~UNIVO_BOLSA/UNIVO_BOLSA.TP2~ #0 #0 // x
 ~UNIVO_MUNICAO/UNIVO_MUNICAO.TP2~ #0 #0 // x
 ~UNIVO_EET/UNIVO_EET.TP2~ #0 #1300 // x
 ~UNIVO_EET/UNIVO_EET.TP2~ #0 #2190 // x
@@ -40,6 +42,8 @@ def test_alvo(leva):
     eet = [n for mod, n in r if mod == "univo_eet"]
     assert eet == sorted(eet, key=ordem.index)  # fora da ORDEM, o instalar_na_prova.sh tiraria os de cima
     assert r.index(("univo_municao", 0)) == r.index(("univo_modelos", 0)) + 1
+    tres = r.index(("univo_aparencia", 3))
+    assert r[tres + 1:tres + 4] == [("univo_item", 0), ("univo_bolsa", 0), ("univo_modelos", 0)]  # cada um depois de quem exige
     nomes = [n for n, *_ in m.passos(leva, lista, ordem)]
     assert len(nomes) == len(set(nomes)) and nomes.index("equipe") < nomes.index("retratos") < nomes.index("ajustes") < nomes.index("01-iwd2_ui-0")
 
