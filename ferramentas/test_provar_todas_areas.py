@@ -39,12 +39,24 @@ def test_dividir_cobre_tudo_sem_repetir():
         assert [i for a, b in fs for i in range(a, b + 1)] == list(range(1, n + 1))
 
 
-def test_onde_parou():
+def test_onde_parou_culpa_a_ultima_em_que_mandou_entrar():
     a = ["ar0001", "ar0002", "ar0003"]
-    vi = "".join(f"INFO: UVREF vi {x.upper()}.\n" for x in a)
-    assert t.onde_parou(vi + "UVREF fim.\n", a) == (3, None)
-    assert t.onde_parou("UVREF vi AR0001.\nnao veio no log: x (o jogo morreu)\n", a) == (1, "CAIU")
-    assert t.onde_parou("UVREF vi AR0001.\nnao veio no log: x\n", a) == (1, "PRENDEU")
+    foi = lambda *n: "".join(f"UVREF vai AR000{x}.\nUVREF vi AR000{x}.\n" for x in n)
+    assert t.onde_parou(foi(1, 2, 3) + "UVREF fim.\n", a) == (3, None)
+    assert t.onde_parou(foi(1) + "UVREF vai AR0002.\nnao veio no log: x (o jogo morreu)\n", a) == (1, "CAIU")
+    assert t.onde_parou(foi(1, 2) + "nao veio no log: x\n", a) == (1, "PRENDEU")  # entrou na 2 e a cena dela nao deixou sair
+    assert t.onde_parou("", a) == (0, "PRENDEU")
+
+
+def test_resto_volta_ao_ultimo_save_sem_a_culpada():
+    x = list(range(1, 61))
+    assert t.resto(x, 2) == [1, 2, *range(4, 61)]
+    assert t.resto(x, 45) == [*range(41, 46), *range(47, 61)]
+    assert t.resto([7], 0) == []
+
+
+def test_gancho_da_tela_de_capitulo():
+    assert "uvCapitulo()" in t.GANCHOS.values() and "function uvCapitulo" in t.lua(["ar0602"])
 
 
 def test_julgar_cai_vale_mais_que_abrir_e_sem_save_nao_abriu():

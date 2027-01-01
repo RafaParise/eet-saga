@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Prova das áreas: aperta PRONTO na tela de capítulo e retoma do último save pulando so a culpada
 - Motivo do 2230: so o conferidor mudou
 - Leva 21 com o 2820: reguas dos textos conhecem o feitico mexido pelos dois componentes
 - Leva 21: as duas leituras reprovadas tratadas; régua dos poderes conhece o 2800

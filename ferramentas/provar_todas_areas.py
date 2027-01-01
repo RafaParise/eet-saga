@@ -2,7 +2,7 @@
 """provar_todas_areas.py - P82, numa COPIA: o motor entra em cada area da saga que a partida alcanca; a que derruba ou prende o jogo sai pelo nome.
 
 Ate tres partidas dividem a lista (cada uma pede a sua vaga). O heroi nao morre (efeito 208), entra, fica ~1,5 s com roteiros e gente ligados e segue. A cada 20 areas salva:
-a prova e o proprio save, que guarda toda area visitada. Area que derruba (CAIU) ou nao deixa sair em 80 s (PRENDEU) fica anotada e a volta recomeca na seguinte.
+a prova e o proprio save, que guarda toda area visitada. Area que derruba (CAIU) ou nao deixa sair em 80 s (PRENDEU) fica anotada, e a volta recomeca do ultimo save pulando so ela.
 PRENDEU quase sempre e cena ou conversa que segura a equipe: olhar uma a uma, nao e defeito por si.
 Uso: python3 ferramentas/provar_todas_areas.py COPIA DESTINO --base SAVE_DO_EET [--so AREA,AREA | --novas] [--partes 3]     ~5 s por area e por parte: a saga inteira leva ~35 min; --novas = so as que nenhum save de prova tem
 Saida 0 = entrou em todas; 1 = ha area que derrubou, prendeu ou nao abriu; 2 = a prova nao aconteceu. Resultado em DESTINO/resultado.json
@@ -26,21 +26,32 @@ from lojas_itens import Leitor  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 SPL, CADA, TENTA = "uvqvivo.spl", 20, 40
+# a tela de capitulo nao desenha a barra lateral, que e quem chama o uvTick: sem um gancho nela a partida para ali (01/01/2027, bg1000)
+GANCHOS = {**r.GANCHOS, "name 'CHAPTER'": "uvCapitulo()"}
 VOLTA = """
-uvI = Infinity_GetINIValue('Program Options', 'UVDE', 1)
-uvFim = Infinity_GetINIValue('Program Options', 'UVATE', 0)
+function uvCapitulo()
+  local t = Infinity_GetClockTicks()
+  if t - uvD < 700 then return '' end
+  uvD = t
+  if chapterScreen:IsDoneButtonClickable() then uvLog('capitulo.') chapterScreen:OnDoneButtonClick() end
+  return ''
+end
+local uvL = {}
+for i = Infinity_GetINIValue('Program Options', 'UVDE', 1), Infinity_GetINIValue('Program Options', 'UVATE', 0) do
+  if uvAreas[i] and Infinity_GetINIValue('Program Options', 'UVPULA' .. i, 0) == 0 then table.insert(uvL, uvAreas[i]) end
+end
 uvP = setmetatable({}, {__index = function(_, n)
   if n == 1 then return {1500, function() %s %s end} end
   local k = n - 2
-  local i, f = uvI + math.floor(k / 3), k %% 3
-  local a = uvAreas[i]
-  if not a or i > uvFim then
+  local i, f = 1 + math.floor(k / 3), k %% 3
+  local a = uvL[i]
+  if not a then
     if f == 0 then return {5000, function() %s%s end} end
     return {60000, function() uvLog('fim.') end}
   end
-  if f == 0 then return {800, function() %sgame:SelectAll() uvC:MoveToArea(a) end} end
+  if f == 0 then return {800, function() %suvLog('vai ' .. a .. '.') game:SelectAll() uvC:MoveToArea(a) end} end
   if f == 1 then return {1200, function() %suvLog('vi ' .. a .. '.') end} end
-  if (i - uvI + 1) %% %d == 0 then return {3500, function() %s%s end} end
+  if i %% %d == 0 then return {3500, function() %s%s end} end
   return {50, function() end}
 end})
 """
@@ -74,32 +85,41 @@ def dividir(areas, n):
 
 
 def onde_parou(texto, areas):
-    """(quantas da lista entraram, 'CAIU' | 'PRENDEU' | None se foi ate o fim)"""
-    vistas = set(re.findall(r"UVREF vi (\w+)\.", texto))
-    n = next((i for i, a in enumerate(areas) if a.upper() not in vistas), len(areas))
-    if n == len(areas) and "UVREF fim." in texto:
-        return n, None
+    """(posicao da area culpada, 'CAIU' | 'PRENDEU' | None se foi ate o fim). Culpada = a ultima em que a partida mandou entrar, tenha entrado ou nao"""
+    if "UVREF fim." in texto:
+        return len(areas), None
+    foi = set(re.findall(r"UVREF vai (\w+)\.", texto))
+    n = max((i for i, a in enumerate(areas) if a.upper() in foi), default=0)
     return n, "CAIU" if "(o jogo morreu)" in texto else "PRENDEU"
 
 
+def resto(lista, n):
+    """o que falta depois de parar na posicao n: volta ao que o ultimo save ja guardou (um a cada CADA) e tira so a culpada"""
+    return lista[n // CADA * CADA:n] + lista[n + 1:]
+
+
 def parte(copia, destino, base, areas, de, ate):
-    """roda a fatia, recomecando depois de cada area que para o jogo"""
-    ruim, parado, vez = [], 0, 0
-    while de <= ate and vez < TENTA:
-        vez += 1
-        pasta = destino / f"p{de:04d}"
-        fatia = areas[de - 1:ate]
-        v.partida(copia, pasta, base, "uvN=1", passos(fatia), ["--sem-depuracao", "--ini", f"UVDE={de}", "--ini", f"UVATE={ate}"])
-        log = pasta / "jogo.log"
-        n, como = onde_parou(log.read_text("utf-8", errors="replace") if log.exists() else "", fatia)
-        if como is None or n == len(fatia):
+    """roda a fatia; quando uma area para o jogo, recomeca do ultimo save pulando so ela"""
+    ruim, parado, falta = [], 0, list(range(de, ate + 1))
+    for vez in range(TENTA):
+        if not falta:
             break
-        parado = parado + 1 if n == 0 else 0
+        pasta = destino / f"p{de:04d}-{vez:02d}"
+        fatia = [areas[i - 1] for i in falta]
+        pula = [x for i in range(falta[0], falta[-1] + 1) if i not in falta for x in ("--ini", f"UVPULA{i}=1")]
+        v.partida(copia, pasta, base, "uvN=1", passos(fatia), ["--sem-depuracao", "--ini", f"UVDE={falta[0]}", "--ini", f"UVATE={falta[-1]}", *pula])
+        log = pasta / "jogo.log"
+        texto = log.read_text("utf-8", errors="replace") if log.exists() else ""
+        n, como = onde_parou(texto, fatia)
+        if como is None:
+            falta = []
+            break
+        parado = 0 if "UVREF vi " in texto else parado + 1
         if parado >= 3:  # tres partidas sem entrar em area nenhuma: o problema e da partida, nao da area
-            ruim.append([fatia[0], "SEM PROVA"])
             break
         ruim.append([fatia[n], como])
-        de += n + 1
+        falta = resto(falta, n)
+    ruim += [[areas[i - 1], "SEM PROVA"] for i in falta]
     (destino / f"parte{ate:04d}.json").write_text(json.dumps(ruim), "utf-8")
     return 0
 
@@ -152,7 +172,7 @@ def main(argv=None):
     try:
         postos[0].write_text(lua(areas), "utf-8")
         postos[1].write_bytes(vivo())
-        menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
+        menu.write_bytes(r.gancho(original.decode("utf-8"), GANCHOS).encode("utf-8"))
         fila = [subprocess.Popen(["bash", str(AQUI / "vaga.sh"), sys.executable, str(Path(__file__).resolve()), str(a.copia), str(a.destino), "--base", str(a.base), "--fatia", f"{x},{y}"]) for x, y in dividir(areas, a.partes)]
         saidas = [f.wait() for f in fila]
     finally:
