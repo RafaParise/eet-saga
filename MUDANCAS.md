@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- FALAS em dia
+- P413 fechado: Elowen sem repelir mortos-vivos, pela regra do livro
+- P420: nunca contrariar as regras; Astrid pelo talento, Elowen volta a esperar
+- Troca do título 38 de 38
 - P397: fila do notebook e do celular reposta com trabalho do EET
 - Aviso cru consertado
 - Elowen sim (P413); Astrid e os mortos-vivos respondida com fonte

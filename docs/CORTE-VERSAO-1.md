@@ -8,9 +8,9 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 |---|---|
 | Feito e instalado: entra na versão 1 | 130 |
 | Feito num ramo: entra na versão 1 com a junção final | 7 |
-| Regra sem fim: entra como está, o resto vira atualização | 24 |
+| Regra sem fim: entra como está, o resto vira atualização | 25 |
 | O mago Luth e as viagens: entram se passarem nas provas | 12 |
-| Espera só o Rafael | 3 |
+| Espera só o Rafael | 2 |
 | Inteiro para depois da versão 1 | 1 |
 | Organização do trabalho, não é coisa do jogo | 7 |
 
@@ -40,6 +40,7 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P344:** 24 desenhos de área que ficam como são, com motivo escrito.
 - **P355:** o ladrão de joelhos diante do animal nos corpos antigos, que não têm essa pose (hoje ele se curva).
 - **P357:** o pergaminho no brilho 15, se a foto repetida mostrar que não se vê.
+- **P420:** regra do livro que ainda não tem componente (a mesma lista do P276).
 
 ## Feito e instalado: entra na versão 1
 
@@ -169,9 +170,9 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P399** Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original | onde: 2830
 - **P400** Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | onde: 2830
 - **P412** Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos... | onde: 2690 | versão 1: os nomes com fonte trocados no 2690; o que não tiver fonte fica como está e é dito a ele
-- **P413** Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | onde: 2690 | versão 1: a linha volta à folha da Elowen e o poder do xamã entra, se o motor deixar
 - **P414** Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | onde: 2740 | versão 1: a canção nova se ficar pronta e provada antes do fechamento; senão a atual sai da folha dele só na atualização
 - **P415** Olhos acesos mais brilhantes e evidentes, como os da Caelar, nos seis e em qualquer personagem que tenha | onde: 2700
+- **P418** Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mae morta) O que dizem as regras, livros, manuais e... | onde: 1360
 - **P419** Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutavel (fala dele ao...
 
 ## Feito num ramo: entra na versão 1 com a junção final
@@ -210,6 +211,7 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - **P336** Todas as magias valem a pena: a maioria hoje é inútil; compensar a magia ruim ou criar efeitos novos dentro das regras e dos livros, para nenhuma ser... | onde: 2290 | versão 1: magias_que_valem.py em 0: nenhuma magia perde em tudo para outra do mesmo círculo
 - **P337** Magias de adivinhação úteis em combate, e as adivinhações revelando mais informações e outros aspectos do que estamos reformulando, quando couber no... | onde: 2290 | versão 1: magias_que_valem.py em 0: nenhuma magia perde em tudo para outra do mesmo círculo
 - **P341** Lei nova do projeto (29/12/2026): jogo equilibrado de forma geral; nenhum item, arma, classe, raça, magia ou estilo melhor que os outros nem... | onde: 2190, 2460 | versão 1: nenhuma raça, classe ou kit obrigatório ou morto na conta (juiz_racas, juiz_classes, equipe_de_seis) e a série da equipe vencida no Legado de Bhaal
+- **P420** O jogo nunca contraria as regras, o contexto nem a historia: deve servir de base para mestres, mesas de tabuleiro e livros | versão 1: regras_mesa.py em 0 e cada regra nossa escrita como nossa no LIVRO-DE-REGRAS.md
 
 ## O mago Luth e as viagens: entram se passarem nas provas
 
@@ -230,7 +232,6 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 
 - **P9** Pacotes de voz completos do BG1, BG2 e IWD1 na criação
 - **P220** Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas
-- **P418** Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mae morta) O que dizem as regras, livros, manuais e...
 
 ## Inteiro para depois da versão 1
 
@@ -256,4 +257,6 @@ Escolha do Rafael em 01/01/2027 (opção A): a lista fecha, o que está feito en
 - `Univo/ordem7-regras-medir`: 1 commit(s)
 - `Univo/ordem7b-duas-armas`: 1 commit(s)
 - `modelos`: 1 commit(s)
+- `retratos-telas`: 1 commit(s)
 - `trab-tel-gestos`: 2 commit(s)
+- `trab-tel-visao`: 1 commit(s)

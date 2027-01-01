@@ -2,11 +2,11 @@
 """provar_pergaminho_controle.py - por que o pergaminho de ressurreição não foi gasto na provar_morto_na_viagem.py --pergaminho? O controle, numa CÓPIA (P283; univo-core, 01/01/2027)
 
 Uma partida, do mesmo save da chegada ao Vale, com QUATRO pergaminhos no lugar rápido da sacerdote e quatro medidas, cada uma com o alvo morto de novo antes:
-  forca-seis  a mesma magia (SPPR504) forçada pelo roteiro em um dos seis (UVT3): a magia levanta?
+  forca-seis  a mesma magia (SPPR504) forçada pelo Player1 no UVT3, achado pela vaga (Player5), como na provar_ressuscita_pacotes.py: a magia levanta?
   seis        botão do item (o aperto pelo Lua abre a mira: a seta muda, visto em 01/01), clique no retrato dele
-  ela         o mesmo, com clique no retrato da convidada
+  ela         o mesmo, com clique no retrato da convidada; antes, a seta sobre o do MINSC, convidado vivo (ela-mira-vivo.png): retrato de convidado aceita alvo?
   corpo       o mesmo, com clique no corpo da convidada
-O console do jogo executa a ordem na criatura que está sob o mouse: com ele parado no retrato de um morto da equipe, que não tem área, mover a câmera DERRUBA o jogo (17h29 de 01/01). Por isso o mouse sai dali depois de cada clique.
+O console do jogo executa a ordem na criatura que está sob o mouse: com ele parado no retrato de um morto da equipe, que não tem área, mover a câmera DERRUBA o jogo (17h29 de 01/01). Por isso o mouse sai dali depois de cada clique, e cada um morre por ordem própria (ActionOverride), não pelo Kill("NOME") solto de 01/01, 17h37, em que nem a magia forçada levantou o UVT3.
 Uso: python3 provar_pergaminho_controle.py COPIA DESTINO [--segunda] [--so-comparar]     ~3 min; DESTINO é o da viagem (tem partida/chegada); a partida fica em DESTINO-controle
 Saída 0 = o caminho do jogador vale para a convidada (pelo retrato ou pelo corpo gasta um e ela vive); 1 = vale para um dos seis e não para ela: defeito do jogo; 2 = sem prova
 """
@@ -21,6 +21,8 @@ import provar_morto_na_viagem as m
 
 ida = m.ida
 UM_DOS_SEIS = "clique:1030,553"  # o quinto retrato, o UVT3
+UM_DOS_SEIS_VAGA = "Player5"
+VIVO = "aponta:1235,484"  # o retrato do Minsc, ao lado do dela
 LONGE = "aponta:900,260"  # parede, longe de retrato e de criatura
 # nome, lê o pergaminho?, quem morre e volta, onde se clica
 MEDIDAS = (("forca-seis", False, m.CONTROLE, ""), ("seis", True, m.CONTROLE, UM_DOS_SEIS), ("ela", True, m.MORTA, m.CONVIDADA), ("corpo", True, m.MORTA, m.CORPO))
@@ -35,8 +37,8 @@ def lua(onde):
           (2000, ev(f'ActionOverride("{m.LEITOR}",JumpToPoint([{x + 100}.{y + 90}]))') + " " + " ".join(ev(f'ActionOverride({q},JumpToPoint([{x - 110}.{y + 20}]))') for q in ("Player1", '"UVT0"', '"UVT1"', '"UVT3"')))]
     for n, (_, le, quem, _) in enumerate(MEDIDAS, 1):
         age = (f"if buttonArray:GetButtonEnabled({m.ITEM_RAPIDO}) then buttonArray:OnLButtonPressed({m.ITEM_RAPIDO}) else uvLog('ERRO a barra não tem o item rápido na medida {n}') end" if le
-               else ev(f'ActionOverride("{m.LEITOR}",ReallyForceSpellDeadRES("SPPR504","{quem}"))'))
-        fs += [(3000, ev(f'Kill("{quem}")')), (4500, ev("SaveGame(1)") + f" uvLog('morto{n}.')"), (3500, ve + f" uvLog('retrato{n}.')"), (18000, age + f" uvLog('age{n}.')"),
+               else ev(f'ActionOverride(Player1,ReallyForceSpellRES("SPPR504",{UM_DOS_SEIS_VAGA}))'))
+        fs += [(3000, ev(f'ActionOverride("{quem}",Kill(Myself))')), (4500, ev("SaveGame(1)") + f" uvLog('morto{n}.')"), (3500, ve + f" uvLog('retrato{n}.')"), (18000, age + f" uvLog('age{n}.')"),
                (5000, ev("SaveGame(1)") + f" uvLog('gravou{n}.')")]
     fs += [(1000, "uvLog('fim')")]
     return ida.r.MOTOR + "uvP = {\n" + "".join(f"  {{{ms}, function() {ida.p.PRONTO}{z} end}},\n" for ms, z in fs) + "}\n"
@@ -46,7 +48,7 @@ def passos():
     t = ida.v.ABRE + LONGE + " "
     for n, (nome, le, _, alvo) in enumerate(MEDIDAS, 1):
         t += (f"log:UVREF.morto{n}[.] espera:1.5 saves:{nome}-antes,1 log:UVREF.retrato{n}[.] {m.RETRATO} {LONGE} log:UVREF.age{n}[.] "
-              + (f"espera:0.5 {alvo.replace('clique', 'aponta')} ponteiro:{nome}-mira {alvo} espera:0.3 {LONGE} " if le else "")
+              + (f"espera:0.5 {f'{VIVO} ponteiro:ela-mira-vivo ' if nome == 'ela' else ''}{alvo.replace('clique', 'aponta')} ponteiro:{nome}-mira {alvo} espera:0.3 {LONGE} " if le else "")
               + "".join(f"espera:2.5 foto:{nome}-{k} " for k in range(1, FOTOS + 1)) + f"log:UVREF.gravou{n}[.] espera:1.5 saves:{nome},1 ")
     return (t + "log:UVREF.fim").split()
 
@@ -70,11 +72,11 @@ def morto(save, quem):
     return x[0][3] if len(x) == 1 else None
 
 
-def medida(antes, depois):
-    """antes e depois = (peças, morto?): 'valeu', 'não valeu', ou o motivo de não haver medida"""
+def medida(antes, depois, gasta=1):
+    """antes e depois = (peças, morto?); gasta = 0 na magia forçada, que não usa pergaminho: 'valeu', 'não valeu', ou o motivo de não haver medida"""
     if antes[1] is not True or antes[0] < 1:
         return f"sem medida: começa com {antes[0]} pergaminho(s), morto = {antes[1]}"
-    if depois == (antes[0] - 1, False):
+    if depois == (antes[0] - gasta, False):
         return "valeu"
     return "não valeu" if depois == antes else f"estranho: {antes} > {depois}"
 
@@ -110,7 +112,7 @@ def main(argv=None):
     for nome, le, quem, _ in MEDIDAS:
         s = [ida.v.ultimo(pasta / "partida" / x) for x in (f"{nome}-antes", nome)]
         a_, d_ = ((sobram(x), morto(x, quem)) if x else None for x in s)
-        r[nome] = medida(a_, d_ if le else (d_[0] - 1, d_[1])) if all(s) else "sem medida: falta save"  # a magia forçada não gasta pergaminho
+        r[nome] = medida(a_, d_, int(le)) if all(s) else "sem medida: falta save"
         print(f"{nome}: {r[nome]}")
     saida, texto = veredito(r)
     print(texto)
