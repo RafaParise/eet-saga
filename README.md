@@ -229,7 +229,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **A descrição diz o número certo** | Textos que não batem com o efeito | Cada item diz o que faz | 1020 | P61 ✅ |
 | **Lâmina de Aihonen** | O texto diz que só é +5 no Lago Dinneshere, mas o arquivo já dá +5 em todo lugar | O texto diz o que ela faz: +5 sempre | 1090 | P161 ✅ |
 | **Armas de arremesso em toda parte** | Raras, sobretudo no começo | Facas, machados, martelos e lanças em todas as lojas e nas estalagens que vendem armas | 100 710 | P27 ✅ |
-| **Machados de duas mãos** | Só no Icewind Dale | Na saga inteira | 200 | P17 ✅ |
+| **Machados de duas mãos** | Só no Icewind Dale | Na saga inteira | IWDification 60, 1560 | P17 ✅ |
 | **Únicos de verdade** | A loja vende de novo o item único que a equipe já tem | Sai das lojas, em todos os jogos | 300 830 | P28 ✅ |
 | **O que ficou para trás no Black Pits** | Perdido | À venda no BG1 e no BG2 | 720 | P28 ✅ |
 | **Arsenal no começo do Black Pits** | Começo com quase nada | Um de cada no chão, com arma para toda perícia, nos dois Black Pits | 730 1240 | P7 ✅ P173 ✅ |
@@ -532,6 +532,7 @@ Ainda sem lugar nas seções acima.
 - P407 💡 VERSÃO 2: bruxo (warlock) e outras classes malignas
 - P408 💡 VERSÃO 2: as classes malignas abertas a todos os tipos de raça e de personagem em que couber
 - P409 🔨 Corte da versão 1 (opção A): lista fechada em 01/01/2027; visual provado fica, visual inacabado vai para a versão 2, regra sem fim entra como está e o resto vem em atualização; nada do que foi feito se perde
+- Componente 200: Machados de duas mãos
 - Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem
 - Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
 - Componente 2820: Três feitiços do Icewind Dale 2 com a duração do jogo original (Vigor Troll, Perdição, Invocação de Monstro III)

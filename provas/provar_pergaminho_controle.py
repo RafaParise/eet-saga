@@ -2,12 +2,13 @@
 """provar_pergaminho_controle.py - por que o pergaminho de ressurreição não foi gasto na provar_morto_na_viagem.py --pergaminho? O controle, numa CÓPIA (P283; univo-core, 01/01/2027)
 
 Uma partida, do mesmo save da chegada ao Vale, com QUATRO pergaminhos no lugar rápido da sacerdote e quatro medidas, cada uma com o alvo morto de novo antes:
-  lua-seis     aperto do botão pelo Lua, clique no retrato de um dos seis (UVT3)
-  mouse-seis   aperto do botão pelo mouse, clique no mesmo retrato
-  mouse-ela    aperto pelo mouse, clique no retrato da convidada
-  mouse-corpo  aperto pelo mouse, clique no corpo da convidada
+  forca-seis  a mesma magia (SPPR504) forçada pelo roteiro em um dos seis (UVT3): a magia levanta?
+  seis        botão do item (o aperto pelo Lua abre a mira: a seta muda, visto em 01/01), clique no retrato dele
+  ela         o mesmo, com clique no retrato da convidada
+  corpo       o mesmo, com clique no corpo da convidada
+O console do jogo executa a ordem na criatura que está sob o mouse: com ele parado no retrato de um morto da equipe, que não tem área, mover a câmera DERRUBA o jogo (17h29 de 01/01). Por isso o mouse sai dali depois de cada clique.
 Uso: python3 provar_pergaminho_controle.py COPIA DESTINO [--segunda] [--so-comparar]     ~3 min; DESTINO é o da viagem (tem partida/chegada); a partida fica em DESTINO-controle
-Saída 0 = o caminho do jogador vale para a convidada (mouse-ela gasta um e ela vive); 1 = vale para um dos seis e não para ela: defeito do jogo; 2 = sem prova
+Saída 0 = o caminho do jogador vale para a convidada (pelo retrato ou pelo corpo gasta um e ela vive); 1 = vale para um dos seis e não para ela: defeito do jogo; 2 = sem prova
 """
 import argparse
 import os
@@ -20,10 +21,10 @@ import provar_morto_na_viagem as m
 
 ida = m.ida
 UM_DOS_SEIS = "clique:1030,553"  # o quinto retrato, o UVT3
-BOTAO = "clique:584,557"  # a posição 8 da barra, o botao() da provar_convidado_luta.py
-# nome, quem aperta, quem morre e volta, onde se clica
-MEDIDAS = (("lua-seis", "lua", m.CONTROLE, UM_DOS_SEIS), ("mouse-seis", "mouse", m.CONTROLE, UM_DOS_SEIS),
-           ("mouse-ela", "mouse", m.MORTA, m.CONVIDADA), ("mouse-corpo", "mouse", m.MORTA, m.CORPO))
+LONGE = "aponta:900,260"  # parede, longe de retrato e de criatura
+# nome, lê o pergaminho?, quem morre e volta, onde se clica
+MEDIDAS = (("forca-seis", False, m.CONTROLE, ""), ("seis", True, m.CONTROLE, UM_DOS_SEIS), ("ela", True, m.MORTA, m.CONVIDADA), ("corpo", True, m.MORTA, m.CORPO))
+FOTOS = 4  # uma a cada 3 s depois do clique
 
 
 def lua(onde):
@@ -32,19 +33,21 @@ def lua(onde):
     fs = [(1500, ev(f'ActionOverride("{m.LEITOR}",GiveItemCreate("{m.PERGAMINHO}",Myself,{len(MEDIDAS)},0,0))')),
           (1500, ev(f'ActionOverride("{m.LEITOR}",XEquipItem("{m.PERGAMINHO}",Myself,SLOT_MISC0,EQUIP))')),
           (2000, ev(f'ActionOverride("{m.LEITOR}",JumpToPoint([{x + 100}.{y + 90}]))') + " " + " ".join(ev(f'ActionOverride({q},JumpToPoint([{x - 110}.{y + 20}]))') for q in ("Player1", '"UVT0"', '"UVT1"', '"UVT3"')))]
-    for n, (_, aperto, quem, _) in enumerate(MEDIDAS, 1):
-        aperta = f"if buttonArray:GetButtonEnabled({m.ITEM_RAPIDO}) then {f'buttonArray:OnLButtonPressed({m.ITEM_RAPIDO})' if aperto == 'lua' else ''} else uvLog('ERRO a barra não tem o item rápido na medida {n}') end"
-        fs += [(3000, ev(f'Kill("{quem}")')), (6000, ev("SaveGame(1)") + f" uvLog('morto{n}.')"), (6000, ve + f" uvLog('retrato{n}.')"), (22000, ve + " " + aperta + f" uvLog('aperto{n}.')"),
-               (7000, ev("SaveGame(1)") + f" uvLog('gravou{n}.')")]
+    for n, (_, le, quem, _) in enumerate(MEDIDAS, 1):
+        age = (f"if buttonArray:GetButtonEnabled({m.ITEM_RAPIDO}) then buttonArray:OnLButtonPressed({m.ITEM_RAPIDO}) else uvLog('ERRO a barra não tem o item rápido na medida {n}') end" if le
+               else ev(f'ActionOverride("{m.LEITOR}",ReallyForceSpellDeadRES("SPPR504","{quem}"))'))
+        fs += [(3000, ev(f'Kill("{quem}")')), (4500, ev("SaveGame(1)") + f" uvLog('morto{n}.')"), (3500, ve + f" uvLog('retrato{n}.')"), (18000, age + f" uvLog('age{n}.')"),
+               (5000, ev("SaveGame(1)") + f" uvLog('gravou{n}.')")]
     fs += [(1000, "uvLog('fim')")]
     return ida.r.MOTOR + "uvP = {\n" + "".join(f"  {{{ms}, function() {ida.p.PRONTO}{z} end}},\n" for ms, z in fs) + "}\n"
 
 
 def passos():
-    t = ida.v.ABRE
-    for n, (nome, aperto, _, alvo) in enumerate(MEDIDAS, 1):
-        t += (f"log:UVREF.morto{n}[.] espera:3 saves:{nome}-antes,1 log:UVREF.retrato{n}[.] {m.RETRATO} log:UVREF.aperto{n}[.] " + (f"{BOTAO} " if aperto == "mouse" else "")
-              + f"espera:0.7 {alvo.replace('clique', 'aponta')} espera:0.4 ponteiro:{nome}-mira {alvo} espera:1.5 foto:{nome}-clicou log:UVREF.gravou{n}[.] espera:3 saves:{nome},1 foto:{nome} ")
+    t = ida.v.ABRE + LONGE + " "
+    for n, (nome, le, _, alvo) in enumerate(MEDIDAS, 1):
+        t += (f"log:UVREF.morto{n}[.] espera:1.5 saves:{nome}-antes,1 log:UVREF.retrato{n}[.] {m.RETRATO} {LONGE} log:UVREF.age{n}[.] "
+              + (f"espera:0.5 {alvo.replace('clique', 'aponta')} ponteiro:{nome}-mira {alvo} espera:0.3 {LONGE} " if le else "")
+              + "".join(f"espera:2.5 foto:{nome}-{k} " for k in range(1, FOTOS + 1)) + f"log:UVREF.gravou{n}[.] espera:1.5 saves:{nome},1 ")
     return (t + "log:UVREF.fim").split()
 
 
@@ -78,11 +81,11 @@ def medida(antes, depois):
 
 def veredito(r):
     """r = {medida: resultado}"""
-    if r["mouse-ela"] == "valeu":
-        return 0, "o pergaminho lido pelo caminho do jogador levanta a convidada"
-    if r["mouse-seis"] == "valeu" and r["mouse-ela"] == "não valeu":
+    if "valeu" in (r["ela"], r["corpo"]):
+        return 0, f"o pergaminho lido pelo caminho do jogador levanta a convidada (retrato: {r['ela']}; corpo: {r['corpo']})"
+    if r["seis"] == "valeu" and r["ela"] == r["corpo"] == "não valeu":
         return 1, "o mesmo gesto levanta um dos seis e não a convidada: defeito do jogo"
-    return 2, "SEM PROVA: o controle não valeu, a culpa pode ser da prova; olhar as fotos *-mira.png"
+    return 2, "SEM PROVA: o controle não valeu, a culpa pode ser da prova; olhar as fotos *-mira.png e as numeradas"
 
 
 def main(argv=None):
@@ -104,9 +107,10 @@ def main(argv=None):
     log = (pasta / "partida/jogo.log").read_text(encoding="utf-8", errors="replace") if (pasta / "partida/jogo.log").is_file() else ""
     print(*re.findall(r"UVREF (ERRO .*)|(nao veio no log.*)", log), sep="\n")
     r = {}
-    for nome, _, quem, _ in MEDIDAS:
+    for nome, le, quem, _ in MEDIDAS:
         s = [ida.v.ultimo(pasta / "partida" / x) for x in (f"{nome}-antes", nome)]
-        r[nome] = medida(*((sobram(x), morto(x, quem)) for x in s)) if all(s) else "sem medida: falta save"
+        a_, d_ = ((sobram(x), morto(x, quem)) if x else None for x in s)
+        r[nome] = medida(a_, d_ if le else (d_[0] - 1, d_[1])) if all(s) else "sem medida: falta save"  # a magia forçada não gasta pergaminho
         print(f"{nome}: {r[nome]}")
     saida, texto = veredito(r)
     print(texto)
