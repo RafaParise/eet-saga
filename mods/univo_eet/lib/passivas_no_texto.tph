@@ -22,11 +22,9 @@ END
 
 // 2) Descricoes que calavam o que a ficha da. A dos druidas vem do texto do proprio jogo (209560); a do Dancarino das Sombras, do spsd01
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_textos BEGIN 9560 => 1604 25224 => 1604 25225 => 1604 25227 => 1604 74298 => 1605 END
-OUTER_SPRINT uv_l1604 @1604
-OUTER_SPRINT uv_l1605 @1605
 ACTION_PHP_EACH uv_textos AS uv_s => uv_t BEGIN
   ACTION_GET_STRREF uv_s uv_antes
-  OUTER_SPRINT uv_linha EVAL ~%uv_l%uv_t%%~
+  OUTER_SPRINT uv_linha (AT ~%uv_t%~) // nunca ~%uv_l%uv_t%%~: outro componente da mesma rodada deixa uma uv_l na memoria, e o texto saia com lixo (01/01/2027)
   OUTER_SET uv_p = 0 - 1
   OUTER_PATCH ~%uv_antes%~ BEGIN
     PATCH_IF INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%uv_linha%~) < 0 BEGIN

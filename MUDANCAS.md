@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Descrições de classe sem a linha de lixo: o 2150 e o 2160 montavam o nome da variavel com uma uv_l que outro componente deixava na memória; teste contra o padrao (P19 P327 P329)
+- Provar_estados: o contador de golpes conta de novo (inimigo de fora se ve no save) e o bardo atira sem o modo de cantar, que igualava velho e novo (P391)
+- Provar_equipe: poder que a tabela do kit da na entrada e certo, na conta exata; a mais ou faltando reprova (P38 P39)
+- Demora da criação: faltava a grafia do override na copia; o fechar_zero passa a aplicar
 - As 14 reprovam a função que devolve nada ou vazio
 - Provar_volta_no_caminho: a novata não entra duas vezes e fofoca de outros dois não conta como resposta (P166)
 - Fechar_zero.sh: a marca traz a linha que a bateria das regras espera

@@ -52,11 +52,9 @@ END
 // P329: procurar armadilhas diferente para ladrao, monge e xama. Quem age e a biblioteca; aqui, os textos da pericia e das duas classes
 ACTION_FOR_EACH uv_s IN 9599 209599 224331 BEGIN STRING_SET_EVALUATE uv_s @1598 END
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_classes BEGIN 103060 => 1599 232341 => 1599 234084 => 1599 45867 => 1600 224234 => 1600 END
-OUTER_SPRINT uv_l1599 @1599
-OUTER_SPRINT uv_l1600 @1600
 ACTION_PHP_EACH uv_classes AS uv_s => uv_t BEGIN
   ACTION_GET_STRREF uv_s uv_antes
-  OUTER_SPRINT uv_linha EVAL ~%uv_l%uv_t%%~
+  OUTER_SPRINT uv_linha (AT ~%uv_t%~) // nunca ~%uv_l%uv_t%%~: outro componente da mesma rodada deixa uma uv_l na memoria, e o texto saia com lixo (01/01/2027)
   OUTER_SPRINT uv_depois ~%uv_antes%~
   OUTER_PATCH_SAVE uv_depois ~%uv_antes%~ BEGIN
     SET uv_onde = INDEX_BUFFER (CASE_INSENSITIVE EVALUATE_REGEXP ~^- \(Pode usar Golpe Atordoante\|Pode usar a Dança\)~)

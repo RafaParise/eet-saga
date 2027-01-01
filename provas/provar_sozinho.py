@@ -235,9 +235,10 @@ def dano(d):
     return d[o + 0x18] * (d[o + 0x16] + 1) / 2 + struct.unpack_from("<h", d, o + 0x1A)[0] + 2 * struct.unpack_from("<I", d, 0x60)[0]
 
 
-def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve, nota=dano, contra=0):
-    """[(lugar, item)] o conjunto que mais protege, com uma so das pecas que nao se somam, e a arma (o monge luta de punho).
-    01/01/2027: ia lugar por lugar, e a capa que nao se soma tirava do monge o anel +2, com outra capa quase igual sobrando"""
+def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve, nota=dano, contra=0, natural=0):
+    """[(lugar, item)] o conjunto que mais protege, com uma so das pecas que nao se somam, e a arma (o monge luta de punho). natural = 10 menos a CA de quem esta sem roupa (so a do monge muda).
+    01/01/2027: ia lugar por lugar, e a capa que nao se soma tirava do monge o anel +2, com outra capa quase igual sobrando.
+    Tambem de 01/01: CA fixa nao soma com CA fixa; a bracadeira de CA 3 tomava o lugar da luva +1 de quem ja tinha placa (ou a pele do monge)"""
     por, arma = {}, None
     for n in sorted(nomes):
         d = ler(n, "itm")
@@ -246,24 +247,31 @@ def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve, nota=dano, contra
         cat, = struct.unpack_from("<H", d, 0x1C)
         if d[0x31] in fere.PERICIAS and serve(d) and (x := nota(d)) > (arma or (0,))[0]:
             arma = (x, n, bool(struct.unpack_from("<I", d, 0x18)[0] & 2))
-        elif cat in VAGA and (x := protege(d, contra)) > 0:
-            por.setdefault(cat, []).append((x, n))
+        elif cat in VAGA and sum(x := partes(d, contra)) > 0:
+            por.setdefault(cat, []).append((n, *x))
     if classe == "MONK":
         arma = None
     if arma is None or arma[2]:
         por.pop(12, None)
 
-    def monta(unica):
-        """a roupa em que so `unica` (ou nenhuma) e das que nao se somam, e quanto ela protege: das CAs fixas (armadura, bracadeira) vale so a melhor"""
-        out, base, soma = [], 0, 0.0
+    def monta(unica, dona):
+        """a roupa em que so `unica` (ou nenhuma) e das que nao se somam e `dona` (ou a pele) da a CA fixa, e quanto ela protege: das CAs fixas vale so a melhor"""
+        out, base, soma = [], natural, 0.0
         for cat, lista in por.items():
-            livres = sorted((z for z in lista if z[1] == unica or z[1] not in sozinhos), key=lambda z: (z[1] == unica, z), reverse=True)
-            for lugar, (_, n) in zip(VAGA[cat], livres):
+            livres = sorted((z for z in lista if z[0] == unica or z[0] not in sozinhos), key=lambda z: (z[0] in (unica, dona), z[2], z[1], z[0]), reverse=True)
+            for lugar, (n, fixa, mais) in zip(VAGA[cat], livres):
                 out.append((lugar, n))
-                fixa, mais = partes(ler(n, "itm"), contra)
                 base, soma = max(base, fixa), soma + mais
         return base + soma, out
-    out = max((monta(u) for u in [None, *(n for v in por.values() for _, n in v if n in sozinhos)]), key=lambda z: z[0])[1]
+    unicas = [None, *(z[0] for v in por.values() for z in v if z[0] in sozinhos)]
+    donas = [None]  # por categoria, so quem ninguem bate nas duas contas; a unica ja entra por ela mesma
+    for v in por.values():
+        mais = -1.0
+        for n, fixa, m in sorted((z for z in v if z[1] > natural and z[0] not in sozinhos), key=lambda z: (-z[1], -z[2], z[0])):
+            if m > mais:
+                donas.append(n)
+                mais = m
+    out = max((monta(u, q) for u in unicas for q in donas), key=lambda z: z[0])[1]
     return out + ([(pca.ARMA1, arma[1])] if arma else [])
 
 
@@ -536,7 +544,7 @@ def travas(l):
 def montar_pessoa(c, f, tem, ler, alvo, momento, mascara, sozinhos, efeito, consumiveis=False, etapa="fim", nota=dano, fora=(), bebidas=None, contra=0, baixas=0):
     """(ficha com as magias, roupa, magias do piloto, pocoes de antes, cura, bomba, itens rapidos, efeitos) da classe c. fora = magias que nao entram; bebidas = as pocoes, no lugar das da luta sozinho (na equipe todos bebem o mesmo); baixas = quantas vagas do circulo 5 levam a BAIXA"""
     kit = mascara.get(c, 0x4000)
-    roupa = guarda_roupa(tem, ler, c, kit, sozinhos, lambda b: pca.fere_o_chefe(fere.ler_arma(b), alvo), nota, contra)
+    roupa = guarda_roupa(tem, ler, c, kit, sozinhos, lambda b: pca.fere_o_chefe(fere.ler_arma(b), alvo), nota, contra, max(0, 10 - struct.unpack_from("<h", f, 0x48)[0]) if c == "MONK" else 0)
     livro = {z: na_memoria([m for m in ms if m not in fora and (s := ler(m.lower(), "spl")) and s[0x25] != ESCOLA_PROIBIDA.get(c, -1)]) for z, ms in MAGIAS.items()} if c == "DIVINER" else {}
     if livro and baixas:
         livro[5] = [BAIXA] * baixas + [m for m in livro[5] if m in FERE]  # a vaga que sobrar fere

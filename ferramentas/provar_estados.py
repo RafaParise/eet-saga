@@ -32,8 +32,9 @@ EQUIPE, NEUTRO, INIMIGO, VIDA = 2, 128, 255, 3000
 SCRIPTS = (0x248, 0x250, 0x258, 0x260, 0x268)
 SALVA = E("SaveGame(1)")
 SONDA = 'IF\n  True()\nTHEN\n  RESPONSE #100\n    SetGlobal("%s","GLOBAL",1)\nEND\n\n'
-# so o golpe do genio: em 01/01/2027 um lobo que passava bateu 4 vezes no alvo e a prova acusou o genio novo
-CONTADOR = 'IF\n  OR(2)\n    AttackedBy("uvqgv",DEFAULT)\n    AttackedBy("uvqgn",DEFAULT)\nTHEN\n  RESPONSE #100\n    IncrementGlobal("UVATACOU","GLOBAL",1)\nEND\n\n'
+# todo golpe conta: AttackedBy pelo NOME nunca respondeu (01/01/2027: a foto mostra o golpe do genio e a conta ficou em 0). Inimigo de fora na cena
+# (os lobos de 01/01, que bateram 4 vezes no alvo) se ve no save, e a cena fica sem prova: estranhos()
+CONTADOR = 'IF\n  AttackedBy([ANYONE],DEFAULT)\nTHEN\n  RESPONSE #100\n    IncrementGlobal("UVATACOU","GLOBAL",1)\nEND\n\n'
 CONTA = lambda nome: me.ef(265, 1, 1, rec=nome, alvo=1)  # noqa: E731
 
 
@@ -156,6 +157,8 @@ def montar(copia):
     return arq | {pi.AREA: pi.area_da_prova(l)}
 
 
+# o 1o bloco do roteiro dele poe BDAI_SKILL_MODE em 3 (cantar), e cantando o velho e o novo atacam igual: em tres rodadas a cena do tiro nao mediu diferenca nenhuma (01/01/2027)
+SO_ATIRA = " ".join(E(f'ActionOverride("uvqeld",SetGlobal("{n}","LOCALS",{x}))') for n, x in {"BDAI_INIT_NPC": 1, "BDAI_ATTACK_MODE": 2, "BDAI_DISABLE_ITEMS": 1, "BDAI_SKILL_MODE": 0}.items())
 TIRO = 50000  # ele leva uns 15 s ate a 1a flecha: com 20 s o velho so comecava a mirar o 3o e saia 0, 0, 0 (01/01/2027, duas vezes)
 CENAS = {"v": 1, "n": 1, "c": 3}
 
@@ -174,7 +177,7 @@ def fases(caso):
         m, g = f"uvqm{caso}", f"uvqg{caso}"
         return [*comeco, (1500, nasce("uvqalvo", 810) + " " + nasce(f"uvqb{caso}", 300, 850)), (300, SALVA), *mago(m, True),
                 (300, "uvLog('antes ' .. uvLe('UVATACOU') .. '.')"), (13000, nasce(g, 890)), (300, "uvLog('atacou ' .. uvLe('UVATACOU') .. '.')"), (300, f"uvLog('nevoa ' .. uvLe('UVNEVOA{caso.upper()}') .. '.')"), (2500, SALVA), *fim]
-    atira = lambda i, s: [(300, E("ActionOverride(\"uvqeld\",ClearActions(Myself))")), (TIRO, E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",CLASS))')), (2500, SALVA), (200, f"uvLog('cena{i}.')")]  # noqa: E731
+    atira = lambda i, s: [(300, E("ActionOverride(\"uvqeld\",ClearActions(Myself))") + " " + SO_ATIRA), (TIRO, E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",CLASS))')), (2500, SALVA), (200, f"uvLog('cena{i}.')")]  # noqa: E731
     poe = lambda s, onde: E(f'ActionOverride("uvqeld",ChangeAIScript("{s}",{onde}))')  # noqa: E731
     sonda = [(4000, poe("uvsclas", "CLASS") + " " + poe("uvsdef", "DEFAULT")), (500, "uvLog('ia ' .. tostring(game:GetPartyAI()) .. ' classe ' .. uvLe('UVSCLAS') .. ' padrao ' .. uvLe('UVSDEF') .. '.') if not game:GetPartyAI() then game:ToggleAI() end"),
              (4000, "uvLog('ligada')"), (500, "uvLog('ia ' .. tostring(game:GetPartyAI()) .. ' classe ' .. uvLe('UVSCLAS') .. ' padrao ' .. uvLe('UVSDEF') .. '.')"), (500, poe("", "DEFAULT"))]
@@ -188,8 +191,14 @@ def vida(f):
     return struct.unpack_from("<h", f, 0x24)[0]
 
 
+def estranhos(outros):
+    """inimigos de fora da cena; COPY e a imagem que o proprio genio faz dele"""
+    return [f for f in outros if f[0x270] >= 200 and f[0x280:0x2A0].split(b"\0")[0] != b"COPY"]
+
+
 def ler(destino, caso):
-    return [(sr.relogio(s), {n: f for n, (_, _, f) in pi.gente(s)[0].items()}) for s in sr.em_ordem((destino / caso / "s0").glob("000000001-*"))]
+    """[(relogio, {nome: ficha; "estranhos": [fichas]})]"""
+    return [(sr.relogio(s), {**{n: f for n, (_, _, f) in g.items()}, "estranhos": estranhos(o)}) for s in sr.em_ordem((destino / caso / "s0").glob("000000001-*")) for g, o in [pi.gente(s)]]
 
 
 def numero(linhas, nome):
@@ -210,7 +219,7 @@ def julgar(saves, linhas):
             lanc[v] = lancou(b[f"uvqm{v}"]) if f"uvqm{v}" in b else None
             volta[v] = (vida(b[f"uvqb{v}"]) - vida(a[f"uvqb{v}"])) / (t1 - t0) if f"uvqb{v}" in a and f"uvqb{v}" in b else None
             contas = [numero(linhas[v], x) for x in ("antes", "atacou")]
-            golpe[v] = contas[1] - contas[0] if None not in contas and f"uvqg{v}" in c else None
+            golpe[v] = contas[1] - contas[0] if None not in contas and f"uvqg{v}" in c and not any(x.get("estranhos") for x in (a, b, c)) else None
             nevoa[v] = numero(linhas[v], "nevoa")
     c = saves["c"]
     solto = lancou(c[0][1]["uvqmn"]) if c and "uvqmn" in c[0][1] else None
@@ -222,8 +231,8 @@ def julgar(saves, linhas):
     falta = None in (volta.get("v"), volta.get("n"))
     diz(None if falta else 3.5 <= volta["v"] <= 4.5 and 1.5 <= volta["n"] <= 2.5, "Bodhi, vida por segundo: antes %s, agora %s" % tuple(None if volta.get(v) is None else round(volta[v], 1) for v in "vn"))
     perdas = [[vida(x[1][f"uvqi{i}"]) if f"uvqi{i}" in x[1] else None for i in (1, 2, 3)] for x in c[1:]]
-    if len(perdas) != 3 or any(None in p for p in perdas):
-        diz(None, f"bardo: saves incompletos {perdas}")
+    if len(perdas) != 3 or any(None in p for p in perdas) or any(x.get("estranhos") for _, x in c):
+        diz(None, f"bardo: saves incompletos, ou com inimigo de fora na cena {perdas}")
         return fim
     tirou = [[a - b for a, b in zip(x, y)] for x, y in zip([[VIDA] * 3, *perdas], perdas)]
     diz(None if not any(tirou[0]) else tirou[1][0] > 0 and not tirou[1][1] and not tirou[1][2] and not tirou[0][0], f"bardo, dano no 1o, 2o e 3o mais perto: antes {tirou[0]}, agora {tirou[1]}")

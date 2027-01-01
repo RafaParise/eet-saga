@@ -4,7 +4,7 @@
 #   1 espera TUDO dizer "FIM saida 0"; parada de montagem = saida 3
 #   2 espera o 2850 estar no univo_eet.tp2 da main (quem junta o ramo e gente, com a rodada 7 em 0)
 #   3 poe o 2850 por cima, se a copia ainda nao tem
-#   4 fonte das telas igual ao do projeto; menu conferido; textos aplicados e conferidos de novo; fonte velho na copia = nenhum
+#   4 fonte das telas igual ao do projeto; menu conferido; textos aplicados e conferidos de novo; grafia do override; fonte velho na copia = nenhum
 # So cria ~/.cache/eet-por-cima/zero-pronta com tudo em 0. Rodar de novo retoma. Desfazer: apagar a marca (e a COPIA-antes volta o 2850).
 set -u
 {
@@ -27,6 +27,8 @@ done
 python3 "$G/iwd2_ui.py" conferir "$C" || parou "o menu nao confere"
 python3 "$G/corrigir_textos.py" "$C" --aplicar || parou "os textos nao entraram"
 python3 "$G/corrigir_textos.py" "$C" --conferir || parou "os textos nao conferem"
+# sem a grafia que o motor pede, cada arquivo custa uma varredura da pasta inteira: a tela de criacao levou 8 s em vez de 2 (01/01/2027)
+python3 "${FECHAR_GRAFIA:-$HOME/Projetos/univo-core/entregas-eet/grafia_override.py}" "$C" --aplicar | tail -n 1; [ "${PIPESTATUS[0]}" = 0 ] || parou "a grafia do override"
 v=$(LC_ALL=C diff -rq "$M" "$C/univo_eet" | grep '^Files ' | grep -v '\.md '); [ -z "$v" ] || { echo "$v"; parou "fonte velho na copia (componente instalado antes do conserto)"; }
 echo "FIM saida 0" > "$MARCA"; echo "$(date +%T) FIM: marca criada"; exit 0   # a linha e o que o regras_depois_da_leva.sh espera, e a hora dela separa clone limpo de sujo
 }

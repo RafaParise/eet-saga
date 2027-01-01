@@ -380,6 +380,24 @@ def test_ca_fixa_de_bracadeira_e_armadura_nao_se_soma():
     assert sorted(v.values()) == ["anel_so", "bracadeira", "couro"]
 
 
+def test_ca_fixa_que_nao_soma_nao_tira_a_luva_que_soma():
+    """01/01/2027: a bracadeira de CA 3 tomava o lugar da luva +1 de quem ja tinha placa, e do monge de CA 1 sem roupa"""
+    luvas = {"bracadeira": item(6, [(0, 3, 16)]), "luva": item(6, [(0, 1, 0)])}
+    com_placa = {**luvas, "placa": item(2, [(0, 1, 16)])}
+    v = lambda its, classe, natural=0: sorted(n for _, n in p.guarda_roupa(its, lambda n, _: its[n], classe, 0x4000, set(), lambda d: True, natural=natural))  # noqa: E731
+    assert v(com_placa, "FIGHTER") == ["luva", "placa"]
+    assert v(luvas, "FIGHTER") == ["bracadeira"]
+    assert v(luvas, "MONK", 9) == ["luva"] and v(luvas, "MONK", 7) == ["luva"]
+    assert v(luvas, "MONK", 5) == ["bracadeira"]
+    assert v({"bracadeira": luvas["bracadeira"]}, "MONK", 9) == ["bracadeira"]  # sem outra, veste a que ha: mal nao faz
+
+
+def test_a_ca_fixa_de_uma_peca_unica_conta():
+    """a placa que nao se soma vale quando ganha das outras; a luva entra do mesmo jeito"""
+    its = {"placa_so": item(2, [(0, -3, 16)]), "couro": item(2, [(0, 5, 16)]), "anel_so": item(10, [(0, 2, 0)]), "bracadeira": item(6, [(0, 3, 16)]), "luva": item(6, [(0, 1, 0)])}
+    assert sorted(n for _, n in p.guarda_roupa(its, lambda n, _: its[n], "FIGHTER", 0x4000, {"placa_so", "anel_so"}, lambda d: True)) == ["luva", "placa_so"]
+
+
 def test_cinto_contra_o_golpe_de_quem_se_enfrenta():
     its = {"esmaga": item(3, [(0, 4, 1)]), "geral": item(3, [(0, 3, 0)])}
     for contra, quer in ((0, "geral"), (1, "esmaga"), (8, "geral")):

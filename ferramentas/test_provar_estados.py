@@ -65,7 +65,7 @@ def test_o_contador_entra_no_fim_do_feitico():
     assert struct.unpack_from("<HB", novo, len(novo) - 48) == (265, 1) and len(novo) == len(spl) + 48
 
 
-def cena(mago_v=4, mago_n=1, solto=4, nevoa=(3, 1), golpe=(20, 0), por_s=(4, 2), antes=(0, 0, 30), agora=(30, 0, 0), canta=5, cantando=10):
+def cena(mago_v=4, mago_n=1, solto=4, nevoa=(3, 1), golpe=(20, 0), por_s=(4, 2), antes=(0, 0, 30), agora=(30, 0, 0), canta=5, cantando=10, lobo=""):
     mem = lambda k: cre(400, [("SPWI604", int(i >= k)) for i in range(6)])  # noqa: E731
     saves, linhas = {}, {}
     for i, (v, m) in enumerate((("v", mago_v), ("n", mago_n))):
@@ -76,7 +76,27 @@ def cena(mago_v=4, mago_n=1, solto=4, nevoa=(3, 1), golpe=(20, 0), por_s=(4, 2),
         hp = [a - b for a, b in zip(hp, tirou)]
         fila.append((0, {f"uvqi{k + 1}": cre(x) for k, x in enumerate(hp)}))
     saves["c"], linhas["c"] = [(0, {"uvqmn": mem(solto)}), *fila], [f"cantou {canta}."]
+    for k in lobo:
+        saves[k][-1][1]["estranhos"] = [cre()]
     return [x for x, _ in p.julgar(saves, linhas)]
+
+
+def test_inimigo_de_fora_tira_a_prova_e_a_imagem_do_genio_nao():
+    assert cena(lobo="n") == cena(lobo="v") == [True, None, True, True, True]
+    assert cena(lobo="c") == [True, True, True, None]
+    def ser(nome, lado):
+        b = bytearray(cre())
+        b[0x270], b[0x280:0x280 + len(nome)] = lado, nome
+        return bytes(b)
+    lobo = ser(b"None", 255)
+    assert p.estranhos([ser(b"COPY", 255), lobo, ser(b"Gorion", 128)]) == [lobo]
+
+
+def test_bardo_atira_sem_o_modo_de_cantar():
+    fases = [x for _, x in p.fases("c")]
+    for s in ("uvbardov", "bdeldotc"):
+        i = next(i for i, x in enumerate(fases) if s in x)
+        assert "BDAI_SKILL_MODE" in fases[i - 1] and '"LOCALS",0' in fases[i - 1] and "BDAI_INIT_NPC" in fases[i - 1]  # sem o INIT o roteiro volta ao 3
 
 
 def test_julgar():

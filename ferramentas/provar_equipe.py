@@ -3,6 +3,7 @@
 
 Comeca um jogo com cada um (so abre o jogo: foto_jogo.py, perfil de mentira) e compara a ficha do save que o jogo faz sozinho com o .chr da pasta characters do jogo:
 atributos, classe, raca, kit, pericias, cores, retratos, magias, efeitos da sub-raca e a biografia (o texto do save contra o .bio). Fotos: ficha e inventario.
+Poder que a tabela do kit DESTA instalacao da ate o nivel da ficha entra na entrada e e certo, na conta exata dela; a mais, ou faltando, reprova.
 Uso: python3 ferramentas/provar_equipe.py JOGO DESTINO [NOME_DO_CHR...] [--so-comparar]   (~4 min os seis, dois de cada vez)
 Saida 0 = os seis iguais; 1 = diferenca; 2 = alguem sem save.
 """
@@ -20,6 +21,7 @@ import equipe_padrao as q  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import prova_rapida as rapida  # noqa: E402
 import saves_rapidos as sr  # noqa: E402
+from lojas_itens import Leitor  # noqa: E402
 
 LUGAR = {n: i for i, n in enumerate("OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER".split(), 1)}  # .chr: linha na lista; os seis vem no alto (P97)
 # nome do campo: (onde, tamanho) na ficha CRE V1.0
@@ -61,14 +63,32 @@ def pericias(cre):
     return {k: n for k, n in out.items() if n}
 
 
-def comparar(chr_, save, bio=None, texto=None):
-    """[diferencas] entre a ficha pronta e a do save"""
+def da_tabela(l, cre):
+    """{"GA": Counter, "AP": Counter}: o que a tabela do kit da a esta ficha ate o nivel dela (1a classe: os seis sao de classe unica)"""
+    k = struct.unpack_from("<I", cre, 0x244)[0] >> 16
+    out = {"GA": collections.Counter(), "AP": collections.Counter()}
+    kits = [x.split() for x in l.ler("kitlist", "2da").decode("latin1").splitlines()[3:]]
+    clab = next((x[5] for x in kits if len(x) > 5 and x[0] == str(k & 0xFFF)), "*") if k & 0xFFF else "*"
+    for x in (l.ler(clab.lower(), "2da") or b"").decode("latin1").splitlines()[3:] if clab != "*" else []:
+        for v in x.split()[1:1 + cre[0x234]]:
+            if v[:3].upper() in ("GA_", "AP_"):
+                out[v[:2].upper()][v[3:].upper()] += 1
+    return out
+
+
+def comparar(chr_, save, bio=None, texto=None, tabela=None):
+    """[diferencas] entre a ficha pronta e a do save; tabela = da_tabela()"""
     out = [f"{k}: {chr_[o:o + n].hex()} -> {save[o:o + n].hex()}" for k, (o, n) in CAMPOS.items() if chr_[o:o + n].rstrip(b"\0").upper() != save[o:o + n].rstrip(b"\0").upper()]
     if pericias(chr_) != pericias(save):
         out.append(f"pericias: {pericias(chr_)} -> {pericias(save)}")
     a, b = c.ler_cre(chr_), c.ler_cre(save)
     if chr_[0x273] in SACERDOTE:  # o jogo ensina ao sacerdote todas as do 1o circulo DESTA instalacao
         b["sabe"] -= collections.Counter({m: n for m, n in (b["sabe"] - a["sabe"]).items() if m.startswith("SPPR1")})
+    if tabela:
+        out += [f"a tabela do kit da {m} e ele nao chegou" for m in sorted(tabela["GA"]) if not b["sabe"][m]]
+        for k in ("sabe", "memo"):
+            b[k] -= collections.Counter({m: min(n, tabela["GA"][m]) for m, n in (b[k] - a[k]).items()})
+        b["efeitos"] -= collections.Counter({e: min(n, tabela["AP"][e[2]]) for e, n in (b["efeitos"] - a["efeitos"]).items()})
     b = c.sem_poder_novo(a, b)
     # 177 = "so se o alvo for da raca X", aplicado na propria pessoa: o motor descarta na entrada, e nunca valeu nada (defeito do mod de sub-racas, P36)
     a["efeitos"] = collections.Counter({k: n for k, n in a["efeitos"].items() if k[0] != 177 or k in b["efeitos"]})
@@ -111,7 +131,7 @@ def main(argv=None):
         with concurrent.futures.ThreadPoolExecutor(2) as fila:
             list(fila.map(lambda n: uma(a.jogo, a.destino, n), nomes))
     tlk = q.ler_tlk(a.jogo / "lang/pt_BR/dialog.tlk")[1]
-    ruim = 0
+    l, ruim = Leitor(a.jogo), 0
     for n in nomes:
         gams = lidos(a.destino / n)
         if not gams:
@@ -123,7 +143,7 @@ def main(argv=None):
         ref = struct.unpack_from("<i", cre, BIO)[0]
         bio = a.jogo / "characters" / f"{n}.bio"
         texto = tlk[ref][1] if 0 <= ref < len(tlk) else None
-        difs = comparar(ficha_do_chr(pronto), cre, q.texto_bio(bio.read_bytes()) if bio.is_file() else None, texto)
+        difs = comparar(ficha_do_chr(pronto), cre, q.texto_bio(bio.read_bytes()) if bio.is_file() else None, texto, da_tabela(l, cre))
         ruim = ruim or int(bool(difs))
         print(f"{n} ({c.txt(pronto[8:0x28])}): " + ("igual, com a biografia dele" if not difs else "; ".join(difs)))
     return ruim

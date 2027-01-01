@@ -37,7 +37,7 @@ def test_componente(tmp_path):
         (t / f"override/{s}.spl").write_bytes(b)
     shutil.copy(MOD / "lib/passivas_no_texto.tph", t / "m/lib")
     shutil.copy(MOD / "tra/pt_br/setup.tra", t / "m/s.tra")
-    inc = "INCLUDE ~m/lib/passivas_no_texto.tph~\n"
+    inc = "OUTER_SPRINT uv_l ~sobra de outro componente~\nINCLUDE ~m/lib/passivas_no_texto.tph~\n"  # na montagem de verdade a memoria do WeiDU vem suja (01/01/2027)
     (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nLANGUAGE ~p~ ~p~ ~m/s.tra~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
     (t / "WeiDU.log").touch()
     vistos = []
