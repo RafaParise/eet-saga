@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Pedidos: fala das 21h37 ligada ao P422 e ao P424
 - Merge commit 'fb4e6c8'
 - Classes-livro: os .eff sem dono que o 2870 tira não são falta; os que ele trocou continuam cobrados
 - Provar_final.sh: a reprovacao da leitura oswald-voa (2910) conta no resultado
