@@ -3,6 +3,8 @@
 
 Seis na equipe, o Minsc e a Dynaheir convidados, ela morta. No templo (11RAGNIB): o retrato do Minsc clicado poe a loja a mostrar as coisas DELE; o retrato da Dynaheir deixa
 comprar a Ressurreicao para ela. Na estalagem (BINNKEEP), com a Dynaheir na tela, o quarto cura os seis por igual: ninguem fica acordado por ter cedido a vaga.
+O motor lanca UMA vez, no descanso, as curas memorizadas, mesmo com "Heal Party on Rest" em 0 (a opcao so liga o repetir ate curar): o Enfurecer (UVBK01) do UVT4, 2 usos que curam 5, vai para o druida
+[Certo, partida de 01/01/2027: sem ele os 10 a mais somem; a Aura do espirito, UVTD01, foi tirada numa partida e os 10 continuaram]. Por isso a magia que fere tambem tira as CURAS_NATAS da ficha: o que se mede e o quarto.
 Uso: python3 provar_loja_convidado.py COPIA DESTINO [--so BIBLIOTECA.so] [--so-comparar]      ~3 min
 Saida 0 = tudo isso, com o ouro cobrado e a equipe igual ao fim; 1 = algo diferente; 2 = sem prova
 """
@@ -18,6 +20,7 @@ import provar_desarme as des
 
 d, p, r, v, ida, convidados = l.d, l.p, l.r, l.v, l.ida, l.convidados
 TEMPLO, ESTALAGEM, FERE, VIDA = "11RAGNIB", "BINNKEEP", "UVRFIC20", 20
+CURAS_NATAS = ("UVBK01",)
 PARADAS = ("antes", "templo", "ferido", "dormiu")
 PERTO = {"MINSC": (1170, 610), "DYNAHEIR": (1150, 570)}  # ao lado do protagonista: a loja so atende quem esta perto
 AJUDA = """
@@ -85,6 +88,15 @@ def mochila(b):
     return sum(x != 0xFFFF for x in struct.unpack_from("<16H", b, o + 2 * 21))
 
 
+def fere():
+    """a magia que poe cada um em VIDA pontos e lhe tira as CURAS_NATAS (efeito 172), que o motor lancaria no descanso"""
+    b = bytearray(des.magia(12, VIDA, 1))
+    for cura in CURAS_NATAS:
+        b += struct.pack("<HBBiiBBIBB8s", 172, 1, 0, 0, 0, 1, 0, 0, 100, 0, cura.encode()).ljust(48, b"\0")
+    struct.pack_into("<H", b, 0x72 + 0x1E, 1 + len(CURAS_NATAS))
+    return bytes(b)
+
+
 def ler(save):
     g = v.gam_de(save).read_bytes()
     s = {"ouro": struct.unpack_from("<I", g, 0x18)[0], "equipe": {}, "convidados": {}}
@@ -125,7 +137,7 @@ def comparar(s, log):
     # o protagonista tem menos de VIDA de maximo e nao foi ferido: fica fora da conta
     curou = {k: x["vida"] - f["equipe"][k]["vida"] for k, x in z["equipe"].items() if f["equipe"][k]["vida"] < a["equipe"][k]["vida"]}
     if len(curou) < 5 or len(set(curou.values())) != 1 or min(curou.values()) < 1:
-        ruim.append(f"o quarto nao curou os feridos por igual: {curou}")
+        ruim.append(f"o quarto nao curou os feridos por igual: {curou} (um so com mais: ver se a dormiu.png diz 'Feiticos de cura lancados' e que cura ele tem memorizada)")
     return ruim + ["Lua: " + e for e in re.findall(r"UVREF ERRO (.*)", log)]
 
 
@@ -144,7 +156,7 @@ def main(argv=None):
         os.environ["UVABRIU_SO"] = str(a.so or convidados.compilar())
         spl = a.copia / "override" / f"{FERE}.SPL"
         try:
-            spl.write_bytes(des.magia(12, VIDA, 1))
+            spl.write_bytes(fere())
             p.jogar(a, lua(), passos(), 5)
         finally:
             spl.unlink(missing_ok=True)

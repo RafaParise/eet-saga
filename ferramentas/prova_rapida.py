@@ -159,7 +159,7 @@ def com_prazo(cmd, prazo):
 
 
 def quieto(copia):
-    """o `postos` que cala os vigias de Candlekeep: um deles (cajado, esmagamento) anda ate os inimigos da prova e bate neles pelo roteiro SEEENEMY (30/12: 11 e 12 de dano que pareciam da flecha, P310)"""
+    """o `postos` que cala os vigias de Candlekeep: um deles (cajado, esmagamento) anda ate os inimigos da prova e bate neles pelo roteiro SEEENEMY (30/12: 11 e 12 de dano que pareciam da flecha, P310; 01/01/2027: 22 e 16 que pareciam da adaga e do machado). O `rodar` ja poe sozinho"""
     return {Path(copia) / "override/seeenemy.bcs": b"SC\nSC\n"}
 
 
@@ -171,7 +171,7 @@ def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extr
         sys.exit("so roda numa copia chamada _prova-*: mexe no override")
     with tranca(copia):
         try:
-            por(copia, postos() if callable(postos) else postos or {})
+            por(copia, quieto(copia) | ((postos() if callable(postos) else postos) or {}))  # o vigia calado em TODA prova: lista de quem precisa esqueceu a tipo-dano (01/01/2027)
             return _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo, perfil)
         finally:
             devolver(copia)

@@ -1,5 +1,6 @@
 """provar_loja_convidado: a comparacao, sem abrir o jogo"""
 import copy
+import struct
 
 import provar_loja_convidado as m
 
@@ -31,3 +32,11 @@ def test_cada_falha_aparece():
 def test_uma_parada_para_cada_save():
     p = " ".join(m.passos())
     assert all(f"saves:{n},{i} " in p + " " for i, n in enumerate(m.PARADAS, 1))
+
+
+def test_a_magia_que_fere_tira_a_cura_que_o_descanso_lancaria():
+    b = m.fere()
+    assert len(b) == 0x9A + 48 * 2 and struct.unpack_from("<H", b, 0x72 + 0x1E)[0] == 2
+    assert struct.unpack_from("<Hxxi", b, 0x9A) == (12, m.VIDA)
+    tira = b[0x9A + 48:]
+    assert struct.unpack_from("<HB", tira) == (172, 1) and tira[12] == 1 and tira[18] == 100 and tira[20:28] == b"UVBK01\0\0"

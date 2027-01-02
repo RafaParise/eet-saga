@@ -37,7 +37,9 @@ Contagem de mortes, na saga toda: `ferramentas/contagens_de_mortes.py`. São 121
 | Firamb01 (`FIRAMB02` e `03`) | pede 2 mortes; há 1 no mapa | certo (lido em 26/12): o feitiço da transformação (`SPIN851`) mata a forma humana e cria o lobisomem com o mesmo nome interno; são duas mortes |
 | `playersvisible` (`61ARCHON`) | não é morte | motivo escrito |
 
-- **Defesa de Kuldahar (IWD2, `IW6001`):** o relato procede como risco. A luta só fecha com Cedra e os sete grupos mortos, e cada grupo pede exatamente todos: 8 + 5 + 9 + 10 + 6 + 12 + 35. Um que suma sem morrer deixa `6001_Fight` em 1. **A provar em jogo.**
+- **Defesa de Kuldahar (IWD2, `IW6001`):** o relato procede como risco. A luta só fecha com Cedra e os sete grupos mortos, e cada grupo pede exatamente todos: 8 + 5 + 9 + 10 + 6 + 12 + 35. Jogado em 26/12 pela pc-linux (`univo-core/entregas-eet/GUELLO-E-KULDAHAR.md`, dez casos): comum, despedaçado, desintegrado, petrificado e morto por aliado contam; só o **aprisionado** não contava e travava a luta. **Conserto: componente 1690**, que vale para a saga inteira; a marca dele está no `IW6001` da zero (01/01/2027). Se a luta parece não acabar, faltam as duas guardas a oeste da ponte, que só viram inimigas depois da conversa entre elas.
+- **Oito Cajados da Neera (ToB, `OHN_TOB_PLOT`):** lido na zero em 01/01/2027, não jogado. O conserto da Beamdog está lá: com Szass Tam hostil antes da hora (`OH_Arena_Hostile` > 0), a fala 40 do `OHNSZASS` põe 16 e a cena `OHNCUT33` devolve a equipe; o `OH6400` tem ramo para Neera viva e morta.
+- **Rendição de Ponte-forte (Dragonspear, `bdcut25`):** a prova `rendicao` (`provar_rendicao.py`) joga os dois caminhos; resultado em `~/.cache/eet-por-cima/rendicao/saida.txt`.
 - **Essência de Oria (IWD2):** no arquivo, ela é ativada quando o cajado se quebra (`41HPORIA`). Falta ver em jogo.
 - **Icewind Dale 2, arquivo 7 (medido na `_prova-final` em 26/12, só arquivo; o resto está com o univo-core):**
   - Mandrágora: o item aqui é `z6genmm`; o `IW6102` o cria no ator `FakeRoot` e o `61PVROOT` o reconhece. Certo no arquivo.

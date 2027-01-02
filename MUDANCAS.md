@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- P174: Oito Cajados lido na zero, rendicao com prova própria
+- Kuldahar sai de 'a provar' (1690, jogado)
+- Toda prova cala o vigia de Candlekeep (era ele a vermelha tipo-dano); provas novas da Fúria longe e do gatilho do familiar (P82)
 - Componente 2950: o Trono de Ferro volta a ter seis acolitos (decisão do Rafael), com conferidor e teste; acolito no masculino nos textos
 - Provar_subraca e provar_surtos leem o nome de hoje; o aviso cobre também as partidas antigas
 - Invocados e sugestao-racas leem o nome que o enxuga deixou; nomes_trocados_nas_provas.py avisa antes da bateria

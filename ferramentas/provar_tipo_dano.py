@@ -69,15 +69,9 @@ def main(argv=None):
         lutador[0x53] = 5  # ataques por rodada
         gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
         postos = {a.copia / f"override/{n}.cre": ficha_alvo(l, n, t, c) for n, t, c, _i in lista}
-        try:
-            for f, b in postos.items():
-                f.write_bytes(b)
-            for x in p.rodar(a.copia, a.destino, {"luta": al.fases(lista, a.ms)}, {"luta": al.passos(lista)}, base=base, prazo=900)["luta"]:
-                if x.startswith(("ERRO", "nao")):
-                    print(x)
-        finally:
-            for f in postos:
-                f.unlink(missing_ok=True)
+        for x in p.rodar(a.copia, a.destino, {"luta": al.fases(lista, a.ms)}, {"luta": al.passos(lista)}, base=base, prazo=900, postos=postos)["luta"]:
+            if x.startswith(("ERRO", "nao")):
+                print(x)
     ss = pn.lidos(a.destino / "luta")
     if not ss:
         print("SEM PROVA: a partida nao acabou")

@@ -43,7 +43,7 @@ def test_o_que_a_copia_tinha_volta_mesmo_com_erro_na_prova(tmp_path, monkeypatch
     copia, postos = copia_com_area(tmp_path, monkeypatch)
 
     def roda(*_a, **_k):
-        assert tudo(copia) == {"BG5600.ARE": b"da prova", "uvx.itm": b"novo"}  # sem o segundo arquivo de outra caixa: o jogo leria o velho
+        assert tudo(copia) == {"BG5600.ARE": b"da prova", "uvx.itm": b"novo", **{x.name: b for x, b in p.quieto(copia).items()}}  # sem o segundo arquivo de outra caixa: o jogo leria o velho
         if cai:
             raise RuntimeError
     monkeypatch.setattr(p, "_rodar", roda)

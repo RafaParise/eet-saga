@@ -56,3 +56,41 @@ def test_equipe_gastar_sem_levantar_e_defeito_e_nao_gastar_e_sem_prova():
     assert c.veredito_equipe({**bom, "forca-seis": ((3, True), (3, True))})[0] == 1
     assert c.veredito_equipe({**bom, "seis": ((3, True), (3, True))})[0] == 2
     assert c.veredito_equipe({**bom, "magia": (None, (1, False))})[0] == 2
+
+
+def test_mira_so_julga_o_convidado_com_o_controle_de_pe():
+    bom = dict.fromkeys([x[0] for x in c.MIRA], "valeu")
+    assert c.veredito_mira(bom)[0] == 0
+    for dele, controle in (("frasco-ele", "frasco-seis"), ("magia-ela", "magia-seis")):
+        assert c.veredito_mira({**bom, dele: "não valeu"})[0] == 1
+        assert c.veredito_mira({**bom, dele: "não valeu", controle: "não valeu"})[0] == 2
+        assert c.veredito_mira({**bom, dele: "estranho: x"})[0] == 2
+
+
+def test_mira_o_frasco_nao_mata_ninguem_e_cada_clique_vai_ao_retrato_certo():
+    t, p = c.lua((400, 400), c.MIRA), " ".join(c.passos(c.MIRA))
+    assert t.count("Kill(Myself)") == 2 and f'GiveItemCreate("{c.FRASCO}",Myself,4,0,0)' in t.replace("\\", "") and c.m.PERGAMINHO not in t
+    assert t.count(f"OnLButtonPressed({c.m.ITEM_RAPIDO})") == 2 and t.count(f"OnLButtonPressed({c.LIVRO})") == 2
+    assert p.count("clique:1235,484") == 1 and p.count(c.m.CONVIDADA) == 1 and p.count(c.UM_DOS_SEIS) == 2
+
+
+def test_mira_o_livro_tem_a_magia_duas_vezes(tmp_path):
+    f = c.ida.v.criados(c.ida.v.gam_de(c.com_magia(c.ida.equipe(), tmp_path / "gente", 2)).read_bytes())[2][1]
+    so, prontas = struct.unpack_from("<II", f, 0x2B0)
+    assert prontas == 2 and f[so:so + 24] == (b"SPPR504\0" + struct.pack("<I", 1)) * 2
+
+
+def test_frasco_sem_jogada_e_com_a_cegueira_longa():
+    b = bytearray(0x72 + 56 + 96)
+    struct.pack_into("<IHI", b, 0x64, 0x72, 1, 0x72 + 56)
+    b[0x72 + 0xC] = 1
+    struct.pack_into("<HH", b, 0x72 + 0x1E, 2, 0)
+    for k, op in enumerate((c.CEGO, 142)):
+        e = 0x72 + 56 + 48 * k
+        struct.pack_into("<H", b, e, op)
+        struct.pack_into("<I", b, e + 0xE, 10)
+        struct.pack_into("<I", b, e + 0x24, 4)
+    n = c.frasco(bytes(b))
+    e = 0x72 + 56
+    assert [struct.unpack_from("<I", n, e + 48 * k + 0x24)[0] for k in (0, 1)] == [0, 0]
+    assert [struct.unpack_from("<I", n, e + 48 * k + 0xE)[0] for k in (0, 1)] == [600, 10]
