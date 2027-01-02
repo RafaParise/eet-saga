@@ -1,5 +1,6 @@
 {
  "kit:LATHANDER e LATHANDER_X": "linhas idênticas em todas as colunas, com o mesmo KITIDS (0x4015): escolher uma ou outra dá o mesmo kit",
  "raça:163 e 189": "os dois números são svirfneblin, de jogos diferentes; o símbolo é usado por roteiros, trocar exige reinstalar quem os compila. O número distingue",
- "raça:114 e 200": "o 114 é a sirine (tem os dois símbolos) e o 200 é a súcubo do Icewind Dale; mesmo motivo do 163 e 189. O número distingue"
+ "raça:114 e 200": "o 114 é a sirine (tem os dois símbolos) e o 200 é a súcubo do Icewind Dale; mesmo motivo do 163 e 189. O número distingue",
+ "kit:ASSASIN e UVMONT": "o UVMONT é o assassino só do Montaron (componente 2730, com 25 pontos de ladrão por nível): não se escolhe na criação, e na ficha dele o nome certo é mesmo assassino. O código distingue"
 }

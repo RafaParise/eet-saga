@@ -2127,6 +2127,14 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/por_cima/lista.tph~ @3
 INCLUDE ~univo_eet/lib/por_cima.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P319, P322 e P389 (01/01/2027): o 2750 tinha juntado tres elos da entrega a quem entra ja no nivel, e o monge e o conjurador recebiam o poder de outro kit. Na montagem nova nao ha o que por. Confere: entregas_certas.py JOGO
+BEGIN @1754 DESIGNATED 2940 LABEL ~univo_eet-entregas-certas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/entregas_certas/lista.tph~ @3
+
+INCLUDE ~univo_eet/entregas_certas/lista.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

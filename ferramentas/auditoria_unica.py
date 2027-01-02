@@ -86,6 +86,8 @@ def foto_de_antes(jogo):
 
 def conferir(nome, args, jogo, pasta):
     """(nome, 'passou'|'FALHOU'|'NÃO RODOU', detalhe)"""
+    # $F e $Q sao do provar_final.sh, nao do ambiente: sem trocar aqui, tres leituras quebravam procurando a pasta "$F" (01/01/2027)
+    args = args.replace("$F", "ferramentas").replace("$Q", str(pasta))
     cmd = [sys.executable, *(x.format(jogo=jogo, antes=foto_de_antes(jogo)) for x in shlex.split(os.path.expandvars(args)))]
     cmd[1] = f"ferramentas/{cmd[1]}"
     if not (RAIZ / cmd[1]).is_file():
@@ -152,6 +154,9 @@ def main(argv=None):
     pasta = SAIDA / jogo.name
     pasta.mkdir(parents=True, exist_ok=True)
     fila = a.so or list(todas)
+    if any("$Q/texto" in todas[n] for n in fila):  # as leituras do lado mau leem o texto tirado do jogo: primeiro ele, depois elas
+        nome, r, d = conferir("texto-do-jogo", 'texto_do_jogo.py {jogo} "$Q/texto"', jogo, pasta)
+        print(f"texto do jogo: {r} {d}")
     with ThreadPoolExecutor(JUNTOS) as f:
         feitas = f.map(lambda n: conferir(n, todas[n], jogo, pasta), fila)
         jogadas = [] if a.so else valem(jogo, provas())

@@ -557,6 +557,7 @@ Ainda sem lugar nas seções acima.
 - P423 📋 A versão 2 e expansao da 1: as duas funcionais, provadas e compativeis
 - P424 📋 Regra de ouro: notebook e celular sempre com trabalho, em janelas que ele ve, onde escreve e delega, e eles conferem com o Claude do PC o que fazer e como fazer
 - P425 📋 Telemetria revisa com a pc-linux as frentes do notebook e do A12 e o disco do PC, junto das otimizacoes extremas dos aparelhos; a frente que mantem os aparelhos sempre trabalhando fica
+- Componente 2940: Quem entra na equipe já no nível recebe os poderes do próprio kit: o monge, o Passo abundante; o da Lua Negra, o Manto de sombra; o conjurador, a Transposição
 
 # Por dentro do projeto
 
@@ -571,9 +572,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 425 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 247 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 248 componentes, um a um |
 
-Em números: 1427 programas em Python e 4460 testes automáticos.
+Em números: 1429 programas em Python e 4466 testes automáticos.
 
 ## Como o trabalho é conferido
 

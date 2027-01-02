@@ -16,6 +16,7 @@ from lojas_itens import Leitor  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 MOTIVOS = {("cdtweaks", 110): "troca de ícones: ele escolheu os clássicos (23/12/2026), do Nostalgia Pack",
            ("cdtweaks", 171): "troca de ícones: ele escolheu os clássicos (23/12/2026), do Nostalgia Pack",
+           ("subrace", 200): "o mod Subrace saiu de propósito (P84, 24/12/2026): as sub-raças são as do univo_eet, dentro da tela de raça",
            ("cdtweaks", 190): "cores de escudo e capacete: conflita com o visual clássico do Nostalgia Pack, escolha dele"}
 PROVA = {"bg1ub": ("ubmalkal", "ubquon", "ubshilo", "ubnimfur", "ubsvlast", "ubogma01")}  # criaturas que so o mod traz
 

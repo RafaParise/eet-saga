@@ -11,7 +11,7 @@ set -u
 [ $# = 2 ] && [[ $(realpath "$1") == */Jogos/_prova-* ]] || { echo "uso: fechar_zero.sh ~/Jogos/_prova-X TUDO.txt"; exit 2; }
 F=$(cd "$(dirname "$0")" && pwd); G=${FECHAR_FERRAMENTAS:-$F}; N=${FECHAR_MODS:-$F/../mods}; M=$N/univo_eet; C=$(realpath "$1"); T=$2; MARCA=${FECHAR_MARCA:-$HOME/.cache/eet-por-cima/zero-pronta}; P=${FECHAR_PAUSA:-10}
 parou() { echo "$(date +%T) PAROU: $*"; exit 1; }
-POR_CIMA="2850 2860 2865 2870 2880 2890 2900 2910 2920"
+POR_CIMA="2850 2860 2865 2870 2880 2890 2900 2910 2920 2940"
 falta() { for n in $POR_CIMA; do grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$n " "$C/WeiDU.log" || echo "$n"; done; }
 echo "$(date +%T) espera a montagem"
 until grep -qE '^([0-9:]{8} )?FIM saida|PAROU|montagem saida [1-9]' "$T" 2>/dev/null; do sleep "$P"; done

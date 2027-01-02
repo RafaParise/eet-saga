@@ -218,6 +218,8 @@ def main(argv=None):
                 {f"s{n}": f"log:UVREF.pronta foto:antes log:UVREF.surto espera:{4.8 if prazo else 2.5} foto:durante log:UVREF.acabou foto:depois saves:save,4" for n in quais}, base=bases)
     ruim = falta = 0
     x = auditar_feiticos.Feiticos(o.copia)
+    from enxuga import trocados
+    SEM_MARCA.update(q.upper() for n, q in trocados(o.copia).items() if n.upper() in SEM_MARCA)  # o 2750 juntou a copia: vale o nome que ficou (01/01/2027)
     notas = {}
     for n in quais:
         saves = q.lidos(o.destino / f"s{n}")[1:]

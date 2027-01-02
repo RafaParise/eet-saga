@@ -112,13 +112,16 @@ def ler(pasta):
     return [gente(s) for s in sr.em_ordem(Path(pasta).glob("s0/000000001-*"))]
 
 
+GOLPE = {"b1-20m4"}  # o golpe do elemental de sempre; o main acrescenta o nome que o 2770 deixou nesta copia (01/01/2027: virou elair, e o inimigo parecia nao invocar ninguem)
+
+
 def tipo(f):
     """que invocado e este, pela arma e pelo disparo do Djinn"""
     i, n = struct.unpack_from("<II", f, 0x2BC)
     itens = {f[k:k + 8].split(b"\0")[0].lower().decode() for k in range(i, i + 20 * n, 20)}
     if "dw#djinn" in itens:
         return "djinn novo" if d.efeitos(f, 232) or d.efeitos(f, 206) and d.marcado(f, "uvredds") else "djinn"
-    return "ar novo" if "uvargol" in itens else "agua nova" if "uvaggol" in itens else "de sempre" if "b1-20m4" in itens else None
+    return "ar novo" if "uvargol" in itens else "agua nova" if "uvaggol" in itens else "de sempre" if GOLPE & itens else None
 
 
 def julgar(saves):
@@ -172,6 +175,8 @@ def main(argv=None):
     a.copia = a.copia.resolve()
     if not a.copia.name.startswith("_prova") or a.copia.name == "_prova-congelada":
         ap.error("so em copia _prova-*, nunca na congelada")
+    from enxuga import trocados
+    GOLPE.update(filter(None, [trocados(a.copia, "enxuga_itens", 2770).get("b1-20m4")]))
     if not a.so_comparar:
         l = Leitor(a.copia)
         if fs := c.invocados(l):

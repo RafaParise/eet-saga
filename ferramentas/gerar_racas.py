@@ -6,6 +6,7 @@ Os numeros saem de docs/racas-jogaveis.json, nenhum fica escrito aqui. O motor s
 e, quando a pessoa chega ao jogo, a fila da janela de aparencia entrega a raca verdadeira, os atributos, a vida, a classe de armadura e os poderes (m_uvraca.lua). Vale para a equipe inteira.
 """
 import argparse
+import collections
 import json
 import re
 import shutil
@@ -409,13 +410,28 @@ def instalado(jogo):
     return bool(re.search(r"^~UNIVO_APARENCIA/\S+ #\d+ #2 ", (Path(jogo) / "WeiDU.log").read_text(errors="replace"), re.M | re.I))
 
 
+def soma(arquivos, troca=None):
+    """os efeitos de varios feiticos juntos, sem a ordem; troca = {nome de antes: nome que ficou}"""
+    out = collections.Counter()
+    for b in arquivos:
+        o = struct.unpack_from("<I", b, 0x6A)[0]
+        for i in range(o, len(b) - 47, 48):
+            rec = b[i + 20:i + 28].split(b"\0")[0].decode("latin1").lower()
+            fixo = b[i:i + 3] + b"\0" + b[i + 4:i + 20] if b[i:i + 2] == b"\xab\0" else b[i:i + 20]  # o nivel de poder de quem DA um poder (171) nao faz nada, e o 2870 o zera
+            out[fixo, (troca or {}).get(rec, rec), b[i + 28:i + 48]] += 1
+    return out
+
+
 def conferir(jogo):
-    k = K(jogo)
+    from enxuga import trocados
+    from enxuga_pacotes import partes  # o 2870 tira os tracos do arquivo da raca e poe um feitico por traco (P390): vale a soma
+    k, tracos, troca = K(jogo), partes(jogo), trocados(jogo)
     k.pega("ANIMATE", IDS)
     falhas, racas = [] if instalado(jogo) else ["componente 2 do univo_aparencia fora do WeiDU.log"], dados()
     for nome, r in racas.items():
         n = f"UVR{RACAS[nome][0]}.SPL"
-        if n not in k.ov or k.ov[n].read_bytes() != magia(da_raca(nome, r)):
+        nomes = [n, *(f"{x.upper()}.SPL" for x in tracos.get(n[:-4].lower(), ()))]
+        if not all(x in k.ov for x in nomes) or soma(k.ov[x].read_bytes() for x in nomes) != soma([magia(da_raca(nome, r))], troca):
             falhas.append(f"{nome}: {n} falta ou difere do livro")
     for nome in NATURAL:
         for n, b in do_natural(nome).items():

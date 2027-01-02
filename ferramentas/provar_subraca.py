@@ -95,6 +95,8 @@ def main(argv=None):
         finally:
             menu.write_bytes(original)
             alvo.unlink(missing_ok=True)
+    from enxuga import trocados
+    troca = trocados(a.copia)  # na zero a Invisibilidade do svirfneblin e a OHBWI212: o 2750 juntou a copia (01/01/2027)
     ruim = 0
     for nome, _, _, sub, pacote, poderes in CASOS:
         gams = q.lidos(a.destino / nome)
@@ -102,7 +104,7 @@ def main(argv=None):
             print(f"{nome}: SEM SAVE")
             ruim = 2
             continue
-        falta = julgar(q.protagonista(gams[-1]), sub, pacote, poderes)
+        falta = julgar(q.protagonista(gams[-1]), sub, pacote, {troca.get(n.lower(), n).upper() for n in poderes})
         ruim = ruim or int(bool(falta))
         print(f"{nome}: " + ("; ".join(falta) or "sub-raca e poderes no jogo"))
     return ruim

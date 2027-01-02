@@ -415,5 +415,124 @@
   "BG2": "vale: o conserto é no martelo, que vai com a equipe",
   "ToB": "vale: o conserto é no martelo, que vai com a equipe",
   "IWD1": "vale: o conserto é no martelo, que vai com a equipe"
+ },
+ "UNIVO_EET:1990": {
+  "BP": "impossivel: conserta o roteiro de alerta dos inimigos dos dois Icewind Dale (1530 e 1580); fora deles ninguém o usa",
+  "BG1": "impossivel: conserta o roteiro de alerta dos inimigos dos dois Icewind Dale (1530 e 1580); fora deles ninguém o usa",
+  "SoD": "impossivel: conserta o roteiro de alerta dos inimigos dos dois Icewind Dale (1530 e 1580); fora deles ninguém o usa",
+  "ToB": "impossivel: conserta o roteiro de alerta dos inimigos dos dois Icewind Dale (1530 e 1580); fora deles ninguém o usa"
+ },
+ "UNIVO_EET:2010": {
+  "BP": "vale: da saída dos Fossos para o Baldur's Gate 1 nada se perde (provar_fossos.py, em jogo), então não há o que avisar"
+ },
+ "UNIVO_EET:2035": {
+  "BP": "impossivel: é a cena da captura no fim de Dragonspear, entre o Dragonspear e o BG2",
+  "ToB": "impossivel: é a cena da captura no fim de Dragonspear, entre o Dragonspear e o BG2",
+  "IWD1": "impossivel: é a cena da captura no fim de Dragonspear, entre o Dragonspear e o BG2",
+  "IWD2": "impossivel: é a cena da captura no fim de Dragonspear, entre o Dragonspear e o BG2"
+ },
+ "UNIVO_EET:2140": {
+  "BP": "impossivel: o Matador é poder do filho de Bhaal no BG2 e no Trono, e o conserto é do começo do Trono",
+  "IWD1": "impossivel: o Matador é poder do filho de Bhaal no BG2 e no Trono, e o conserto é do começo do Trono",
+  "IWD2": "impossivel: o Matador é poder do filho de Bhaal no BG2 e no Trono, e o conserto é do começo do Trono"
+ },
+ "UNIVO_EET:2180": {
+  "BP": "impossivel: é a herança do Yoshimo, numa conversa só, a do templo de Ilmater",
+  "BG1": "impossivel: é a herança do Yoshimo, numa conversa só, a do templo de Ilmater",
+  "SoD": "impossivel: é a herança do Yoshimo, numa conversa só, a do templo de Ilmater",
+  "ToB": "impossivel: é a herança do Yoshimo, numa conversa só, a do templo de Ilmater",
+  "IWD1": "impossivel: é a herança do Yoshimo, numa conversa só, a do templo de Ilmater",
+  "IWD2": "impossivel: é a herança do Yoshimo, numa conversa só, a do templo de Ilmater"
+ },
+ "UNIVO_EET:2210": {
+  "BP": "impossivel: devolve a classe de inocente às 108 fichas de morador que a conversão do Icewind Dale trocou; os outros jogos não passaram por ela",
+  "ToB": "impossivel: devolve a classe de inocente às 108 fichas de morador que a conversão do Icewind Dale trocou; os outros jogos não passaram por ela"
+ },
+ "UNIVO_EET:2220": {
+  "BP": "impossivel: são sete missões do BG2; os Fossos Negros não têm missão com paga diferente para o lado mau nessa lista"
+ },
+ "UNIVO_EET:2250": {
+  "BP": "vale: a lista sai de todos os feitiços do jogo na hora da montagem, e o conserto fica no feitiço; os dois defeituosos é que só se alcançam pelo BG2 e pelo Icewind Dale 2",
+  "BG1": "vale: a lista sai de todos os feitiços do jogo na hora da montagem, e o conserto fica no feitiço; os dois defeituosos é que só se alcançam pelo BG2 e pelo Icewind Dale 2",
+  "SoD": "vale: a lista sai de todos os feitiços do jogo na hora da montagem, e o conserto fica no feitiço; os dois defeituosos é que só se alcançam pelo BG2 e pelo Icewind Dale 2",
+  "ToB": "vale: a lista sai de todos os feitiços do jogo na hora da montagem, e o conserto fica no feitiço; os dois defeituosos é que só se alcançam pelo BG2 e pelo Icewind Dale 2",
+  "IWD1": "vale: a lista sai de todos os feitiços do jogo na hora da montagem, e o conserto fica no feitiço; os dois defeituosos é que só se alcançam pelo BG2 e pelo Icewind Dale 2"
+ },
+ "UNIVO_EET:2300": {
+  "BP": "vale: a regra está na ficha do item e vai com ele para qualquer jogo; nenhum item da lista está ao alcance das áreas dos Fossos Negros (medido em 01/01/2027)"
+ },
+ "UNIVO_EET:2310": {
+  "BP": "vale: a falta era só das lojas dos dois Icewind Dale, onde a besta boa só saía do tesouro sorteado (P342)"
+ },
+ "UNIVO_EET:2340": {
+  "IWD1": "vale: o desenho fica na magia e no projétil, que são da saga inteira; nenhuma ficha do Vale cita pelo nome uma das mudadas em até 4 passos"
+ },
+ "UNIVO_EET:2350": {
+  "BP": "vale: a lista é dos itens de teste da saga toda; só no Baldur's Gate 1 e no Dragonspear algum deles estava ao alcance",
+  "BG2": "vale: a lista é dos itens de teste da saga toda; só no Baldur's Gate 1 e no Dragonspear algum deles estava ao alcance",
+  "ToB": "vale: a lista é dos itens de teste da saga toda; só no Baldur's Gate 1 e no Dragonspear algum deles estava ao alcance",
+  "IWD1": "vale: a lista é dos itens de teste da saga toda; só no Baldur's Gate 1 e no Dragonspear algum deles estava ao alcance",
+  "IWD2": "vale: a lista é dos itens de teste da saga toda; só no Baldur's Gate 1 e no Dragonspear algum deles estava ao alcance"
+ },
+ "UNIVO_EET:2400": {
+  "BG1": "vale: o limite está no feitiço que soma a pressa, e vale para qualquer item em qualquer jogo"
+ },
+ "UNIVO_EET:2410": {
+  "BP": "vale: são dois consertos de arquivo único (a armadilha de raio e a volta do Matador); as áreas destes jogos não chamam nenhum dos dois",
+  "SoD": "vale: são dois consertos de arquivo único (a armadilha de raio e a volta do Matador); as áreas destes jogos não chamam nenhum dos dois",
+  "ToB": "vale: são dois consertos de arquivo único (a armadilha de raio e a volta do Matador); as áreas destes jogos não chamam nenhum dos dois",
+  "IWD2": "vale: são dois consertos de arquivo único (a armadilha de raio e a volta do Matador); as áreas destes jogos não chamam nenhum dos dois"
+ },
+ "UNIVO_EET:2520": {
+  "BP": "vale: sai de todas as conversas do jogo na hora da montagem; nestes jogos nenhuma tinha o sorteio antes do diário",
+  "ToB": "vale: sai de todas as conversas do jogo na hora da montagem; nestes jogos nenhuma tinha o sorteio antes do diário",
+  "IWD1": "vale: sai de todas as conversas do jogo na hora da montagem; nestes jogos nenhuma tinha o sorteio antes do diário"
+ },
+ "UNIVO_EET:2560": {
+  "BP": "vale: a regra está na ficha do item e vai com ele para qualquer jogo; nenhum item da lista está ao alcance das áreas dos Fossos Negros (medido em 01/01/2027)"
+ },
+ "UNIVO_EET:2570": {
+  "BP": "impossivel: as dez áreas dos Fossos Negros não têm ponto de sorteio, e o único descanso delas é o do próprio jogo, sem bando (lido em 01/01/2027)"
+ },
+ "UNIVO_EET:2610": {
+  "BP": "vale: a regra está na ficha do item e vai com ele para qualquer jogo; nenhum item da lista está ao alcance das áreas dos Fossos Negros (medido em 01/01/2027)"
+ },
+ "UNIVO_EET:2630": {
+  "BP": "vale: a regra está na ficha do item e vai com ele para qualquer jogo; nenhum item da lista está ao alcance das áreas dos Fossos Negros (medido em 01/01/2027)"
+ },
+ "UNIVO_EET:2670": {
+  "BP": "vale: a regra está na ficha do item e vai com ele para qualquer jogo; nenhum item da lista está ao alcance das áreas dos Fossos Negros (medido em 01/01/2027)"
+ },
+ "UNIVO_EET:2620": {
+  "BP": "vale: mede todos os pontos da saga e só muda aquele em que um bando passa de 60%; os Fossos Negros não têm ponto de sorteio, e nos outros três nenhum ponto passa do teto (bandos_equilibrados.py conferir em 0)",
+  "SoD": "vale: mede todos os pontos da saga e só muda aquele em que um bando passa de 60%; os Fossos Negros não têm ponto de sorteio, e nos outros três nenhum ponto passa do teto (bandos_equilibrados.py conferir em 0)",
+  "IWD1": "vale: mede todos os pontos da saga e só muda aquele em que um bando passa de 60%; os Fossos Negros não têm ponto de sorteio, e nos outros três nenhum ponto passa do teto (bandos_equilibrados.py conferir em 0)",
+  "IWD2": "vale: mede todos os pontos da saga e só muda aquele em que um bando passa de 60%; os Fossos Negros não têm ponto de sorteio, e nos outros três nenhum ponto passa do teto (bandos_equilibrados.py conferir em 0)"
+ },
+ "UNIVO_EET:2650": {
+  "BP": "vale: a comparação é de todas as criaturas da saga; nenhuma ficha dos Fossos Negros tinha desenho diferente do do Baldur's Gate"
+ },
+ "UNIVO_EET:2660": {
+  "BG1": "vale: o monte fica só no começo da saga, nos Fossos Negros, e os itens seguem com a equipe (pedido P379 a P382)",
+  "BG2": "vale: o monte fica só no começo da saga, nos Fossos Negros, e os itens seguem com a equipe (pedido P379 a P382)",
+  "ToB": "vale: o monte fica só no começo da saga, nos Fossos Negros, e os itens seguem com a equipe (pedido P379 a P382)",
+  "IWD1": "vale: o monte fica só no começo da saga, nos Fossos Negros, e os itens seguem com a equipe (pedido P379 a P382)",
+  "IWD2": "vale: o monte fica só no começo da saga, nos Fossos Negros, e os itens seguem com a equipe (pedido P379 a P382)"
+ },
+ "UNIVO_EET:2800": {
+  "BP": "vale: a correção é de ficha de monstro, lida na saga toda; nenhum dos monstros errados está nos Fossos Negros"
+ },
+ "UNIVO_EET:2880": {
+  "BP": "vale: o conserto está nas criaturas que o mago chama, e vale onde a magia for lançada",
+  "ToB": "vale: o conserto está nas criaturas que o mago chama, e vale onde a magia for lançada",
+  "IWD1": "vale: o conserto está nas criaturas que o mago chama, e vale onde a magia for lançada"
+ },
+ "UNIVO_EET:2910": {
+  "BP": "impossivel: é a viagem do Oswald entre três lugares do Icewind Dale 2",
+  "BG1": "impossivel: é a viagem do Oswald entre três lugares do Icewind Dale 2",
+  "SoD": "impossivel: é a viagem do Oswald entre três lugares do Icewind Dale 2",
+  "BG2": "impossivel: é a viagem do Oswald entre três lugares do Icewind Dale 2",
+  "ToB": "impossivel: é a viagem do Oswald entre três lugares do Icewind Dale 2",
+  "IWD1": "impossivel: é a viagem do Oswald entre três lugares do Icewind Dale 2"
  }
 }

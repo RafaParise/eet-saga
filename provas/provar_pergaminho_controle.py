@@ -10,7 +10,7 @@ Com --equipe, a prova da versão final (componente 2900): só os seis, dentro do
   magia       a sacerdote lança a SPPR504 pelo LIVRO (o botão das magias, a magia) e clica no retrato dele; a ficha dela sobe ao nível 9, o do 5º círculo, e só essa magia fica memorizada. Como poder nato não servia: feitiço de sacerdote nessa lista não ganha botão (ensaio de 01/01)
   Saída com --equipe: 0 = as três levantam; 1 = gastou e não levantou, ou nem a forçada levanta: defeito; 2 = sem prova
 O console do jogo executa a ordem na criatura que está sob o mouse: com ele parado no retrato de um morto da equipe, que não tem área, mover a câmera DERRUBA o jogo (17h29 de 01/01). Por isso o mouse sai dali depois de cada clique, e cada um morre por ordem própria (ActionOverride), não pelo Kill("NOME") solto de 01/01, 17h37, em que nem a magia forçada levantou o UVT3.
-Uso: python3 provar_pergaminho_controle.py COPIA DESTINO [--segunda] [--equipe] [--roteiro BCS] [--so-comparar]     ~3 min; DESTINO é o da viagem (tem partida/chegada); a partida fica em DESTINO-controle
+Uso: python3 provar_pergaminho_controle.py COPIA DESTINO [--segunda] [--equipe] [--roteiro BCS] [--biblioteca SO] [--so-comparar]     ~3 min; DESTINO é o da viagem (tem partida/chegada); a partida fica em DESTINO-controle
 Saída 0 = o caminho do jogador vale para a convidada (pelo retrato ou pelo corpo gasta um e ela vive); 1 = vale para um dos seis e não para ela: defeito do jogo; 2 = sem prova
 """
 import argparse
@@ -165,6 +165,7 @@ def main(argv=None):
     ap.add_argument("--segunda", action="store_true")
     ap.add_argument("--equipe", action="store_true")
     ap.add_argument("--roteiro", type=Path, help="este baldur.bcs no lugar do da cópia durante a partida")
+    ap.add_argument("--biblioteca", type=Path, help="esta biblioteca (ex.: a convidados.so de um ramo) no lugar da de mesmo nome que o lançador liga")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     pasta, medidas = a.destino.with_name(a.destino.name + ("-equipe" if a.equipe else "-controle")), EQUIPE if a.equipe else MEDIDAS
@@ -174,7 +175,7 @@ def main(argv=None):
         if not onde or not m.convidados.serve(a.copia):
             print("SEM PROVA: falta em DESTINO o save da chegada com a convidada, ou a cópia não serve")
             return 2
-        os.environ["UVABRIU_SO"] = str(m.convidados.compilar())
+        os.environ["UVABRIU_SO"] = str(a.biblioteca.resolve(strict=True) if a.biblioteca else m.convidados.compilar())
         gente = com_magia(ida.equipe(), a.destino.with_name(a.destino.name + "-gente")) if a.equipe else ida.equipe()
         try:
             with onde_.roteiro_trocado(a.copia, (lambda b: a.roteiro.read_bytes()) if a.roteiro else None):

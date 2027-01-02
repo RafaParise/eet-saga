@@ -126,7 +126,7 @@ def test_ciclo_de_magias_termina():
     assert (v["Magia", "a"][2], v["Magia", "b"][2]) == ("Efeito interno de «Bola de Fogo» (f)", "Efeito interno de «Bola de Fogo» (a)")
 
 
-@pytest.mark.parametrize("simbolo,nome", [("MAGE_FEMALE_ELF_LOW", "Maga elfa, corpo simples (não muda com a armadura)"), ("mage_male_halfling", "Mago halfling"), ("TROLL", "Troll"), ("NADA_DISSO", "")])
+@pytest.mark.parametrize("simbolo,nome", [("MAGE_FEMALE_ELF_LOW", "Maga elfa, corpo simples (não muda com a armadura)"), ("mage_male_halfling", "Mago halfling"), ("TROLL", "Troll"), ("UV_PASSO_TROLL__7_16_3", "Troll, passo 7 e porte 3"), ("UV_PASSO_TROLL", "Troll, no passo do outro jogo"), ("UV_PASSO_NADA__7_16_3", ""), ("UV_OLHOS_FULANO", "Corpo com os olhos de Fulano"), ("NADA_DISSO", "")])
 def test_nome_da_animacao(simbolo, nome):
     assert c.nome_animacao(simbolo, PT) == nome
 

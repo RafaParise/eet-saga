@@ -88,6 +88,8 @@ def tabela(b):
     return [(x[0], dict(zip(linhas[2], x[1:]))) for x in linhas[3:]] if len(linhas) > 2 else []
 
 
+NO_PASSO = re.compile(r"UV_PASSO_(.+?)(?:__(\d+)_(\d+)_(\d+))?$")
+
 def nome_animacao(simbolo, pt):
     """nome em português do símbolo do ANIMATE.IDS, ou vazio"""
     s = simbolo.upper()
@@ -95,6 +97,11 @@ def nome_animacao(simbolo, pt):
     if m:
         f = m[2] == "FEMALE"
         return f"{CLASSE[m[1]][f]} {RACA[m[3]][f]}{SUFIXO[m[4]]}"
+    if s.startswith("UV_OLHOS_"):  # o corpo com a cor dos olhos de cada um da equipe
+        return f"Corpo com os olhos de {s[9:].capitalize()}"
+    m = NO_PASSO.match(s)  # 2650: o desenho do Baldur's Gate no passo e no porte que a criatura tinha
+    if m and m[1] in pt["animacoes"]:
+        return pt["animacoes"][m[1]] + (f", passo {m[2]} e porte {m[4]}" if m[2] else ", no passo do outro jogo")
     return pt["animacoes"].get(s, "")
 
 

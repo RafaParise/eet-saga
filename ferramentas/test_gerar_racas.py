@@ -192,3 +192,14 @@ def test_o_2460_reconhece_o_couro_do_kobold_e_nao_o_repete():
     tph = (MOD.parent / "univo_eet/lib/racas_livro.tph").read_text(encoding="utf-8")
     para = tph.split("de = ~- Classes: ~ para = ~")[1].split("~")[0]
     assert "Couro escamoso" in para and para in r.descricao("kobold", RACAS["kobold"])
+
+
+def test_raca_separada_em_tracos_vale_pela_soma():
+    """P390: o 2870 deixa um feitico por traco; a ordem e o nivel de poder do 171 nao contam, e um efeito a menos conta (01/01/2027)"""
+    import gerar_racas as r
+    a, b = r.efeito(18, 4), r.efeito(171, res=b"UVVELHO")
+    c = bytearray(r.efeito(171, res=b"UVNOVO"))
+    c[3] ^= 1
+    inteira = r.soma([r.magia([a, b])], {"uvvelho": "uvnovo"})
+    assert r.soma([r.magia([bytes(c)]), r.magia([a])]) == inteira
+    assert r.soma([r.magia([bytes(c)])]) != inteira and r.soma([r.magia([a, a, bytes(c)])]) != inteira

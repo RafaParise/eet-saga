@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Provar_subraca e provar_surtos leem o nome de hoje; o aviso cobre também as partidas antigas
+- Invocados e sugestao-racas leem o nome que o enxuga deixou; nomes_trocados_nas_provas.py avisa antes da bateria
+- Componente 2940: quem entra ja no nível recebe os poderes do próprio kit (20 de 3571 entregas estavam trocadas); entregas_certas.py na bateria; provas do P422 ao P425
+- Auditoria única: as oito leituras vermelhas em 0 na zero (pastas do provar_final, racas somadas com os traços, nomes das animações, motivos da matriz e do Subrace)
 - Quem da um poder conta o nome dele: o monge recrutado recebia o Salto nas sombras no lugar do Passo abundante; recrutas-livro le os nomes de hoje
 - So_acrescimo compara o texto sem cor e contra a foto da mesma montagem; dois_sentidos.py e 82 textos do IWD2 corrigidos na fonte
 - Sete leituras vermelhas da auditoria triadas
