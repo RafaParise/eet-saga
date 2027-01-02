@@ -2135,6 +2135,14 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/entregas_certas/lista.tph~ @3
 INCLUDE ~univo_eet/entregas_certas/lista.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P31 e P87 (01/01/2027, decisao do Rafael: "seis mesmo por favor"): o 7230 do Stratagems punha oito acolitos de Sarevok no Trono de Ferro; voltam os seis do jogo, e as quatro falas. Confere: seis_acolitos.py JOGO
+BEGIN @1755 DESIGNATED 2950 LABEL ~univo_eet-seis-acolitos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bg0615.bcs~ @3
+
+INCLUDE ~univo_eet/lib/seis_acolitos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

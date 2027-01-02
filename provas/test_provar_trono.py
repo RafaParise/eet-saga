@@ -70,3 +70,8 @@ def test_morta_entra_na_conta_das_fases_e_tem_de_chegar_morta():
     for ruim in ({}, {m.MORTA: [("AR0700", True)]}, {m.MORTA: [("AR4000", False)]}, {m.MORTA: [("AR4000", True)] * 2}):
         assert m.comparar_morta(antes, ruim)
     assert m.comparar_morta({}, {})[0].startswith("SEM PROVA")
+
+
+def test_so_ha_dono_com_familiar_chamado():
+    from types import SimpleNamespace as N
+    assert [t.donos(N(familiares=f, consertado=False, instalado=True)) for f in (False, True)] == [0, 3]

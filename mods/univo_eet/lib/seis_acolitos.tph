@@ -1,0 +1,24 @@
+// seis_acolitos.tph (2950) - P31 e P87, decisao do Rafael em 01/01/2027 ("seis mesmo por favor"): o Trono de Ferro volta a ter os SEIS acolitos de Sarevok do jogo original
+// O 7230 do Stratagems cria mais dois (DW#C51 Shennara e DW#C52 Kaalos) no 5o andar e troca quatro falas para oito. Nao faz mais nada: os outros seis seguem com a luta do Stratagems.
+// O texto volta a ser o do jogo (numeros fixos do EET). Duas vezes da no mesmo. Confere: seis_acolitos.py JOGO. Save que ja passou do capitulo 5 com os oito criados fica como esta.
+COPY_EXISTING ~bg0615.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~CreateCreature("dw#c5[12]",\[[0-9]+\.[0-9]+\],[^)]*)~ ~~
+  END
+BUT_ONLY
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_falas BEGIN
+  ~triado~, 3 => 220199
+  ~destus~, 0 => 220324
+  ~zhalim~, 0 => 217938
+  ~hafiz~, 6 => 218351
+END
+ACTION_PHP_EACH uv_falas AS uv_q => uv_texto BEGIN
+  OUTER_SPRINT uv_dlg ~%uv_q_0%~
+  COPY_EXISTING ~%uv_dlg%.dlg~ ~override~
+    READ_LONG 8 uv_n
+    READ_LONG 0xc uv_o
+    PATCH_IF uv_n <= uv_q_1 BEGIN PATCH_FAIL ~%uv_dlg%.dlg: falta a fala %uv_q_1%~ END
+    WRITE_LONG (uv_o + 16 * uv_q_1) uv_texto
+  BUT_ONLY
+END

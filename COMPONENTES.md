@@ -264,3 +264,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2910 | O Oswald leva a equipe entre Targos, o acampamento e Kuldahar depois de vencido o Icewind Dale 2 |
 | 2920 | O item do Norte comprado some das outras lojas, a queda do paladino e do patrulheiro segue a regra do livro, e o diário da saga abre também na interface clássica |
 | 2940 | Quem entra na equipe já no nível recebe os poderes do próprio kit: o monge, o Passo abundante; o da Lua Negra, o Manto de sombra; o conjurador, a Transposição |
+| 2950 | O Trono de Ferro volta a ter os seis acólitos de Sarevok do jogo original, e não oito |

@@ -130,6 +130,11 @@ def vida_certa(ruim, donos, sobe=12):
     return [x for x in ruim if x not in subiu] + ([] if len(subiu) == donos else [f"a vida extra subiu em {len(subiu)} dono(s), esperava {donos}"])
 
 
+def donos(a):
+    """quantos donos de familiar ganham vida no Trono: so ha dono com --familiares (01/01/2027: a morta-trono cobrava tres sem ter chamado nenhum)"""
+    return 3 * (a.familiares and (a.consertado or a.instalado))
+
+
 def bichos(s):
     """{nome: (área, itens)} dos familiares que não são os convidados"""
     return {n: (x["area"], sorted(x["itens"])) for n, x in s["fora"].items() if x["ea"] == dois.FAMILIAR and n.upper() not in DOIS}
@@ -220,7 +225,7 @@ def main(argv=None):
         if a.convidados:
             print(nome, {n: (y["area"], y["ea"], len(y["itens"])) for n, y in gente[-1]["fora"].items() if n.upper() in DOIS})
         print(f"{nome}: {x['area']}, ouro {x['ouro']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela, bolsa {dict(x['bolsa'] or {})}")
-    ruim = vida_certa(comparar(*lidas), 3 * (a.consertado or a.instalado)) + (comparar_convidados(*gente) if a.convidados else []) + (comparar_familiares(*gente) if a.familiares else []) + (comparar_mochila(lidas, gente) if a.mochila else [])
+    ruim = vida_certa(comparar(*lidas), donos(a)) + (comparar_convidados(*gente) if a.convidados else []) + (comparar_familiares(*gente) if a.familiares else []) + (comparar_mochila(lidas, gente) if a.mochila else [])
     if a.morta:
         print("convidados (área, morto?):", *caidos)
         ruim += comparar_morta(*caidos)

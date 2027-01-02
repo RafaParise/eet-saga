@@ -108,3 +108,9 @@ def test_instalado_cobra_as_pilhas_sem_trocar_nada(tmp_path, monkeypatch):
     monkeypatch.setattr(m, "com_conserto", lambda c: 1 / 0)
     assert m.main([str(tmp_path), str(tmp_path)]) == 0  # sem a opcao, so aviso
     assert m.main([str(tmp_path), str(tmp_path), "--instalado"]) == 1
+
+
+def test_a_marca_e_um_item_que_cai_no_chao(tmp_path):
+    for nome, marca in (("a.itm", 0xE0), ("b.itm", 0x14), ("c.itm", 0x0C), ("d.itm", 0x04)):
+        (tmp_path / nome).write_bytes(b"\0" * 0x18 + marca.to_bytes(4, "little") + b"\0" * 200)
+    assert m.que_se_larga(tmp_path).name == "c.itm"

@@ -45,7 +45,7 @@ PROVAS = {  # nome: (pedido, programa, argumentos depois de COPIA e DESTINO; Non
     "luta": ("P231", "provar_convidado_luta.py", []),
     "loja": ("P228", "provar_loja_convidado.py", []),
     "dragonspear": ("P227", "provar_dragonspear_convidados.py", []),
-    "captura-morto": ("P283", "provar_captura_morto.py", []),
+    "captura-morto": ("P283", "provar_captura_morto.py", ["--instalado"]),
     "morto-vale-1": ("P283", "provar_morto_na_viagem.py", ["--tudo"]),
     "morto-vale-2": ("P283", "provar_morto_na_viagem.py", ["--segunda", "--tudo"]),
     "morta-trono": ("P283", "provar_trono.py", ["--convidados", "--morta", "--instalado"]),

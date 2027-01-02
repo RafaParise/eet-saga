@@ -70,12 +70,23 @@ def so_a_regua(base, equipe, marca=True):
     return montar(base, [*equipe[:4], (reg, bytes(ficha))], marca=False)
 
 
+def que_se_larga(ov):
+    """um item que cai no chao quando o dono morre: pode ser largado (4) e nao e amaldicoado (16). Sempre o mesmo, pela ordem do nome.
+    01/01/2027: o primeiro da pasta era uma garra de metamorfose, que some com o dono, e a prova acusava falta da marca do Coran"""
+    for x in sorted(ov.iterdir(), key=lambda x: x.name.lower()):
+        if x.suffix.lower() == ".itm" and x.stat().st_size > 114:
+            marca, = struct.unpack_from("<I", x.read_bytes(), 0x18)
+            if marca & 4 and not marca & 16:
+                return x
+    sys.exit("SEM PROVA: nenhum item da copia se larga")
+
+
 def jogar(copia, destino):
     ov = copia / "override"
     if not cap.convidados.serve(copia) or "uvConvAbreEscolha" not in (ov / "ui.menu").read_text(encoding="utf-8", errors="replace"):
         sys.exit("a copia nao tem o componente 1650, ou a biblioteca nao conhece o executavel dela")
     os.environ["UVABRIU_SO"] = str(cap.convidados.compilar())
-    comum = next(x for x in ov.iterdir() if x.suffix.lower() == ".itm" and x.stat().st_size > 114)
+    comum = que_se_larga(ov)
     item = ov / f"{cap.ITEM}.itm"
     cap.v.montar = so_a_regua
     try:

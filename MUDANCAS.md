@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Componente 2950: o Trono de Ferro volta a ter seis acolitos (decisão do Rafael), com conferidor e teste; acolito no masculino nos textos
 - Provar_subraca e provar_surtos leem o nome de hoje; o aviso cobre também as partidas antigas
 - Invocados e sugestao-racas leem o nome que o enxuga deixou; nomes_trocados_nas_provas.py avisa antes da bateria
 - Componente 2940: quem entra ja no nível recebe os poderes do próprio kit (20 de 3571 entregas estavam trocadas); entregas_certas.py na bateria; provas do P422 ao P425
