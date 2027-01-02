@@ -8,15 +8,15 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**43,7% concluído: 148 de 338 pedidos**
+**43,3% concluído: 147 de 339 pedidos**
 
 `████████░░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 148 | 43,7% |
-| 🧪 Provado em cópia | 41 | 12,1% |
-| 🔨 Em andamento | 137 | 40,5% |
+| ✅ Concluído | 147 | 43,3% |
+| 🧪 Provado em cópia | 42 | 12,3% |
+| 🔨 Em andamento | 138 | 40,7% |
 | 📋 Na fila | 7 | 2,0% |
 | 💬 Aguarda decisão | 5 | 1,4% |
 
@@ -30,7 +30,7 @@ Um pedido que toca dois assuntos conta nos dois.
 |---|---|---|
 | Uma saga só | 19 de 33 | 57,5% |
 | A história avisa antes de fechar portas | 3 de 4 | 75,0% |
-| Companheiros | 18 de 32 | 56,2% |
+| Companheiros | 17 de 32 | 53,1% |
 | Raças e sub-raças | 8 de 16 | 50,0% |
 | Classes, kits e progressão | 12 de 40 | 30,0% |
 | Magia | 10 de 30 | 33,3% |
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 02/01 | 148 | 338 | 43,7% |
+| 02/01 | 147 | 339 | 43,3% |
 | 01/01 | 148 | 335 | 44,1% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
@@ -137,7 +137,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Fichas completas** | Há gente sem sexo ou sem tendência definidos | Campos preenchidos conforme a história e as fontes oficiais | 920 | P46 ✅ P64 ✅ |
 | **Um familiar por pessoa** | Só o protagonista tem | Cada um que lança Encontrar Familiar tem o seu, e o pergaminho está à venda | 770 1230 | P34 ✅ P172 🧪 |
 | **Mais conversa** | Companheiros calados no Vale e em trechos do BG2 | Mais falas entre eles, com mods da comunidade | Banter Pack e outros | P11 ✅ |
-| **Personagem criado não quebra** | Sair da equipe e voltar podia estragar a ficha | Sai e volta igual | continuidade | P32 ✅ |
+| **Personagem criado não quebra** | Sair da equipe e voltar podia estragar a ficha | Sai e volta igual | continuidade | P32 🔨 |
 | **A equipe da casa pronta** | Só os personagens prontos de fábrica | Seis personagens de nível 1, com cores, perícias e biografia, na tela de escolha | equipe | P38 ✅ P71 ✅ P97 ✅ |
 | **Dois convidados além dos seis** | A equipe para em seis | Em trabalho: um sétimo e um oitavo nas missões em que faz sentido, com retrato, inventário, ficha e controle completos, sem mandar ninguém embora | em trabalho | P227 🔨 P228 🔨 P231 🔨 |
 | **O familiar fica com o dono** | | Convidados e quem sai da equipe também lançam Encontrar Familiar, e mantêm o familiar e os benefícios dele | 1700 | P229 ✅ P236 ✅ |
@@ -560,6 +560,7 @@ Ainda sem lugar nas seções acima.
 - P426 🔨 Vozes dos protagonistas do Desperados: Wanted Dead or Alive (o dele, da Steam) como pacotes de voz a mais na criação do EET, com o nome 'AON: John Cooper' e assim por diante, JÁ na primeira versão
 - P427 🔨 Legendas em português traduzidas para todas as falas desses pacotes do Desperados
 - P428 💬 Depois de implementado, testado e de o Rafael testar: excluir o Desperados da Steam para liberar espaço
+- P429 🧪 Personagens prontos da tela de importar (os seis dele) com o modelo e a aparência novos, de olhos brilhando, e com a biografia já configurada: nunca mais copiar e colar a biografia, nem na criação nem depois que a partida começa, em nenhum dos jogos (Icewind Dale inclusive)
 - Componente 2940: Quem entra na equipe já no nível recebe os poderes do próprio kit: o monge, o Passo abundante; o da Lua Negra, o Manto de sombra; o conjurador, a Transposição
 - Componente 2950: O Trono de Ferro volta a ter os seis acólitos de Sarevok do jogo original, e não oito
 
@@ -575,7 +576,7 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 428 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 429 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 249 componentes, um a um |
 
 Em números: 1438 programas em Python e 4512 testes automáticos.
