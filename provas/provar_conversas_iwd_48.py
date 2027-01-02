@@ -28,6 +28,7 @@ ESPERADO = {
     "dbeorn": ({"AddJournalEntry(273973,QUEST)"}, set()),
     "ddavin": ({f"EraseJournalEntry({n})" for n in (274151, 274153, 274154, 274155, 274156)} | {"AddJournalEntry(274152,QUEST_DONE)"}, set()),
 }
+JA = ("cddaen", 'GiveItemCreate("cdmyr",Player1,0,0,0)')   # (conversa, o que so existe depois do conserto)
 TP2 = 'BACKUP ~m48/volta~\nAUTHOR ~univo~\nBEGIN ~conversas 48~\nCOMPILE ~m48/c.d~\n'
 
 
@@ -83,7 +84,7 @@ def provar(jogo):
         miniatura(jogo, onde / "jogo")
         onde_j = onde / "jogo"
         antes = linhas(onde_j, "antes")
-        if 'GiveItemCreate("cdmyr",Player1,0,0,0)' in antes["cddaen"]:
+        if JA[1] in antes[JA[0]]:
             print("este jogo ja tem o conserto")
             return 2
         r = weidu(onde_j, "m48/m48.tp2", "--force-install", "0", "--language", "0", "--skip-at-view")
