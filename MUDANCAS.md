@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Quem da um poder conta o nome dele: o monge recrutado recebia o Salto nas sombras no lugar do Passo abundante; recrutas-livro le os nomes de hoje
+- So_acrescimo compara o texto sem cor e contra a foto da mesma montagem; dois_sentidos.py e 82 textos do IWD2 corrigidos na fonte
 - Sete leituras vermelhas da auditoria triadas
 - Jogo_depois_das_regras.sh: as 68 partidas antigas correm sozinhas depois da bateria das regras; modo digital no provar_final.sh
 - Auditoria para ler

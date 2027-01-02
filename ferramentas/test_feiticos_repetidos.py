@@ -148,3 +148,11 @@ def test_sombra_se_decide_pelo_dono_e_nao_pelo_numero():
     assert f.pelo_dono(m, nomes, aqui) == {"soltos": {"uvd002": "sai: em uso fica uvd003", "uvd002a": "sai: nível", "spin1": "sai"}, "juntar": [["spwi1", "uvd003", "uvd002"]],  # a ordem diz quem fica: o primeiro
                                            "grupos": {"uvd002,uvd003": "fica"}, "familias": [{"padrao": "^uvp", "motivo": "x"}]}
     assert f.pelo_dono(m, nomes, {"BDSLEEP.spl": ["UVD001"], "PNULL.itm": ["UVD002"], "SPIN944.spl": ["UVD003"], "SPWI715.spl": ["UVD004"]})["soltos"] == m["soltos"]
+
+
+def test_quem_da_poder_de_outro_nome_nao_e_copia():
+    """01/01/2027: o Passo abundante e o Salto nas sombras fazem o mesmo; juntar os dois pacotes que os DAO trocou o poder do monge recrutado"""
+    nomes = {"p1": "Passo abundante", "p2": "Salto nas sombras", "p3": "Passo abundante"}
+    b = base(**{n: spl((17, 5, 0, "")) for n in nomes}, d1=spl((171, 0, 0, "P1")), d2=spl((171, 0, 0, "P2")), d3=spl((171, 0, 0, "P3")), u1=spl((146, 0, 1, "P1")), u2=spl((146, 0, 1, "P2")))
+    b.nome = lambda n: nomes.get(n, "")
+    assert sorted(grupos(b)) == [["d1", "d3"], ["p1", "p2", "p3"], ["u1", "u2"]]

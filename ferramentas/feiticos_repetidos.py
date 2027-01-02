@@ -77,6 +77,8 @@ def assinatura(b, n, classe, *, visual, numeros=True):
             return ("eff", um(e2)) if e2 else "sem-eff"
         if op in NAO_FEITICO or op == 214 and e["p2"] == 0:  # item, criatura ou desenho: o de mesmo nome do feitico e outro arquivo (o AX1H01 devolve o machado AX1H01, e nao outro); o 214 com p2 = 0 abre a TABELA desse nome
             return r
+        if op == 171 and r in b.spl and r != n:  # quem DA um poder: a pessoa le o nome dele na ficha. 01/01/2027: o monge recrutado recebia o Salto nas sombras no lugar do Passo abundante, de efeito igual
+            return classe[r], b.nome(r)
         return "@eu" if r == n else classe.get(r, r)
 
     def um(e):

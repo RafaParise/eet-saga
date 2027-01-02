@@ -75,10 +75,12 @@ def provas():
 
 
 def foto_de_antes(jogo):
-    """a foto da história original; um clone não a tem ao lado, então vale a da versão final"""
+    """a foto da história original; um clone não a tem ao lado, então vale a da versão final. A de antes do PPE é a base de que a
+    montagem do zero partiu: os números de texto dela valem nas duas; a de antes do EET_end só vale na final velha"""
     for p in (jogo.parent, FINAL.parent):
-        if xs := sorted((p / "_fotos").glob("eet-ANTES-eet-end-*")):
-            return str(xs[-1])
+        for passo in ("ppe", "eet-end"):
+            if xs := sorted((p / "_fotos").glob(f"eet-ANTES-{passo}-*")):
+                return str(xs[-1])
     return "falta-a-foto"
 
 

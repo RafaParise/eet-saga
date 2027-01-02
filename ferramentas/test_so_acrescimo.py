@@ -13,11 +13,17 @@ class Testes(unittest.TestCase):
         self.assertEqual(len(S.mudou(a, [(10, [1])])), 2)
         self.assertEqual(len(S.mudou(a, [(99, [1, 2]), (11, [])])), 1)
 
+    def test_resposta_colorida_diz_o_mesmo(self):
+        self.assertEqual(S.limpo("^0xffffb878Preciso  ir embora agora.^-"), "Preciso ir embora agora.")
+        self.assertEqual(S.mudou([("oi", ["sim", -1])], [("oi", [S.limpo("^0xFFFFB878sim^-"), -1])]), [])
+        self.assertEqual(len(S.mudou([("oi", ["sim"])], [("oi", ["talvez"])])), 1)
+
     def test_alter_trans_so_reprova_se_puder_trocar_a_resposta(self):
         ini = "ALTER_TRANS dogre BEGIN 1 2 END BEGIN 4 END BEGIN "
         for certo in ("TRIGGER ~Global(\"x\",\"GLOBAL\",1)~ END", "ACTION ~~ END", "TRIGGER ~~ ACTION ~~ END", "EPILOGUE ~GOTO 19~ END"):
             self.assertIsNone(S.PROIBIDO.search(ini + certo), certo)
-        for ruim in ("REPLY @1 END", "TRIGGER ~~ REPLY ~oi~ END", "JOURNAL @2 END", "ACTION ~~"):  # o que nao sei ler reprova
+        self.assertIsNone(S.PROIBIDO.search('ALTER_TRANS x BEGIN %uv_a% %uv_b% END BEGIN 0 END BEGIN "TRIGGER" ~a~ "ACTION" ~b~ END'))
+        for ruim in ('"REPLY" @1 END', "REPLY @1 END", "TRIGGER ~~ REPLY ~oi~ END", "JOURNAL @2 END", "ACTION ~~"):  # o que nao sei ler reprova
             self.assertIsNotNone(S.PROIBIDO.search(ini + ruim), ruim)
 
     def test_comando_proibido(self):

@@ -54,8 +54,8 @@ def fases():
     return [(1500, "uvLog('comeca')"), (12000, E("SaveGame(1)")), (15000, "uvLog('meio')"), (3500, E("SaveGame(2)")), (500, "uvLog('fim')")]
 
 
-def julgar(m, caso, fichas):
-    """[defeitos] de uma pessoa nas duas paradas"""
+def julgar(m, caso, fichas, troca=None):
+    """[defeitos] de uma pessoa nas duas paradas; troca = {nome de antes: nome que o 2750 e o 2870 deixaram}"""
     kit, _, _, nivel, _ = caso
     out = []
     for quando, f in zip(("ao entrar", "depois"), fichas):
@@ -64,7 +64,7 @@ def julgar(m, caso, fichas):
             tem = {rec.upper() for (_, _, rec) in x["efeitos"]} | {k.upper() for k in x["memo"]}
             out += [f"{quando}: ficou com {k}" for k in sorted(tem & {n.upper() for n in m.spl} - {cl.RECRUTAS.upper()})]  # a marca de quem ja recebeu fica em todos
         else:
-            out += [f"{quando}: {e}" for e in pl.erros(f, m, kit, nivel) if not e.startswith(cl.RECRUTAS.upper())]
+            out += [f"{quando}: {e}" for e in pl.erros(f, m, kit, nivel, troca) if not e.startswith(cl.RECRUTAS.upper())]
     return out
 
 
@@ -86,7 +86,7 @@ def main(argv=None):
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
     a.destino.mkdir(parents=True, exist_ok=True)
     l = Leitor(a.copia)
-    m = cl.montar(l)
+    m, troca = cl.montar(l), cl.DepoisDoEnxuga(a.copia).troca  # 01/01/2027: sem isto, o poder juntado a outro igual era cobrado pelo nome velho
     if not a.so_comparar:
         reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
         os.environ["UVABRIU_SO"] = f"{convidados.compilar()} {pericias.compilar()}"
@@ -113,7 +113,7 @@ def main(argv=None):
             continue
         lidas = [fichas_do(x, 5) for x in saves]
         for j, i in enumerate(PARTIDAS[k]):
-            ruim = julgar(m, CASOS[i], [q[j] for q in lidas])
+            ruim = julgar(m, CASOS[i], [q[j] for q in lidas], troca)
             print(f"{'ERRADO' if ruim else 'certo '} {CASOS[i][0]} classe {CASOS[i][1]} nivel {CASOS[i][2]}{' (None)' if CASOS[i][4] else ''}")
             print(*("    " + x for x in ruim[:8]), sep="\n", end="\n" if ruim else "")
             s = 1 if ruim else s
