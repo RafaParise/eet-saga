@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import opcoes_motor as om  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -115,7 +116,7 @@ def main(argv=None):
         shutil.copytree(a.base, base)
         gam = v.gam_de(base)
         gam.write_bytes(veterano(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes()))))
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         t0 = time.time()
@@ -125,7 +126,7 @@ def main(argv=None):
             # "Univo Opcoes" = a marca de que a pagina ja pos o valor de fabrica: sem ela, perfil novo perde o que se ligou aqui (25/12)
             v.partida(a.copia, a.destino / "partida", base, "uvN=1", passos(a.minutos), [f"--ini={x}/{n}=1" for s, n in om.DESENVOLVEDOR for x in (s, "Univo Opcoes")] if a.desenvolvedor else ["--sem-depuracao"])
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
         marca.write_text(f"{(time.time() - t0) / 60:.1f}")
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")

@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import kits_iwd2 as k  # noqa: E402
@@ -73,7 +74,7 @@ def criar(copia, destino, todos, quais):
     menu, alvo = copia / "override/ui.menu", copia / "override" / r.LUA
     if alvo.exists():
         sys.exit("outra prova esta usando esta copia")
-    original = menu.read_bytes()
+    original = lembra(menu)
     from uma_saida import uma_saida
     signal.signal(signal.SIGTERM, uma_saida)
 
@@ -86,7 +87,7 @@ def criar(copia, destino, todos, quais):
         with concurrent.futures.ThreadPoolExecutor(3) as fila:
             list(fila.map(joga, quais))
     finally:
-        menu.write_bytes(original)
+        devolve(menu, original)
         alvo.unlink(missing_ok=True)
 
 

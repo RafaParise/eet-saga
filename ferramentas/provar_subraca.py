@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import prova_rapida as rapida  # noqa: E402
@@ -81,7 +82,7 @@ def main(argv=None):
         if alvo.exists():
             sys.exit("outra prova esta usando esta copia")
         shutil.rmtree(a.destino, ignore_errors=True)
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
 
@@ -93,7 +94,7 @@ def main(argv=None):
             with concurrent.futures.ThreadPoolExecutor(2) as fila:
                 list(fila.map(joga, range(len(CASOS))))
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     from enxuga import trocados
     troca = trocados(a.copia)  # na zero a Invisibilidade do svirfneblin e a OHBWI212: o 2750 juntou a copia (01/01/2027)

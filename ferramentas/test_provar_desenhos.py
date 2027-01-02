@@ -31,3 +31,33 @@ def test_uma_repeticao_so_muda_um_byte():
     pro[d.VEZES] = 10
     novo = d.uma_vez(bytes(pro))
     assert d.fica(bytes(pro)) and not d.fica(novo) and len(novo) == len(pro) and [i for i in range(0x300) if novo[i] != pro[i]] == [0x216]
+
+
+def test_a_demorada_vai_por_ultimo():
+    assert d.lotes(4, {0, 2, 3}, {0}) == [[1], [2], [3], [0]]
+
+
+def test_area_so_de_inimigo_atinge_todos_na_foto():
+    """02/01/2027: o inareanp (Lamento da Banshee, Redemoinho) so atinge inimigo, e os ogros da prova sao neutros"""
+    pro = bytearray(0x300)
+    pro[0x200], pro[d.VEZES] = 0xC1, 10
+    novo = d.para_a_foto(bytes(pro))
+    assert novo[0x200] == 0x01 and novo[d.VEZES] == 1 and [i for i in range(0x300) if novo[i] != pro[i]] == [0x200, d.VEZES]
+
+
+def test_o_de_alvo_unico_so_fica_lento_em_so():
+    pro = bytearray(0x200)
+    pro[0x0A] = 48
+    assert d.para_a_foto(bytes(pro)) == bytes(pro)
+    novo = d.para_a_foto(bytes(pro), True)
+    assert novo[0x0A] == d.DEVAGAR and len(novo) == 0x200 and d.para_a_foto(novo, True) == novo
+    assert d.para_a_foto(b"", True) == b""
+
+
+def test_o_de_area_tambem_fica_lento_em_so():
+    """02/01/2027: o Redemoinho (uvpr010, de area, velocidade 40) nao saiu em nenhuma das seis fotos"""
+    pro = bytearray(0x300)
+    pro[0x0A], pro[0x200], pro[d.VEZES] = 40, 0x40, 1
+    assert d.para_a_foto(bytes(pro))[0x0A] == 40
+    novo = d.para_a_foto(bytes(pro), True)
+    assert novo[0x0A] == d.DEVAGAR and novo[0x200] == 0 and [i for i in range(0x300) if novo[i] != pro[i]] == [0x0A, 0x200]

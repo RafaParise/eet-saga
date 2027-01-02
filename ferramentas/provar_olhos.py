@@ -7,6 +7,7 @@ A tela suaviza a figura, e a cor exata nao chega a foto: vale a diferenca entre 
 """
 import argparse
 import contextlib
+import itertools
 import os
 import subprocess
 import sys
@@ -16,6 +17,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import olhos  # noqa: E402
 import olhos_dos_seis as o  # noqa: E402
 import provar_biografia_na_tela as t  # noqa: E402
@@ -30,7 +32,10 @@ NASCE = lambda q: " ".join(map(E, ("ActionOverride(Player6,LeaveParty())", f'Act
 ENTRA = lambda q: E(f'ActionOverride("{q}",JoinParty())')  # noqa: E731
 # um de cada linha de OUTROS, em tres fileiras. Num laco (o Lua do jogo e o 5.2): o console corta o comando perto dos 500 caracteres
 CENA = (f"for i=0,{len(o.OUTROS) - 1} do C:Eval('ActionOverride(Player3,CreateCreatureObjectOffset(\"'..string.format('uvolh%02d',i+2)..'\",Player3,['..(i%4*55-60)..'.'..(math.floor(i/4)*50+50)..']))') end")
-CONSOLE = [E("DayNight(0)") + " " + E("MoveViewObject(Player3,INSTANT)"), E("DayNight(12)"), NASCE("uvolh00"), NASCE("uvolh01"), CENA, ENTRA("uvolh00"), ENTRA("uvolh01")]
+NOITE = E("DayNight(0)") + " " + E("MoveViewObject(Player3,INSTANT)")
+USOS = [NOITE, E("DayNight(12)"), NASCE("uvolh00"), ENTRA("uvolh00"), NASCE("uvolh01"), ENTRA("uvolh01"), CENA, NOITE]
+# na ordem inversa do uso, o comando da vez esta sempre na mesma linha do historico, que so tem 10 (02/01/2027: o setimo caia fora, e a Caelar nao entrou)
+CONSOLE = USOS[::-1]
 assert all(len(c) < 450 for c in CONSOLE)
 PESSOAS = [*o.SEIS.values(), o.TODOS["SAREVOK"], o.TODOS["CAELAR"]]  # na ordem das fotos rosto1 a rosto8
 
@@ -38,14 +43,15 @@ PESSOAS = [*o.SEIS.values(), o.TODOS["SAREVOK"], o.TODOS["CAELAR"]]  # na ordem 
 def passos():
     p = t.passos("bg1")
     p = p[:p.index("foto:jogo")]
-    p += "console:1 espera:1.5 tecla:Escape espera:2.5 foto:noite console:2 espera:1.5 tecla:Escape espera:2.5 foto:dia tecla:i espera:2".split()
+    usa = (f"console:{k}" for k in range(len(USOS), 0, -1))
+    p += f"{next(usa)} espera:1.5 tecla:Escape espera:2.5 foto:noite {next(usa)} espera:1.5 tecla:Escape espera:2.5 foto:dia tecla:i espera:2".split()
     for k, (x, y) in enumerate(BARRA, 1):
         p += [f"clique:{x},{y}", "espera:0.8", f"foto:rosto{k}"]
     p += ["tecla:i", "espera:2"]
-    for k, n, m in ((7, 3, 6), (8, 4, 7)):
+    for k in (7, 8):
         # quem foi criado na tela se despede ao sair, e a conversa tapa a mochila: a resposta 2 e o adeus (02/01/2027; calar o dplayer2 nao a evita). Sem conversa, a tecla so escolhe o segundo da equipe
-        p += f"console:{n} espera:4 tecla:Escape espera:2 tecla:2 espera:2 tecla:2 espera:2 console:{m} espera:2 tecla:Escape espera:3 foto:entrou{k} tecla:i espera:2 clique:{BARRA[5][0]},{BARRA[5][1]} espera:0.8 foto:rosto{k} tecla:i espera:2".split()
-    p += "console:5 espera:1.5 tecla:Escape espera:1 tecla:space espera:1 foto:mundo-dia console:1 espera:1.5 tecla:Escape espera:2 foto:mundo-noite".split()
+        p += f"{next(usa)} espera:4 tecla:Escape espera:2 tecla:2 espera:2 tecla:2 espera:2 {next(usa)} espera:2 tecla:Escape espera:3 foto:entrou{k} tecla:i espera:2 clique:{BARRA[5][0]},{BARRA[5][1]} espera:0.8 foto:rosto{k} tecla:i espera:2".split()
+    p += f"{next(usa)} espera:1.5 tecla:Escape espera:1 tecla:space espera:1 foto:mundo-dia {next(usa)} espera:1.5 tecla:Escape espera:2 foto:mundo-noite".split()
     return p
 
 
@@ -61,18 +67,14 @@ def muda(b, nome):
 @contextlib.contextmanager
 def postos(arquivos):
     """poe os arquivos e, no fim, devolve os que ja existiam com o conteudo e a DATA de antes (a data conta na impressao digital da copia)"""
-    antes = {x: (x.read_bytes(), x.stat()) for x in arquivos if x.exists()}
+    antes = {x: lembra(x) for x in arquivos}
     try:
         for x, b in arquivos.items():
             x.write_bytes(b)
         yield
     finally:
         for x in arquivos:
-            if x in antes:
-                x.write_bytes(antes[x][0])
-                os.utime(x, ns=(antes[x][1].st_atime_ns, antes[x][1].st_mtime_ns))
-            else:
-                x.unlink(missing_ok=True)
+            devolve(x, antes[x])
 
 
 def acesos(com, sem, cor):
@@ -84,19 +86,20 @@ def acesos(com, sem, cor):
     return int(foi.sum()), int((mudou & ~foi).sum())
 
 
-def igual(a, b):
-    """quase a mesma tela: menos de 2% dos pontos mudaram"""
-    x, y = (np.asarray(Image.open(f).convert("RGB")).astype(int) for f in (a, b))
+def igual(a, b, corte=None):
+    """quase a mesma tela (ou o mesmo corte dela): menos de 2% dos pontos mudaram"""
+    x, y = (np.asarray(Image.open(f).convert("RGB").crop(corte)).astype(int) for f in (a, b))
     return (np.abs(x - y).sum(-1) > 24).mean() < 0.02
 
 
 def contar(destino):
     ruim = 0
     for lado in ("com", "sem"):  # clique perdido na criacao: a equipe sai com cinco, e o sexto retrato repete o quinto
-        rostos = [Image.open(destino / lado / f"rosto{k}.png").convert("RGB").crop(ROSTO).tobytes() for k in range(1, len(PESSOAS) + 1)]
-        if len(set(rostos)) < len(rostos):
-            print(f"SEM PROVA: em {lado}/ dois retratos mostram a mesma pessoa; falta gente na equipe")
-            return 2
+        # quase igual, e nao igual: um ponto de diferenca fez a Elowen passar por Caelar (02/01/2027, 13h27). Medido: a mesma pessoa 0,000; duas pessoas, 0,189 ou mais
+        for a, b in itertools.combinations(range(1, len(PESSOAS) + 1), 2):
+            if igual(destino / lado / f"rosto{a}.png", destino / lado / f"rosto{b}.png", ROSTO):
+                print(f"SEM PROVA: em {lado}/ a foto de {PESSOAS[b - 1][0]} mostra a mesma pessoa que a de {PESSOAS[a - 1][0]}; falta gente na equipe")
+                return 2
         for k in (7, 8):
             if igual(destino / lado / f"entrou{k}.png", destino / lado / f"rosto{k}.png"):
                 print(f"SEM PROVA: em {lado}/ a mochila nao abriu para {PESSOAS[k - 1][0]} (conversa aberta?)")

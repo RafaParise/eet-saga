@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import diario_saga as d  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_cancoes as can  # noqa: E402
@@ -120,7 +121,7 @@ def main(argv=None):
             muda["id9603"]["id9603.are"] = (ga.com_variaveis(l.ler("id9603", "are"), {"GAME_OVER": 1}),) * 2
         for n in o.fins:
             onde = {next((x for x in over.iterdir() if x.name.lower() == q), over / q): b for q, b in muda[n].items()}
-            antes = {x: x.read_bytes() for x in onde if x.exists()}
+            antes = {x: lembra(x) for x in onde}
             passos = f"log:UVREF.antes log:UVREF.antes saves:antes,1 {f'log:UVREF.{n} ' * 3}saves:depois,2 log:UVREF.fim tecla:j espera:4 foto:diario"
             try:
                 for k, caso in enumerate(("sem", "com")):
@@ -131,7 +132,7 @@ def main(argv=None):
                     print(nome, *(x for x in r[nome] if re.match("ERRO|chegou|fim|nao veio", x)))
             finally:
                 for x in onde:
-                    x.write_bytes(antes[x]) if x in antes else x.unlink(missing_ok=True)
+                    devolve(x, antes[x])
     saida = 0
     for n in o.fins:
         for caso in ("sem", "com"):

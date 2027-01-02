@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import provar_volta as v  # noqa: E402
@@ -118,7 +119,7 @@ def main(argv=None):
             gam = v.gam_de(a.destino / f"base{i}")
             gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(e).read_bytes())))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / LUA
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)  # senao o finally nao roda e o menu da copia fica com o gancho
         try:
@@ -128,7 +129,7 @@ def main(argv=None):
                 list(x.map(lambda i: v.partida(a.copia, a.destino / f"partida{i}", a.destino / f"base{i}", "uvN=1", passos(len(fases()))),
                            range(1, len(a.equipe) + 1)))
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     ruim = 0
     for pasta in sorted(a.destino.glob("partida*")):

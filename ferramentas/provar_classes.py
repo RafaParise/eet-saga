@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import provar_dupla as d  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_tela_dupla as t  # noqa: E402
@@ -215,7 +216,7 @@ def main(argv=None):
         shutil.rmtree(a.destino, ignore_errors=True)
         reg, ficha = next(x for x in v.criados(v.gam_de(a.equipe).read_bytes()) if x[1][0x273] == 2)
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
 
@@ -233,7 +234,7 @@ def main(argv=None):
             with concurrent.futures.ThreadPoolExecutor(a.juntas) as x:
                 list(x.map(joga, a.partidas))
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     ruim = []
     for n in a.partidas:

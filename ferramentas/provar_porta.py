@@ -7,13 +7,13 @@ Uso: python3 ferramentas/provar_porta.py COPIA DESTINO --base SAVE --equipe SAVE
 Saida 0 = grade passa e macica segura; 1 = diferente; 2 = a partida nao acabou.
 """
 import argparse
-import os
 import shutil
 import struct
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import porta_dimensional as pd  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_magias_novas as pn  # noqa: E402
@@ -86,16 +86,13 @@ def main(argv=None):
             passos += f"log:UVREF.foto.{t}[.] foto:{t} "
         fases += [(1500, "uvLog('salvo.')"), (500, "uvLog('fim')")]
         posto = next((x for x in (a.copia / "override").iterdir() if x.name.lower() == f"{AREA}.are"), a.copia / f"override/{AREA}.are")
-        tinha = posto.read_bytes() if posto.exists() else None
-        data = posto.stat() if tinha is not None else None
+        tinha = lembra(posto)
         try:
             posto.write_bytes(vazia(pd.Leitor(a.copia).ler(AREA, "are")))
             for n, x in p.rodar(a.copia, a.destino, {"porta": fases}, {"porta": passos + "log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"}, base=pasta).items():
                 print(*(f"{n}: {y}" for y in x if y.startswith(("ERRO", "nao"))), sep="\n", end="")
         finally:
-            posto.unlink() if tinha is None else posto.write_bytes(tinha)
-            if data:  # a data tambem volta: a impressao digital do provar_final.sh a conta, e a prova seguinte deixava de valer (25/12)
-                os.utime(posto, ns=(data.st_atime_ns, data.st_mtime_ns))
+            devolve(posto, tinha)
     onde = [x[pn.LANCA] for _, x in sorted(po.lugares(a.destino / "porta").items())]
     if len(onde) != 4:
         print(f"SEM PROVA: {len(onde)} saves de 4")

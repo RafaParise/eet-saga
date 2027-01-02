@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_bandos as b  # noqa: E402
 import provar_cancoes as can  # noqa: E402
@@ -180,7 +181,7 @@ def main(argv=None):
         todas = [n for x in zip(*noites.values()) for n in x]  # uma de cada area por vez
         ja = {x.name.lower(): x for x in over.iterdir()}
         onde = {ja.get(n, over / n): c for n, c in novos.items()}
-        antes = {x: x.read_bytes() for x in onde if x.exists()}
+        antes = {x: lembra(x) for x in onde}
         try:
             for x, c in onde.items():
                 x.write_bytes(c)
@@ -188,7 +189,7 @@ def main(argv=None):
                         base=bases, ganchos=p.CAPITULO, juntos=1, prazo=900)
         finally:
             for x in onde:
-                x.write_bytes(antes[x]) if x in antes else x.unlink(missing_ok=True)
+                devolve(x, antes[x])
         for n in casos:
             print(n, *(x for x in r[n] if re.match("ERRO|fim|nao veio", x)), "| ultima noite:", next((x for x in reversed(r[n]) if re.match("deita|visto", x)), "nenhuma"))
     for n, (q, _, nv, _) in casos.items():

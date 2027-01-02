@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import provar_convite as conv  # noqa: E402
 import provar_familiar as p  # noqa: E402
@@ -124,7 +125,7 @@ def main(argv=None):
         base = a.destino / "base"
         shutil.copytree(save, base)
         com_bolsa(a.copia, base)
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         roteiro = (v.ABRE + "log:UVREF.fase.2[.] espera:4 foto:antes saves:antes,0 log:UVREF.fase.3[.] espera:6 foto:conversa espera:10 foto:texto "
@@ -134,7 +135,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", base, "uvN=1", roteiro.split(), ["--sem-depuracao"])
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     lidas = ler_paradas(a.destino, PARADAS)
     if not lidas:

@@ -32,12 +32,10 @@ from operator import le
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-sys.path.insert(0, str(Path.home() / "Projetos/univo-core/entregas-eet"))
-import itens_dominados as dom  # noqa: E402
-
-for _m in [m for m, x in sys.modules.items() if (AQUI / f"{m}.py").exists() and Path(x.__file__ or "").resolve().parent != AQUI]:  # o dom traz os do univo-core e os da pasta principal: ele fica com os dele, daqui em diante valem os desta pasta
-    del sys.modules[_m]
 sys.path.insert(0, str(AQUI))
+from de_fora import traz  # noqa: E402
+
+dom = traz("itens_dominados")  # ele fica com os modulos dele; daqui em diante valem os desta pasta
 import armas_de_longe as al  # noqa: E402
 import armas_fora_da_curva as fc  # noqa: E402
 import equipe_de_seis as e  # noqa: E402

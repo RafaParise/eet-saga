@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path.home() / "Projetos/univo-core/entregas-eet"))
+from devolve import devolve, lembra  # noqa: E402
 
 import provar_dado_arma as pd  # noqa: E402
 
@@ -86,7 +87,7 @@ def main(argv=None):
             sys.exit("so numa copia _prova-*: mexe no override")
         ov = {f.name.lower(): f for f in (a.copia / "override").iterdir()}
         postos = {ov.get(f"{i}.itm", a.copia / f"override/{i}.itm"): b for i, b in novos.items()}
-        velho = {f: f.read_bytes() if f.exists() else None for f in postos}
+        velho = {f: lembra(f) for f in postos}
         lua, passos = pd.roteiro(mc, [[c[0] for c in cs]], a.ms)
         # o guerreiro (UVT3) leva a adaga na segunda mao, no mesmo passo em que pega a espada
         antes = 'XEquipItem("sw1h02",Myself,SLOT_WEAPON0,EQUIP)'
@@ -102,7 +103,7 @@ def main(argv=None):
                 return 2
         finally:
             for f, b in velho.items():
-                f.write_bytes(b) if b is not None else f.unlink(missing_ok=True)
+                devolve(f, b)
     arq = a.destino / "partida/jogo.log"
     if not arq.is_file():
         print("SEM PROVA: nao ha partida")

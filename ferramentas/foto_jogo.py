@@ -10,7 +10,7 @@ Passos, na ordem: espera:SEG | tecla:Escape | clique:X,Y | clique:MENU/TEXTO (o 
   | pula:REGEX (como o log, mas aperta Escape a cada 3 s ate a linha vir, por ate 5 min: passa filme e cena)
 Exemplo: ... espera:8 tecla:Escape espera:3 tecla:Escape espera:4 foto:menu clique:888,469 espera:2 foto:campanhas
 
-Console do jogo (cria item, viaja, da ouro): --console "C:CreateItem('uhalb3b')" (ate 5 vezes) e, no lugar certo dos passos, console:1, console:2...
+Console do jogo (cria item, viaja, da ouro): --console "C:CreateItem('uhalb3b')" (ate 5 vezes; mais, so na ordem inversa do uso) e, no lugar certo dos passos, console:1, console:2...
 O comando entra pelo historico do console: digitar nao serve, porque o Shift nao chega ao jogo na tela virtual (C: vira c;). Na LeUI e na interface do IWD2 (o console sobe 214 com ela), 1280x720.
 
 Roteiros prontos (interface LeUI, 1280x720), no lugar dos passos:
@@ -134,7 +134,10 @@ def roteiro(passos, destino, sobe=0):
              f"for i in $(seq 25); do tail -c 12 {parou} 2>/dev/null | grep -aq IEND && break; sleep 0.2; done; ")
     for pos, (tipo, v) in enumerate(map(ler_passo, passos)):
         if tipo == "console":
-            y = 420 - sobe + 24 * (int(v) - 1 + usados)  # cada comando usado sobe ao topo do historico e empurra os outros
+            linha = int(v) - 1 + usados  # cada comando usado sobe ao topo do historico e empurra os outros
+            if linha > 9:  # o historico do jogo guarda 10 (luaEditMaxHistory): o clique caia no vazio e o comando se perdia calado (02/01/2027, a Caelar que nao entrou)
+                raise SystemExit(f"console:{v} cairia na linha {linha + 1} do historico, que tem 10: ponha os comandos no --console na ordem inversa do uso")
+            y = 420 - sobe + 24 * linha
             usados += 1
             linhas.append(roteiro(f"tecla:ctrl+space espera:1 clique:1021,{690 - sobe} espera:0.7 clique:1100,{y} espera:0.5 clique:1021,{690 - sobe} espera:0.3 "
                                   f"clique:600,{690 - sobe} espera:0.3 tecla:Return espera:1 tecla:ctrl+space espera:0.7".split(), destino))

@@ -16,6 +16,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import provar_dupla as d  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_tela_dupla as t  # noqa: E402
@@ -132,7 +133,7 @@ def main(argv=None):
         fs = (t.pura(ficha, t.GUERREIRO), d.caso(ficha, 7, d.k.GUERREIRO, d.SEM_KIT, (8, 9), 135001))
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, com_itens(c, i)) for c, i in zip(fs, (CHEIA, ITENS[1]) if a.cheia else ITENS)]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         try:
@@ -140,7 +141,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8"), {**d.GANCHOS, "name 'CHARGEN_DUALCLASS'": "uvTick()"}).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", a.destino / "base", "uvN=1", passos(), ["--sem-depuracao"] if a.sem_depuracao else [])
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     lidos = [itens_do(a.destino / "partida" / x) for x in ("antes", "virou", "depois")]
     if min(map(len, lidos)) < 2:

@@ -57,6 +57,7 @@ def test_componente_com_o_weidu(tmp_path):
     import classes_do_livro as cl
     from enxuga import trocados
     from lojas_itens import Leitor
+    from usos_uma_vez import sem_guarda
     l, troca, t = Leitor(ZERO), trocados(ZERO), tmp_path
     for d in ("override", "lang/pt_BR", "univo_eet"):
         (t / d).mkdir(parents=True)
@@ -80,5 +81,7 @@ def test_componente_com_o_weidu(tmp_path):
         vistos.append({x.stem.lower(): x.read_bytes() for x in (t / "override").iterdir()})
     assert vistos[0] == vistos[1]
     m = cl.montar(l)
-    hoje = lambda n: vistos[1].get(n) or l.ler(n, "spl") or b""  # noqa: E731
+    l.over.update({f"{n}.spl": t / f"override/{n}.spl" for n in vistos[1] if n.startswith("uvlv")})
+    g = sem_guarda(l)  # o 2970 poe uma marca antes do poder: le-se por baixo dela, como o conferidor
+    hoje = lambda n: g.ler(n, "spl") or b""  # noqa: E731
     assert e.compara(lambda n: m.spl[n][0] if n in m.spl else hoje(n), hoje, troca) == ({}, {})

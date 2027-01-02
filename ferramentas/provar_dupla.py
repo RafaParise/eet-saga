@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import classe_dupla as k  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -183,7 +184,7 @@ def main(argv=None):
             novas = [dupla(ficha, m, xp) for m, xp, _ in FICHAS]
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, x) for x in novas]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         try:
@@ -191,7 +192,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8"), GANCHOS).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", a.destino / "base", "uvN=1", passos(len(fases(a.conversor)), a.conversor))
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     niveis, memo, kits = {}, {}, {}
     for quando in ("antes", "depois"):

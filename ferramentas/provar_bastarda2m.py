@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import auditar_fichas as af  # noqa: E402
 import bastarda2m as b2  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -80,8 +81,8 @@ def main(argv=None):
             print("o componente 2100 nao esta nesta copia")
             return 2
         shutil.rmtree(a.destino, ignore_errors=True)
-        velho = {l.over[f"{i}.itm"]: l.ler(i, "itm") for i in (a.arma, irma)}
-        original, fs = menu.read_bytes(), fases(a.arma, irma)
+        velho = {x: lembra(x) for x in (l.over[f"{i}.itm"] for i in (a.arma, irma))}
+        original, fs = lembra(menu), fases(a.arma, irma)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         quando = [i for i, (_, x) in enumerate(fs, 1) if "SaveGame" in x]
@@ -94,10 +95,10 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8"), r.GANCHOS).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", a.base, "uvN=1", roteiro.split())
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
             for f, b in velho.items():
-                f.write_bytes(b)
+                devolve(f, b)
     saves = {p: v.ultimo(a.destino / "partida" / p) for p in PASSOS}
     if not all(saves.values()):
         print("SEM PROVA: a partida nao chegou ao fim:", [p for p, s in saves.items() if not s])

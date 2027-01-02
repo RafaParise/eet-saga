@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import provar_dupla as d  # noqa: E402
 import provar_pericias as q  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -81,7 +82,7 @@ def main(argv=None):
         reg, ficha = next(x for x in v.criados(v.gam_de(a.equipe).read_bytes()) if x[1][0x273] == t.GUERREIRO)
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, t.pura(ficha, t.GUERREIRO))] * 2))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         try:
@@ -89,7 +90,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8"), {**d.GANCHOS, "name 'CHARGEN_DUALCLASS'": "uvTick()"}).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", a.destino / "base", "uvN=1", passos(), [])
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     lados = [[(q.ler_pericias(c)[0], c[0x234]) for c in t.fichas(a.destino / "partida" / x)] for x in ("antes", "meio", "depois")]
     if any(len(x) != 2 for x in lados):

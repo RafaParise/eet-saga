@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import posicoes_livres as pl  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_magias_novas as pn  # noqa: E402
@@ -192,7 +193,7 @@ def main(argv=None):
             shutil.copytree(a.base, bases[c])
             gam = v.gam_de(bases[c])
             gam.write_bytes(comeca_em(pn.forte(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes())[:1])), *lugar))
-        antes = {n: (f.read_bytes() if (f := a.copia / "override" / n).is_file() else None) for n in postos}
+        antes = {n: lembra(a.copia / "override" / n) for n in postos}
         try:
             for n, b in postos.items():
                 (a.copia / "override" / n).write_bytes(b)
@@ -200,8 +201,7 @@ def main(argv=None):
                 print(*(f"{c}: {x[:200]}" for x in linhas if x.startswith(("ERRO", "nao"))), sep="\n", end="")
         finally:
             for n, b in antes.items():
-                f = a.copia / "override" / n
-                f.unlink(missing_ok=True) if b is None else f.write_bytes(b)
+                devolve(a.copia / "override" / n, b)
     sai = 0
     for c in casos:
         gs = sorted((a.destino / c).rglob("BALDUR.gam"), key=lambda x: x.stat().st_mtime)

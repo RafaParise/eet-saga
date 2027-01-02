@@ -15,6 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import editar_personagem as ed  # noqa: E402
 import provar_familiar as p  # noqa: E402
@@ -36,7 +37,7 @@ def jogar(copia, destino, save, anda):
     menu, alvo = copia / "override" / "ui.menu", copia / "override" / r.LUA
     if alvo.exists():
         sys.exit("outra prova esta usando esta copia")
-    original = menu.read_bytes()
+    original = lembra(menu)
     from uma_saida import uma_saida
     signal.signal(signal.SIGTERM, uma_saida)
     try:
@@ -44,7 +45,7 @@ def jogar(copia, destino, save, anda):
         menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
         v.partida(copia, destino, save, "uvN=1", (v.ABRE + "pula:UVREF.fim espera:2 foto:fim saves:depois,0").split(), ["--sem-depuracao"])
     finally:
-        menu.write_bytes(original)
+        devolve(menu, original)
         alvo.unlink(missing_ok=True)
 
 

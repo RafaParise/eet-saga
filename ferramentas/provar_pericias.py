@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import classe_dupla as k  # noqa: E402
 import provar_dupla as d  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -127,7 +128,7 @@ def main(argv=None):
         fs = [com_pericias(d.caso(ficha, 7, k.GUERREIRO, d.SEM_KIT, (8, 5), xp), PERICIAS) for xp, _ in XPS]
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, x) for x in fs]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         try:
@@ -135,7 +136,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8"), d.GANCHOS).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", a.destino / "base", "uvN=1", passos(len(fases())), extras)
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     ruim, quantos, lidas, relogio = [], {}, {}, {}
     for quando in ("antes", "depois", "repete"):

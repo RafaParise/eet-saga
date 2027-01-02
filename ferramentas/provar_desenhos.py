@@ -4,7 +4,10 @@
 Escolhe uma magia por desenho e uma por projetil trocado; o "antes" vem da copia de seguranca do WeiDU. As magias da prova so levam os efeitos de desenho: ninguem morre nem muda de estado.
 Quatro magias por lote: em cada coluna, um conjurador neutro lanca em um alvo ao lado, em cima a de antes, embaixo a de depois. Tres fotos por lote. Tudo sai da override no fim.
 O que fica no chao (nuvem, teia, tempestade: de 27 s a meia hora) vai para o fim, uma por lote e com uma repeticao so, a de antes na esquerda em cima e a de depois na direita embaixo: antes disso tapava os lotes seguintes, e 20 das 33 linhas saiam ilegiveis com saida 0 (02/01/2027).
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_desenhos.py COPIA DESTINO [--parte 1/2]      ~2 min por parte
+Com --so MAGIA,MAGIA: so essas, uma por lote, seis fotos e o projetil mais lento. Nasceu das cinco que nao saiam em foto nenhuma (02/01/2027): lanca que cruza o caminho entre duas
+fotos. Area que so atinge inimigo passa a atingir todos na prova: os ogros sao neutros, e o Lamento da Banshee e o Redemoinho nunca apareciam.
+Saida 0 = as fotos existem; quem julga e quem OLHA as folhas.
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_desenhos.py COPIA DESTINO [--parte 1/2 | --so spwi317,spwi323]      ~2 min por parte
 """
 import struct
 import sys
@@ -24,6 +27,9 @@ E = p.r.eval_
 COLUNAS, LINHAS, LADO = (-390, -180, 30, 240), (-120, 120), 100
 MOMENTOS = (0.25, 0.45, 0.6)  # espera antes de cada foto
 MOMENTOS_CHAO = (0.6, 1.2, 1.5)  # a nuvem demora a abrir
+MOMENTOS_SO = (0.1, 0.2, 0.2, 0.3, 0.4, 0.6)
+DEVAGAR = 6  # velocidade do projetil em --so (o normal e 20 a 48)
+DEMORADAS = {"bdstink1"}  # a nuvem de antes repete uma vez so, mas nao sai da tela em 2 min: por ultimo
 VEZES = 0x216  # quantas vezes o projetil de area repete
 LETRA = "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Regular.ttf"  # a de fabrica do PIL nao tem acento
 
@@ -66,10 +72,20 @@ def uma_vez(pro):
     return pro[:VEZES] + b"\x01" + pro[VEZES + 1:]
 
 
-def lotes(quantas, chao):
-    """[[indice das magias]]: de quatro em quatro as que somem, e no fim, sozinha, cada uma que fica no chao"""
+def para_a_foto(pro, devagar=False):
+    """o projetil como a prova o usa: a area repete uma vez e atinge todos (os bits 6 e 7 a limitam a inimigo ou aliado); em --so, todo projetil anda devagar (o do Redemoinho e de area e cruzava os 100 pontos entre duas fotos, 02/01/2027)"""
+    if len(pro) >= 0x300:
+        pro = (uma_vez(pro) if fica(pro) else pro)
+        pro = pro[:0x200] + bytes([pro[0x200] & 0x3F]) + pro[0x201:]
+    if devagar and len(pro) >= 0x0C and struct.unpack_from("<H", pro, 0x0A)[0] > DEVAGAR:
+        return pro[:0x0A] + struct.pack("<H", DEVAGAR) + pro[0x0C:]
+    return pro
+
+
+def lotes(quantas, chao, demoradas=()):
+    """[[indice das magias]]: de quatro em quatro as que somem, e no fim, sozinha, cada uma que fica no chao; as demoradas por ultimo"""
     soltas = [k for k in range(quantas) if k not in chao]
-    return [soltas[i:i + 4] for i in range(0, len(soltas), 4)] + [[k] for k in sorted(chao)]
+    return [soltas[i:i + 4] for i in range(0, len(soltas), 4)] + [[k] for k in sorted(chao, key=lambda k: (k in demoradas, k))]
 
 
 def lances(lote, chao):
@@ -114,6 +130,12 @@ def main():
     if "--parte" in sys.argv:
         k, de = map(int, sys.argv[sys.argv.index("--parte") + 1].split("/"))
         lista = lista[k - 1::de]
+    so_estas = sys.argv[sys.argv.index("--so") + 1].lower().split(",") if "--so" in sys.argv else []
+    if so_estas:
+        if estranhas := [n for n in so_estas if n not in velhos]:
+            sys.exit(f"o 2340 nao trocou: {' '.join(estranhas)}")
+        rotulo = dict(lista)
+        lista = [(n, rotulo.get(n, f"{n} {g.dm.titulo(l, n)[:22]}")) for n in so_estas]
     molde = q.mm.alvo(q.mm.gm.Leitor(copia), "a")
     novos, cria = {}, []
     for c, x in enumerate(COLUNAS):
@@ -129,14 +151,17 @@ def main():
     for k, (n, _) in enumerate(lista):
         for d in (velhos[n], l.ler(n, "spl")):
             pro = projetil(na, d)
-            if fica(b := (l.ler(pro, "pro") if pro else None) or b""):
+            b = (l.ler(pro, "pro") if pro else None) or b""
+            if fica(b) or n in DEMORADAS or so_estas:
                 chao.add(k)
-                postos[copia / "override" / f"{pro}.pro"] = uma_vez(b)
-    todos = lotes(len(lista), chao)
+            if (novo := para_a_foto(b, bool(so_estas))) != b:
+                postos[copia / "override" / f"{pro}.pro"] = novo
+    todos = lotes(len(lista), chao, {k for k, (n, _) in enumerate(lista) if n in DEMORADAS})
+    fotos = "abcdef" if so_estas else "abc"
     for i, lote in enumerate(todos):
         so = lote[0] in chao
         fases.append((9000 if so else 3300, " ".join(E(f'ActionOverride("uvdc{c}{r}",ForceSpellRES("uvd{z}{k:03}","uvda{c}{r}"))') for c, r, z, k in lances(lote, chao))))
-        passos += f" log:UVREF.fase.{len(fases)}[.]" + "".join(f" espera:{t} foto:d{i:03}{z}" for t, z in zip(MOMENTOS_CHAO if so else MOMENTOS, "abc"))
+        passos += f" log:UVREF.fase.{len(fases)}[.]" + "".join(f" espera:{t} foto:d{i:03}{z}" for t, z in zip(MOMENTOS_SO if so_estas else MOMENTOS_CHAO if so else MOMENTOS, fotos))
     fases.append((500, ""))
     if sobra := [n for n in novos if (copia / "override" / n).exists()]:
         sys.exit(f"ja existem na copia: {sobra[:5]}")
@@ -151,7 +176,7 @@ def main():
     print(*ruim, sep="\n")
     faltam, tiras, letra = [], [], ImageFont.truetype(LETRA, 9) if Path(LETRA).exists() else None
     for i, lote in enumerate(todos):
-        for z in "abc":
+        for z in fotos:
             if not (f := next(iter(destino.rglob(f"d{i:03}{z}*.png")), None)):
                 faltam.append(f"d{i:03}{z}")
                 continue
@@ -160,12 +185,12 @@ def main():
             im = im.crop((max(0, w // 2 - 560), max(0, h // 2 - 280), min(w, w // 2 + 560), min(h, h // 2 + 280))).resize((560, 280))
             t = ImageDraw.Draw(im)
             for c, k in enumerate(lote):
-                t.text((4, 2 + 10 * c), lista[k][1] + (" (no chao: antes a esquerda em cima, depois a direita embaixo)" if k in chao else ""), fill=(255, 255, 0), font=letra)
-            tiras.append((i, "abc".index(z), im))
+                t.text((4, 2 + 10 * c), lista[k][1] + (" (antes a esquerda em cima, depois a direita embaixo)" if k in chao else ""), fill=(255, 255, 0), font=letra)
+            tiras.append((i, fotos.index(z), im))
     linhas = sorted({i for i, _, _ in tiras})
     for parte in range(0, len(linhas), 5):
         estas = linhas[parte:parte + 5]
-        W = Image.new("RGB", (1680, 280 * len(estas)))
+        W = Image.new("RGB", (560 * len(fotos), 280 * len(estas)))
         for i, z, im in tiras:
             if i in estas:
                 W.paste(im, (560 * z, 280 * estas.index(i)))

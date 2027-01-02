@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import provar_dupla as d  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -132,7 +133,7 @@ def main(argv=None):
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
         if alvo.exists():
             sys.exit("outra prova esta usando esta copia")
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         try:
@@ -140,7 +141,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8"), {"name 'CHARGEN'": "uvTick()"}).encode("utf-8"))
             f.main([str(a.copia), str(a.destino), *passos(), *(["--sem-depuracao"] if a.sem_depuracao else [])])
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     registro = a.destino / "jogo.log"
     if not registro.is_file():

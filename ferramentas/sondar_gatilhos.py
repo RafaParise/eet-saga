@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import provar_familiar as p  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
@@ -64,7 +65,7 @@ def main(argv=None):
     area = next((q for q in o.iterdir() if q.name.lower() == f"{a.area}.bcs".lower()), None) if a.area else None
     if a.area and not area:
         sys.exit(f"o roteiro {a.area} nao esta no override")
-    quem, velho = "ABC" if area else "AB", area.read_bytes() if area else b""
+    quem, velho = "ABC" if area else "AB", lembra(area) if area else b""
     novo = b""
     with tempfile.TemporaryDirectory() as t:
         for x in quem:
@@ -85,7 +86,7 @@ def main(argv=None):
              (4000, r.eval_("SaveGame(1)")), (1000, "uvLog('fim')")]
     lua = r.MOTOR + p.FALA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases) + "}\n"
     passos = v.ABRE + "".join(f"log:UVREF.fase.{i}[.] " for i in range(1, len(fases))) + "espera:3 foto:sonda saves:sonda,0 "
-    original = menu.read_bytes()
+    original = lembra(menu)
     try:
         alvo.write_text(lua, encoding="utf-8")
         if area:
@@ -93,10 +94,10 @@ def main(argv=None):
         menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
         v.partida(a.copia, a.destino / "partida", a.destino / "base", "uvN=1", passos.split(), ["--sem-depuracao"])
     finally:
-        menu.write_bytes(original)
+        devolve(menu, original)
         alvo.unlink(missing_ok=True)
         if area:
-            area.write_bytes(velho)
+            devolve(area, velho)
     s = v.ultimo(a.destino / "partida" / "sonda")
     x = respostas(p.variaveis(v.gam_de(s).read_bytes()), a.gatilhos, quem.lower()) if s else None
     if x is None:

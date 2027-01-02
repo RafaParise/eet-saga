@@ -119,10 +119,31 @@ def test_mochila_que_nao_abriu_e_sem_prova(tmp_path):
     assert v.igual(a, b) and not v.igual(a, c)
 
 
-def test_entrar_na_equipe_vem_depois_de_nascer():
+def test_cada_comando_acha_a_sua_linha_e_entrar_vem_depois_de_nascer():
+    """joga o historico do console como o jogo faz: 10 linhas, e o usado vira copia no topo"""
     import provar_olhos as v
-    p = v.passos()
-    for nasce, entra, q in ((3, 6, "uvolh00"), (4, 7, "uvolh01")):
-        assert "CreateCreature" in v.CONSOLE[nasce - 1] and q in v.CONSOLE[nasce - 1] and "JoinParty" not in v.CONSOLE[nasce - 1]
-        assert "JoinParty" in v.CONSOLE[entra - 1] and q in v.CONSOLE[entra - 1]
-        assert p.index(f"console:{nasce}") + 6 < p.index(f"console:{entra}")
+    h, feito = (v.CONSOLE + [""] * 10)[:10], []
+    usados = 0
+    for x in v.passos():
+        if x.startswith("console:"):
+            c = h[int(x[8:]) - 1 + usados]
+            h, usados = [c, *h][:10], usados + 1
+            feito.append(c)
+    assert feito == v.USOS
+    for q in ("uvolh00", "uvolh01"):
+        nasce, entra = (next(i for i, c in enumerate(feito) if q in c and w in c) for w in ("CreateCreature", "JoinParty"))
+        assert nasce < entra and "JoinParty" not in feito[nasce]
+
+
+def test_outra_pessoa_no_lugar_da_caelar_e_sem_prova(tmp_path, capsys):
+    import provar_olhos as v
+    from PIL import Image
+    for lado in ("com", "sem"):
+        (tmp_path / lado).mkdir()
+        for k in range(1, 9):
+            im = Image.new("RGB", (1280, 720), (20 * (2 if k == 8 else k), 0, 0))
+            if k == 8:
+                im.putpixel((600, 120), (255, 255, 255))  # a mesma pessoa, com um ponto diferente
+            im.save(tmp_path / lado / f"rosto{k}.png")
+            Image.new("RGB", (1280, 720), (0, 200, 0)).save(tmp_path / lado / f"entrou{k}.png")
+    assert v.contar(tmp_path) == 2 and "Elowen" in capsys.readouterr().out

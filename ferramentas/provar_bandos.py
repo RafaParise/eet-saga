@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_cancoes as can  # noqa: E402
 import provar_encontros as e  # noqa: E402
@@ -212,7 +213,7 @@ def main(argv=None):
                 e.partida(can.BASE, bases[n], q, nv)
             ja = {x.name.lower(): x for x in over.iterdir()}
             onde = {ja.get(n, over / n): b for n, b in novos.items()}
-            antes = {x: x.read_bytes() for x in onde if x.exists()}
+            antes = {x: lembra(x) for x in onde}
             try:
                 for x, b in onde.items():
                     x.write_bytes(b)
@@ -220,7 +221,7 @@ def main(argv=None):
                             base=bases, ganchos=p.CAPITULO, juntos=1, prazo=1200)
             finally:
                 for x in onde:
-                    x.write_bytes(antes[x]) if x in antes else x.unlink(missing_ok=True)
+                    devolve(x, antes[x])
             for n in casos:
                 print(area, n, *(x for x in r[n] if re.match("ERRO|fim|nao veio", x)))
         for n, (q, _, nv, _) in casos.items():

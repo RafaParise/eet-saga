@@ -13,6 +13,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import brilho_elemental as b  # noqa: E402
 import prova_rapida as p  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
@@ -66,7 +67,7 @@ def main():
         sys.exit("so numa copia _prova-*")
     novos = arquivos(Leitor(copia), magia, escola, elemento)
     antes = {n: next((q for q in (copia / "override").glob("*") if q.name.lower() == n), None) for n in novos}
-    guarda = {n: (q, q.read_bytes()) for n, q in antes.items() if q}
+    guarda = {n: (q, lembra(q)) for n, q in antes.items() if q}
     fases = [(1500, "")] + [(9000, E(f'ActionOverride(Player1,ForceSpellRES("uvbri{i}",Myself))')) for i in (0, 1)] + [(500, "")]
     passos = ""
     for i in (0, 1):
@@ -78,7 +79,7 @@ def main():
     finally:
         for n in novos:
             if n in guarda:
-                guarda[n][0].write_bytes(guarda[n][1])
+                devolve(*guarda[n])
             else:
                 (copia / "override" / n).unlink(missing_ok=True)
     print(*saida["brilho"][-8:], sep="\n")

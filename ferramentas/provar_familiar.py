@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
@@ -131,7 +132,7 @@ def jogar(a, texto, roteiro, quantos):
     shutil.copytree(a.base, a.destino / "base")
     gam = v.gam_de(a.destino / "base")
     gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes())[:quantos]))
-    original = menu.read_bytes()
+    original = lembra(menu)
     from uma_saida import uma_saida
     signal.signal(signal.SIGTERM, uma_saida)
     try:
@@ -139,7 +140,7 @@ def jogar(a, texto, roteiro, quantos):
         menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
         v.partida(a.copia, a.destino / "partida", a.destino / "base", "uvN=1", roteiro, ["--sem-depuracao"])
     finally:
-        menu.write_bytes(original)
+        devolve(menu, original)
         alvo.unlink(missing_ok=True)
 
 

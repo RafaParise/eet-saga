@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import provar_dupla as d  # noqa: E402
 import provar_pericias as q  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -108,7 +109,7 @@ def main(argv=None):
         molde = {G: guerreiro[1], C: clerigo[1], M: mago(clerigo[1])}
         gam.write_bytes(v.montar(gam.read_bytes(), [(guerreiro[0], t.pura(molde[k[0]], k[0])) for k in CASOS]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         try:
@@ -118,7 +119,7 @@ def main(argv=None):
             with concurrent.futures.ThreadPoolExecutor(2) as x:
                 list(x.map(lambda i: v.partida(a.copia, a.destino / f"partida{i}", a.destino / "base", f"p{i}", passos(PARTIDAS[i]), extras), range(len(PARTIDAS))))
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     ruim = []
     for i, casos in enumerate(PARTIDAS):

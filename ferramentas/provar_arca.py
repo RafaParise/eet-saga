@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import provar_compra as co  # noqa: E402
 import provar_passagem as pas  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -78,7 +79,7 @@ def main(argv=None):
         shutil.copytree(a.base, base)
         sav = pas.arquivo(base, "baldur.sav")
         sav.write_bytes(pas.por_no_sav(sav.read_bytes(), "UVARCA.STO", pas.encher(l.ler("uvarca", "sto"), [(n.upper(), 1) for n in escolhidos(l)])))
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         roteiro = (v.ABRE + f"log:UVREF.arca.tem espera:2 foto:arca log:UVREF.pronto clique:{co.PRONTO} log:UVREF.fim saves:depois,0 foto:fim").split()
@@ -87,7 +88,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8"), co.GANCHOS).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", base, "uvN=1", roteiro)
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     s = v.ultimo(a.destino / "partida" / "depois")
     if not s:

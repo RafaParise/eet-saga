@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import areas_abertas as aa  # noqa: E402
 import classes_do_livro as cl  # noqa: E402
 import medir_estados as me  # noqa: E402
@@ -210,7 +211,7 @@ def main(argv=None):
     areas = a.so.lower().split(",") if a.so else lista(a.copia, a.novas)
     a.destino.mkdir(parents=True)
     (a.destino / "areas.json").write_text(json.dumps(areas), "utf-8")
-    original = menu.read_bytes()
+    original = lembra(menu)
     from uma_saida import uma_saida
     signal.signal(signal.SIGTERM, uma_saida)
     fila = []
@@ -226,7 +227,7 @@ def main(argv=None):
             if f.poll() is None:
                 f.terminate()
                 f.wait()
-        menu.write_bytes(original)
+        devolve(menu, original)
         for x in postos:
             x.unlink(missing_ok=True)
     ps = [json.loads(f.read_text("utf-8")) for f in sorted(a.destino.glob("parte*.json"))]

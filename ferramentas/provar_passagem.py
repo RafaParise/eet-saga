@@ -18,6 +18,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
@@ -207,7 +208,7 @@ def main(argv=None):
             gam, sav = v.gam_de(base), arquivo(base, "baldur.sav")
             gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes()), marca=False))
             sav.write_bytes(por_no_sav(sav.read_bytes(), "BAG01.STO", encher(arquivo(a.copia / "override", "bag01.sto").read_bytes(), NA_BOLSA)))
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         try:
@@ -218,7 +219,7 @@ def main(argv=None):
                 shutil.rmtree(a.destino / "partida" / "saida", ignore_errors=True)
                 shutil.copytree(onde / "saida", a.destino / "partida" / "saida")
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     lidas = {}
     for nome, _ in PARADAS:

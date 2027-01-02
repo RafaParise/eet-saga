@@ -17,6 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import bam_foto  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import prova_rapida as rapida  # noqa: E402
@@ -114,7 +115,7 @@ def main():
         sys.exit("outra prova esta usando esta copia")
     novos, tem = arquivos(a.copia), {p.name.upper() for p in ov.iterdir()}
     assert not {n.upper() for n in novos} & tem, "nome de prova ja existe no jogo"
-    original = menu.read_bytes()
+    original = lembra(menu)
     from uma_saida import uma_saida
     signal.signal(signal.SIGTERM, uma_saida)
 
@@ -131,7 +132,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(3) as fila:
             list(fila.map(joga, casos))
     finally:
-        menu.write_bytes(original)
+        devolve(menu, original)
         for p in [alvo, *(ov / n for n in novos)]:
             p.unlink(missing_ok=True)
     fotos = ("antes", "depois", "depois2", "depois3", "depois4", "inventario")

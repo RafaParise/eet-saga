@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path.home() / "Projetos/univo-core/entregas-eet"))
+from devolve import devolve, lembra  # noqa: E402
 
 ARMAS = "uvmal0,uvmal1,uvmal4,halb01,sw1h01,sper01"
 GOLPES = 8
@@ -128,7 +129,7 @@ def main(argv=None):
             sys.exit("so numa copia _prova-*: mexe no override")
         ov = {f.name.lower(): f for f in (a.copia / "override").iterdir()}
         postos = {ov.get(f"{i}.itm", a.copia / f"override/{i}.itm"): i for i in itens}
-        velho = {f: f.read_bytes() if f.exists() else None for f in postos}
+        velho = {f: lembra(f) for f in postos}
         try:
             for f, i in postos.items():
                 f.write_bytes(firme(livre(itens[i])))
@@ -137,7 +138,7 @@ def main(argv=None):
                 return 2
         finally:
             for f, b in velho.items():
-                f.write_bytes(b) if b is not None else f.unlink(missing_ok=True)
+                devolve(f, b)
     arq = a.destino / "partida/jogo.log"
     if not arq.is_file():
         print("SEM PROVA: nao ha partida")

@@ -9,7 +9,6 @@ Uso: python3 ferramentas/provar_justica.py COPIA DESTINO --base SAVE --equipe SA
 Saida 0 = os tres como acima; 1 = algo diferente; 2 = alguma partida nao acabou.
 """
 import argparse
-import os
 import shutil
 import struct
 import sys
@@ -17,6 +16,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import porta_dimensional as pd  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_magias_novas as pn  # noqa: E402
@@ -102,17 +102,13 @@ def main(argv=None):
         gam = v.gam_de(pasta)
         gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, resiste(pn.ficha(molde, 2, (20, 0))))])))
         posto = next((x for x in (a.copia / "override").iterdir() if x.name.lower() == f"{AREA}.are"), a.copia / f"override/{AREA}.are")
-        tinha, data = (posto.read_bytes(), posto.stat()) if posto.exists() else (None, None)
+        tinha = lembra(posto)
         try:
             posto.write_bytes(sem_gente(pd.Leitor(a.copia).ler(AREA, "are")))
             for n, x in p.rodar(a.copia, a.destino, casos, dict.fromkeys(casos, PASSOS), base=pasta).items():
                 print(*(f"{n}: {y}" for y in x if y.startswith(("ERRO", "nao"))), sep="\n", end="")
         finally:
-            if tinha is None:
-                posto.unlink(missing_ok=True)
-            else:
-                posto.write_bytes(tinha)
-                os.utime(posto, ns=(data.st_atime_ns, data.st_mtime_ns))
+            devolve(posto, tinha)
     ruim = falta = 0
     for n in casos:
         onde = [x[EU] for _, x in sorted(po.lugares(a.destino / n).items()) if EU in x]

@@ -48,6 +48,11 @@ class Testes(unittest.TestCase):
         self.assertIn("mousemove 1100 468", t)  # o 1 ja usado empurrou o 2
         self.assertIn("'String1',[==[C:b('x')]==]", F.historico(["C:a()", "C:b('x')"])[1])
 
+    def test_console_fora_das_dez_linhas_do_historico_recusa(self):
+        F.roteiro([f"console:{k}" for k in range(8, 0, -1)], Path("/x"))  # ordem inversa: sempre a mesma linha
+        with self.assertRaises(SystemExit):
+            F.roteiro([f"console:{k}" for k in range(1, 8)], Path("/x"))
+
     def test_grava_insiste_com_escape_ate_o_save_nascer(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)

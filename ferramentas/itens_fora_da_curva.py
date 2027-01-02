@@ -11,8 +11,10 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "Projetos/univo-core/entregas-eet"))
-import itens_dominados as i  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from de_fora import traz  # noqa: E402
+
+i = traz("itens_dominados")
 
 LIMITE = 0.334
 

@@ -16,6 +16,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import prova_rapida as rapida  # noqa: E402
 import provar_equipe as q  # noqa: E402
@@ -132,7 +133,7 @@ def main(argv=None):
             sys.exit("outra prova esta usando esta copia")
         tem = {p.name.upper() for p in ov.iterdir()}
         novos = {n: b for n, b in arquivos(a.copia).items() if n.upper() not in tem}
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
 
@@ -149,7 +150,7 @@ def main(argv=None):
             with concurrent.futures.ThreadPoolExecutor(3) as fila:
                 list(fila.map(joga, casos))
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             for p in [alvo, *(ov / n for n in novos)]:
                 p.unlink(missing_ok=True)
     ruim = 0

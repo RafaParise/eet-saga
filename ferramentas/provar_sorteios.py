@@ -13,6 +13,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import provar_gatilhos_iwd as g  # noqa: E402
 from lojas_itens import Leitor, res  # noqa: E402
 
@@ -58,7 +59,7 @@ def main(argv=None):
         sys.exit("so roda numa copia chamada _prova-*")
     l = Leitor(a.copia)
     tab = l.over["rndtres.2da"]  # na copia ele se chama RNDTRES.2DA
-    antes = tab.read_bytes()
+    antes = lembra(tab)
     if not a.so_comparar:
         try:
             if not a.normal:
@@ -70,7 +71,7 @@ def main(argv=None):
             r = p.rodar(a.copia, a.destino, {"sorteio": fases()}, {"sorteio": "log:UVREF.um " * 5 + "saves:s1,1 foto:um log:UVREF.fim"}, base=g.can.BASE, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=1, extra=pe.AJUDA + g.ULTIMA)
             print(*(x for x in r["sorteio"] if x.startswith("ERRO")), sep="\n")
         finally:
-            tab.write_bytes(antes)
+            devolve(tab, antes)
     save = pe.do_bloco(a.destino / "sorteio/s1", 1)
     if save is None:
         print("SEM PROVA: a partida nao gravou")

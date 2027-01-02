@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import classe_dupla as k  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import foto_jogo as f  # noqa: E402
@@ -107,7 +108,7 @@ def main(argv=None):
         reg, ficha = next(x for x in v.criados(v.gam_de(a.equipe).read_bytes()) if x[1][0x273] == 2 and struct.unpack_from("<I", x[1], 0x244)[0] == d.KENSAI)
         gam.write_bytes(v.montar(gam.read_bytes(), [(reg, d.caso(ficha, 7, k.GUERREIRO, d.KENSAI, (8, 8), XP))]))
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
-        original, parar = menu.read_bytes(), threading.Event()
+        original, parar = lembra(menu), threading.Event()
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         t = ligar_vigia(a.destino, parar)
@@ -118,7 +119,7 @@ def main(argv=None):
         finally:
             parar.set()
             t.join(5)
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     ruim, vida = 0, []
     for quando, (niveis, marca) in ESPERADO.items():

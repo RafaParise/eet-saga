@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import comparar_personagem as c  # noqa: E402
 import foto_jogo as f  # noqa: E402
 import saves_rapidos as sr  # noqa: E402
@@ -174,7 +175,7 @@ def main(argv=None):
             sys.exit("so roda numa copia chamada _prova-*: escreve um arquivo no override")
         import provar_reforma as r
         alvo, menu = a.copia / "override" / LUA, a.copia / "override" / "ui.menu"
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)  # senao o finally nao roda
         try:
@@ -183,7 +184,7 @@ def main(argv=None):
             with concurrent.futures.ThreadPoolExecutor(2) as ex:  # com 4 e o WeiDU ligado o swap encheu e o jogo nem abriu
                 list(ex.map(lambda i: partida(a.copia, a.destino, i, a.dispensados), quais))
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     ruins = 0
     from lojas_itens import Leitor

@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import gerar_corpo_fica as gf  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
@@ -112,7 +113,7 @@ def main(argv=None):
         shutil.copytree(a.base, base)
         gam = v.gam_de(base)
         gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes()), marca=False))
-        original = menu.read_bytes()
+        original = lembra(menu)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         try:
@@ -120,7 +121,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
             v.partida(a.copia, onde, base, "uvN=1", passos(), ["--sem-depuracao"])
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     lidos, mortos = {}, {}
     for nome, _, _ in CASOS:

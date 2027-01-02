@@ -4,7 +4,15 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- Suite inteira em 0; falta um dos doze do mundo
+- P344 com a escolha do Rafael
+- A suite inteira volta a coletar
+- Merge branch 'trab-tel-seis'
+- As 44 provas que mexem em arquivo do jogo devolvem também a data (devolve.py); teste proíbe write_bytes dentro de finally
+- Os dois testes vermelhos da main: entregas_certas le por baixo da marca do 2970; test_propostas não herda modulo de mesmo nome de outro teste
+- P415: provar_olhos confere QUEM esta na foto (a Elowen passou por Caelar) e usa o historico do console na ordem inversa; foto_jogo recusa comando fora das dez linhas
 - Provar_olhos: quem nasce entra na equipe em outro comando, segundos depois
+- Provar_desenhos --so: o projétil de area também anda devagar (o Redemoinho cruzava entre duas fotos); com teste
 - P32: uso na volta provado em partida na copia; bebida sem veredito
 - P344: quatro dos cinco desenhos vistos em jogo; Redemoinho sem prova
 - Merge branch 'olhos-p415' into anota-p82
@@ -23,6 +31,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Merge trab-tel-seis até 64cb6d6 (edição, poderes dos seis e das racas, desenhos)
 - Merge branch 'trab-tel-prendeu'
 - Provar_bebida_histachii: cada passo lido cinco vezes em 30 s; o roteiro do recipiente demora mais que os 6 s da leitura única, com teste
+- Provar_desenhos: area so de inimigo atinge os ogros neutros, a nuvem da bdstink1 vai por último, e --so fotografa poucas magias com seis instantes; com teste
 - Merge branch 'main' into olhos-p415
 - Test_provar_uso_na_volta: o morto do cenário aparece ja na entrada (o commit anterior saiu com este teste vermelho)
 - Provar_uso_na_volta: os clérigos saiam da Branwen de pedra e jogavam mortos; o Kivan ganha nome próprio (o do mundo ja esta no save); morto na equipe vira sem prova, com teste

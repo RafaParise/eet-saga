@@ -15,6 +15,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from devolve import devolve, lembra  # noqa: E402
 import auditar_fichas as af  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
@@ -67,7 +68,7 @@ def main(argv=None):
         menu, alvo = a.copia / "override" / "ui.menu", a.copia / "override" / r.LUA
         if alvo.exists():
             sys.exit("outra prova esta usando esta copia")
-        original, fs = menu.read_bytes(), fases(a.ladrao)
+        original, fs = lembra(menu), fases(a.ladrao)
         from uma_saida import uma_saida
         signal.signal(signal.SIGTERM, uma_saida)
         roteiro = (v.ABRE + "log:UVREF.fase.2[.] log:UVREF.fase.2[.] saves:antes,1 log:UVREF.fase.4[.] espera:3 foto:ferido "
@@ -77,7 +78,7 @@ def main(argv=None):
             menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", a.base, "uvN=1", roteiro)
         finally:
-            menu.write_bytes(original)
+            devolve(menu, original)
             alvo.unlink(missing_ok=True)
     antes, depois = (v.ultimo(a.destino / "partida" / q) for q in ("antes", "depois"))
     if not antes or not depois:
