@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Provar_risco: o que so vem de vítima morta fica fora pela estrutura da magia, não por um nome (UVW628); com teste
+- P423: a versão 2 so acrescenta; conferidor de save entre versões com teste
 - P174: Oito Cajados lido na zero, rendicao com prova própria
 - Kuldahar sai de 'a provar' (1690, jogado)
 - Toda prova cala o vigia de Candlekeep (era ele a vermelha tipo-dano); provas novas da Fúria longe e do gatilho do familiar (P82)

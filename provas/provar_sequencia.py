@@ -5,7 +5,7 @@
   contingencia, cadeia    guarda Pele Rochosa (e mais duas na cadeia) para quando for atingido; um ogro bate; as magias tem de estar em quem lancou, e a contingencia gasta
   tempo, sombra           Parar o Tempo e Passo da Sombra: enquanto dura, o ogro que vinha batendo nao tira vida de ninguem; depois volta a bater
   limitado, desejo, planos   Desejo Limitado, Desejo e Contatar Outros Planos: quem vem conversa, a conversa vai ate o fim pela ultima resposta, e ele vai embora
-  almas   Devorador de Almas num ogro com 5 de vida: ele morre e a caveira vem para o nosso lado, com o prazo dos dados
+  almas, almas-norte   Devorador de Almas (SPWI628 e UVW628, os dois nomes que o jogador lanca) num ogro com 5 de vida: ele morre e a caveira vem para o nosso lado, com o prazo dos dados
 Uso: python3 provar_sequencia.py COPIA DESTINO [--base SAVE] [--equipe SAVE] [--casos menor,tempo] [--so-comparar] [--juntos 1]
 Saida 0 = tudo certo; 1 = algo diferente; 2 = falta prova.
 """
@@ -26,7 +26,8 @@ SEQ = {"menor": ("SPWI420", 2), "medio": ("SPWI710", 3), "gatilho": ("SPWI809", 
 CONT = {"contingencia": ("SPWI617", ["SPWI408"]), "cadeia": ("SPWI908", ["SPWI408", "SPWI212", "SPWI114"])}
 TEMPO = {"tempo": "SPWI909", "sombra": "SPSD02"}
 FALA = {"limitado": ("SPWI722", "ISH01"), "desejo": ("SPWI919", "ISH02"), "planos": ("IDWI517", "OPSPIR")}
-CASOS = [*SEQ, *CONT, *TEMPO, *FALA, "almas"]
+ALMAS = {"almas": "SPWI628", "almas-norte": "UVW628"}
+CASOS = [*SEQ, *CONT, *TEMPO, *FALA, *ALMAS]
 AJUDA = r"""
 function uvPoe(nivel, magia)
   setMageBookLevel(nivel, true)
@@ -111,9 +112,9 @@ def fases(caso):
         nivel = {m: n for n, z in LIVRO.items() for m, _ in z}
         return VAI + [(900, OGRO), (2500, SALVA), (8500, EU(s)), (500, "uvQuando('golpe')"), *[(500, f"uvPoe({nivel[m]}, '{m}')") for m in quais], (900, "uvLog('tela')"), (1200, "uvFecha()"),
                       (500, "uvGuardadas()"), (2500, SALVA), (9000, BATE(LANCA)), (900, "uvLog('solta')"), (3000, SALVA), (500, "uvLog('fim')")]
-    if caso == "almas":
+    if caso in ALMAS:
         fraco = E('ApplyDamage("uvalvoa",395,CRUSHING)')
-        return VAI + [(900, OGRO), (2500, fraco), (2500, SALVA), (6500, E(f'ActionOverride("{LANCA}",ReallyForceSpellRES("SPWI628","uvalvoa"))')), (900, "uvLog('tela')"), (900, "uvLog('solta')"),
+        return VAI + [(900, OGRO), (2500, fraco), (2500, SALVA), (6500, E(f'ActionOverride("{LANCA}",ReallyForceSpellRES("{ALMAS[caso]}","uvalvoa"))')), (900, "uvLog('tela')"), (900, "uvLog('solta')"),
                       (3000, SALVA), (500, "uvLog('fim')")]
     if caso in FALA:
         return VAI + [(2500, SALVA), (9000, EU(FALA[caso][0])), (12000, "uvLog('tela')"), (900, "uvLog('solta')"), (3000, SALVA), (500, "uvLog('fim')")]
@@ -145,12 +146,12 @@ def conferir(destino, caso):
     log = registro.read_text(errors="replace")
     diz = [z for z in re.findall(r"UVREF ((?:NAO ACHOU|completa|escolheu|ERRO).*)", log)]
     ss = lidos(destino / caso)
-    quer = 4 if caso in TEMPO else 2 if caso in FALA or caso == "almas" else 3
+    quer = 4 if caso in TEMPO else 2 if caso in FALA or caso in ALMAS else 3
     if caso in FALA and len(ss) == quer:
         falas = re.findall(r"UVREF conversa (.*)", log)
         ainda = [c for c, _ in r.vivos(max((destino / caso).glob("s*/000000001-*"), key=lambda q: struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0])) if c == FALA[caso][1]]
         return ("ok" if falas and not ainda else "OLHAR"), f"{len(falas)} fala(s): {' | '.join(falas)[:500]}; ainda na area {ainda}; {diz}"
-    if caso == "almas" and len(ss) == 2:
+    if caso in ALMAS and len(ss) == 2:
         veio = [(f[0x270], r.some_em(f, ss[1][0])) for c, f in r.vivos(max((destino / caso).glob("s*/000000001-*"), key=lambda q: struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0])) if c == "D3SKLM"]
         certo = len(veio) == 1 and veio[0][0] < 200 and veio[0][1] and 980 <= veio[0][1] <= 1001
         return ("ok" if certo else "OLHAR"), f"o ogro tinha {ss[0][2] and vida(ss[0][2])} de vida, agora {ss[1][2] and vida(ss[1][2])}; veio (lado, prazo) {veio}; {diz}"

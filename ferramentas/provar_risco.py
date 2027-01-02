@@ -31,10 +31,11 @@ E, NIVEL, LANCA = p.r.eval_, mm.NIVEL, mm.LANCA
 EFF, TDA = 0x3F8, 0x3F4
 af.K.EXT.setdefault(0x3EF, "bcs")
 POR_PARTIDA, POR_LOTE = 7, 4  # o jogo guarda so 4 saves rapidos
-FORA = {"SPCL342": "familiar: provar_familiar.py", "SPWI123": "familiar: provar_familiar.py", "SPWI628": "so traz alguem se a vitima morrer: provar_sequencia.py", "SPWI722": "abre conversa: caso proprio", "SPWI919": "abre conversa: caso proprio",
+FORA = {"SPCL342": "familiar: provar_familiar.py", "SPWI123": "familiar: provar_familiar.py", "SPWI722": "abre conversa: caso proprio", "SPWI919": "abre conversa: caso proprio",
         "IDWI517": "abre conversa: caso proprio"}
 BRAVAS = ("SPPR703", "SPWI905", "SPWI707", "SPWI807", "SPWI614", "SPWI502", "SPWI709", "SPWI810", "SPPR705", "SPPR720", "SPPR722", "SPWI911", "SPWI404")
 BEM_LONGE = "1600.560"  # 25/12: lancadas perto, as nuvens mataram o protagonista (nivel 1) da prova, e com ele morto o jogo nao salva
+SE_MORREU = (3, 103)  # efeito 326 com a linha 103 do SPLPROT (GENERAL = n) e n = 3, DEAD: so age em quem ja morreu
 XP = ("MONSUM01", "MONSUM02", "MONSUM03", "ANISUM01", "ANISUM02")  # tabela do efeito 127 quando ele nao diz o nome
 FIM_DOS_DADOS = 9000  # AdvanceTime: mais de um dia de jogo
 TEXTO = lambda b: b.split(b"\0")[0].decode("latin1").upper()  # noqa: E731
@@ -62,8 +63,8 @@ def coluna(x, tabela):
     return {w[0].upper() for _, w in x.tab(tabela).lin if w} if x.tem(tabela, TDA) else set()
 
 
-def chama(x, n, nivel=NIVEL, visto=None):
-    """{criatura: {prazos}} que a magia pode trazer; prazo 0 = para sempre"""
+def chama(x, n, nivel=NIVEL, visto=None, com_morto=True):
+    """{criatura: {prazos}} que a magia pode trazer; prazo 0 = para sempre. com_morto=False: sem o que so vem de vitima morta"""
     visto, out = visto if visto is not None else set(), collections.defaultdict(set)
     if n in visto or not x.tem(n, a.SPL):
         return out
@@ -82,8 +83,8 @@ def chama(x, n, nivel=NIVEL, visto=None):
         elif op == 177 and x.tem(rec, EFF):
             b = x.k.pega(rec, EFF)
             um(struct.unpack_from("<I", b, 0x10)[0], *struct.unpack_from("<iI", b, 0x1C), modo, prazo, TEXTO(b[0x30:0x38]))
-        elif op in (146, 148, 326) and rec:
-            for c, z in chama(x, rec, nivel, visto).items():
+        elif op in (146, 148, 326) and rec and (com_morto or op != 326 or (p1, p2) != SE_MORREU):
+            for c, z in chama(x, rec, nivel, visto, com_morto).items():
                 out[c] |= z
     for e in efeitos(x.k.pega(n, a.SPL), nivel):
         um(*e)
@@ -127,6 +128,8 @@ def casos(x):
             copias.append(n)
         elif quem and n in FORA:
             fora[n] = FORA[n]
+        elif quem and not chama(x, n, com_morto=False):  # Devorador de Almas, em cada jogo com o seu nome de arquivo (01/01/2027: a lista so tinha um)
+            fora[n] = "so traz alguem se a vitima morrer: univo-core/entregas-eet/provar_sequencia.py --casos almas"
         elif quem and all(c.startswith("UVM") for c in quem) and not n.startswith("UVMA"):  # UVMA e poder do kit de Mask: a Duplicata ficava fora das duas provas
             fora[n] = "provar_magias_novas.py"
         elif quem:

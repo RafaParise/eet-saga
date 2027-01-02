@@ -16,8 +16,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 148 | 44,1% |
 | 🧪 Provado em cópia | 41 | 12,2% |
-| 🔨 Em andamento | 134 | 40,0% |
-| 📋 Na fila | 8 | 2,3% |
+| 🔨 Em andamento | 135 | 40,2% |
+| 📋 Na fila | 7 | 2,0% |
 | 💬 Aguarda decisão | 4 | 1,1% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 85 ideias guardadas para a versão 2 e 5 pedidos encerrados.
@@ -554,7 +554,7 @@ Ainda sem lugar nas seções acima.
 - P420 🔨 O jogo nunca contraria as regras, o contexto nem a história: deve servir de base para mestres, mesas de tabuleiro e livros
 - P421 ✅ Todo documento que o Rafael precisa ver vai para a pasta Documentos dele
 - P422 📋 Notebook, celular e Claude Duet trabalhando no EET, com o projeto aberto na tela do notebook e no Termux do celular para ver e mandar, sem ele ter de pedir de novo
-- P423 📋 A versão 2 e expansao da 1: as duas funcionais, provadas e compativeis
+- P423 🔨 A versão 2 e expansao da 1: as duas funcionais, provadas e compativeis
 - P424 📋 Regra de ouro: notebook e celular sempre com trabalho, em janelas que ele ve, onde escreve e delega, e eles conferem com o Claude do PC o que fazer e como fazer
 - P425 📋 Telemetria revisa com a pc-linux as frentes do notebook e do A12 e o disco do PC, junto das otimizacoes extremas dos aparelhos; a frente que mantem os aparelhos sempre trabalhando fica
 - Componente 2940: Quem entra na equipe já no nível recebe os poderes do próprio kit: o monge, o Passo abundante; o da Lua Negra, o Manto de sombra; o conjurador, a Transposição
@@ -575,7 +575,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 425 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 249 componentes, um a um |
 
-Em números: 1433 programas em Python e 4482 testes automáticos.
+Em números: 1434 programas em Python e 4493 testes automáticos.
 
 ## Como o trabalho é conferido
 

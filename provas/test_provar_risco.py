@@ -91,7 +91,28 @@ def test_todo_caso_tem_as_tres_marcas_que_os_passos_esperam():
     for c in s.CASOS:
         lua = " ".join(x for _, x in s.fases(c))
         assert all(f"uvLog('{m}')" in lua for m in ("tela", "solta", "fim")), c
-        assert lua.count("SaveGame(1)") == (4 if c in s.TEMPO else 2 if c in s.FALA or c == "almas" else 3) and lua.count("SaveGame(1)") <= 4
+        assert lua.count("SaveGame(1)") == (4 if c in s.TEMPO else 2 if c in s.FALA or c in s.ALMAS else 3) and lua.count("SaveGame(1)") <= 4
+
+
+def test_cada_nome_do_devorador_de_almas_e_lancado_no_seu_caso():
+    for caso, magia in {"almas": "SPWI628", "almas-norte": "UVW628"}.items():
+        lua = " ".join(x for _, x in s.fases(caso))
+        assert f'ReallyForceSpellRES("{magia}","uvalvoa")' in lua and lua.count("ReallyForceSpellRES") == 1, caso
+
+
+@pytest.mark.parametrize("caso", ["almas", "almas-norte"])
+@pytest.mark.parametrize("lado,prazo,certo", [(2, 1000, "ok"), (255, 1000, "OLHAR"), (2, 300, "OLHAR")])
+def test_a_caveira_tem_de_vir_do_nosso_lado_e_com_prazo(monkeypatch, tmp_path, caso, lado, prazo, certo):
+    (tmp_path / caso).mkdir()
+    (tmp_path / caso / "jogo.log").write_text("")
+    caveira = bytearray(0x300)
+    caveira[0x270] = lado
+    monkeypatch.setattr(s, "lidos", lambda d: [(1, {}, None), (2, {}, None)])
+    monkeypatch.setattr(Path, "glob", lambda self, q: [Path("x")])
+    monkeypatch.setattr(s.v, "gam_de", lambda q: type("G", (), {"read_bytes": lambda self: b"\0" * 16})())
+    monkeypatch.setattr(r, "vivos", lambda q: [("D3SKLM", bytes(caveira))])
+    monkeypatch.setattr(r, "some_em", lambda f, agora: prazo)
+    assert s.conferir(tmp_path, caso)[0] == certo
 
 
 def test_chance_pequena_nao_e_defeito_nem_prova(monkeypatch):
