@@ -1,0 +1,19 @@
+// alavanca_histachii.tph - Icewind Dale 2, palacio yuan-ti (IW6102): a bebida de Histachii fica pronta e a missao do Nheero anda (P82; univo-core, 02/01/2027)
+// Quem puxa a alavanca e o alquimista, por sinal: Trigger(0). Um bloco do 61PWRLEV fecha a porta, o seguinte comeca a obra pedindo o sinal E a porta ja fechada.
+// Na mesma volta do roteiro ela ainda consta aberta; na volta seguinte o sinal se foi. A obra nunca comecava, e a missao parava no 6 (em partida, com e sem espiao; tres relatos publicos).
+// Aqui o sinal vale tambem sem a porta: as acoes das duas partes correm juntas, e fechar vem primeiro. O clique do jogador fica como estava.
+// Rodar duas vezes da no mesmo. Medida: test_alavanca_histachii.py; partida: provar_bebida_histachii.py --com-conserto
+COPY_EXISTING ~61pwrlev.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    SET uv_alv = 0
+    REPLACE_EVALUATE CASE_INSENSITIVE ~\(OR(2)[ %TAB%%WNL%%LNL%%MNL%]+Clicked(\[ANYONE\])[ %TAB%%WNL%%LNL%%MNL%]+Trigger(0)[ %TAB%%WNL%%LNL%%MNL%]+\)\(OpenState("AR6102_Lever2",FALSE)\)~ BEGIN
+      SET uv_alv += 1
+    END ~%MATCH1%OR(2)
+    Trigger(0)
+    %MATCH2%~
+    COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~OR(2)[ %TAB%%WNL%%LNL%%MNL%]+Trigger(0)[ %TAB%%WNL%%LNL%%MNL%]+OpenState("AR6102_Lever2",FALSE)~ uv_tem
+    PATCH_IF uv_tem != 1 BEGIN
+      PATCH_FAIL ~61pwrlev: o bloco que comeca a obra mudou (%uv_alv% trocas, %uv_tem% no lugar, esperava 1)~
+    END
+  END
+BUT_ONLY

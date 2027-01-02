@@ -26,7 +26,7 @@ static void nasce_novo(char *c, unsigned short n, unsigned char *cores, unsigned
     unsigned char *p = *(unsigned char **)(c + PALETA + 0x10);
     for (int i = 0; p && i < (int)(sizeof CORPO / sizeof *CORPO); i++)
         if (n == CORPO[i])
-            for (int k = 0; k < 3; k++) p[14 - k] = CORES[i][k], p[10 - k] = (CORES[i][k] + 255) / 2;
+            for (int k = 0; k < 3; k++) p[14 - k] = CORES[i][k], p[10 - k] = n == 0x60E0 ? CORES[i][k] : (CORES[i][k] + 255) / 2; /* 0x60E0, o Guarda Fenix: o corpo ja e luz, e o meio claro sumia */
 }
 
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */

@@ -138,3 +138,10 @@ def test_fofoca_de_outros_dois_no_meio_da_volta_nao_e_resposta():
     assert pv.julgar(volta("Mazzy"), ["cernd"], [300]) == [("cernd 300", pv.ANDOU)]
     assert pv.julgar(volta("Cernd"), ["cernd"], [300]) == [("cernd 300", "sem prova: desistiu volta cernd 300")]
     assert pv.quem_fala("fala vem 16 ") == ""
+
+
+def test_o_rosto_vale_em_qualquer_tamanho():
+    for na_ficha, na_janela in (("NVALYGAS", "nvalygamnvalygald"), ("NKELDORS", "nkeldorm"), ("nvalygas", "nvalygas")):
+        assert na_janela.startswith(pv.sem_tamanho(na_ficha))
+    todos = [pv.sem_tamanho(x) for x in ("NVALYGAS", "NNALIAS", "NANOMENS", "NCERNDS", "NYOSHIMS")]
+    assert len(set(todos)) == 5 and not any(a != b and a.startswith(b) for a in todos for b in todos)

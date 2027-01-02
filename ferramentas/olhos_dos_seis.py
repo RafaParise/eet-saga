@@ -65,6 +65,7 @@ OUTROS = {  # numero: (quem, molde, cor no retrato, retrato, fichas)
     0x61B0: ("Xei Win Toh", 0x6110, (255, 60, 45), "s9demm3", ("gorwom06",)),
     0x61A0: ("Piergeiron", 0x6100, (255, 230, 130), "s9impm3", ("sahimp06",)),
 }
+PURO = {0x60E0}  # o corpo do Guarda Fenix ja brilha em laranja claro: o meio quase branco some no rosto, e nele o olho e todo da cor pura (visto em jogo, 02/01/2027)
 DESENHOS = {**TODOS, **TIPOS}
 RETRATOS = {r[:-1] if r[-1] in "sml" else r for x in OUTROS.values() for r in x[3].split()} | {"caelar", "sarevok"}
 # numero do corpo de cada um: o motor tira dele a classe (0x0f00: 0 clerigo, 1 guerreiro, 2 mago, 3 ladrao), o sexo (0x10) e a raca (0x0f); so o 0xE0 e nosso. Os mesmos em olhos.c
@@ -105,9 +106,9 @@ def com_halo(m, postos):
     return m
 
 
-def na_paleta(pal, cor):
-    """a paleta com as duas cores do olho, na ordem do arquivo (azul, verde, vermelho, 0)"""
-    meio = [(c + 255) // 2 for c in cor]
+def na_paleta(pal, cor, puro=False):
+    """a paleta com as duas cores do olho, na ordem do arquivo (azul, verde, vermelho, 0). puro: sem clarear o meio (os de PURO)"""
+    meio = list(cor) if puro else [(c + 255) // 2 for c in cor]
     return pal[:4 * ACESO] + bytes((*meio[::-1], 0, *cor[::-1], 0)) + pal[4 * HALO + 4:]
 
 

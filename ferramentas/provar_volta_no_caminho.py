@@ -59,11 +59,15 @@ function uvQuieto() return not Infinity_IsMenuOnStack('WORLD_DIALOG') and not In
 function uvTira(rosto, nome)  -- na janela, tira ESTA pessoa; quem aperta Pronto e a uvFecha
   if uvAte(Infinity_IsMenuOnStack('WORLD_PICKPARTY'), 60, 'janela ' .. nome) then return end
   if not Infinity_IsMenuOnStack('WORLD_PICKPARTY') then return end
+  local vistos = ''
   for i = 0, 6 do
-    if string.find(string.lower(tostring(worldScreen:GetPickPartyPortrait(i))), rosto, 1, true) == 1 then
-      worldScreen:OnPickPartyPortraitButtonClick(i) worldScreen:RemoveCharacterFromParty() uvLog('tirou ' .. nome) uvSaiu = Infinity_GetClockTicks() break
+    local foto = string.lower(tostring(worldScreen:GetPickPartyPortrait(i)))
+    if string.find(foto, rosto, 1, true) == 1 then
+      worldScreen:OnPickPartyPortraitButtonClick(i) worldScreen:RemoveCharacterFromParty() uvLog('tirou ' .. nome) uvSaiu = Infinity_GetClockTicks() return
     end
+    vistos = vistos .. ' ' .. foto
   end
+  uvLog('sem o rosto de ' .. nome .. ' (' .. rosto .. ') na janela:' .. vistos)  -- calada, a prova seguia com a janela aberta e o mundo parado: 16 voltas "sem conversa" em 24 min (02/01/2027)
 end
 function uvFecha(nome)  -- o Pronto no mesmo quadro da remocao nao fecha a janela, e com ela aberta o mundo fica parado: ninguem se despede (25/12 22h51, 9 voltas perdidas)
   local aberta = Infinity_IsMenuOnStack('WORLD_PICKPARTY')
@@ -168,6 +172,11 @@ def respostas(estados, tlk, nome=""):
 def despedidas(l):
     """{nome de roteiro: conversa de quem saiu da equipe}"""
     return {c[0].lower(): c[1].lower() for x in l.ler("pdialog", "2da").decode("latin-1").splitlines()[3:] if len(c := x.split()) > 1}
+
+
+def sem_tamanho(retrato):
+    """a ficha guarda o retrato pequeno (NVALYGAS) e a janela da versao final mostra o medio (NVALYGAM): a ultima letra e so o tamanho (02/01/2027, 16 voltas sem prova)"""
+    return re.sub(r"[sml]$", "", retrato.lower())
 
 
 def fases(area, postos, quem, folgas, rosto, nomes, falas, cliques=1):
@@ -285,7 +294,7 @@ def main(argv=None):
             for k, x in respostas(hi.dlg(l.ler(sai[q], "dlg")), l.tlk, sai[q]).items():
                 falas[k] |= set(x)
         falas = {"vem": sorted(falas["vem"]), "vai": sorted(falas["vai"] - falas["vem"])}
-        rosto, nomes = {q: res(f[0x34:0x3C]).lower() for q, f in cre.items()}, {q: er.nomes_de(f, l.tlk) for q, f in cre.items()}
+        rosto, nomes = {q: sem_tamanho(res(f[0x34:0x3C])) for q, f in cre.items()}, {q: er.nomes_de(f, l.tlk) for q, f in cre.items()}
         postos = er.lugares(l, a.area.lower(), 1 + len(todos))
         casos = {q: fases(a.area, postos, [q], a.folgas, rosto, nomes, falas, a.cliques) for q in a.quem}
         espera = {q: "log:UVREF.chegada " * 4 + "".join(f"log:UVREF.achada.{q}.{x} " * 4 for x in a.folgas) + p.FIM for q in a.quem}

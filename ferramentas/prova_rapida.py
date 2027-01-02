@@ -169,6 +169,16 @@ def nome_na_partida(base):
     return n if n.startswith("0") else "000000007-Prova"
 
 
+def congelou(log):
+    """(fases com o mundo parado, fases) se o relogio do mundo parou na primeira metade da prova; senao None. Heroi morto, conversa ou janela aberta: o Lua segue falando e a prova le um jogo que nao anda.
+    Nos 552 registros de 02/01/2027 acusou so as duas que enganaram: a bebida (heroi de 12 de vida, morto) e a volta no caminho (janela de membros aberta). Copia sem o UVQGIRO nao acusa."""
+    linhas = log.splitlines()
+    fases = [i for i, x in enumerate(linhas) if "UVREF fase " in x]
+    relogio = [i for i, x in enumerate(linhas) if "m_sGlobalName=UVQGIRO" in x]
+    parado = sum(i > relogio[-1] for i in fases) if relogio else 0
+    return (parado, len(fases)) if parado >= 10 and 2 * parado > len(fases) else None
+
+
 def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400, postos=None, perfil=None):
     """{caso: linhas UVREF}. base: a pasta do save, ou {caso: pasta}. passos: {caso: texto com os passos depois de entrar}. ini: 'CHAVE=N' a mais no perfil da prova. prazo: segundos por partida, contando a abertura. O override volta como estava, mesmo com erro.
     postos: {arquivo da copia: bytes} que so esta prova usa; entram e saem com a copia trancada, e o que havia no lugar volta. Pode ser uma funcao que devolve o dicionario: ela roda ja com a tranca (para quem le a copia antes de montar). Quem os grava por fora da tranca pisa na prova que esta rodando (29/12, duas vezes no mesmo dia)."""
@@ -213,6 +223,8 @@ def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, pra
         log = arq.read_text(errors="replace") if arq.is_file() else ""
         if not no_prazo:  # o que ja saiu vale; a partida continua reprovada
             log += f"\nnao veio no log: a partida passou do prazo de {prazo} s\n"
+        if c := congelou(log):  # so avisa: quem julga e cada prova
+            print(f"AVISO {nome}: o mundo ficou parado em {c[0]} das {c[1]} fases (heroi morto, conversa ou janela aberta?); ver a foto antes de culpar o jogo", flush=True)
         # campo '?' nulo = o motor desenhando a ficha antes de ela chegar: aparece em toda partida, com ou sem os nossos mods
         return list(dict.fromkeys(re.findall(r"UVREF (.*)|(nao veio no log.*|.*(?:Invalid token|attempt to(?! index field '\?')|syntax error|bad argument).*)", log)))
     try:

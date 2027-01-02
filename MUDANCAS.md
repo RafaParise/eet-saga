@@ -4,15 +4,28 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- P415: no Guarda Fênix, que ja brilha inteiro, o olho fica todo da cor pura (o meio claro sumia no rosto); com teste
+- P82: alavanca_histachii.tph, o sinal do alquimista comeca a obra (fechava a porta e pedia a porta fechada na mesma volta); prova com --com-conserto; com testes
+- Provar_volta_no_caminho: o rosto vale em qualquer tamanho (a janela da final mostra o médio, a ficha guarda o pequeno); com teste
 - E31f965 a revisar
+- Provar_bebida_histachii --sem-espiao: controle de que a parada não e do espiao; com teste
 - Suite inteira em 0; falta um dos doze do mundo
+- Em 570 registros acusou so as duas que enganaram; com teste
 - P344 com a escolha do Rafael
+- Provar_bebida_histachii: o passo acaba quando a missão anda; quem para ainda espera o prazo inteiro. provar_volta_no_caminho: diz os rostos da janela quando não acha a pessoa (calada, seguia 24 min com o mundo parado)
 - A suite inteira volta a coletar
 - Merge branch 'trab-tel-seis'
 - As 44 provas que mexem em arquivo do jogo devolvem também a data (devolve.py); teste proíbe write_bytes dentro de finally
+- Provar_bebida_histachii: o herói não morre (MINHP1, como na dos gatilhos) e relógio parado vira sem prova, não defeito do mod; com testes
 - Os dois testes vermelhos da main: entregas_certas le por baixo da marca do 2970; test_propostas não herda modulo de mesmo nome de outro teste
 - P415: provar_olhos confere QUEM esta na foto (a Elowen passou por Caelar) e usa o historico do console na ordem inversa; foto_jogo recusa comando fora das dez linhas
+- Provar_bebida_histachii: a equipe ao lado do alquimista e da mesa, como o jogador; longe dela o roteiro dele não corria; com teste
+- Provar_bebida_histachii: o espiao mora no roteiro da alavanca, que corre sozinho, e diz se o alquimista esta em cena; com testes
 - Provar_olhos: quem nasce entra na equipe em outro comando, segundos depois
+- Provar_bebida_histachii: os três casos em duas partidas por vez e prazo maior que as fases
+- Provar_bebida_histachii: espiao também no alquimista (em que passo esta) e na alavanca (corre? recebeu o sinal?); com testes
+- Provar_bebida_histachii: o roteiro espiao vai no lugar OVERRIDE, no RACE ele não corria; com teste
+- Provar_bebida_histachii: quem puxa a alavanca e o alquimista, não a prova
 - Provar_desenhos --so: o projétil de area também anda devagar (o Redemoinho cruzava entre duas fotos); com teste
 - P32: uso na volta provado em partida na copia; bebida sem veredito
 - P344: quatro dos cinco desenhos vistos em jogo; Redemoinho sem prova

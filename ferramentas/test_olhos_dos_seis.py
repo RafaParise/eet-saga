@@ -24,6 +24,7 @@ def test_a_biblioteca_e_o_gerador_dizem_a_mesma_cor_e_o_mesmo_numero():
     assert [tuple(map(int, x)) for x in re.findall(r"\{(\d+), (\d+), (\d+)\}", cores)] == [x[6] for x in o.TODOS.values()] + [x[2] for x in o.OUTROS.values()]
     assert [int(x, 16) for x in re.findall(r"0x\w+", re.search(r"CORPO\[\d+\] = \{(.*?)\}", c)[1])] == [*o.NUMERO.values(), *o.OUTROS]
     assert int(olhos.MARCA[:4], 16) in o.NUMERO.values()
+    assert {int(x, 16) for x in re.findall(r"n == (0x\w+) \?", c)} == o.PURO <= {*o.OUTROS}
     tph = (Path(o.__file__).parents[1] / "mods/univo_eet/lib/olhos_dos_seis.tph").read_text(encoding="utf-8")
     assert {f: int(n, 16) for n, f in re.findall(r"numero = ~(0x\w+)~ ficha = ~([A-Z]+)~", tph)} == {f: o.NUMERO[f] for f in o.SEIS}
     assert {(c, int(n, 16)) for n, c in re.findall(r"uv_od_criatura STR_VAR numero = ~(0x\w+)~ ficha = ~(\w+)~", tph)} == {(c, o.NUMERO[f]) for f, x in o.CRIATURAS.items() for c in x} | {(c, n) for n, x in o.OUTROS.items() for c in x[4]}
@@ -35,6 +36,13 @@ def test_o_numero_diz_a_mesma_classe_sexo_e_raca_do_corpo_de_antes():
     assert all((n ^ x[1]) & 0xFF1F == 0 for n, x in o.OUTROS.items())
     assert len({*o.NUMERO.values(), *o.OUTROS}) == len(o.TODOS) + len(o.OUTROS)
     assert len({o.novo_nome(f) for f in o.DESENHOS}) == len(o.DESENHOS) and [o.dono(0x6110), o.dono(0x6100), o.dono(0x6200)] == ["UO7", "UO8", "UO9"]
+
+
+def test_em_corpo_que_ja_e_luz_o_meio_do_olho_fica_na_cor_pura():
+    """02/01/2027: o Guarda Fenix brilha inteiro, e o meio quase branco sumia no rosto dele"""
+    cor = o.OUTROS[0x60E0][2]
+    assert o.na_paleta(bytes(1024), cor, puro=True)[8:16] == bytes((*cor[::-1], 0)) * 2
+    assert o.na_paleta(bytes(1024), cor)[8:11] == bytes((c + 255) // 2 for c in cor[::-1])
 
 
 def test_o_retrato_perde_a_letra_do_tamanho():

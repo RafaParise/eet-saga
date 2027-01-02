@@ -131,3 +131,13 @@ def test_toda_prova_cala_o_vigia_de_candlekeep(tmp_path, monkeypatch):
     assert all(v["seeenemy.bcs"] == b"SC\nSC\n" for v in vistos) and [v.get("a.cre") for v in vistos] == [None, b"alvo", b"alvo"]
     assert {x.name: x.read_bytes() for x in (copia / "override").iterdir()} == {"SEEENEMY.bcs": b"o do jogo"}
 
+
+
+def test_mundo_congelado_avisa_e_partida_que_anda_nao():
+    """02/01/2027: quatro rodadas da bebida foram lidas como defeito do mod, e o heroi estava morto"""
+    r, f = "INFO: sAchieveID=NONE,m_sGlobalName=UVQGIRO,m_nValue=1", "INFO: LUA: UVREF fase 3."
+    assert p.congelou("\n".join([f, r] * 4 + [f] * 12)) == (12, 16)
+    assert p.congelou("\n".join([f, r] * 20)) is None
+    assert p.congelou("\n".join([f, r] * 20 + [f] * 12)) is None  # tela aberta de proposito no fim
+    assert p.congelou("\n".join([f] * 30)) is None  # copia sem o relogio
+    assert p.congelou("") is None
