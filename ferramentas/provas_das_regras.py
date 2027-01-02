@@ -75,7 +75,7 @@ PROVAS = {
     "paga": ("P331 P333", "paga", []),
     "troca": ("P182 P333", "troca", []),
     "caido": ("P401 P333", "caido", []),
-    "queda": ("P401 P333", "queda", []),
+    "queda": ("P401 P333", "queda", ["--instalado"]),
     "retratos-telas": ("P419 P373", "retratos_telas", []),
     "retratos-recrutaveis": ("P419", "retratos_recrutaveis", []),
     "cores": ("P183", "cores", []),

@@ -4,7 +4,7 @@
 Seis partidas com as fichas prontas, e em cada uma o protagonista fala DUAS vezes com o Luth: 'sexta' (ela e o Player6) e 'heroi' (ela e o Player1): a cena inteira e, na segunda vez, a
 despedida de sempre; 'longe' (ela no outro canto da sala): igual; 'retomada' (jogo carregado
 depois de ele olhar para ela, UVSOBR 1): ele fala com ela sem ninguem clicar; 'sem' (os cinco sem ela) e 'morta': a despedida nas duas. Cada caixa e cada resposta da tela e comparada com o tra/luth.tra, na ordem. Sem o Luth na copia, ele entra emprestado e sai no fim.
-O NOME de quem assina cada resposta so se ve nas fotos (sexta/meio.png e sexta/cena.png): olhar.
+So nas fotos se ve (olhar cena.png e adeus.png das seis): o NOME de quem assina cada resposta, e se o Luth solta frase de preconceito depois da conversa.
 Uso: ~/.cache/eet-vaga.sh python3 provar_sobrinha.py COPIA DESTINO [--so-comparar] [--so PARTIDA,...]      ~6 min
 Saida 0 = todas certas; 1 = fala a mais, a menos ou fora de ordem; 2 = sem prova
 """
@@ -80,16 +80,19 @@ def julgar(linhas, partidas=tuple(QUER)):
 def fases(E, partida):
     """a ordem das coisas; quem volta do Vale ja tem estas marcas. A cena leva 9 caixas de uns 3 s, mais o Luth ir ate ela"""
     marcas = {"FC_GLOBAL_IWD_VARIABLE": 6, "UVTEMPO": 1, "UVVOLTOU1": 1, "UVVOLTOU2": 1, **({"UVSOBR": 1} if partida == "retomada" else {})}
-    clique = lambda n, ms: (ms, f"uvLog('clique {n}') uvTela = '' " + ("" if partida == "retomada" and n == 1 else E('ActionOverride(Player1,PlayerDialogue("fciwdelm"))')))  # noqa: E731
-    # quem volta do Vale ja conversou com ele: sem isto o Luth recem-criado puxa conversa antes do clique (r2, 01/01/2027). O uvprec e o de quem nasceu antes do conserto
-    velho = " ".join(E(f'ActionOverride("fciwdelm",{a})') for a in ("SetNumTimesTalkedTo(3)", 'ChangeAIScript("uvprec",GENERAL)'))
-    longa = 42000 if len(QUER[partida][0]) > 1 else 12000
+    clique = lambda n, ms: (ms, f"uvLog('clique {n}') " + ("" if partida == "retomada" and n == 1 else "uvTela = '' " + E('ActionOverride(Player1,PlayerDialogue("fciwdelm"))')))  # noqa: E731
+    # quem volta do Vale ja conversou com ele; recem-criado, ele puxa conversa com quem estiver a 10 passos. Por isso nasce no canto vazio e so depois, ja com a
+    # conta de conversas, vai para o fogo: na mesma fase da criacao a ordem se perde, ele ainda nao existe (r2 e r4, 01/01/2027). Set_SavedLoc 0: o posto dele passa a ser ali.
+    # O uvprec e o de quem nasceu antes do conserto da ficha; num save ele ja vem com o Luth, ANTES da limpeza do sobrinha.baf: por isso a marca dela volta a 0
+    # (na r5 ele entrou depois, e a frase de preconceito apareceu nas fotos com o texto das caixas todo certo)
+    velho = " ".join(E(f'ActionOverride("fciwdelm",{a})') for a in ("SetNumTimesTalkedTo(3)", 'ChangeAIScript("uvprec",GENERAL)', 'SetGlobal("UVSEMPREC","LOCALS",0)', "JumpToPoint([332.466])", 'SetGlobal("Set_SavedLoc","LOCALS",0)'))
+    longa = 12000 if len(QUER[partida][0]) == 1 else 34000 if partida == "retomada" else 42000  # a retomada comeca antes do clique; na r6 o Hurgan chegou antes da despedida: por isso ele sai da sala logo na chegada
     return [(2500, E("EndCutSceneMode()") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in marcas.items())), (4000, "uvLog('comeca')"),
             # chega como na volta do Vale (idtoeet1.bcs), junto ao fogo: pela porta, o Hurgan puxa conversa antes (r1, 01/01/2027)
             (9000, " ".join(E(f'ActionOverride(Player{i},LeaveAreaLUA("BG1001","",[{x}.{y}],0))') for i, (x, y) in enumerate(LUGARES, 1))),
-            (3000, E('ActionOverride("fciwdelm",DestroySelf())') + " " + E('SetGlobal("FCIWDELM_SPAWN","BG1001",1)')),
+            (3000, E('ActionOverride("fciwdelm",DestroySelf())') + " " + E('ActionOverride("hurgan",DestroySelf())') + " " + E('SetGlobal("FCIWDELM_SPAWN","BG1001",1)')),
+            (3000, E('ActionOverride(Player1,CreateCreature("FCIWDELM",[720.300],0))')), (2500, velho),
             *([(1500, E("ActionOverride(Player6,JumpToPoint([720.300]))"))] if partida == "longe" else []),
-            (3000, E('ActionOverride(Player1,CreateCreature("FCIWDELM",[332.466],0))') + " " + velho),
             *([(4000, E("ActionOverride(Player6,Kill(Myself))"))] if partida == "morta" else []),
             clique(1, longa), (500, "uvLog('foto cena.')"), (2500, "uvLog('UVSOBR ' .. uvLe('UVSOBR'))"), clique(2, 12000), (1500, "uvLog('foto adeus.')"), (400, "uvLog('fim')")]
 

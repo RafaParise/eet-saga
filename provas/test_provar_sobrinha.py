@@ -1,6 +1,6 @@
 """o julgamento da prova da cena do Luth com a Bodil, sem abrir o jogo"""
 import pytest
-from provar_sobrinha import ADEUS, CENA, QUER, TRA, bate, julgar
+from provar_sobrinha import ADEUS, CENA, QUER, TRA, bate, fases, julgar
 
 
 def caixas(pares):
@@ -35,3 +35,21 @@ def test_resposta_de_outro_ou_a_mais_nao_passa():
     fala = f"Luth Hornraven {TRA[388]} => "
     assert bate(fala + TRA[389], (388, 389)) and bate(fala + "1: " + TRA[389], (388, 389)) and not bate(fala.replace("Luth", "Hurgan") + TRA[389], (388, 389))
     assert not bate(fala + TRA[391], (388, 389)) and not bate(fala + TRA[389] + " E MAIS 1", (388, 389)) and not bate(fala + "-", (388, 389))
+
+
+def test_ordem_das_coisas_antes_do_clique():
+    for c in QUER:
+        x = [z for _, z in fases(lambda a: f"<{a}>", c)]
+        onde = lambda a: next(i for i, z in enumerate(x) if a in z)  # noqa: E731,B023
+        nasce, conta, clique = onde('CreateCreature("FCIWDELM"'), onde("SetNumTimesTalkedTo(3)"), onde("clique 1")
+        assert nasce < conta < clique
+        assert x[conta].index('"uvprec"') < x[conta].index('"UVSEMPREC","LOCALS",0') < x[conta].index("JumpToPoint([332.466])")
+        assert ("uvTela" in x[clique]) == (c != "retomada")
+
+
+def test_o_hurgan_sai_da_sala_antes_de_qualquer_clique():
+    """r6 (01/01/2027): ele puxou a conversa da missao dele por cima da despedida, so na retomada"""
+    for caso in QUER:
+        linhas = [x for _, x in fases(lambda a: a, caso)]
+        tira = next(i for i, x in enumerate(linhas) if 'ActionOverride("hurgan",DestroySelf())' in x)
+        assert tira < next(i for i, x in enumerate(linhas) if "clique" in x)

@@ -44,6 +44,12 @@ class T(unittest.TestCase):
         for n, (ped, *_) in r.PROVAS.items():
             self.assertRegex(ped, r"^P\d+( P\d+)*$", n)
 
+    def test_joga_o_que_esta_instalado(self):
+        """01/01/2027: a `queda` montava o conserto na hora; na versao final passaria ate com a instalacao errada"""
+        tem = {n: args for n, (_, prova, args) in r.PROVAS.items() if (f := r.AQUI / f"provar_{prova}.py").is_file() and 'add_argument("--instalado"' in f.read_text(encoding="utf-8")}
+        self.assertLessEqual({"queda", "entrega-esquecida"}, set(tem))
+        self.assertEqual([n for n, args in tem.items() if "--instalado" not in args], [])
+
     def test_comando(self):
         c = r.comando("bandos", Path("/x/_prova-a"), Path("/s"))
         self.assertIn("/x/_prova-a/override", c)
