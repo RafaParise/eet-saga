@@ -99,13 +99,18 @@ def faz(d, eu=""):
     if cat == PERGAMINHO:  # leva o nome da magia, de mago ou de sacerdote, em todos os originais
         return cat, 0, (), ()
     enc, oh, nh, oe, ie, ne = struct.unpack_from("<IIHIHH", d, 0x60)
+    par = {eu.lower(), gemeas.IRMA.get(eu.lower(), "")} | {k for k, v in gemeas.IRMA.items() if v == eu.lower()} if eu else set()  # a troca de empunhadura cita a propria arma e a irma
+
+    def cita(b):
+        r = res(b)
+        return "" if r.lower() in par else r
 
     def ef(i, n):
         out = []
         for p in range(oe + 0x30 * i, min(oe + 0x30 * (i + n), len(d) - 0x2F), 0x30):
             op, _alvo, _forca, a, b = struct.unpack_from("<HBBii", d, p)
             if op not in MUDO and not (op == 146 and res(d[p + 0x14:p + 0x1C]) == eu):
-                out.append((op, a, b, d[p + 0x12], res(d[p + 0x14:p + 0x1C])))
+                out.append((op, a, b, d[p + 0x12], cita(d[p + 0x14:p + 0x1C])))
         return tuple(sorted(out))
 
     golpes = []

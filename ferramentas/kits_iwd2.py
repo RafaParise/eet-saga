@@ -296,7 +296,8 @@ def abrir(jogo, pasta):
     from eet_ptbr import ler_tlk  # noqa: PLC0415
     from lojas_itens import Leitor  # noqa: PLC0415
     from origem_override import TIPOS  # noqa: PLC0415
-    l, j = Leitor(jogo), mi.JogoIwd2(pasta)
+    from usos_uma_vez import sem_guarda  # noqa: PLC0415
+    l, j = sem_guarda(Leitor(jogo)), mi.JogoIwd2(pasta)  # o 2970 poe uma marca entre a tabela e o poder
     over = {p.name.lower(): p for d in Path(pasta).iterdir() if d.name.lower() == "override" for p in d.iterdir()}
     en, m, por_nome = ler_tlk(jogo / "lang/en_US/dialog.tlk"), magias(l), {}
     for n in m:

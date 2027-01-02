@@ -114,6 +114,16 @@ def lancou(cre):
     return sum(1 for z in range(o, o + 12 * n, 12) if cre[z:z + 7].lower() == b"spwi604" and not struct.unpack_from("<I", cre, z + 8)[0] & 1)
 
 
+def flecha_comum(cre):
+    """a ficha com flecha que so fere na hora: a AROW14 do Eldoth envenena por 40 s, e o veneno de uma fase cai na conta da seguinte (02/01/2027, tres vermelhas falsas)"""
+    b = bytearray(cre)
+    o, n = struct.unpack_from("<II", b, 0x2BC)
+    for z in range(o, o + 20 * n, 20):
+        if b[z:z + 4].lower() == b"arow":
+            nome_em(b, z, "arow01")
+    return bytes(b)
+
+
 def montar(copia):
     l = Leitor(copia)
     molde = q.mm.alvo(q.mm.gm.Leitor(copia), "a")
@@ -138,7 +148,7 @@ def montar(copia):
         arq[f"{n}.cre"] = depressa(ficha(genio, n, INIMIGO, {"bddjinno": s}, (30, 83)))
     for n, d in {"uvqbv": guardado(copia, "c6bodhi.cre"), "uvqbn": l.ler("c6bodhi", "cre")}.items():
         arq[f"{n}.cre"] = ficha(d, n, NEUTRO, vida=(20, 183), scripts=())
-    bardo = bytearray(ficha(l.ler("eldoth", "cre"), "uvqeld", NEUTRO, vida=(400, 400), scripts=()))
+    bardo = bytearray(flecha_comum(ficha(l.ler("eldoth", "cre"), "uvqeld", NEUTRO, vida=(400, 400), scripts=())))
     bardo[0x52] = 256 - 20
     struct.pack_into("<h", bardo, struct.unpack_from("<I", bardo, 0x2B8)[0] + 4, -1)  # de escudo nao se puxa o arco (31/12: preso no lugar com a espada, 0 golpe)
     arq["uvqeld.cre"] = depressa(bardo)

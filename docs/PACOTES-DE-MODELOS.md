@@ -19,7 +19,7 @@ Medido com `ferramentas/pacote_de_modelos.py PACOTE JOGO` contra `_leitura-24dez
 ## O que os dois SIM trazem
 | Origem | Corpo | Nível que muda | Nome no pacote |
 |---|---|---|---|
-| Sentrizeal | elfa e elfo patrulheiros, de capa e capuz | couro (2) | CEFB2, CEMB2 |
+| Sentrizeal | elfa e elfo mateiros, de capa e capuz | couro (2) | CEFB2, CEMB2 |
 | Sentrizeal | gladiadora e gladiador humanos | couro (2) | CHFB2, CHMB2 |
 | Sentrizeal | mercenária e mercenário humanos | malha (3) | CHFB3, CHMB3 |
 | Sentrizeal | arquimaga e arquimago elfos | manto (4) | CEFW4, CEMW4 |

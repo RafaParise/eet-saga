@@ -133,3 +133,16 @@ def test_depressa_muda_so_os_ataques_por_rodada():
     d = bytes(range(256)) * 3
     x = p.depressa(d)
     assert x[0x53] == 5 and [i for i in range(len(d)) if d[i] != x[i]] == [0x53]
+
+
+def test_flecha_envenenada_nao_entra_na_prova_do_bardo():
+    """02/01/2027: a AROW14 do Eldoth tira vida por 40 s; o veneno que restava no 3o alvo (69, 52 e 63 pontos) caiu na conta do roteiro novo, que nunca atirou nele"""
+    d = bytearray(0x2D4 + 60)
+    struct.pack_into("<II", d, 0x2BC, 0x2D4, 3)
+    for i, (n, q) in enumerate(((b"BOW17", 0), (b"AROW14", 80), (b"arow14", 20))):
+        struct.pack_into("<8sHH", d, 0x2D4 + 20 * i, n, 0, q)
+    x = p.flecha_comum(bytes(d))
+    itens = [struct.unpack_from("<8sHH", x, 0x2D4 + 20 * i) for i in range(3)]
+    assert [(n.split(b"\0")[0].lower(), q) for n, _, q in itens] == [(b"bow17", 0), (b"arow01", 80), (b"arow01", 20)]
+    assert len(x) == len(d) and x[:0x2D4] == d[:0x2D4]
+    assert "flecha_comum(ficha(l.ler(\"eldoth\"" in Path(p.__file__).read_text(encoding="utf-8")  # a ficha da cena passa por ela

@@ -81,7 +81,8 @@ def main(argv=None):
     a = (argv or sys.argv[1:])
     if len(a) != 1:
         sys.exit(__doc__)
-    l = Leitor(Path(a[0]))
+    from usos_uma_vez import sem_guarda
+    l = sem_guarda(Leitor(Path(a[0])))  # o 2970 poe uma marca entre a tabela e o poder
     fontes = todas(l, Path(a[0]))
     base = {x[5].lower(): BASE.get(x[8]) for x in linhas(l.ler("kitlist", "2da").decode("latin-1")) if len(x) > 8 and "*" not in x[5]}
     nomes = set(base) | {n for n in l.nomes("2da") if n.startswith("clab")}

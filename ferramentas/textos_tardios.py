@@ -3,7 +3,7 @@
 
 Uma montagem nova nao precisa disto: ja nasce do fonte certo. Tres coisas:
   1 o fonte do mod dentro da copia (so os arquivos de FONTES; outro .tph diferente nao e texto e pede reinstalar)
-  2 "patrulheiro" vira "mateiro" nos arquivos de tela (TELAS); o nome de variavel PATRULHEIRO fica
+  2 "patrulheiro" vira "mateiro" (e "patrulheira", "mateira") nos arquivos de tela (TELAS); o nome de variavel PATRULHEIRO fica
   3 as biografias da equipe (.bio) em characters; o numero delas no dialog.tlk quem acerta e o corrigir_textos.py, que se roda DEPOIS
 Sem opcao so diz o que faria. O que muda e guardado antes em COPIA/univo_eet/backup/textos-tardios; rodar de novo nao muda nada.
 Saida 0 = feito, ou nada a fazer no --conferir; 1 = --conferir achou texto velho; 2 = nao comecou.
@@ -20,7 +20,7 @@ GUARDA = "univo_eet/backup/textos-tardios"
 
 
 def mateiro(b):
-    return re.sub(rb"\b(P|p)atrulheiro", lambda m: b"Mateiro" if m[1] == b"P" else b"mateiro", b)
+    return re.sub(rb"\b(P|p)atrulheir([oa])", lambda m: (b"Mateir" if m[1] == b"P" else b"mateir") + m[2], b)
 
 
 def achar(pasta, nome):

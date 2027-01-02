@@ -31,6 +31,8 @@ echo "COMPONENTES $antes antes, $(grep -c '^~' "$C/WeiDU.log") agora"
 ruim=0
 case " $* " in *" modelos "*) python3 "$E/modelos_por_cima.py" conferir "$C" || ruim=1 ;; esac
 "$HOME/.cache/eet-vaga.sh" python3 "$F/foto_jogo.py" "$C" "$Q/abre" $(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import foto_jogo; print(foto_jogo.MENU)' "$F") foto:menu > "$Q/abre.txt" 2>&1 || ruim=1; echo "abre: ruim $ruim"
+# as leituras julgam tambem os textos: sem isto biografias, titulos, itens da equipe e textos saiam vermelhas so porque o fechar_zero.sh aplicava depois (02/01/2027)
+python3 "$F/corrigir_textos.py" "$C" --aplicar > "$Q/textos-aplicar.txt" 2>&1 || { ruim=1; echo "textos: nao entraram, ver $Q/textos-aplicar.txt"; }
 JOGO=$C bash "$F/provar_final.sh" leitura > "$Q/leitura.txt" 2>&1 || ruim=1
 for x in "interface python3 $F/iwd2_ui.py conferir" "bolsa python3 $E/gerar_pintura_bolsa.py conferir" "passagens-fim python3 $F/conferir_passagens.py" "salvaguarda-fim python3 $E/salvaguarda_bhaal.py medir"; do
   IFS=' ' read -r n py resto <<< "$x"; prog=${resto%.py*}.py; ${py} "$prog" ${resto#"$prog"} "$C" > "$Q/$n.txt" 2>&1; s=$?; echo $s > "$Q/$n.saida"; [ $s = 0 ] || ruim=1; done

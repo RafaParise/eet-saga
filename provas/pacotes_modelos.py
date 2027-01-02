@@ -28,8 +28,8 @@ FIGURAS = Path.home() / "Jogos/_corpos-pacotes"  # as PLT convertidas; tambem fo
 NUMERO, BAM, INI = 0x6180, 1000, 0x802
 # (nome novo, nome na janela, raca, sexo 0 homem 1 mulher, corpo do jogo que empresta a ficha, corpo no pacote, nivel que muda ou 0 = os quatro)
 CORPOS = [
-    ("Y01B", "Elfa patrulheira, de capa e capuz", 1, 1, 0x6111, "CEFB", 2),
-    ("Y02B", "Elfo patrulheiro, de capa e capuz", 1, 0, 0x6101, "CEMB", 2),
+    ("Y01B", "Elfa mateira, de capa e capuz", 1, 1, 0x6111, "CEFB", 2),
+    ("Y02B", "Elfo mateiro, de capa e capuz", 1, 0, 0x6101, "CEMB", 2),
     ("Y03B", "Gladiadora humana", 0, 1, 0x6110, "CHFB", 2),
     ("Y04B", "Gladiador humano", 0, 0, 0x6100, "CHMB", 2),
     ("Y05B", "Mercenária humana", 0, 1, 0x6110, "CHFB", 3),

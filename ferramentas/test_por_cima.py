@@ -185,3 +185,14 @@ def test_para_no_que_nao_conhece(jogo, arq, estrago):
     assert montar(jogo) == 2 and c.main([str(jogo)]) == 2
     assert "por_cima: " in por(jogo, "0", bom=False)
     assert foto(jogo) == ruim
+
+
+def test_blocos_das_armas_a_venda_nao_contam():
+    """o 2930 entra depois e poe os blocos dele no alto dos mesmos roteiros: com ou sem eles o veredito e o mesmo"""
+    bloco = lambda *v: b"CR\nCO\n" + b"".join(b'16399 98 0 0 0 "GLOBAL%s" "" OB\n' % x for x in v) + b"RS\nCR\n"  # noqa: E731
+    baf = 'IF\n  Global("UVJ001","GLOBAL",98)\nTHEN\n'
+    nosso, venda = bloco(b"UVJ001", b"UVNORTE1"), bloco(b"UVJ002", b"UVNORTE1", b"UVP309_2")
+    assert c.ver_area("bd3000", b"SC\n" + nosso + b"SC\n", 9, baf) is False
+    assert c.ver_area("bd3000", b"SC\n" + venda + nosso + b"SC\n", 9, baf) is False
+    with pytest.raises(c.Fora):
+        c.ver_area("bd3000", b"SC\n" + bloco(b"UVJ002", b"UVNORTE1") + nosso + b"SC\n", 9, baf)

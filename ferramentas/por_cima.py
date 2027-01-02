@@ -20,6 +20,7 @@ BLOCO = re.compile(rb"(?ms)^CR\nCO\n.*?^RS\nCR\n")
 NORTE = re.compile(rb'"GLOBALUV(?:NORTE\d|J\d{3})"')
 CONTA = re.compile(rb'"GLOBALUVVIRT[0VMDFQPWEXRI]?"')
 SO_DA_CONTA = re.compile(rb'"GLOBALUVVIRT[0VMDFQPWEXRI]"')
+DEPOIS = re.compile(rb'"GLOBALUVP309_\d+"')  # as armas a venda do 2930, que entra depois e poe os blocos dele por cima
 MARCA_98 = re.compile(rb'(?m)^\d+ 98 [01] 0 0 "GLOBALUVJ')
 
 
@@ -70,12 +71,12 @@ def queda(texto=None):
 
 def ver_area(nome, b, velho, baf, tudo=False):
     """True = velha; False = de agora"""
-    r = blocos(b, nome)
+    r = [x for x in blocos(b, nome) if not DEPOIS.search(x)]
     nossos = [i for i, x in enumerate(r) if NORTE.search(x)]
     n = len(r) if tudo else len(nossos)
     if not tudo and nossos != list(range(n)):
         raise Fora(f"{nome}: os blocos do Norte nao estao juntos no alto")
-    marcado, novo = len(MARCA_98.findall(b)), quantos(baf)
+    marcado, novo = sum(len(MARCA_98.findall(x)) for x in r), quantos(baf)
     if marcado not in (0, marcas(baf)):
         raise Fora(f"{nome}: {marcado} perguntas pela marca 98; sao 0 no velho e {marcas(baf)} no de agora")
     if n != (novo if marcado else velho):

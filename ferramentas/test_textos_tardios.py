@@ -13,7 +13,7 @@ def cena(d):
         (onde / "biografias/OGB.bio").write_text(x)
     (c / "characters/ogb.BIO").write_text("velho")
     (c / "override/M_UVDUPL.lua").write_text("[PATRULHEIRO] = 'patrulheiro'")
-    (c / "override/ui.menu").write_text("Queda do Patrulheiro, Clérigo", "utf-8")
+    (c / "override/ui.menu").write_text("Queda do Patrulheiro, Elfa patrulheira, Clérigo", "utf-8")
     return mod, c
 
 
@@ -22,7 +22,7 @@ def test_troca_so_o_texto_e_volta(tmp_path):
     antes = {p: p.read_bytes() for p in c.rglob("*") if p.is_file()}
     assert len(t.aplicar(c, mod)) == 5
     assert (c / "override/M_UVDUPL.lua").read_text() == "[PATRULHEIRO] = 'mateiro'"
-    assert (c / "override/ui.menu").read_text("utf-8") == "Queda do Mateiro, Clérigo"
+    assert (c / "override/ui.menu").read_text("utf-8") == "Queda do Mateiro, Elfa mateira, Clérigo"
     assert (c / "characters/ogb.BIO").read_text() == (c / "univo_eet/lib/virtude.tph").read_text() == "novo"
     assert (c / "univo_eet/lib/outro.tph").read_text() == "velho"  # nao e so texto: pede reinstalar
     assert not t.mudancas(c, mod) and not t.aplicar(c, mod)

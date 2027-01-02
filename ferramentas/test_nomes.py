@@ -83,6 +83,15 @@ class Achar(unittest.TestCase):
         self.assertEqual([g["itens"] for g in x["grupos"]], [["a", "b", "c"], ["d"]])
         self.assertEqual(x["grupos"][1]["difere"], ["dano"])
 
+    def test_irmas_que_so_citam_a_si_mesmas_fazem_o_mesmo(self):
+        def arma(cita):  # a troca de empunhadura (122) cita a irma de duas maos de cada uma
+            d = bytearray(itm(1, 2, efeitos=[(122, 0, 0)]))
+            p = struct.unpack_from("<I", d, 0x6A)[0]
+            d[p + 0x14:p + 0x1C] = cita.ljust(8, b"\0")
+            return bytes(d)
+        self.assertEqual(N.faz(arma(b"UV2M051"), "z0swdb91"), N.faz(arma(b"UV2M056"), "z0swdb98"))
+        self.assertNotEqual(N.faz(arma(b"UV2M051"), "z0swdb91"), N.faz(arma(b"OUTRA"), "z0swdb98"))
+
     def test_pergaminho_leva_o_nome_da_magia(self):
         l = Falso({("a", "itm"): itm(1, 2, cat=11), ("b", "itm"): itm(1, 2, cat=11, dado=8)}, self.T)
         self.assertEqual(classes(l), {})

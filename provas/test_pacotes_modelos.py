@@ -105,4 +105,11 @@ def test_ressuscita():
     assert r.julgar({**st, "passagem": todos})[0] == 1  # uma marcada perdeu o corpo
     assert r.julgar({**st, "passagem": vivo})[0] == 2 == r.julgar({**st, "morreu": vivo})[0] == r.julgar({"inicio": vivo})[0]
     m = r.marcas()
-    assert max(m.values()) < 256 and len(set(m.values())) == len(m)
+    assert max(m.values()) < 2 ** r.gf.BITS and len(set(m.values())) == len(m)
+
+
+def test_a_janela_diz_mateiro_como_o_jogo():
+    """pedido da EET, 02/01/2027: a classe se chama mateiro no jogo inteiro"""
+    nomes = [c[1] for c in pm.CORPOS]
+    assert not [n for n in nomes if "patrulheir" in n.lower()]
+    assert {"Elfa mateira, de capa e capuz", "Elfo mateiro, de capa e capuz"} <= set(nomes)

@@ -4,9 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- Leituras da leva: fontes le por baixo do 2970, por-cima desconta as armas a venda do 2930, textos entram antes das leituras
+- Leituras da leva: kits-iwd2 le por baixo do 2970, armas irmas são a mesma arma, mateiro também na tela de opções, dois nomes de voz aceitos
+- Textos_tardios: patrulheira também vira mateira, com teste
 - Vigor do orc em aberto
 - Falas guardadas
 - Por_por_cima.sh leva também o arquivo que so outra lib chama (o 2930 parou por falta do roteiro); com teste
+- Estados: o Eldoth da prova atira flecha comum; o veneno da AROW14 (40 s) caia na conta do roteiro novo e dava vermelha falsa 3 de 3
 - P412, P19, P426: leva_na_copia.sh e textos_tardios.py, o que so mudou de texto chega a uma copia ja montada
 - Merge branch 'leva-fim-jogo'
 - Aura e recrutaveis-nivel eram a prova; queda da leva 21 fechada

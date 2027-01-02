@@ -148,7 +148,7 @@ ui2Todas = {
 	{'Confirmar as Respostas', 'Nas conversas, o número escolhe a resposta e só depois a confirmação a envia.\n\nVem desligada: pede um passo a mais em cada fala.', -527, 0, 0, 0, 'Game Options', 'Confirm Dialog', 0},
 	{'Botão de Aprender Sempre Aceso', 'Na descrição de um pergaminho, o botão de escrever a magia fica aceso sem a conferência de costume.\n\nVem desligada: o botão acende até quando a magia não pode ser aprendida.', -528, 0, 0, 0, 'Game Options', 'All Learn Spell Info', 0},
 	{'Inverter a Roda do Mouse', 'Troca o sentido da roda do mouse na aproximação da câmera.\n\nVem desligada: é questão de costume.', -529, 0, 0, 0, 'Program Options', 'Reverse Mouse Wheel Zoom', 0},
-	{'Limitar Clérigo e Patrulheiro', 'O clérigo que também é patrulheiro recebe magias de druida só até o 3º nível, o máximo do patrulheiro. Desligada, recebe todas.', -530, 0, 0, 0, 'Game Options', 'Cleric Ranger Spells', 1},
+	{'Limitar Clérigo e Mateiro', 'O clérigo que também é mateiro recebe magias de druida só até o 3º nível, o máximo do mateiro. Desligada, recebe todas.', -530, 0, 0, 0, 'Game Options', 'Cleric Ranger Spells', 1},
 	{'Ataque Furtivo da 3ª Edição', 'Troca a punhalada pelas costas pelo ataque furtivo da 3ª edição.\n\nVem desligada: as regras daqui são as da 2ª edição.', -531, 0, 0, 0, 'Game Options', '3E Thief Sneak Attack', 0},
 	{'Experiência Extra no Legado de Bhaal', 'Dá a experiência a mais no modo Legado de Bhaal.', -532, 0, 0, 0, 'Game Options', 'Nightmare Bonus XP', 1},
 	{'Ouro Extra no Legado de Bhaal', 'Dá o ouro a mais no modo Legado de Bhaal.\n\nVem desligada: deixa o modo mais fácil.', -533, 0, 0, 0, 'Game Options', 'Nightmare Bonus Gold', 0},

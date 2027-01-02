@@ -45,7 +45,7 @@ TELA = [
     (G, "Confirm Dialog", "Confirmar as Respostas", "Nas conversas, o número escolhe a resposta e só depois a confirmação a envia.\n\nVem desligada: pede um passo a mais em cada fala.", 0),
     (G, "All Learn Spell Info", "Botão de Aprender Sempre Aceso", "Na descrição de um pergaminho, o botão de escrever a magia fica aceso sem a conferência de costume.\n\nVem desligada: o botão acende até quando a magia não pode ser aprendida.", 0),
     (P, "Reverse Mouse Wheel Zoom", "Inverter a Roda do Mouse", "Troca o sentido da roda do mouse na aproximação da câmera.\n\nVem desligada: é questão de costume.", 0),
-    (G, "Cleric Ranger Spells", "Limitar Clérigo e Patrulheiro", "O clérigo que também é patrulheiro recebe magias de druida só até o 3º nível, o máximo do patrulheiro. Desligada, recebe todas.", 1),
+    (G, "Cleric Ranger Spells", "Limitar Clérigo e Mateiro", "O clérigo que também é mateiro recebe magias de druida só até o 3º nível, o máximo do mateiro. Desligada, recebe todas.", 1),
     (G, "3E Thief Sneak Attack", "Ataque Furtivo da 3ª Edição", "Troca a punhalada pelas costas pelo ataque furtivo da 3ª edição.\n\nVem desligada: as regras daqui são as da 2ª edição.", 0),
     (G, "Nightmare Bonus XP", "Experiência Extra no Legado de Bhaal", "Dá a experiência a mais no modo Legado de Bhaal.", 1),
     (G, "Nightmare Bonus Gold", "Ouro Extra no Legado de Bhaal", "Dá o ouro a mais no modo Legado de Bhaal.\n\nVem desligada: deixa o modo mais fácil.", 0),
