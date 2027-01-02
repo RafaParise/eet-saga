@@ -8,17 +8,17 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**44,4% concluído: 148 de 333 pedidos**
+**44,3% concluído: 148 de 334 pedidos**
 
 `████████░░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 148 | 44,4% |
-| 🧪 Provado em cópia | 41 | 12,3% |
-| 🔨 Em andamento | 134 | 40,2% |
-| 📋 Na fila | 6 | 1,8% |
-| 💬 Aguarda decisão | 4 | 1,2% |
+| ✅ Concluído | 148 | 44,3% |
+| 🧪 Provado em cópia | 41 | 12,2% |
+| 🔨 Em andamento | 134 | 40,1% |
+| 📋 Na fila | 7 | 2,0% |
+| 💬 Aguarda decisão | 4 | 1,1% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 85 ideias guardadas para a versão 2 e 5 pedidos encerrados.
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 01/01 | 148 | 333 | 44,4% |
+| 01/01 | 148 | 334 | 44,3% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
@@ -546,6 +546,7 @@ Ainda sem lugar nas seções acima.
 - P421 ✅ Todo documento que o Rafael precisa ver vai para a pasta Documentos dele
 - P422 📋 Notebook, celular e Claude Duet trabalhando no EET, com o projeto aberto na tela do notebook e no Termux do celular para ver e mandar, sem ele ter de pedir de novo
 - P423 📋 A versão 2 e expansao da 1: as duas funcionais, provadas e compativeis
+- P424 📋 Regra de ouro: notebook e celular sempre com trabalho, em janelas que ele ve, onde escreve e delega, e eles conferem com o Claude do PC o que fazer e como fazer
 - Componente 200: Machados de duas mãos
 - Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem
 - Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
@@ -573,7 +574,7 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 423 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 424 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 246 componentes, um a um |
 
 Em números: 1424 programas em Python e 4445 testes automáticos.

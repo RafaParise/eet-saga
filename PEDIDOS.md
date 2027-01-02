@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 148 |
 | Provado em cópia | 41 |
 | Em andamento | 134 |
-| Na fila | 6 |
+| Na fila | 7 |
 | Aguarda decisão | 4 |
 | Guardado para a versão 2 | 85 |
 | Encerrado | 5 |
-| **Total** | **423** |
+| **Total** | **424** |
 
 ## ✅ Concluído (148)
 
@@ -351,7 +351,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P418 | Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mãe morta) O que dizem as regras, livros, manuais e jogos | A resposta com fonte dada a ele; se ele aceitar a alternativa (Astrid afasta mortos-vivos como se tivesse um nível a mais), ela no jogo, com o texto lido por ele e vista em partida, dentro da lei do equilíbrio |
 | P420 | O jogo nunca contraria as regras, o contexto nem a história: deve servir de base para mestres, mesas de tabuleiro e livros | Na versão final: o LIVRO-DE-REGRAS.md lista 100% das conversoes e das regras nossas que não são do livro, cada uma com a fonte e o motivo; regras_mesa.py em 0; nenhum poder, item ou classe que o livro proiba a quem o tem; o que o motor impede fica escrito como limite, não como regra |
 
-## 📋 Na fila (6)
+## 📋 Na fila (7)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -361,6 +361,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
 | P422 | Notebook, celular e Claude Duet trabalhando no EET, com o projeto aberto na tela do notebook e no Termux do celular para ver e mandar, sem ele ter de pedir de novo | Nos dois aparelhos a tela eet aberta (CONVERSA obedece, PAINEL e FRENTES andando), reaberta sozinha pelo relógio depois de religar, fila com tarefa do EET e uma rodada do Duet em andamento; ele confirma que ve |
 | P423 | A versão 2 e expansao da 1: as duas funcionais, provadas e compativeis | A 2 instala por cima da 1, e um save feito na 1 abre e e jogado na 2, em partida |
+| P424 | Regra de ouro: notebook e celular sempre com trabalho, em janelas que ele ve, onde escreve e delega, e eles conferem com o Claude do PC o que fazer e como fazer | Em partida real: ele escreve na janela do notebook e na do Termux, o pedido chega ao PC, a resposta aparece na mesma janela com o que fazer e como, e a entrega volta conferida; fila com trabalho de volume que não esvazia em minutos; regra gravada no CLAUDE.md do projeto e na memória |
 
 ## 💬 Aguarda decisão (4)
 
