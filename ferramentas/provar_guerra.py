@@ -336,10 +336,14 @@ def campo(l):
 
 
 def ler(save):
-    """{hora, equipe, gente, sujo}: a ficha de cada um, com os usos [(tipo, segundo)]"""
+    """{hora, equipe, gente, sujo, mortes}: a ficha de cada um, com os usos [(tipo, segundo)], e o contador de mortes do motor (SPRITE_IS_DEADnome)"""
     g = v.gam_de(save).read_bytes()
     o, n = struct.unpack_from("<II", g, 0x20)
-    s = {"hora": struct.unpack_from("<I", g, 8)[0], "equipe": {}, "gente": {}, "sujo": b"UVSUJO" in g}
+    s = {"hora": struct.unpack_from("<I", g, 8)[0], "equipe": {}, "gente": {}, "sujo": b"UVSUJO" in g, "mortes": {}}
+    ov, nv = struct.unpack_from("<II", g, 0x38)
+    for x in (g[ov + 84 * i:ov + 84 * (i + 1)] for i in range(nv)):
+        if (q := res(x[:32]).upper()).startswith(MORREU):
+            s["mortes"][q[len(MORREU):]] = struct.unpack_from("<i", x, 40)[0]
     for r in (g[o + 352 * i:o + 352 * (i + 1)] for i in range(n)):
         vaga, co, ct = struct.unpack_from("<HII", r, 2)
         if vaga < 6:
@@ -354,6 +358,17 @@ def ler(save):
                 f = a[co:co + ct]
                 s["gente"][f"{res(f[0x280:0x2A0]).upper()}#{i}"] = ef.ler_ficha(f)
     return s
+
+
+def vivos_por_nome(s):
+    return collections.Counter(q.split("#")[0] for q, f in s["gente"].items() if not f["estado"] & ef.MORTO)
+
+
+def perdidos(antes, depois):
+    """{nome: quantos}: vivos no primeiro save que nao estao vivos no segundo e cuja morte o motor nao contou. O segundo e gravado uns 10 s de jogo depois da recarga, com a luta
+    correndo: cair ali e da guerra (02/01/2027: 87 viraram 80, com 7 corpos novos e 7 mortes contadas, os mesmos nomes). Invocado que expira apareceria aqui; nos dois casos nao houve"""
+    mortes = collections.Counter({q: n - antes["mortes"].get(q, 0) for q, n in depois["mortes"].items()})
+    return dict(vivos_por_nome(antes) - vivos_por_nome(depois) - +mortes)
 
 
 def usos(s):
@@ -451,8 +466,10 @@ def julgar(caso, snaps, log, minimo, cedo=None):
         ruim.append("a recarga nao aconteceu")
     if mudou := [q for q, f in meio["equipe"].items() if q not in voltou["equipe"] or ef.outra_ficha(f, voltou["equipe"][q], True, (meio["hora"], voltou["hora"]))]:
         ruim.append("a equipe recarregada nao e a mesma que se gravou: " + ", ".join(mudou))
-    vivos = lambda s: sum(not f["estado"] & ef.MORTO for f in s["gente"].values())  # noqa: E731
-    diz.append(f"vivos na area: {vivos(meio)} ao gravar, {vivos(voltou)} depois de recarregar, {vivos(acabou)} no fim")
+    vivos = lambda s: sum(vivos_por_nome(s).values())  # noqa: E731
+    if some := perdidos(meio, voltou):
+        ruim.append("gente que o save guardava viva e a recarga perdeu, sem morte contada: " + ", ".join(f"{q} {n}" for q, n in sorted(some.items())))
+    diz.append(f"vivos na area: {vivos(meio)} ao gravar, {vivos(voltou)} depois de recarregar, {vivos(acabou)} no fim; quem caiu entre os dois primeiros o motor contou como morto" + (", menos os do defeito" if some else ""))
     for nome, s in (("fim", acabou), ("depois", depois)):
         if falta := set(meio["equipe"]) - set(s["equipe"]):
             ruim.append(f"{nome}: sumiu da equipe: {sorted(falta)}")
@@ -478,6 +495,7 @@ def julgar(caso, snaps, log, minimo, cedo=None):
     return ruim, diz
 
 
+MORREU = "SPRITE_IS_DEAD"
 SNAPS = ("gravou1", "gravou2", "gravou3", "fim")
 
 

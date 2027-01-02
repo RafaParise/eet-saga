@@ -5,13 +5,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 147 |
-| Provado em cópia | 43 |
+| Provado em cópia | 44 |
 | Em andamento | 137 |
-| Na fila | 7 |
-| Aguarda decisão | 5 |
+| Na fila | 6 |
+| Aguarda decisão | 6 |
 | Guardado para a versão 2 | 85 |
 | Encerrado | 5 |
-| **Total** | **429** |
+| **Total** | **430** |
 
 ## ✅ Concluído (147)
 
@@ -165,7 +165,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 | P421 | Todo documento que o Rafael precisa ver vai para a pasta Documentos dele | O programa para_ler.py põe o texto em ~/Documentos em Word, sem gravar por cima da resposta dele; a fala do Oswald esta la |
 
-## 🧪 Provado em cópia (43)
+## 🧪 Provado em cópia (44)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -190,6 +190,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P297 | A corda do arco e a da besta aparecem e se movem com o tiro | Na versão final: em cada arco, arco curto e besta, foto da corda parada, puxada e solta, nas oito direções, encostando nas pontas da arma e na mão; programa em 0 para corpo que atira sem corda |
 | P301 | Mod de preconceito de raça e sub-raça em toda a saga: quem fala com um drow, um duergar ou um meio-orc reage à raça, tanto se for o protagonista quanto se for alguém da equipe que está falando (exemplos dele: o protagonista bardo drow, a Astrid duergar, a Bodil meia-orc, malvista por orcs e pela maioria dos humanos). É para o final do projeto | Na versão final: docs com 100% das raças e sub-raças jogáveis x quem discrimina (povo, cidade, credo), cada linha com livro e página ou fala do jogo original; reação só acrescentada, 0 fala original mudada ou tirada, por programa; 0 missão, loja ou recrutamento que fique impossível por causa dela; em jogo, em cada campanha, foto da reação com o drow de protagonista, com a duergar e com a meia-orc falando como membro da equipe, e com um humano sem reação nenhuma; tudo em português |
 | P302 | Toda pessoa que vem falar com a equipe vai sempre até o protagonista, em vez de parar em qualquer um que encontrar; procurar primeiro se já existe mod que faça isso | Docs com os mods que existem para isso (link, versão, o que cobrem) e a escolha; na versão final: programa lista 100% dos roteiros em que alguém anda até a equipe para conversar e cada um vai ao protagonista ou tem motivo escrito (conversa que é de um companheiro certo, protagonista morto, em outra área ou preso); em jogo, em cada campanha, com o protagonista no fim da fila e outro mais perto: a pessoa passa pelo outro e fala com o protagonista, com foto; ninguém fica preso perseguindo; saída 0 |
+| P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P305 | O preconceito de raça nunca tira do personagem registro de diário, conversa, missão ou informação: só acrescenta o comentário maldoso, com base na história e no contexto do mundo | Na versão final: programa compara cada conversa tocada pelo P301 com a original: 100% dos registros de diário, missões, lojas e respostas continuam alcançáveis por um drow, um duergar e um meio-orc; em jogo, a mesma pessoa conversada por um humano e por um drow deixa os mesmos registros no diário, com foto; cada comentário com a fonte da história; saída 0 |
 | P311 | Martelo de arremesso com dano de esmagamento; machado de arremesso com o tipo de dano do livro (corte, ou perfurante se a regra der) | Na versão final: 100% dos martelos e machados de arremesso com o tipo de dano do livro no golpe e no arremesso, por programa em 0, com a fonte; um de cada arremessado em jogo contra alvo resistente, com o dano conferido |
 | P317 | Todo feitiço, poder nato e habilidade especial pode ser dado a um personagem pelo EEKeeper e funciona nele como feitiço perfeito | Na versão final: catálogo em português com 100% dos poderes atribuíveis (código, nome, tipo, nível, o que faz, quem usa no jogo), igual nas listas do EEKeeper; programa em 0 para poder que só funciona no dono original; em jogo, pelo menos um de cada família (chefe, sacerdote, nato, racial, monstro) dado a um personagem, lançado, com o efeito medido e o save gravado e reaberto |
@@ -355,19 +356,18 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P426 | Vozes dos protagonistas do Desperados: Wanted Dead or Alive (o dele, da Steam) como pacotes de voz a mais na criação do EET, com o nome 'AON: John Cooper' e assim por diante, JÁ na primeira versão | Na versão final: cada um dos protagonistas aparece na lista de vozes como 'AON: NOME', o conferidor lista 100% das falas (som, CHARSND e texto) com saída 0, a prova em partida ouve as falas, e o Rafael ouve |
 | P427 | Legendas em português traduzidas para todas as falas desses pacotes do Desperados | Programa lista 100% das falas instaladas dos pacotes AON com legenda em português, 0 sem legenda e 0 em inglês, texto oficial ou transcrito e revisado fala por fala |
 
-## 📋 Na fila (7)
+## 📋 Na fila (6)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
-| P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
 | P422 | Notebook, celular e Claude Duet trabalhando no EET, com o projeto aberto na tela do notebook e no Termux do celular para ver e mandar, sem ele ter de pedir de novo | Nos dois aparelhos a tela eet aberta (CONVERSA obedece, PAINEL e FRENTES andando), reaberta sozinha pelo relógio depois de religar, fila com tarefa do EET e uma rodada do Duet em andamento; ele confirma que ve |
 | P424 | Regra de ouro: notebook e celular sempre com trabalho, em janelas que ele ve, onde escreve e delega, e eles conferem com o Claude do PC o que fazer e como fazer | Em partida real: ele escreve na janela do notebook e na do Termux, o pedido chega ao PC, a resposta aparece na mesma janela com o que fazer e como, e a entrega volta conferida; fila com trabalho de volume que não esvazia em minutos; regra gravada no CLAUDE.md do projeto e na memória |
 | P425 | Telemetria revisa com a pc-linux as frentes do notebook e do A12 e o disco do PC, junto das otimizacoes extremas dos aparelhos; a frente que mantem os aparelhos sempre trabalhando fica | A telemetria entrega o antes e depois medido (RAM, CPU, disco, bateria) com as frentes ligadas; a pc-linux confirma que nenhuma otimizacao desliga janelas, recados nem fila; disco do PC com folga acima do limite sem apagar nada sem levantamento; resultado dito a ele |
 
-## 💬 Aguarda decisão (5)
+## 💬 Aguarda decisão (6)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -376,6 +376,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
 | P414 | Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow / resposta 9 de 01/01/2027 | Canção com fonte (livro, manual ou jogo) e conta da conversão; texto lido por ele; vista em partida; dentro da lei do equilíbrio; os outros 17 poderes aprovados sem mudança nenhuma |
 | P428 | Depois de implementado, testado e de o Rafael testar: excluir o Desperados da Steam para liberar espaço | O Rafael disse que testou e aprovou; só então o jogo sai pela Steam e a pasta não existe mais (o mod não depende dela) |
+| P430 | Documento com todas as perguntas que faltam para o Rafael, com as fotos dentro | Word em ~/Documentos com cada pergunta viva da lista, do ESTADO e dos outros projetos, fotos dentro, caixa para marcar; ele respondeu e as respostas foram lidas e registradas |
 
 ## 💡 Guardado para a versão 2 (85)
 

@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- P303: os 7 da recarga morreram em combate; ninguém perdido
+- P303: provar_guerra reprova quem o save guardava vivo e a recarga perdeu sem morte contada pelo motor (87 viraram 80: 7 corpos, 7 mortes contadas, ninguém perdido); com teste
+- P303: guerra provada na copia; falta explicar 87 para 80 ao recarregar
+- Indicio da Imoen na cena do fim do BG1
+- Chegadas-2 sem defeito do jogo
+- P430: perguntas ao Rafael num Word com fotos
 - P82: 3010 também cala a Nalia em AR1302 (Daleson ouvido antes de ela entrar na equipe); com teste
 - P82: provar_saida_da_mao, a porta do Saablic em partida com 0, 1 e 2 mortes, antes e depois do conserto; com teste
 - P82: componente 3010, morte de um jogo não responde por outro (Saablic Tan fechava a saida para a Mão Decepada; Neb, Gorg, Guard3) e o Dorn que mandava falar sem fala; dois conferentes, com teste

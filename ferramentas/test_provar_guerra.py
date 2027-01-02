@@ -101,7 +101,7 @@ def gente(lado, n, tipos):
 def cena(n=24, tipos=("UVGMAGIA", "UVGCONTI", "UVGVARIN", "UVGPOCAO")):
     eu = {"efeitos": [(63, 0, 0, 9, 0, g.APOTEOSE)], "estado": 0, "vida": 400, "ea": 2, "pos": (0, 0), "marcas": [("UVGMAGIA", (1001 + g.DURA) * 15)]}
     eq = {q: dict(eu) for q in ("EU", "UVT0", "UVT1")}
-    s = lambda h: {"hora": h, "equipe": eq, "gente": {**gente("aliado", n, tipos), **gente("inimigo", n, tipos)}, "sujo": False}  # noqa: E731
+    s = lambda h: {"hora": h, "equipe": eq, "gente": {**gente("aliado", n, tipos), **gente("inimigo", n, tipos)}, "sujo": False, "mortes": {}}  # noqa: E731
     return dict(zip(g.SNAPS, (s(1030), s(1040), s(1200), s(11000))))
 
 
@@ -259,3 +259,14 @@ def test_o_quinto_save_rapido_vai_por_cima_do_primeiro(tmp_path):
     assert novo_em(a, None).name.endswith("R-3")
     assert novo_em(b, a).name.endswith("R-4") and novo_em(c, b).name.endswith("-R")
     assert novo_em(c, c) is None
+
+
+@pytest.mark.parametrize("conta, corpo, defeito", ((1, True, False), (1, False, False), (0, False, True), (0, True, True)))
+def test_quem_some_na_recarga_so_passa_se_o_motor_contou_a_morte(conta, corpo, defeito):
+    s = cena()
+    meio, voltou = s["gravou1"], s["gravou2"]
+    meio["gente"] = {"BDWAVE1#3": {**meio["gente"]["inimigo1"]}, "BDWAVE1#4": {**meio["gente"]["inimigo2"]}, **meio["gente"]}
+    voltou["gente"] = {"BDWAVE1#9": meio["gente"]["BDWAVE1#3"], **({"BDWAVE1#8": {**meio["gente"]["BDWAVE1#4"], "estado": g.ef.MORTO}} if corpo else {}), **voltou["gente"]}
+    meio["mortes"], voltou["mortes"] = {"BDWAVE1": 10}, {"BDWAVE1": 10 + conta}
+    assert g.perdidos(meio, voltou) == ({"BDWAVE1": 1} if defeito else {})
+    assert any("a recarga perdeu" in x and "BDWAVE1 1" in x for x in g.julgar("tudo", s, LOG, 30)[0]) is defeito

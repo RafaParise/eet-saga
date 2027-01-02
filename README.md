@@ -8,17 +8,17 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**43,3% concluído: 147 de 339 pedidos**
+**43,2% concluído: 147 de 340 pedidos**
 
 `████████░░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 147 | 43,3% |
-| 🧪 Provado em cópia | 43 | 12,6% |
-| 🔨 Em andamento | 137 | 40,4% |
-| 📋 Na fila | 7 | 2,0% |
-| 💬 Aguarda decisão | 5 | 1,4% |
+| ✅ Concluído | 147 | 43,2% |
+| 🧪 Provado em cópia | 44 | 12,9% |
+| 🔨 Em andamento | 137 | 40,2% |
+| 📋 Na fila | 6 | 1,7% |
+| 💬 Aguarda decisão | 6 | 1,7% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 85 ideias guardadas para a versão 2 e 5 pedidos encerrados.
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 02/01 | 147 | 339 | 43,3% |
+| 02/01 | 147 | 340 | 43,2% |
 | 01/01 | 148 | 335 | 44,1% |
 | 31/12 | 147 | 317 | 46,3% |
 | 30/12 | 143 | 301 | 47,5% |
@@ -405,7 +405,7 @@ Não basta consertar o que alguém notou. Estas revisões passam por **todos** o
 | Estresse de itens, equipe e componentes | Poções e itens aos milhares; recrutar e dispensar de todas as formas | P166 ✅ P167 ✅ P168 🔨 |
 | Auditoria final | Uma só, com tudo, antes de cada versão | P148 🔨 P55 ✅ |
 | O melhor que a comunidade tem | Mods e atualizações, um a um, com cada componente explicado | P21 ✅ P76 ✅ P77 ✅ P18 ✅ |
-| A guerra de Dragonspear | Dezenas de pessoas em combate ao mesmo tempo, com magias, contingências, varinhas e poções | P303 📋 |
+| A guerra de Dragonspear | Dezenas de pessoas em combate ao mesmo tempo, com magias, contingências, varinhas e poções | P303 🧪 |
 
 ## Versão 2: ideias guardadas
 
@@ -561,6 +561,7 @@ Ainda sem lugar nas seções acima.
 - P427 🔨 Legendas em português traduzidas para todas as falas desses pacotes do Desperados
 - P428 💬 Depois de implementado, testado e de o Rafael testar: excluir o Desperados da Steam para liberar espaço
 - P429 🧪 Personagens prontos da tela de importar (os seis dele) com o modelo e a aparência novos, de olhos brilhando, e com a biografia já configurada: nunca mais copiar e colar a biografia, nem na criação nem depois que a partida começa, em nenhum dos jogos (Icewind Dale inclusive)
+- P430 💬 Documento com todas as perguntas que faltam para o Rafael, com as fotos dentro
 - Componente 2930: Armas à venda para maça, clava, espada bastarda, espada curta e katana, nos jogos em que elas ficavam para trás
 - Componente 2940: Quem entra na equipe já no nível recebe os poderes do próprio kit: o monge, o Passo abundante; o da Lua Negra, o Manto de sombra; o conjurador, a Transposição
 - Componente 2950: O Trono de Ferro volta a ter os seis acólitos de Sarevok do jogo original, e não oito
@@ -582,10 +583,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 429 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 430 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 255 componentes, um a um |
 
-Em números: 1461 programas em Python e 4676 testes automáticos.
+Em números: 1463 programas em Python e 4678 testes automáticos.
 
 ## Como o trabalho é conferido
 
