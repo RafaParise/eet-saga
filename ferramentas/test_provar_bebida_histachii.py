@@ -28,3 +28,15 @@ def test_a_raiz_comum_sai_da_mesa_antes_de_a_outra_entrar():
     acoes = b.PASSOS[0][1]
     tira = next(i for i, x in enumerate(acoes) if 'DestroyItem("z6genmr")' in x)
     assert tira < next(i for i, x in enumerate(acoes) if 'CreateItem("z6genmm"' in x)
+
+
+def test_missao_que_anda_na_segunda_volta_do_roteiro_passa():
+    """a partida de 02/01/2027 na _prova-final-s: 7 so apareceu depois da primeira leitura da bebida"""
+    assert b.julgar(["chegou 5", "raiz 6", "bebida 6", "bebida 7", "troca 7", "troca 8", "depois 8", "fim"], b.PASSOS)[0] == 0
+    assert b.julgar(["chegou 5", "raiz 6", "bebida 7", "troca 7", "troca 7", "depois 7", "fim"], b.PASSOS)[0] == 1
+
+
+def test_cada_passo_e_o_controle_esperam_trinta_segundos():
+    for passos, nomes in ((b.PASSOS, ["raiz", "bebida", "troca", "depois"]), ([], ["depois"])):
+        f = b.fases(passos)
+        assert all(sum(ms for ms, x in f if f"'{n} '" in x) == 30000 for n in nomes)

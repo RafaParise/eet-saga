@@ -5,7 +5,7 @@ Relato publico (IWD2_EET, PR 33, 27/09/2026, nao testado em jogo pelo autor; ent
 Duvida nossa: os recipientes dos jogos comprados com os mesmos campos (altar do AR3001, altares do ID9801) dependem do roteiro correr sozinho.
   controle   missao em 5 e a mesa sem a raiz modificada: a missao fica em 5
   mesa       tira a raiz comum e poe a modificada (5 > 6), da o sinal da alavanca, a bebida fraca se forma (6 > 7), troca a raiz pela comum (7 > 8)
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_bebida_histachii.py COPIA DESTINO --base SAVE [--so-comparar]     (~1 min cada caso)
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_bebida_histachii.py COPIA DESTINO --base SAVE [--so-comparar]     (1 a 3 min cada caso)
 Saida 0 = a missao anda sozinha; 1 = parou; 2 = sem prova.
 """
 import argparse
@@ -25,12 +25,17 @@ PASSOS = [("raiz", ['ActionOverride("RootTable",DestroyItem("z6genmr"))', 'Actio
           ("troca", ['ActionOverride("RootTable",DestroyItem("z6genmm"))', 'ActionOverride("RootTable",CreateItem("z6genmr",1,0,0))'], 8)]
 
 
+# o roteiro de um recipiente corre devagar: na _prova-final-s a missao chegou a 7 depois da leitura dos 6 s, e a prova disse PAROU (02/01/2027).
+# A bebida pede duas voltas dele (a pocao se forma, a missao anda): cada passo e lido cinco vezes, de 6 em 6 s, e vale a ultima. O controle espera o mesmo.
+LEITURAS = 5
+
+
 def fases(passos):
     le = f"uvLog('%s ' .. uvLe('{MISSAO}'))"
     out = [(1500, "uvLog('comeca')"), (6000, VAI), (800, E(f'SetGlobal("{MISSAO}","GLOBAL",5)')), (4000, le % "chegou")]
     for nome, acoes, _ in passos:
-        out += [(500, E(a)) for a in acoes] + [(6000, le % nome)]
-    return out + [(6000, le % "depois"), (500, "uvLog('fim')")]
+        out += [(500, E(a)) for a in acoes] + [(6000, le % nome)] * LEITURAS
+    return out + [(6000, le % "depois")] * LEITURAS + [(500, "uvLog('fim')")]
 
 
 CASOS = {"controle": [], "mesa": PASSOS}
@@ -55,7 +60,7 @@ def main(argv=None):
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar:
-        p.rodar(a.copia.resolve(), a.destino, {n: fases(x) for n, x in CASOS.items()}, dict.fromkeys(CASOS, "log:UVREF.fim " * 3), base=a.base, juntos=1, prazo=300)
+        p.rodar(a.copia.resolve(), a.destino, {n: fases(x) for n, x in CASOS.items()}, dict.fromkeys(CASOS, "log:UVREF.fim " * 6), base=a.base, juntos=1, prazo=420)
     saidas = []
     for n, x in CASOS.items():
         log = a.destino / n / "jogo.log"

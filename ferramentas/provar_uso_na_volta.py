@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """provar_uso_na_volta.py - P51 e P319 (componente 2970), em partida, numa COPIA: recrutar, sair e voltar duas vezes nao soma uso de poder nem vida.
 
-Cinco recrutados de uma vez: o Kivan de verdade (nivel 2), um patrulheiro, um mago e um clerigo montados ja no nivel 9 e um clerigo no 2. Seis saves, cada um com a marca UVPARADA:
+Cinco recrutados de uma vez: o Kivan (a ficha dele inteira, nivel 2, com outro nome interno: o do mundo ja existe no save, e na recarga o motor chama o errado), um patrulheiro, um mago e um clerigo montados ja no nivel 9 e um clerigo no 2. Seis saves, cada um com a marca UVPARADA:
   1 entrou   2 fora   3 voltou   4 subiu de nivel   5 fora outra vez; o jogo RECARREGA este save   6 voltou
 Em 1, 3, 4 e 6 os usos de cada poder que a tabela da classe da por AP_ tem de ser os que ela manda ate aquele nivel, nem mais nem menos (a conta segue a cadeia 326 > 171 do proprio jogo,
 com ou sem o 2970); a vida da entrada e a da ficha mais o que a tabela soma; e de 1 para 3 e de 4 para 6 nada muda em nivel, atributo, vida, magia e poder.
-Durante a prova o DPLAYER2 fica mudo: fora da equipe ele abriria a conversa de dispensa, e o Kivan iria embora. O caminho pela tela e o da provar_reforma.py.
+Durante a prova o DPLAYER2 fica mudo: fora da equipe ele abriria a conversa de dispensa. Ficha de estatua (a Branwen, de pedra) nao serve: entra e fica morta a partida toda (02/01/2027). O caminho pela tela e o da provar_reforma.py.
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_uso_na_volta.py COPIA DESTINO [--base SAVE] [--so-comparar]     (~4 min)
-Saida 0 = certo; 1 = somou, faltou ou mudou; 2 = sem prova (a partida nao acabou, alguem nao entrou, nao saiu ou nao subiu).
+Saida 0 = certo; 1 = somou, faltou ou mudou; 2 = sem prova (a partida nao acabou, alguem nao entrou, nao saiu, morreu ou nao subiu).
 """
 import argparse
 import collections
@@ -27,8 +27,8 @@ from lojas_itens import Leitor  # noqa: E402
 
 E = can.E
 SEM_KIT, VIDA = 0x40000000, "VIDA"
-# nome interno: (ficha de onde sai, nivel com que entra ou None = a ficha como e, nivel a que sobe)
-QUEM = {"KIVAN": ("kivan6", None, 11), "UVNVR9": ("kivan4", 9, 11), "UVNVM9": ("edwin6", 9, 12), "UVNVC2": ("branwe5", 2, 10), "UVNVC9": ("branwe5", 9, 10)}
+# nome interno: (ficha de onde sai, nivel com que entra ou None = a ficha como e, so com outro nome e sem conversa, nivel a que sobe)
+QUEM = {"UVNVK2": ("kivan6", None, 11), "UVNVR9": ("kivan4", 9, 11), "UVNVM9": ("edwin6", 9, 12), "UVNVC2": ("viconi6", 2, 10), "UVNVC9": ("viconi6", 9, 10)}
 PARADAS = {1: "entrou", 2: "fora", 3: "voltou", 4: "subiu", 5: "fora outra vez", 6: "voltou depois da recarga"}
 DENTRO = (1, 3, 4, 6)
 SAVE_5 = "000000001-(Abdel)-Gravação-Rápida"  # o motor guarda quatro: o 5o grava por cima do 1o, com o nome dele
@@ -44,6 +44,16 @@ def molde(b, nome, nivel, xp):
     b[0x280:0x2A0] = nome.encode().ljust(32, b"\0")
     b[0x2CC:0x2D4] = bytes(8)
     return bytes(b)
+
+
+def outro_nome(b, nome):
+    """a ficha b inteira, so com outro nome interno e sem conversa"""
+    return bytes(b[:0x280]) + nome.encode().ljust(32, b"\0") + bytes(b[0x2A0:0x2CC]) + bytes(8) + bytes(b[0x2D4:])
+
+
+def caido(f):
+    """morto, de pedra ou congelado (STATE 0xFC0), ou sem vida: nao age, e a volta dele nao prova nada"""
+    return bool(struct.unpack_from("<I", f, 0x20)[0] & 0xFC0) or struct.unpack_from("<h", f, 0x24)[0] <= 0
 
 
 def kit(f):
@@ -106,7 +116,7 @@ def elenco(l, x):
     out = {}
     for nome, (arq, nivel, _) in QUEM.items():
         b = l.ler(arq, "cre")
-        out[nome] = bytes(b) if nivel is None else molde(b, nome, nivel, g.limiar(x, a.CLASSES[b[0x273]], nivel) + 1)
+        out[nome] = outro_nome(b, nome) if nivel is None else molde(b, nome, nivel, g.limiar(x, a.CLASSES[b[0x273]], nivel) + 1)
     return out
 
 
@@ -116,8 +126,8 @@ def fases(x, fichas):
     def grava(k):
         return [(500, E(f'SetGlobal("UVPARADA","GLOBAL",{k})')), (5000, E("SaveGame(1)")), (500, f"uvLog('gravou {k}.')")]
     out = [(1000, "uvLog('comeca')")]
-    for n, (arq, nivel, _) in QUEM.items():
-        out.append((2500, f"C:CreateCreature('{arq if nivel is None else n}') " + E(f'ActionOverride("{n}",SetNumTimesTalkedTo(1))') + " " + E(f'ActionOverride("{n}",JoinParty())')))
+    for n in QUEM:
+        out.append((2500, f"C:CreateCreature('{n}') " + E(f'ActionOverride("{n}",SetNumTimesTalkedTo(1))') + " " + E(f'ActionOverride("{n}",JoinParty())')))
     out += [(5000, "uvLog('entrou')"), *grava(1), (5000, todos("LeaveParty()")), *grava(2), (5000, todos("JoinParty()")), *grava(3)]
     for n, f in fichas.items():
         falta = g.limiar(x, a.CLASSES[f[0x273]], QUEM[n][2]) + 1 - struct.unpack_from("<I", f, 0x18)[0]
@@ -125,7 +135,7 @@ def fases(x, fichas):
     for vaga, n in enumerate(fichas, 1):
         out += [(600, f"uvVai({vaga})"), (800, f"uvLog('sobe {n} ' .. tostring(characterScreen:IsLevelUpButtonClickable())) characterScreen:OnLevelUpButtonClick()"), (450, "uvAnda()")]
     out += [(2000, "e:SelectEngine(worldScreen)"), *grava(4), (5000, todos("LeaveParty()")), *grava(5), (1000, E('SetGlobal("UVSUJO","GLOBAL",1)')),
-            (14000, f"loadScreen:LoadGame('{SAVE_5}')"), (500, "uvLog('recarregou ' .. uvLe('UVPARADA') .. ' ' .. uvLe('UVSUJO'))"), (5000, todos("JoinParty()")), *grava(6)]
+            (14000, f"loadScreen:LoadGame('{SAVE_5}')"), (500, "uvLog('recarregou ' .. uvLe('UVPARADA') .. ' ' .. uvLe('UVSUJO'))"), (5000, todos("JoinParty()")), (5000, "uvLog('espera')"), *grava(6)]
     return out + [(500, "uvLog('fim')")]
 
 
@@ -176,6 +186,8 @@ def sem_prova(linhas, saves, equipes):
     for k, e in equipes.items():
         if fora := [n for n in QUEM if (n in e) != (k in DENTRO)]:
             return f"{PARADAS[k]}: {', '.join(fora)} {'nao esta' if k in DENTRO else 'ainda esta'} na equipe"
+        if mortos := [n for n in e if n in QUEM and caido(e[n])]:
+            return f"{PARADAS[k]}: {', '.join(mortos)} sem vida ou de pedra"
     if parado := [n for n in QUEM if equipes[4][n][0x234] <= equipes[3][n][0x234]]:
         return f"nao subiu de nivel: {', '.join(parado)}"
     return ""
@@ -195,13 +207,16 @@ def main(argv=None):
     tabelas = {n: celulas(x, l, q) for n, q in casos.items()}
     manda = {n: (lambda f, nivel, t=tabelas[n]: da_tabela(le, cond, t, f, nivel)) for n in QUEM}
     for n, f in fichas.items():
+        if caido(f):
+            print(f"SEM PROVA: a ficha de onde sai {n} ({QUEM[n][0]}) ja vem sem vida ou de pedra")
+            return 2
         ja = c.ler_cre(f)["memo"]
         if tem := [s for s in manda[n](f, 50) if ja[s]]:
             print(f"SEM PROVA: a ficha de {n} ja traz {tem}: nao se sabe de onde veio cada uso")
             return 2
     if not o.so_comparar:
         ov = copia / "override"
-        postos = {ov / "dplayer2.bcs": b"SC\nSC\n"} | {ov / f"{n.lower()}.cre": f for n, f in fichas.items() if QUEM[n][1]}
+        postos = {ov / "dplayer2.bcs": b"SC\nSC\n"} | {ov / f"{n.lower()}.cre": f for n, f in fichas.items()}
         g.p.rodar(copia, o.destino, {"volta": fases(x, fichas)}, {"volta": PASSOS}, base=o.base, ganchos=g.GANCHOS, extra=g.d.GASTA + g.t.AJUDA + g.pc.AJUDA, postos=postos, prazo=900)
     log = o.destino / "volta/jogo.log"
     linhas = [z.split("UVREF ", 1)[1].strip() for z in log.read_text(errors="replace").splitlines() if "UVREF " in z] if log.is_file() else []

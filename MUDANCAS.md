@@ -4,8 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- FALAS: aviso do A12 conectado
+- Fala do A12 conectado triada
 - Merge trab-tel-seis até 64cb6d6 (edição, poderes dos seis e das racas, desenhos)
 - Merge branch 'trab-tel-prendeu'
+- Provar_bebida_histachii: cada passo lido cinco vezes em 30 s; o roteiro do recipiente demora mais que os 6 s da leitura única, com teste
+- Test_provar_uso_na_volta: o morto do cenário aparece ja na entrada (o commit anterior saiu com este teste vermelho)
+- Provar_uso_na_volta: os clérigos saiam da Branwen de pedra e jogavam mortos; o Kivan ganha nome próprio (o do mundo ja esta no save); morto na equipe vira sem prova, com teste
 - P32 e P429 ligados as provas
 - Merge branch 'trab-tel-sem-luth'
 - Provar_final.sh: a comparação com a gêmea inclui as linhas com acento em latin-1 (o grep omitia 25 das 471 do registro de verdade); com teste

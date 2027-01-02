@@ -117,7 +117,8 @@ def test_partida_inteira_e_prova():
 
 @pytest.mark.parametrize("estraga, diz", [
     (lambda li, s, e: s.pop(4), "faltam os saves: subiu"), (lambda li, s, e: li.clear(), "recarga"), (lambda li, s, e: li.__setitem__(0, "recarregou 5 1"), "recarga"),
-    (lambda li, s, e: e.__setitem__(2, e[1]), "ainda esta"), (lambda li, s, e: e.__setitem__(3, {}), "nao esta"), (lambda li, s, e: e.__setitem__(4, e[3]), "nao subiu")])
+    (lambda li, s, e: e.__setitem__(2, e[1]), "ainda esta"), (lambda li, s, e: e.__setitem__(3, {}), "nao esta"), (lambda li, s, e: e.__setitem__(4, e[3]), "nao subiu"),
+    (lambda li, s, e: e[3].__setitem__("UVNVC2", ficha("UVNVC2", vida=0)), "entrou: UVNVC2 sem vida")])
 def test_partida_pela_metade_nao_e_prova(estraga, diz):
     c = cenario()
     estraga(*c)
@@ -128,6 +129,24 @@ def test_molde():
     b = p.molde(ficha("EDWIN", classe=1, kit=0x800000), "UVNVM9", 9, 135001)
     x = p.c.ler_cre(b)
     assert (x["interno"], x["niveis"][0], x["xp"], p.kit(b)) == ("UVNVM9", 9, 135001, 0x4000)
+
+
+def test_outro_nome_guarda_o_resto_da_ficha():
+    b = ficha("KIVAN", kit=0x4000, poderes=["PODER"])
+    n = p.outro_nome(b, "UVNVK2")
+    assert len(n) == len(b) and n[:0x280] == b[:0x280] and n[0x2A0:0x2CC] == b[0x2A0:0x2CC] and n[0x2D4:] == b[0x2D4:]
+    assert p.c.ler_cre(n)["interno"] == "UVNVK2" and not any(n[0x2CC:0x2D4])
+
+
+@pytest.mark.parametrize("estado, vida, e", [(0, 20, False), (0x80, 10, True), (0x800, 10, True), (0, 0, True), (0x10, 20, False)])
+def test_de_pedra_ou_sem_vida_e_caido(estado, vida, e):
+    b = bytearray(ficha(vida=vida))
+    struct.pack_into("<I", b, 0x20, estado)
+    assert p.caido(bytes(b)) is e
+
+
+def test_ninguem_usa_o_nome_de_quem_ja_esta_no_mundo():
+    assert all(n.startswith("UVNV") for n in p.QUEM)
 
 
 def test_global_do_save():
