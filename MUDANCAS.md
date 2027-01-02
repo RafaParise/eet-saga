@@ -4,16 +4,24 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Merge commit 'fb4e6c8'
+- Classes-livro: os .eff sem dono que o 2870 tira não são falta; os que ele trocou continuam cobrados
+- Provar_final.sh: a reprovacao da leitura oswald-voa (2910) conta no resultado
+- Merge branch 'oswald-voa'
+- Merge branch 'nivel-do-171'
 - 52d19f6 junto
 - Merge commit '52d19f6'
 - P401: na bateria, a queda joga o que esta instalado, não o conserto montado na hora; teste para toda prova com --instalado
 - Conserto no ramo nivel-do-171
+- 2870: o que separava o traço do 171 era o nível do efeito (byte 3), e não o parâmetro; os parametros deixam de ser zerados
 - 2870: mesmo nome de outro tipo e usuário (bdamul11.eff), traço do 171 sem o número, .eff de quem saiu sai junto; título do Montaron no BG1 e no Dragonspear; guia de missões na passada
 - Alcance dos itens: loja citada so em RemoveStoreItem não conta como alcancada (equilibrio-de-itens e armas-fora-da-curva em 0 na zero)
 - P390: a lista de traços do 2870 pergunta ao WeiDU.log; em maiúscula ela vinha vazia e as racas pareciam sem traço
 - Quatro leituras de raça e item vermelhas depois do 2870, causa por apurar
 - Leituras da zero: motivo escrito para dois nomes que o 2870 juntou (presos e habilidades em 0)
 - Iwd2_ui conferir: aceita a caixa dos retratos que o P373 ajusta em salvar e carregar, pela mesma conta
+- Nada do jogo some
+- P411: componente 2910, vencido o Icewind Dale 2 o Oswald leva a equipe entre Targos, o acampamento e Kuldahar
 - Passada_por_cima.sh: os que faltam na zero, com textos, retratos, grafia e leituras; a marca exige 2870 a 2920
 - Merge branch 'main' into junta-final
 - 2920: teste nas duas ordens com o 2900, que põe blocos no alto dos três roteiros

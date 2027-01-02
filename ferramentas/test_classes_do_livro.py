@@ -500,10 +500,10 @@ def _magia(*efs):
     return bytes(b) + b"".join(struct.pack("<H2xii", op, 0, 0) + bytes(8) + r.encode().ljust(8, b"\0") + bytes(20) for op, r in efs)
 
 
-def _posto(t, n, pasta, troca, apaga):
+def _posto(t, n, pasta, troca, apaga, **mais):
     import json
     (t / f"univo_eet/{pasta}").mkdir(parents=True, exist_ok=True)
-    (t / f"univo_eet/{pasta}/enxuga.json").write_text(json.dumps({"troca": troca, "apaga": apaga}))
+    (t / f"univo_eet/{pasta}/enxuga.json").write_text(json.dumps({"troca": troca, "apaga": apaga, **mais}))
     with (t / "WeiDU.log").open("a") as f:
         f.write(f"~UNIVO_EET/UNIVO_EET.TP2~ #0 #{n} // x: v0.1\n")
 
@@ -517,6 +517,14 @@ def test_o_que_o_enxuga_juntou_nao_e_falta(tmp_path):
     assert e.celula("GA_UVBM10") == "GA_UVRN15" and e.celula("AP_UVXX01") == "AP_UVXX01" and e.celula("****") == "****"
     assert e.arquivo(_magia((146, "UVBM10"), (111, "UVSS01A"), (321, "UVSOLTO")), "spl") == _magia((146, "UVRN15"), (111, "CDBRBRP"))
     assert e.arquivo(_magia((146, "UVXX01")), "spl") != e.arquivo(_magia((146, "UVBM10")), "spl")  # feitico errado continua errado
+
+
+def test_eff_sem_dono_que_o_2870_tirou_nao_e_falta(tmp_path):
+    """01/01/2027: os 84 uvrn04 a uvrn06 sairam com os feiticos deles, e a leitura os cobrava. O que foi TROCADO por outro continua cobrado"""
+    _posto(tmp_path, 2780, "enxuga_efeitos", {}, ["agmyrlo1"])
+    assert c.DepoisDoEnxuga(tmp_path).eff_fora == {"agmyrlo1"}
+    _posto(tmp_path, 2870, "enxuga_pacotes", {"uvjunto.eff": "uvfica"}, ["uvrn04b1.eff", "uvjunto.eff", "uvrn04.spl"], vagas={})
+    assert c.DepoisDoEnxuga(tmp_path).eff_fora == {"agmyrlo1", "uvrn04b1"}
 
 
 def test_a_conta_e_a_do_jogo_da_instalacao(tmp_path):

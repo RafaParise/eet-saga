@@ -2111,6 +2111,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~baldur.bcs~ AND FILE_EXISTS_IN_GAME ~bdba
 INCLUDE ~univo_eet/lib/vale_levanta.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P411 (univo-core, 01/01/2027): vencido o Icewind Dale 2, a equipe ficava presa em Targos. So acrescenta falas a 11oswald.dlg e duas cenas novas. Confere: oswald_voa.py JOGO
+BEGIN @1705 DESIGNATED 2910 LABEL ~univo_eet-oswald-voa~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~11oswald.dlg~ AND FILE_EXISTS_IN_GAME ~o_4001a.bcs~ AND FILE_EXISTS_IN_GAME ~53ckulda.bcs~ @3
+
+INCLUDE ~univo_eet/lib/oswald_voa.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P89, P289 e P401 (telemetria, 01/01/2027): o que mudou no 1760, no 1970 e no 2200 depois de instalados, na montagem que ja os tinha. Na nova nao muda nada. Depois do 2900, que tambem mexe no baldur.bcs. Confere: por_cima.py JOGO
 BEGIN @1750 DESIGNATED 2920 LABEL ~univo_eet-por-cima~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

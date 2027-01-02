@@ -1,0 +1,127 @@
+// oswald_voa.tph - P411 (univo-core, 01/01/2027): vencido o Icewind Dale 2, o Oswald leva a equipe entre Targos, o acampamento e Kuldahar. Antes da vitoria nada aparece. Texto: docs/FALA-OSWALD.md, aprovado pelo Rafael em 01/01/2027
+// A vitoria e a IWDEET_IWD2_COMPLETE = 1, posta pelo iw6300.bcs. Ele e ator nas tres areas, com a mesma conversa; em IW5303 e IW6007 a fala nao aparece. Morto ou hostil, ele nao conversa: nao ha o que conferir.
+// Dois voos sao os do jogo (O_4001a, quatro dias; 53cKulda, tres). O de Targos e novo: quatro dias, pouso ao lado dele, descanso como nos outros dois; master area IW1000, a que o IWTO1000 poe.
+// Nenhuma fala original muda nem some: a nova vem antes de todas (peso negativo), e "ficamos aqui" leva a conversa antiga inteira daquele lugar (loja, navio, rumores; no acampamento ha encomenda paga).
+// Tudo se acha pelo conteudo; rodar duas vezes da no mesmo. Confere: oswald_voa.py JOGO
+ACTION_IF NOT FILE_CONTAINS_EVALUATED (~11oswald.dlg~ ~UVOSWALD~) BEGIN
+  OUTER_SET uv_casa = "-1"
+  OUTER_SET uv_calca = "-1"
+  OUTER_SET uv_acamp = "-1"
+  OUTER_SET uv_antes = "-1"
+  OUTER_SET uv_salva = "-1"
+  COPY_EXISTING - ~11oswald.dlg~ ~override~
+    READ_LONG 0x08 uv_falas
+    READ_LONG 0x0c uv_ofala
+    READ_LONG 0x18 uv_ogat
+    FOR (uv_i = 0; uv_i < uv_falas; ++uv_i) BEGIN
+      READ_SLONG uv_ofala + uv_i * 16 + 12 uv_g
+      PATCH_IF uv_g >= 0 BEGIN
+        READ_LONG uv_ogat + uv_g * 8 uv_o
+        READ_LONG uv_ogat + uv_g * 8 + 4 uv_t
+        READ_ASCII uv_o uv_texto (uv_t)
+        PATCH_IF INDEX (~Global("Oswald_Has_No_Pants","GLOBAL",0)~ ~%uv_texto%~) >= 0 BEGIN SET uv_casa = uv_i END
+        PATCH_IF INDEX (~Global("Oswald_Has_No_Pants","GLOBAL",1)~ ~%uv_texto%~) >= 0 BEGIN SET uv_calca = uv_i END
+        PATCH_IF INDEX (~Global("40OswaldAwake","GLOBAL",2)~ ~%uv_texto%~) >= 0 BEGIN SET uv_acamp = uv_i END
+        PATCH_IF INDEX (~GlobalLT("Crossroads_Quest","GLOBAL",2)~ ~%uv_texto%~) >= 0 BEGIN SET uv_antes = uv_i END
+        PATCH_IF INDEX (~GlobalGT("Crossroads_Quest","GLOBAL",1)~ ~%uv_texto%~) >= 0 BEGIN SET uv_salva = uv_i END
+      END
+    END
+    PATCH_IF uv_casa < 0 OR uv_calca < 0 OR uv_acamp < 0 OR uv_antes < 0 OR uv_salva < 0 BEGIN PATCH_FAIL ~oswald_voa.tph: nao achei as falas antigas do Oswald (Targos %uv_casa% e %uv_calca%, acampamento %uv_acamp%, Kuldahar %uv_antes% e %uv_salva%)~ END
+
+<<<<<<<< .../uvoswt1.baf
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Myself)
+    StartCutSceneMode()
+    ClearAllActions()
+    MultiPlayerSync()
+    ClearActions(Player1)
+    ClearActions(Player2)
+    ClearActions(Player3)
+    ClearActions(Player4)
+    ClearActions(Player5)
+    ClearActions(Player6)
+    MultiPlayerSync()
+    SetGlobal("RJ_AR1100","GLOBAL",1)
+    AdvanceTime(FOUR_DAYS)
+    MultiPlayerSync()
+    StartCutSceneEx("uvoswt2",FALSE)
+END
+>>>>>>>>
+<<<<<<<< .../uvoswt2.baf
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SmallWait(5)
+    LeaveAreaLUAPanic("IW1100","",[2040.724],N)
+    LeaveAreaLUA("IW1100","",[2040.724],N)
+    ActionOverride(Player2,LeaveAreaLUA("IW1100","",[2004.712],N))
+    ActionOverride(Player3,LeaveAreaLUA("IW1100","",[2076.716],N))
+    ActionOverride(Player4,LeaveAreaLUA("IW1100","",[1988.756],N))
+    ActionOverride(Player5,LeaveAreaLUA("IW1100","",[2030.764],N))
+    ActionOverride(Player6,LeaveAreaLUA("IW1100","",[2072.752],N))
+    SmallWait(5)
+    SetMasterArea("IW1000")
+    Rest()
+    ActionOverride(Player2,Rest())
+    ActionOverride(Player3,Rest())
+    ActionOverride(Player4,Rest())
+    ActionOverride(Player5,Rest())
+    ActionOverride(Player6,Rest())
+    SmallWait(5)
+    MultiPlayerSync()
+    EndCutSceneMode()
+END
+>>>>>>>>
+<<<<<<<< .../uvoswald.d
+APPEND ~11OSWALD~
+  IF WEIGHT #-2 ~Global("IWDEET_IWD2_COMPLETE","GLOBAL",1) AreaCheck("IW1100") Global("UVOSWALD","GLOBAL",0)~ THEN BEGIN uvosw_primeira
+    SAY @1706
+    IF ~~ THEN DO ~SetGlobal("UVOSWALD","GLOBAL",1)~ GOTO uvosw_pronta
+  END
+  IF ~~ THEN BEGIN uvosw_pronta
+    SAY @1707
+    IF ~!AreaCheck("IW1100")~ THEN REPLY @1708 GOTO uvosw_targos
+    IF ~!AreaCheck("IW4001")~ THEN REPLY @1709 GOTO uvosw_acamp
+    IF ~!AreaCheck("IW6000")~ THEN REPLY @1710 GOTO uvosw_kuldahar
+    IF ~~ THEN REPLY @1711 GOTO uvosw_fica
+  END
+  IF WEIGHT #-1 ~Global("IWDEET_IWD2_COMPLETE","GLOBAL",1)
+OR(3) AreaCheck("IW1100") AreaCheck("IW4001") AreaCheck("IW6000")
+OR(2) !AreaCheck("IW4001") GlobalGT("40OswaldAwake","GLOBAL",1)
+OR(2) !AreaCheck("IW6000") GlobalGT("60Talked_to_Oswald","GLOBAL",0)~ THEN BEGIN uvosw_outra
+    SAY @1716
+    IF ~!AreaCheck("IW1100")~ THEN REPLY @1708 GOTO uvosw_targos
+    IF ~!AreaCheck("IW4001")~ THEN REPLY @1709 GOTO uvosw_acamp
+    IF ~!AreaCheck("IW6000")~ THEN REPLY @1710 GOTO uvosw_kuldahar
+    IF ~~ THEN REPLY @1711 GOTO uvosw_fica
+  END
+  IF ~~ THEN BEGIN uvosw_targos
+    SAY @1712
+    IF ~~ THEN DO ~StartCutSceneMode() StartCutSceneEx("uvoswt1",FALSE)~ EXIT
+  END
+  IF ~~ THEN BEGIN uvosw_acamp
+    SAY @1713
+    IF ~~ THEN DO ~StartCutSceneMode() StartCutSceneEx("O_4001a",FALSE)~ EXIT
+  END
+  IF ~~ THEN BEGIN uvosw_kuldahar
+    SAY @1714
+    IF ~~ THEN DO ~StartCutSceneMode() StartCutSceneEx("53cKulda",FALSE)~ EXIT
+  END
+  IF ~~ THEN BEGIN uvosw_fica
+    SAY @1715
+    IF ~AreaCheck("IW1100") !Global("Oswald_Has_No_Pants","GLOBAL",1)~ THEN GOTO %uv_casa%
+    IF ~AreaCheck("IW1100") Global("Oswald_Has_No_Pants","GLOBAL",1)~ THEN GOTO %uv_calca%
+    IF ~AreaCheck("IW4001")~ THEN GOTO %uv_acamp%
+    IF ~AreaCheck("IW6000") GlobalLT("Crossroads_Quest","GLOBAL",2)~ THEN GOTO %uv_antes%
+    IF ~AreaCheck("IW6000") GlobalGT("Crossroads_Quest","GLOBAL",1)~ THEN GOTO %uv_salva%
+  END
+END
+>>>>>>>>
+  COMPILE ~.../uvoswt1.baf~ ~.../uvoswt2.baf~
+  COMPILE EVALUATE_BUFFER ~.../uvoswald.d~
+END

@@ -342,7 +342,11 @@ def sairam(jogo, nome="enxuga", componente=2750):
         fora = set()
     else:
         fora = set(json.loads(feito.read_text())["apaga"])
-    return fora | {n[:-4] for n in sairam(jogo, "enxuga_pacotes", 2870) if n.endswith(".spl")} if componente == 2750 else fora
+    if componente == 2750:
+        fora |= {n[:-4] for n in sairam(jogo, "enxuga_pacotes", 2870) if n.endswith(".spl")}
+    elif componente == 2780:  # o 2870 tira tambem os .eff cujo dono saiu; o que ele TROCOU por outro nao entra: quem pergunta tem de achar o que ficou
+        fora |= {n[:-4] for n in sairam(jogo, "enxuga_pacotes", 2870) - trocados(jogo, "enxuga_pacotes", 2870).keys() if n.endswith(".eff")}
+    return fora
 
 
 def escrever(pasta, p, nome, ext, l):

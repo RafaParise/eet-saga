@@ -184,10 +184,12 @@ def test_mesmo_nome_de_outro_tipo_e_usuario():
     assert m.pr.usuarios({("item", "x"), ("barra", "y")}, "x", "itm") == set() and m.pr.usuarios({("feitico", "x")}, "x", "spl") == set()
 
 
-def test_o_numero_de_quem_da_poder_nao_separa_o_traco():
-    a, b = m.efeito(171, 2, 0, rec="srffire", tempo=9), m.efeito(171, 2, 1, rec="SRFFIRE", tempo=9)
+def test_o_nivel_de_quem_da_poder_nao_separa_o_traco():
+    nivel = lambda e, n: e[:3] + bytes([n]) + e[4:]  # noqa: E731
+    a, b = nivel(m.efeito(171, 2, rec="srffire", tempo=9), 0), nivel(m.efeito(171, 2, rec="SRFFIRE", tempo=9), 1)
     assert a != b and m.mesma_grafia(a) == m.mesma_grafia(b) and len(m.mesma_grafia(a)) == 48
-    assert m.mesma_grafia(m.efeito(44, 2, 1)) != m.mesma_grafia(m.efeito(44, 2, 2))
+    assert m.mesma_grafia(m.efeito(171, 2, 1, rec="x")) != m.mesma_grafia(m.efeito(171, 2, 2, rec="x"))  # parametro diferente: nao se junta sem fonte
+    assert m.mesma_grafia(nivel(m.efeito(44, 2, 1), 1)) != m.mesma_grafia(nivel(m.efeito(44, 2, 1), 0))
 
 
 def test_eff_de_quem_saiu_sai_junto():

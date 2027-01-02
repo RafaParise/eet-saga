@@ -223,8 +223,9 @@ def novas(l):
 
 
 def mesma_grafia(e):
-    """o motor nao separa grafia, nem le os dois numeros de quem da um poder (171): "uvdluz" e "UVDLUZ", e SRFFIRE com 0 e com 1, davam dois pacotes do mesmo traco (01/01/2027)"""
-    return (e[:4] + bytes(8) if op_rec(e)[0] == 171 else e[:12]) + e[12:20] + e[20:28].upper() + e[28:]
+    """o motor nao separa grafia, e em quem da um poder (171) o nivel do efeito (byte 3) so serve a quem barra feitico por nivel: "uvdluz" e "UVDLUZ", e SRFFIRE com nivel 0 e com nivel 1, davam dois pacotes do mesmo traco (01/01/2027).
+    Fica o nivel 0, que nenhuma protecao por nivel barra. Os parametros nao se tocam."""
+    return (e[:3] + b"\0" if op_rec(e)[0] == 171 else e[:4]) + e[4:20] + e[20:28].upper() + e[28:]
 
 
 def sem_dono(uso, sai, ficam=()):

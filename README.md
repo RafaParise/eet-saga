@@ -30,11 +30,11 @@ Um pedido que toca dois assuntos conta nos dois.
 |---|---|---|
 | Uma saga só | 19 de 33 | 57,5% |
 | A história avisa antes de fechar portas | 3 de 4 | 75,0% |
-| Companheiros | 18 de 31 | 58,0% |
-| Raças e sub-raças | 8 de 15 | 53,3% |
+| Companheiros | 18 de 32 | 56,2% |
+| Raças e sub-raças | 8 de 16 | 50,0% |
 | Classes, kits e progressão | 12 de 40 | 30,0% |
-| Magia | 10 de 27 | 37,0% |
-| Itens e lojas | 14 de 33 | 42,4% |
+| Magia | 10 de 30 | 33,3% |
+| Itens e lojas | 14 de 34 | 41,1% |
 | Defeitos do jogo original corrigidos | 5 de 8 | 62,5% |
 | Gatilhos e travas | 3 de 6 | 50,0% |
 | Defeitos de mods corrigidos | 2 de 8 | 25,0% |
@@ -146,6 +146,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **O título de cada um na ficha** |  | Os seis da equipe pronta e os companheiros com o título próprio | 2720 | P385 🔨 P388 🔨 |
 | **Um toque próprio** |  | Para dez companheiros: Aerie, Alora, Coran, Garrick, Glint, Khalid, Montaron, Shar-Teel, Skie e Xzar | 2730 | P385 🔨 P388 🔨 |
 | **A equipe pronta tem história** |  | Biografia entregue ao começar a partida; um poder, uma passiva e um feitiço só de cada um, tirados dela; itens próprios | 2690 2740 2660 | P384 🧪 P370 🧪 P378 🧪 P379 🔨 P382 🔨 |
+| **Oswald oferece carona de volta** | Vencido o Icewind Dale 2, ele só conversa | Uma fala nova leva a equipe entre Targos, o acampamento e Kuldahar; quem prefere ficar ouve a conversa de sempre | 2910 | P411 🔨 |
 
 ## Raças e sub-raças
 
@@ -163,6 +164,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Raças pelos livros** |  | Nenhuma pior em tudo que outra; o Humano com 110% da experiência; os companheiros com os traços da sub-raça deles | 2460 | P304 🔨 |
 | **Tamanho tem preço** |  | Ogro, meio-ogro, ogro mago, gnoll e bugbear com -1 no ataque e na armadura | 2540 | P341 🔨 |
 | **Preconceito de raça** |  | Quem estranha drow, duergar, meio-orc, goblin, ogro ou tiefling solta um comentário depois da conversa | 2470 | P301 🧪 P305 🧪 |
+| **Um pacote só para cada traço** | | Resistências, imunidades e traços repetidos viram um só, e cada traço de raça fica separado | 2870 | P390 🔨 |
 
 ## Classes, kits e progressão
 
@@ -194,6 +196,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Sacerdote de Ilmater** | | Sem armadura e sem expulsar mortos-vivos, com um poder próprio de Ilmater | 2190 | P335 🔨 |
 | **Ser mau também compensa** | Só dá prejuízo | Vantagens de verdade, sem estragar missões, história nem companheiros | 2180 2210 2220 | P331 🔨 P332 🔨 |
 | **O que se faz muda quem se é** | O alinhamento só muda em raras conversas | Atitudes e falas somam pontos, com aviso na tela; as respostas podem aparecer em cores | 2200 2240 | P333 🔨 P182 🔨 P183 🧪 |
+| **Descrições iguais na saga inteira** | Baldur's Gate 1 e Dragonspear mostram as regras antigas | A mesma descrição de classe e de raça em todos os jogos | 2860 | |
 
 ## Magia
 
@@ -218,6 +221,11 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Lançar mais rápido tem teto** |  | O que apressa o lançamento soma só até o limite do livro | 2400 | P340 🔨 |
 | **Três feitiços refeitos pelos livros** |  | Tremor de Terra, Matador Fantasmal e Neblina Mental, também com o brilho do elemento ao conjurar | 2745 2748 | P392 🔨 P343 🔨 |
 | **Poderes de criatura na mão do personagem** |  | Aparecem no botão, com ícone; duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz | 2450 2500 | P317 🧪 P315 🔨 |
+| **Duração do Icewind Dale 2** | | Vigor Troll, Perdição e Invocação de Monstro III com o prazo do jogo original | 2820 | |
+| **Força do Icewind Dale** | | Fúria Animal com a loucura, Névoa da Morte com o ácido que cresce e Abi-Dalzim por nível | 2830 | P398 🧪 P399 🧪 P400 🧪 |
+| **Levantar os Mortos no Norte** | Dentro do Icewind Dale a magia não levantava ninguém da equipe | Levantar os Mortos e Ressurreição voltam a funcionar ali | 2900 | |
+| **Um familiar para cada** | Um por equipe | Vários podem chamar o familiar ao mesmo tempo, e cada um fica com o seu | 2810 | |
+| **Escultura de feitiço e descrições** | | A escultura lista só a magia que muda; Queimadura Solar, Fogo das Fadas e Cadeia de Raios fazem o que o texto diz | 2865 | |
 
 ## Itens e lojas
 
@@ -252,6 +260,8 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Má reputação dá desconto** | Só a boa dá | 5% por ponto abaixo de 8, até 35% | 2550 | P331 🔨 |
 | **Um item só de cada** | Cópias iguais convivem | As cópias saem, e efeito que não fazia nada é tirado ou consertado | 2770 | P394 🔨 |
 | **Armas Algoz e mata-gigantes** |  | O bônus vale para o dono, e só contra o inimigo que a descrição diz | 2630 | P19 🔨 |
+| **Machados de duas mãos** | | Arma nova: 1d12 de dano, duas mãos e alcance de alabarda | 200 | |
+| **Comprou no Norte, saiu das outras lojas** | | O item do Norte comprado some das outras lojas; a queda do paladino e do patrulheiro segue o livro, e o diário da saga abre também na interface clássica | 2920 | P401 🔨 |
 
 ## Defeitos do jogo original corrigidos
 
@@ -294,6 +304,10 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | Mods que mexem na história | Conferidos arquivo a arquivo contra o original | [documento](docs/HISTORIA-INTACTA.md) | P87 🔨 |
 | Defeitos conhecidos de cada mod e das combinações entre eles | Em levantamento, com projetos parecidos e atualizações | [documento](docs/BUGS-CONHECIDOS.md) | P175 🔨 P176 🔨 P177 🔨 P178 🔨 |
 | Dois arcos curtos e um pergaminho tirados dos baús da masmorra de Irenicus | De volta, ao lado do que o outro mod pôs | 1410 | P87 🔨 |
+| Resistência de monstro lida ao contrário pelo jogo | O valor certo, e dois feitiços passam a dizer o que fazem | 2800 | |
+| Missões repetidas no diário do Trono de Bhaal | A anotação volta à missão do jogo, que pode ser concluída | 2840 | |
+| Carregar outro jogo entregava aparências e talentos do jogo de antes | O que ficou por entregar é esquecido | 2850 | |
+| Poderes sem figura, título de classe do Montaron cortado, Vigilância da Astrid contra o sono errado | Tudo no lugar | 2890 | |
 
 ## Aparência e cores
 
@@ -366,6 +380,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Encontros do lugar** |  | No descanso e nas masmorras, sorteados entre os moradores dali, com magos e clérigos, em número à altura da equipe; nenhum bando aparece sempre no mesmo ponto | 2570 2620 | P239 🔨 |
 | **Inimigo que sabe o próprio estado** |  | Os estados que ele consulta voltam a existir: poção de cura, desvio de feitiço, canções, magia morta e a memória de quem é imune | 2790 | P391 🔨 |
 | **Legado de Bhaal certo para todos** |  | A salvaguarda certa também na Caelar inimiga e no Sarevok do palácio ducal | 2710 | P375 📋 |
+| **Evocados que não param de lutar** | O hobgoblin e o kobold que o mago chama param quando as flechas acabam | Seguem na luta | 2880 | |
 
 ## Conteúdo cortado que voltou
 
@@ -516,14 +531,9 @@ Ainda sem lugar nas seções acima.
 - P383 🧪 Biografias, só isto sobre a versão editada por ele: Valkyrja com clava (o cajado era erro); Rafael e Elowen fumam cannabis ou a similar dos Reinos; Valkyrja usa cogumelos alucinógenos; as modificações dele ficam
 - P386 🔨 Sarevok chefe e Sarevok jogável são a mesma pessoa na ficha: a mesma classe (Deathbringer) nos dois, mudando só atributos, nível e aparência
 - P387 🔨 Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico
-- P390 🔨 Pacotes de resistência, imunidade e traço (exemplos dele: as várias resistências ao frio e o de 50% de resistência à magia do mod de sub-raças) reestruturados e separados por tipo, como já se fez com os feitiços naturais, arcanos e divinos
 - P395 🧪 Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar
 - P396 🧪 Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz
 - P397 🔨 Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também
-- P398 🧪 Fúria Animal: a loucura volta como no Icewind Dale original (sorteio por rodada, ataca todos por 1 rodada)
-- P399 🧪 Névoa da Morte (idwi019, armadilha): ácido de 4, 8 e 16 por rodada seguida e -2 de Força e Destreza, como no Icewind Dale original
-- P400 🧪 Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original
-- P401 🔨 Compensar, dentro das regras, o paladino ou o patrulheiro que cai por fazer coisa errada; dizer se há habilidades que só os caídos têm
 - P402 💡 VERSÃO 2: o paladino ou patrulheiro caído pode se aliar a um deus neutro ou mau que aceite paladinos ou patrulheiros, ou a um demônio, com mais classes dentro das regras, dos livros e dos manuais dos jogos
 - P403 💡 VERSÃO 2: o caído pode seguir sem patrono e sem poderes, caído mesmo, como os livros dizem
 - P404 💡 VERSÃO 2: mais classes de paladino negro, e o paladino caído que vira Guarda Negro com os poderes do caído
@@ -533,7 +543,6 @@ Ainda sem lugar nas seções acima.
 - P408 💡 VERSÃO 2: as classes malignas abertas a todos os tipos de raça e de personagem em que couber
 - P409 🔨 Corte da versão 1 (opção A): lista fechada em 01/01/2027; visual provado fica, visual inacabado vai para a versão 2, regra sem fim entra como está e o resto vem em atualização; nada do que foi feito se perde
 - P410 🔨 Cena do Luth com a Bodil no jogo, com o texto como o Rafael deixou (uma resposta da Bodil por vez, sem as réplicas 6, 8 e 10 do Luth) | resposta 3 de 01/01/2027, memoria/RESPOSTAS-2027-01-01.md
-- P411 🔨 Fala nova do Oswald para sair do Icewind Dale 2 vencido (Targos, acampamento e Kuldahar): o Rafael quer LER antes de instalar | resposta 4 de 01/01/2027
 - P412 🔨 Trocar os três nomes inventados das biografias (tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar) por nomes que existem nos livros ou jogos e cabem no lugar e na história | resposta 5 de 01/01/2027
 - P413 ➖ Elowen repele mortos-vivos, se regra, livro, manual ou jogo der isso ao druida espiritual | resposta 7 de 01/01/2027
 - P414 💬 Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow | resposta 9 de 01/01/2027
@@ -547,20 +556,6 @@ Ainda sem lugar nas seções acima.
 - P422 📋 Notebook, celular e Claude Duet trabalhando no EET, com o projeto aberto na tela do notebook e no Termux do celular para ver e mandar, sem ele ter de pedir de novo
 - P423 📋 A versão 2 e expansao da 1: as duas funcionais, provadas e compativeis
 - P424 📋 Regra de ouro: notebook e celular sempre com trabalho, em janelas que ele ve, onde escreve e delega, e eles conferem com o Claude do PC o que fazer e como fazer
-- Componente 200: Machados de duas mãos
-- Componente 2800: Resistência dos monstros que o jogo lia ao contrário volta ao valor certo, e dois feitiços passam a dizer o que fazem
-- Componente 2810: Vários da equipe podem chamar o familiar ao mesmo tempo, e cada um fica com o seu
-- Componente 2820: Três feitiços do Icewind Dale 2 com a duração do jogo original (Vigor Troll, Perdição, Invocação de Monstro III)
-- Componente 2830: Três feitiços do Icewind Dale com a força do jogo original (Fúria Animal, Névoa da Morte, Abi-Dalzim)
-- Componente 2840: Diário do Trono de Bhaal sem missões repetidas: a anotação volta à missão do jogo, que pode ser concluída
-- Componente 2850: Carregar outro jogo, ou continuar o último, esquece as aparências e os talentos que ficaram por entregar no jogo de antes
-- Componente 2860: Descrições de classe e de raça iguais em todos os jogos da saga (Baldur's Gate 1 e Dragonspear mostravam as regras antigas)
-- Componente 2865: Escultura de feitiço só com magia que muda, descrição da Queimadura Solar e do Fogo das Fadas, e a Cadeia de Raios dos druidas barrada pela resistência à magia
-- Componente 2870: Um pacote só para cada resistência, imunidade ou traço: as cópias iguais saem, e cada traço de raça fica separado
-- Componente 2880: O hobgoblin e o kobold que o mago chama seguem lutando quando as flechas acabam
-- Componente 2890: Figura certa em poderes que apareciam sem imagem, o título de classe do Montaron completo e a Vigilância da Astrid contra o sono certo
-- Componente 2900: Levantar os Mortos e Ressurreição voltam a funcionar na equipe dentro do Icewind Dale
-- Componente 2920: O item do Norte comprado some das outras lojas, a queda do paladino e do patrulheiro segue a regra do livro, e o diário da saga abre também na interface clássica
 
 # Por dentro do projeto
 
@@ -575,9 +570,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 424 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 246 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 247 componentes, um a um |
 
-Em números: 1424 programas em Python e 4445 testes automáticos.
+Em números: 1425 programas em Python e 4452 testes automáticos.
 
 ## Como o trabalho é conferido
 

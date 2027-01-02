@@ -261,4 +261,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2880 | O hobgoblin e o kobold que o mago chama seguem lutando quando as flechas acabam |
 | 2890 | Figura certa em poderes que apareciam sem imagem, o título de classe do Montaron completo e a Vigilância da Astrid contra o sono certo |
 | 2900 | Levantar os Mortos e Ressurreição voltam a funcionar na equipe dentro do Icewind Dale |
+| 2910 | O Oswald leva a equipe entre Targos, o acampamento e Kuldahar depois de vencido o Icewind Dale 2 |
 | 2920 | O item do Norte comprado some das outras lojas, a queda do paladino e do patrulheiro segue a regra do livro, e o diário da saga abre também na interface clássica |
