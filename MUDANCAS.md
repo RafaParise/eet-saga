@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- P32 e P429 ligados as provas
+- Merge branch 'trab-tel-sem-luth'
+- Provar_final.sh: a comparação com a gêmea inclui as linhas com acento em latin-1 (o grep omitia 25 das 471 do registro de verdade); com teste
+- Provar_final.sh: com o mod do Luth no jogo, a conta longa vale pela gêmea sem ele (registro igual, impressão digital de agora, e a saida diz de onde veio); com teste
+- Kits_saga: o kit pessoal do Montaron (UVMONT, 2730) fica fora da criação de propósito, com teste
 - Leituras da leva: fontes le por baixo do 2970, por-cima desconta as armas a venda do 2930, textos entram antes das leituras
 - Leituras da leva: kits-iwd2 le por baixo do 2970, armas irmas são a mesma arma, mateiro também na tela de opções, dois nomes de voz aceitos
 - Textos_tardios: patrulheira também vira mateira, com teste
@@ -273,7 +278,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P391, P176, P154: Visão de Longa Distância funciona e o raio do Guardião não derruba o jogo (partidas); Mortalha de Fogo sem podagras
 - P82: junta pc-missoes-sem-fim: das 88 missões abertas, 3 são defeito do arestorationp
 - P154/P84: 985 não repete linha de sub-raca que ja veio certa (a montagem do zero parou nele); P169 P275 P289 P50 P191: cinco provas da bateria das regras reprovavam o certo
-- P82: das 88 missões abertas, 3 são defeito do arestorationp (missão gemea toma a anotação); o alcance segue magia por número e a do Montaron fecha
+- P82: das 88 missões abertas, 3 são defeito do arestorationp (missão gêmea toma a anotação); o alcance segue magia por número e a do Montaron fecha
 - Canção do Escaldo: o texto da habilidade diz os números que a canção da (P391); Blade e Skald contra o livro; prova da Visão e do raio do Guardião
 - P391: efeitos_que_fecham entra nas leituras da versão final
 - P391/P168: junta trab-tel-fecham, efeito que fecha o jogo e as 12 FONTES

@@ -32,3 +32,7 @@ def test_uma_raca_sem_o_kit_aparece():
 
 def test_nomes_do_iwd2():
     assert q.kits_iwd2("a\nb\nc\nCLERIC_GODMASK 0\nWIZARD_ABJURER 1\nWIZARD_EVOKER 1\n") == ["OHMASK", "ABJURER", "INVOKER"]
+
+
+def test_kit_pessoal_do_montaron_fica_fora_da_criacao_sem_ser_falta():
+    assert q.faltas({}, [["1", "BERSERKER"], ["2", "UVMONT"]], lista(1)) == []

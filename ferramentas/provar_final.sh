@@ -2,6 +2,7 @@
 # P55: todas as conferencias da versao final num comando. As que so leem rodam no jogo instalado; as que jogam, numa COPIA instantanea dele, uma por vez.
 # Uso: bash ferramentas/provar_final.sh leitura | jogo [NOME...] | jogo campanhas | resumo
 #   bash ferramentas/provar_final.sh pesadas [MOMENTO...|falta]   a conta longa (equipe_de_itens), por momento da saga; uma vez, na versao final; falta = so diz os momentos que nao valem para o jogo de agora (saida 1 se houver)
+#   bash ferramentas/provar_final.sh pesadas gemea PASTA [DE]   o JOGO tem o mod do Luth, que a conta longa recusa: passa a valer a da PASTA, igual a ele sem o Luth (DE = pasta de resultados ja medidos nela)
 #   COPIA (padrao ~/Jogos/_prova-final) tem de ser tirada depois da ultima instalacao: cp -a --reflink=always ~/Jogos/EET-iwd/eet ~/Jogos/_prova-final
 #   bash ferramentas/provar_final.sh copiar          tira a COPIA (que nao pode existir) e guarda a impressao digital do jogo (caminho, tamanho e data de cada arquivo)
 #   bash ferramentas/provar_final.sh vale NOME...    0 = a prova passou numa copia IDENTICA ao jogo de agora (Rafael, 23/12/2026: copia identica vale como pronto)
@@ -30,7 +31,20 @@ F=ferramentas; E=$HOME/Projetos/univo-core/entregas-eet
 # ui.menu entra pelo conteudo, sem data: as provas o trocam e devolvem byte a byte
 digital() { (cd "$1" && { find . -type f ! -iname '*.log' ! -path ./override/ui.menu -printf '%P %s %T@\n' | LC_ALL=C sort; sha256sum override/ui.menu; } | sha256sum | cut -d' ' -f1); }
 # a pesada vale se cada momento e a soma deles sairam 0 com a impressao digital do jogo de AGORA: nao rodada, estourada ou de antes da ultima instalacao reprova (EET, 01/01/2027)
-pesadas_faltam() { local agora m s falta=0; tem 2610 || return 1; agora=$(digital "$JOGO")
+# O mod do Luth mistura as armas dos jogos, e o equipe_de_itens.py recusa copia com ele; a versao final o tem. Entao a conta vale pela GEMEA (EET e telemetria, 02/01/2027):
+# os dois WeiDU.log iguais, na mesma ordem, fora as linhas do univo_vidente, e a impressao digital da gemea como ela esta AGORA (por isso ela nao pode ser apagada). Limite: isto NAO mede as armas que o Luth devolve
+com_luth() { grep -qi '^~univo_vidente/' "$1/WeiDU.log" 2>/dev/null; }
+partes() { tr -d '\r' < "$1/WeiDU.log" 2>/dev/null | LC_ALL=C grep -a '^~' | LC_ALL=C grep -avi '^~univo_vidente/'; }  # -a: o registro tem acento em latin-1, e sem isto o grep omite essas linhas
+medido() { local g; com_luth "$JOGO" || { echo "$JOGO"; return 0; }  # a pasta em que a conta longa se faz; saida 1 = nao ha, e diz por que
+  g=${1:-$(cat "$Q/equipe-de-itens.gemea" 2>/dev/null)}
+  [ -n "$g" ] || { echo "o jogo tem o mod do Luth e falta dizer a gemea sem ele: provar_final.sh pesadas gemea PASTA"; return 1; }
+  [ -d "$g/override" ] || { echo "a gemea $g nao existe mais"; return 1; }
+  ! com_luth "$g" || { echo "a gemea $g tambem tem o mod do Luth"; return 1; }
+  [ -n "$(partes "$g")" ] && [ "$(partes "$g")" = "$(partes "$JOGO")" ] || { echo "a gemea $g nao e este jogo sem o Luth: componentes diferentes, ou noutra ordem"; return 1; }
+  echo "$g"; }
+pesadas_faltam() { local agora m s falta=0 onde; tem 2610 || return 1; onde=$(medido) || { echo "equipe-de-itens: $onde"; return 0; }
+  [ "$onde" = "$JOGO" ] || echo "equipe-de-itens: o numero vem da gemea $onde (este jogo sem o mod do Luth); nao mede as armas do Luth"
+  agora=$(digital "$onde")
   for m in $MOMENTOS; do s=$(cat "$Q/equipe-de-itens-$m.saida" 2>/dev/null || echo 125)
     if [ "$s" != 0 ]; then echo "equipe-de-itens: SEM RESULTADO no momento $m (saida $s; 124 = o prazo acabou, 125 = nao rodou): provar_final.sh pesadas $m"; falta=1
     elif [ "$(cat "$Q/equipe-de-itens-$m.digital" 2>/dev/null)" != "$agora" ]; then echo "equipe-de-itens: o momento $m rodou noutra montagem, ou antes da ultima instalacao: provar_final.sh pesadas $m"; falta=1; fi; done
@@ -267,11 +281,18 @@ pesadas)
   # 2 vagas cada = 12, os lugares que a bateria ja usa nesta maquina. So a ultima julga: "morto" e o que nao serve em momento NENHUM, e uma parte sozinha acusaria a toa. Com numeros, refaz so esses momentos
   # prazo por momento = o dobro do mais lento, medido em 01/01/2027, 18h40, neste PC (12 lugares, os seis juntos e uma partida ao lado): 7 e 12, 19 min; 10, 22; 30, 27; 20, 34; 16, 38. Ao todo 38 min e 4,7 GB de memoria no pico
   shift; [ "${1:-}" != falta ] || { pesadas_faltam && exit 1; exit 0; }
-  mkdir -p "$Q/itens"; rm -f -- "$Q/equipe-de-itens.saida" "$Q/equipe-de-itens.digital"; antes=$(digital "$JOGO")
-  for m in ${*:-$MOMENTOS}; do rm -f -- "$Q/itens/$m.conta"; echo "$antes" > "$Q/equipe-de-itens-$m.digital"; EET_VAGAS=2 PRAZO=${PRAZO_ITENS:-4800} r "equipe-de-itens-$m" python3 $F/equipe_de_itens.py "$JOGO" --momentos "$m" --guardar "$Q/itens/$m.conta" & done; wait
-  r equipe-de-itens python3 $F/equipe_de_itens.py --juntar $(printf "$Q/itens/%s.conta " $MOMENTOS); digital "$JOGO" > "$Q/equipe-de-itens.digital"; cat "$Q/equipe-de-itens.txt"
+  if [ "${1:-}" = gemea ]; then [ -n "${2:-}" ] || exit 2
+    com_luth "$JOGO" || { echo "este jogo nao tem o mod do Luth: a conta se faz nele mesmo"; exit 2; }
+    onde=$(medido "$2") || { echo "equipe-de-itens: $onde"; exit 1; }
+    if [ -n "${3:-}" ]; then ls "$3"/equipe-de-itens*.digital > /dev/null 2>&1 || { echo "sem resultados em $3"; exit 2; }
+      rm -f -- "$Q"/equipe-de-itens.* "$Q"/equipe-de-itens-*; cp -- "$3"/equipe-de-itens* "$Q"/; fi
+    readlink -f "$onde" > "$Q/equipe-de-itens.gemea"; pesadas_faltam && exit 1; exit 0; fi
+  onde=$(medido) || { echo "equipe-de-itens: $onde"; exit 1; }
+  mkdir -p "$Q/itens"; rm -f -- "$Q/equipe-de-itens.saida" "$Q/equipe-de-itens.digital"; antes=$(digital "$onde")
+  for m in ${*:-$MOMENTOS}; do rm -f -- "$Q/itens/$m.conta"; echo "$antes" > "$Q/equipe-de-itens-$m.digital"; EET_VAGAS=2 PRAZO=${PRAZO_ITENS:-4800} r "equipe-de-itens-$m" python3 $F/equipe_de_itens.py "$onde" --momentos "$m" --guardar "$Q/itens/$m.conta" & done; wait
+  r equipe-de-itens python3 $F/equipe_de_itens.py --juntar $(printf "$Q/itens/%s.conta " $MOMENTOS); digital "$onde" > "$Q/equipe-de-itens.digital"; cat "$Q/equipe-de-itens.txt"
   pesadas_faltam && ruim=1 ;;  # momento guardado de outra montagem, ou instalacao no meio da conta
-*) sed -n 2,8p "$0"; exit 2 ;;
+*) sed -n 2,9p "$0"; exit 2 ;;
 esac
 exit $ruim
 exit

@@ -18,7 +18,8 @@ PROJETO = Path(__file__).resolve().parent.parent
 RACAS = {"h", "d", "e", "g", "he", "hl", "ho"}
 ORIGINAIS = {"BG1": "Baldur's Gate Enhanced Edition", "BG2": "Baldur's Gate II Enhanced Edition", "IWD1": "Icewind Dale Enhanced Edition", "IWD2": "Icewind Dale 2"}
 FORA = {"RESERVE": "linha vazia da tabela", "OHTYR_OLD": "sobra do original, trocada por OHTYR", "FAKIE": "sobra do original",
-        "LATHANDER_X": "copia do LATHANDER, que ja esta na lista", "GRIZZLY_BEAR": "forma de urso do druida, nao e kit de escolher"}
+        "LATHANDER_X": "copia do LATHANDER, que ja esta na lista", "GRIZZLY_BEAR": "forma de urso do druida, nao e kit de escolher",
+        "UVMONT": "kit pessoal do Montaron (2730), de uma pessoa so: fora da criacao de proposito"}
 # nome na KITLIST do IWD2: o do jogo
 IWD2 = {"CLERIC_ILMATER": "OHILMATER", "CLERIC_LATHANDER": "LATHANDER", "CLERIC_SELUNE": "OHSELUNE", "CLERIC_HELM": "HELM", "CLERIC_OGHMA": "OHOGHMA",
         "CLERIC_TEMPUS": "OHTEMPUS", "CLERIC_BANE": "OHBANE", "CLERIC_GODMASK": "OHMASK", "CLERIC_TALOS": "TALOS", "MONK_OLD_ORDER": "OLD_ORDER",
