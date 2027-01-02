@@ -74,7 +74,19 @@ def test_cada_caso_grava_os_blocos_que_a_tabela_espera():
         assert ate - de < 4  # o jogo so guarda quatro gravacoes rapidas
 
 
-def test_gravacao_recusada_na_chegada_nao_e_falta_de_prova_se_a_seguinte_saiu():
-    saida, linhas = b.julgar(CERTO | {123: None})
-    assert saida == 0 and any(x.startswith("123") and "recusou" in x for x in linhas)
-    assert b.julgar(CERTO | {123: None, 124: None})[0] == 2
+def test_gravacao_recusada_no_plano_vale_a_outra_da_mesma_visita():
+    for falta, outra in b.OUTRA.items():
+        saida, linhas = b.julgar(CERTO | {falta: None})
+        assert saida == 0 and any(x.startswith(str(falta)) and "recusou" in x for x in linhas)
+        assert b.julgar(CERTO | {falta: None, outra: None})[0] == 2
+        assert b.ESPERA[falta][2] and b.ESPERA[outra][2]  # so dentro do Plano
+    assert b.julgar(CERTO | {104: None, 112: (1, 1, "AR5500")})[0] == 1  # a outra gravou fora do Plano: nao levou
+
+
+def test_save_de_tentativa_anterior_nao_vira_resultado(tmp_path, monkeypatch):
+    """02/01/2027: sem o 104 o no-plano nem comecou, e a prova mostrou os blocos 121 a 123 de outra rodada"""
+    velho = tmp_path / "no-plano/s/000000001-velho"
+    velho.mkdir(parents=True)
+    monkeypatch.setattr(b.i.pe, "do_bloco", lambda pasta, n: None)
+    monkeypatch.setattr(b.p, "rodar", lambda *a, **k: {"dar": []})
+    assert b.main([str(tmp_path), str(tmp_path), "--base", str(tmp_path)]) == 2 and not velho.exists()

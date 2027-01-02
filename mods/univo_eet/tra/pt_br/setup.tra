@@ -754,7 +754,7 @@ Desvantagens:
 @1510 = ~O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe~
 @1511 = ~O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn~
 @1512 = ~Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe~
-@1513 = ~Tabelas do Livro do Jogador: classe de armadura, furtividade do patrulheiro e magias da Sabedoria~
+@1513 = ~Tabelas do Livro do Jogador: classe de armadura, furtividade do mateiro e magias da Sabedoria~
 @1514 = ~O machado de duas mãos comum passa a ser um só~
 @1515 = ~O que a equipe ganha em Icewind Dale volta com ela~
 @1516 = ~Um diário de cada jogo da saga para colecionar~
@@ -1019,9 +1019,12 @@ Quem já foi exposta numa jaula aprendeu a não se deixar prender de novo. Duran
 @1714 = ~Kuldahar! Três dias, e dá para ver o grande carvalho bem antes de chegar. Eu só preciso me lembrar de não mirar nele.~
 @1715 = ~Claro, claro. Estarei bem aqui. Ou ali. Perto da nave, de qualquer modo. É grande, não tem como errar.~
 @1716 = ~Prontos para subir? A nave está. Eu acho que também estou. Para onde?~
-@1750 = ~O item do Norte comprado some das outras lojas, a queda do paladino e do patrulheiro segue a regra do livro, e o diário da saga abre também na interface clássica~
+@1750 = ~O item do Norte comprado some das outras lojas, a queda do paladino e do mateiro segue a regra do livro, e o diário da saga abre também na interface clássica~
+@1752 = ~Armas à venda para maça, clava, espada bastarda, espada curta e katana, nos jogos em que elas ficavam para trás~
 @1754 = ~Quem entra na equipe já no nível recebe os poderes do próprio kit: o monge, o Passo abundante; o da Lua Negra, o Manto de sombra; o conjurador, a Transposição~
 @1755 = ~O Trono de Ferro volta a ter os seis acólitos de Sarevok do jogo original, e não oito~
+@1756 = ~Conversas: todo caminho que leva à mesma notícia anota o diário e marca a missão~
+@1757 = ~Equipe: quem sai e volta não ganha de novo os usos dos poderes da classe~
 @1702 = ~Queimadura Solar
 (Evocação)
 

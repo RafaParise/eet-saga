@@ -90,7 +90,12 @@ def main(argv=None):
     if a.gerar_depois:
         a.gerar_depois.write_text(baf(faltam(["unicos2.baf"]), freio=False), encoding="utf-8")
     if a.conferir:
-        fora = [x[0] for x in faltam(["unicos2.baf", "bestas_unicas.baf", "vender_o_resto.baf"])]
+        from armas_fracas import do_mod  # P309, 2930: as comuns sao de tipo, pode haver mais de uma no mundo; as de um exemplar so tem a trava no roteiro da loja
+        comuns, unicas = do_mod()
+        daqui = {(s, i) for s, v in comuns.items() for i in v} | {(s, i) for v in unicas.values() for s, i, _ in v}
+        daqui |= {("60sheemi", "z0club98"), ("ldd_nym", "sw1id51")}  # a prateleira de origem no Icewind Dale: a clava e de tipo; o Dever Solene de la entra na conta do UVJ176
+        # so a prateleira do 2930 esta dispensada: o mesmo item em outra loja, sem trava, continua a reprovar
+        fora = [x[0] for x in faltam(["unicos2.baf", "bestas_unicas.baf", "vender_o_resto.baf"]) if any((s, i) not in daqui for s, v in x[2].items() for i in v)]
         print("sem trava:", ", ".join(fora) or "nenhum")
         return int(bool(fora))
     return 0

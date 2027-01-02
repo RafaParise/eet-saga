@@ -561,8 +561,11 @@ Ainda sem lugar nas seções acima.
 - P427 🔨 Legendas em português traduzidas para todas as falas desses pacotes do Desperados
 - P428 💬 Depois de implementado, testado e de o Rafael testar: excluir o Desperados da Steam para liberar espaço
 - P429 🧪 Personagens prontos da tela de importar (os seis dele) com o modelo e a aparência novos, de olhos brilhando, e com a biografia já configurada: nunca mais copiar e colar a biografia, nem na criação nem depois que a partida começa, em nenhum dos jogos (Icewind Dale inclusive)
+- Componente 2930: Armas à venda para maça, clava, espada bastarda, espada curta e katana, nos jogos em que elas ficavam para trás
 - Componente 2940: Quem entra na equipe já no nível recebe os poderes do próprio kit: o monge, o Passo abundante; o da Lua Negra, o Manto de sombra; o conjurador, a Transposição
 - Componente 2950: O Trono de Ferro volta a ter os seis acólitos de Sarevok do jogo original, e não oito
+- Componente 2960: Conversas: todo caminho que leva à mesma notícia anota o diário e marca a missão
+- Componente 2970: Equipe: quem sai e volta não ganha de novo os usos dos poderes da classe
 
 # Por dentro do projeto
 
@@ -577,9 +580,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 429 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 249 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 252 componentes, um a um |
 
-Em números: 1439 programas em Python e 4512 testes automáticos.
+Em números: 1452 programas em Python e 4591 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -69,7 +69,7 @@ DEFINE_ACTION_MACRO uv_cima_queda BEGIN
   COPY_EXISTING ~ui.menu~ ~override~
     COUNT_REGEXP_INSTANCES ~'Queda do Titulo', [01]},~ uv_n
     PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~por_cima: ui.menu com %uv_n% linhas da queda do titulo, esperava 1~ END
-    SET uv_a = INDEX_BUFFER(~{'Queda do Paladino e do Patrulheiro'~)
+    SET uv_a = INDEX_BUFFER(~{'Queda do Paladino e do \(Patrulheiro\|Mateiro\)'~)
     SET uv_f = INDEX_BUFFER(~'Queda do Titulo', [01]},~)
     SET uv_q = INDEX_BUFFER(~[%WNL%]~ uv_a)
     PATCH_IF uv_a < 0 OR uv_f < uv_a OR uv_q < uv_f BEGIN PATCH_FAIL ~por_cima: a linha da queda do titulo mudou de forma~ END

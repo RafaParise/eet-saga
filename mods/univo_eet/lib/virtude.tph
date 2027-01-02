@@ -81,11 +81,11 @@ IF !Global("UVVIRTD","GLOBAL",1) Global("UVVIRT0","GLOBAL",1) %uv_quando% Alignm
   END
 END
 OUTER_SET uv_cai1 = RESOLVE_STR_REF(~Você não é mais bom e ordeiro. O título de paladino se perdeu até que seus atos o tragam de volta.~)
-OUTER_SET uv_cai2 = RESOLVE_STR_REF(~Você não é mais bom. O título de patrulheiro se perdeu até que seus atos o tragam de volta.~)
+OUTER_SET uv_cai2 = RESOLVE_STR_REF(~Você não é mais bom. O título de mateiro se perdeu até que seus atos o tragam de volta.~)
 OUTER_SET uv_volta1 = RESOLVE_STR_REF(~Seus atos trouxeram de volta o título de paladino.~)
-OUTER_SET uv_volta2 = RESOLVE_STR_REF(~Seus atos trouxeram de volta o título de patrulheiro.~)
+OUTER_SET uv_volta2 = RESOLVE_STR_REF(~Seus atos trouxeram de volta o título de mateiro.~)
 OUTER_SET uv_espera1 = RESOLVE_STR_REF(~O título de paladino foi perdoado, mas só volta quando a sua experiência pagar o nível atual na tabela dele. Subir de nível antes disso aumenta a espera.~)
-OUTER_SET uv_espera2 = RESOLVE_STR_REF(~O título de patrulheiro foi perdoado, mas só volta quando a sua experiência pagar o nível atual na tabela dele. Subir de nível antes disso aumenta a espera.~)
+OUTER_SET uv_espera2 = RESOLVE_STR_REF(~O título de mateiro foi perdoado, mas só volta quando a sua experiência pagar o nível atual na tabela dele. Subir de nível antes disso aumenta a espera.~)
 OUTER_SET uv_perde = RESOLVE_STR_REF(~Quem perde o título segue como guerreiro do mesmo nível: a experiência que passava da de um guerreiro desse nível se perdeu.~)
 OUTER_SPRINT uv_baf ~%uv_baf%
 IF GlobalGT("UVVIRTX","GLOBAL",0) THEN RESPONSE #100 DisplayStringNoName(Player1,%uv_perde%) SetGlobal("UVVIRTX","GLOBAL",0) Continue() END~
@@ -136,7 +136,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~ui.menu~ BEGIN
     PATCH_IF uv_ja = 0 BEGIN
       REPLACE_TEXTUALLY ~ui2Todas = {~ ~ui2Todas = {
 	{'Alinhamento Pelos Atos', 'O que o seu personagem diz e faz muda o alinhamento dele.\n\nDesligada: a virtude continua contada, mas o alinhamento não muda mais. O que já mudou fica.', -555, 0, 0, 0, 'Univo Fala', 'Alinhamento Pelos Atos', 1},
-	{'Queda do Paladino e do Patrulheiro', 'O paladino que deixa de ser leal e bom, e o patrulheiro que deixa de ser bom, perdem o título e os poderes dele até voltarem ao bem. Enquanto isso seguem como guerreiros: ficam no mesmo nível, com a experiência ajustada à de um guerreiro daquele nível, sobem pela tabela do guerreiro e usam os itens que o kit proibia.\n\nO título volta quando a experiência já paga o nível pela tabela do próprio título. Desligada: o alinhamento muda, mas o título fica.', -556, 0, 0, 0, 'Univo Fala', 'Queda do Titulo', 1},~
+	{'Queda do Paladino e do Mateiro', 'O paladino que deixa de ser leal e bom, e o mateiro que deixa de ser bom, perdem o título e os poderes dele até voltarem ao bem. Enquanto isso seguem como guerreiros: ficam no mesmo nível, com a experiência ajustada à de um guerreiro daquele nível, sobem pela tabela do guerreiro e usam os itens que o kit proibia.\n\nO título volta quando a experiência já paga o nível pela tabela do próprio título. Desligada: o alinhamento muda, mas o título fica.', -556, 0, 0, 0, 'Univo Fala', 'Queda do Titulo', 1},~
     END
   BUT_ONLY
 END

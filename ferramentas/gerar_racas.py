@@ -71,6 +71,15 @@ def natos(nome):
     return sorted([m for m, _, _ in NATOS.get(nome, ())] + ([NATURAL[nome][0] + "S"] if nome in NATURAL else []) + pr.ao_nascer(nome))
 
 
+def natos_ate(nome, nivel):
+    """os poderes prontos na ficha de quem chegou a este nivel: o ogro mago ganha um por nivel ate o 5, e os botoes de raca um uso no 9 e no 17"""
+    sobe = [m for n, ps in PODERES.items() if 1 < n <= nivel for m, _, _ in ps] if nome == "ogro mago" else []
+    base = list(natos(nome))
+    for x in pr.ao_nascer(nome):
+        base.remove(x)
+    return sorted(base + sobe + pr.ate(nome, nivel))
+
+
 def dados():
     return json.loads(DADOS.read_text(encoding="utf-8"))["racas"]
 

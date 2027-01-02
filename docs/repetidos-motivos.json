@@ -45,6 +45,10 @@
   {
    "padrao": "^(sr_|uvs_)",
    "motivo": "o nome é o registro da sub-raça: o roteiro a põe, e a troca de sub-raça a tira, pelo nome; desde o P390 o arquivo só leva o ícone e a marca"
+  },
+  {
+   "padrao": "^uvu[ad]\\d{3}$",
+   "motivo": "marca por nível do componente 2970: cada uma barra só a si mesma, para o uso de um nível não calar o do outro"
   }
  ],
  "grupos": {

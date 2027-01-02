@@ -1,0 +1,60 @@
+IF
+  Global("UVP309_746","GLOBAL",0)
+  Global("UVNORTE1","GLOBAL",1)
+  GlobalLT("UVJ746","GLOBAL",98)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_746","GLOBAL",1)
+    AddStoreItem("ulgoth","uvj746",1,1)
+    Continue()
+END
+
+IF
+  Global("UVP309_746","GLOBAL",1)
+  GlobalLT("UVJ746","GLOBAL",11)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ746","GLOBAL",11)
+    Continue()
+END
+
+IF
+  Global("UVP309_746","GLOBAL",1)
+  GlobalGT("UVJ746","GLOBAL",97)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_746","GLOBAL",2)
+    RemoveStoreItem("ulgoth","uvj746",1)
+    Continue()
+END
+
+IF
+  Global("UVP309_175","GLOBAL",0)
+  Global("UVNORTE1","GLOBAL",1)
+  GlobalLT("UVJ175","GLOBAL",98)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_175","GLOBAL",1)
+    AddStoreItem("ulgoth","uvj175",1,1)
+    Continue()
+END
+
+IF
+  Global("UVP309_175","GLOBAL",1)
+  GlobalLT("UVJ175","GLOBAL",11)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ175","GLOBAL",11)
+    Continue()
+END
+
+IF
+  Global("UVP309_175","GLOBAL",1)
+  GlobalGT("UVJ175","GLOBAL",97)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_175","GLOBAL",2)
+    RemoveStoreItem("ulgoth","uvj175",1)
+    Continue()
+END
+

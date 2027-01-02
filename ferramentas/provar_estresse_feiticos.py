@@ -375,6 +375,11 @@ def outra_ficha(a, b, luta=False, janela=(0, 0)):
     golpe = [e for e in b["efeitos"] if luta and e[3] in (0, 0x1000) and e not in a["efeitos"]]
     horas = {e[4:] for e in golpe}  # o som (ou outro disparo) do fim do golpe novo chega com ele, marcado para a mesma hora
     golpe += [e for e in b["efeitos"] if e[0] in UMA_VEZ and e[3] == 7 and e[4:] in horas and e not in a["efeitos"]]
+    if luta:  # a Flecha Acida deixa um dano marcado para cada rodada, cada um com a sua hora: vale o feitico, se ele chegou agora com efeito de prazo (guerra, 02/01/2027)
+        novos = {e[5] for e in golpe if e[3] in (0, 0x1000) and e[5]} - {e[5] for e in a["efeitos"]}
+        golpe += [e for e in b["efeitos"] if e[0] == 12 and e[3] == 7 and e[5] in novos and e not in golpe]
+        # a barreira de tempo 1 entra na ficha quando a condicao vale e sai quando deixa de valer; o motor refaz a pergunta a cada magia (provar_barreira_gravada.py, 02/01/2027)
+        a, b = ({**f, "efeitos": [e for e in f["efeitos"] if not (e[0] in (318, 324) and e[3] == 1)]} for f in (a, b))
     tem = lambda f: collections.Counter(e[:4] + e[5:] for e in f["efeitos"])  # noqa: E731
     # o que dispara uma vez so, marcado para o fim do feitico (modo 7), dispara e sai; janela: (hora de gravar, hora de reler). Outro efeito desse modo teria de ficar
     tocou = collections.Counter(e[:4] + e[5:] for e in a["efeitos"] if e[0] in UMA_VEZ and e[3] == 7 and janela[0] * BATIDAS < e[4] <= (janela[1] + 1) * BATIDAS)

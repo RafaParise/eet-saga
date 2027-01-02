@@ -14,6 +14,7 @@ mkdir -p "$Q"; rm -f "$Q"/*.saida
 echo "$(date +%T) copia de seguranca"; cp -a --reflink=always "$C" "$C-antes" || exit 2
 antes=$(grep -c '^~' "$C/WeiDU.log")
 cp "$M/univo_eet.tp2" "$C/univo_eet/" && cp "$M/tra/pt_br/setup.tra" "$C/univo_eet/tra/pt_br/" || exit 2
+cp -r --update=none "$M/lib/." "$C/univo_eet/lib/" || exit 2   # o que a copia nunca teve: roteiro .baf e lib chamada por outra lib nao aparecem no tp2 (02/01/2027, o 2930 parou por isso)
 for n in "$@"; do for l in $(sed -n "/^BEGIN .*DESIGNATED $n /,/^BEGIN /p" "$M/univo_eet.tp2" | sed '1!{/^BEGIN /d}' | grep -oE '^INCLUDE ~univo_eet/lib/[^~]+' | sed 's/.*lib.//'); do cp "$M/lib/$l" "$C/univo_eet/lib/" || exit 2; done; done
 python3 "$E/grafia_override.py" "$C" --desfazer | tail -1
 for n in "$@"; do

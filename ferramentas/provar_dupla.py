@@ -80,6 +80,13 @@ end
 """
 
 
+def com_a_xp_do_humano(casos):
+    """os casos com a XP que a ficha tem de guardar para o nivel ver a da lista: o humano sobe com 110% (2460). Sem isto 230001 valiam 253001 e a pessoa passava do
+    nivel esperado (02/01/2027)"""
+    import provar_classes as pc  # aqui dentro: ela le este arquivo ao carregar
+    return tuple((*q[:4], pc.a_dar(q[4]), pc.a_dar(q[5]), q[6]) for q in casos)
+
+
 def caso(ficha, classe, marca, kit, niveis, xp):
     b = bytearray(dupla(ficha, marca, xp))
     struct.pack_into("<I", b, 0x244, kit)
@@ -154,7 +161,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.sem_kit:
         global CASOS
-        CASOS, a.conversor = CASOS_SEM_KIT, True
+        import provar_classes as pc
+        pc.PCT_XP = pc.pct_xp(pc.Leitor(a.copia.resolve()).ler("uvhumano", "spl"))
+        CASOS, a.conversor = com_a_xp_do_humano(CASOS_SEM_KIT), True
     if not a.so_comparar:
         if not a.copia.resolve().name.startswith("_prova"):
             sys.exit("so roda numa copia chamada _prova-*: mexe no override")

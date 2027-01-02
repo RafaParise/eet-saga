@@ -14,7 +14,7 @@ Regra: a classe de base fica. Quem já tem poder só dele desde o original receb
 | Elowen | **Guia dos Espíritos** | Filha de Silvanus; Filha do Pai Carvalho | A vida dela é chamar, perder e reencontrar os espíritos. | "Comungavam com os espíritos da natureza" |
 | Valkyrja | **Filha da Rocha** | Sombra de Callarduran; Sombra do Mestre da Pedra | O texto já diz. | "a rocha passou a tratá-la como filha" |
 | Astrid | **Vigilante de Helm** | Punho de Helm; Vigília de Helm | Escolha do Rafael em 01/01/2027. É como o jogo chama esse clero (fala 287627), e não repete o nome de um poder do Sacerdote de Helm. | "disse uma só palavra: 'Vigilância.'" |
-| Kaira | **Voz sem Som** | Taça de Yondalla; Feiticeira da Fonte Quieta | Feiticeira ghostwise: fala sem abrir a boca. | "de mente a mente" |
+| Kaira | **Voz sem Som** | Taça de Yondalla; Feiticeira de Luiren | Feiticeira ghostwise: fala sem abrir a boca. | "de mente a mente" |
 | Bodil | **Fúria Vermelha** | A que Fica de Pé; Fúria Hornraven | Pele, sangue e ofício. A segunda é a frase do próprio Gruumsh sobre ela. | "continua de pé"; "pele vermelha" |
 
 O toque dos seis são os poderes do P370 e o feitiço do P378.
@@ -23,7 +23,7 @@ O toque dos seis são os poderes do P370 e o feitiço do P378.
 
 | Quem | Hoje | Título | Outra opção | Toque | De onde vem | Fonte |
 |---|---|---|---|---|---|---|
-| Montaron | guerreiro e ladrão | **Assassino** |  | Guerreiro e Assassino: +1 para acertar e no dano, e Envenenar Arma 1 vez por dia (mais usos com o nível de ladrão). Segue com os 25 pontos por nível de guerreiro e ladrão: o motor ignora os 15 do kit na multiclasse, e o Rafael escolheu ficar assim em 31/12/2026 | pedido do Rafael; o Artisan's Kitpack já fez o mesmo em 2019. Sem "Zhentarim", pelo mesmo segredo do Xzar. Único que muda de verdade. Precisa de conta antes: o Assassino ganha +1 para acertar e no dano, e veneno. | fala 210171; [Assassin](https://regalgoblins.com/2erules/CTH/DD05808.htm) |
+| Montaron | guerreiro e ladrão (Assassino) | **Assassino** |  | Guerreiro e Assassino: +1 para acertar e no dano, e Envenenar Arma 1 vez por dia (mais usos com o nível de ladrão). Segue com os 25 pontos por nível de guerreiro e ladrão: o motor ignora os 15 do kit na multiclasse, e o Rafael escolheu ficar assim em 31/12/2026 | pedido do Rafael; o Artisan's Kitpack já fez o mesmo em 2019. Sem "Zhentarim", pelo mesmo segredo do Xzar. Único que muda de verdade. Precisa de conta antes: o Assassino ganha +1 para acertar e no dano, e veneno. | fala 210171; [Assassin](https://regalgoblins.com/2erules/CTH/DD05808.htm) |
 
 ## Título e um toque novo
 

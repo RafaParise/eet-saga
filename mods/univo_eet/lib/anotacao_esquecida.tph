@@ -1,0 +1,306 @@
+// anotacao_esquecida.tph (2960) - P82, 02/01/2027: dois caminhos da conversa chegam ao mesmo ponto, e um deles esquece de anotar o diario ou de marcar a missao.
+// Cada linha foi lida com a resposta irma ao lado (docs/RESPOSTAS-GEMEAS.md). So ACRESCENTA a acao que a irma ja tem: fala, resposta, recompensa e destino ficam como estao.
+// A resposta se acha pelo texto (numero fixo do EET) dentro da fala, e nao pela posicao, que outro mod pode deslocar. Duas vezes da no mesmo. Confere: respostas_gemeas.py JOGO
+// conversa, fala, texto da resposta, o que prova que a acao ja esta la => acao
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_anota BEGIN
+  ~djoril~,   17, 280095, ~Know_Sacrifices~ => ~SetGlobal("Know_Sacrifices","GLOBAL",1) AddJournalEntry(274135,QUEST)~  // sem a marca, uma pergunta do DFROSTBI nunca aparece
+  ~dvalesti~,  8, 283264, 274089 => ~AddJournalEntry(274089,QUEST)~
+  ~dkerish~,   2, 280188, 273921 => ~AddJournalEntry(273921,QUEST)~
+  ~dkerish~,   3, 280188, 273921 => ~AddJournalEntry(273921,QUEST)~
+  ~dbeorn~,    0, 277589, 273973 => ~AddJournalEntry(273973,QUEST)~
+  ~dbeorn~,   13, 277626, 273974 => ~AddJournalEntry(273974,QUEST)~
+  ~dbeorn~,   15, 277630, 273974 => ~AddJournalEntry(273974,QUEST)~
+  ~demmrch~,   8, 278425, 274186 => ~AddJournalEntry(274186,QUEST)~
+  ~dfengla~,   5, 278646, 274159 => ~AddJournalEntry(274159,QUEST)~
+  ~dnorl~,     3, 281320, 274216 => ~AddJournalEntry(274216,QUEST)~
+  ~droald~,   17, 282252, 273996 => ~AddJournalEntry(273996,QUEST)~
+  ~dsoth~,     1, 282551, 273981 => ~AddJournalEntry(273981,QUEST)~
+  ~dvera~,     1, 283284, 274106 => ~AddJournalEntry(274106,QUEST)~
+  ~dgareth~,   1, 278756, 274122 => ~AddJournalEntry(274122,QUEST)~
+  // o contrato entregue na segunda visita pagava, e a missao ficava aberta no diario para sempre
+  ~dgaspar~,  11, 278840, 274024 => ~EraseJournalEntry(274017) EraseJournalEntry(274022) EraseJournalEntry(274023) EraseJournalEntry(274025) AddJournalEntry(274024,QUEST_DONE)~
+  ~dgaspar~,  12, 278840, 274024 => ~EraseJournalEntry(274017) EraseJournalEntry(274022) EraseJournalEntry(274023) EraseJournalEntry(274025) AddJournalEntry(274024,QUEST_DONE)~
+  ~dgaspar~,  14, 278840, 274024 => ~EraseJournalEntry(274017) EraseJournalEntry(274022) EraseJournalEntry(274023) EraseJournalEntry(274025) AddJournalEntry(274024,QUEST_DONE)~
+  ~dgaspar~,  16, 278840, 274024 => ~EraseJournalEntry(274017) EraseJournalEntry(274022) EraseJournalEntry(274023) EraseJournalEntry(274025) AddJournalEntry(274024,QUEST_DONE)~
+  ~dsaablic~, 11, 282315, ~Saablic_Known~ => ~SetGlobal("Saablic_Known","GLOBAL",1)~
+  ~dcallian~, 11, 277686, ~Know_Calliana~ => ~SetGlobal("Know_Calliana","GLOBAL",1)~
+  // Encontrocomercial: quem recusava os genios e depois aceitava pela resposta direta ficava sem o trabalho marcado, e a mercadora nunca pagava
+  ~trhmer01~, 30,  43315, ~busyajob~ => ~SetGlobal("busyajob","GLOBAL",1)~
+  // Icewind Dale 2 e Dragonspear (docs/RESPOSTAS-GEMEAS-IWD2-SOD.md) e o Davin. Texto negativo = posicao (-1 e a primeira): resposta sem texto, ou cujo numero muda a cada montagem
+  ~10firtha~, 6, 286361, 284673 => ~AddJournalEntry(284673,QUEST)~
+  ~10firtha~, 7, 286361, 284673 => ~AddJournalEntry(284673,QUEST)~
+  ~10firtha~, 8, 286361, 284673 => ~AddJournalEntry(284673,QUEST)~
+  ~11phaen~, 0, 288105, 284477 => ~AddJournalEntry(284477,QUEST)~
+  ~11valin~, 1, 288359, 284707 => ~AddXP2DA("IW2EX1E") DisplayStringNoNameDlg(LastTalkedToBy,288360) AddJournalEntry(284707,QUEST)~
+  ~11valin~, 1, 288361, 284707 => ~AddXP2DA("IW2EX1E") DisplayStringNoNameDlg(LastTalkedToBy,288360) AddJournalEntry(284707,QUEST)~
+  ~12olap~, 1, 288998, 284639 => ~AddJournalEntry(284639,QUEST)~
+  ~21gaernt~, 4, 265819, 284472 => ~AddJournalEntry(284472,QUEST)~
+  ~21gaernt~, 4, 289743, 284473 => ~AddJournalEntry(284473,QUEST)~
+  ~40ilium~, 33, 287787, 284487 => ~AddJournalEntry(284487,QUEST)~
+  ~51dragu~, 5, 292118, 284955 => ~AddJournalEntry(284955,QUEST)~
+  ~60katchm~, 9, 293777, 285037 => ~AddJournalEntry(285037,QUEST)~
+  ~60katchm~, 10, 293777, 285037 => ~AddJournalEntry(285037,QUEST)~
+  ~63newced~, 35, 266187, 285175 => ~AddJournalEntry(285175,QUEST)~
+  ~63newced~, 35, 295571, 285175 => ~AddJournalEntry(285175,QUEST)~
+  ~63newced~, 35, 295572, 285175 => ~AddJournalEntry(285175,QUEST)~
+  ~63newkav~, 1, 295763, 285186 => ~AddJournalEntry(285186,QUEST)~
+  ~63newkav~, 2, 295763, 285186 => ~AddJournalEntry(285186,QUEST)~
+  ~63newkav~, 3, 295763, 285186 => ~AddJournalEntry(285186,QUEST)~
+  ~63newkav~, 4, 295763, 285186 => ~AddJournalEntry(285186,QUEST)~
+  ~63newkav~, 38, 295763, 285186 => ~AddJournalEntry(285186,QUEST)~
+  ~63newxav~, 18, 295837, 284576 => ~AddJournalEntry(284576,QUEST)~
+  ~63newzam~, 14, 295957, 285169 => ~AddJournalEntry(285169,QUEST_DONE)~
+  ~63vylu~, 0, 296296, 285210 => ~AddJournalEntry(285210,QUEST)~
+  ~63vylu~, 2, ~-1~, 285210 => ~AddJournalEntry(285210,QUEST)~
+  ~64gobap1~, 5, 296382, 284595 => ~AddJournalEntry(284595,QUEST)~
+  ~64gobap1~, 11, 296382, 284595 => ~AddJournalEntry(284595,QUEST)~
+  ~bddaran~, 32, 263607, 264404 => ~AddJournalEntry(264404,QUEST)~
+  ~bddeep~, 38, 263666, 264413 => ~AddJournalEntry(264413,QUEST)~
+  ~bddeep~, 38, 263668, 264414 => ~AddJournalEntry(264414,QUEST)~
+  ~bdmadele~, 5, 264049, 264983 => ~AddJournalEntry(264983,QUEST)~
+  ~10reig~, 6, 286944, 284677 => ~AddJournalEntry(284677,QUEST)~
+  ~11veira~, 0, 288420, ~Veira_Turned~ => ~SetGlobal("Know_Veira","GLOBAL",1) SetGlobal("Veira_Turned","GLOBAL",1) SetGlobal("Veira_Quest","GLOBAL",2)~
+  ~12niles~, 0, 288880, ~Niles_Quest~ => ~SetGlobal("Niles_Quest","GLOBAL",1)~
+  ~20newemm~, 4, 289414, 284752 => ~AddJournalEntry(284752,QUEST_DONE)~
+  ~20newemm~, 4, 289414, 284753 => ~AddJournalEntry(284753,QUEST_DONE)~
+  // Krunbar: dizia receber as bracadeiras e elas ficavam com o grupo; a experiencia e o premio se repetiam a cada conversa; a acao nova entra antes da que ja estava, por isso tomar vem por ultimo
+  ~30gobkru~, 23, 289949, 284790 => ~DestroyItem("z0bractb") CreateItem("z3gentb",1,1,0) EraseJournalEntry(284782) EraseJournalEntry(284783) EraseJournalEntry(284784) EraseJournalEntry(284786) EraseJournalEntry(284787) AddJournalEntry(284790,QUEST)~
+  ~30gobkru~, 23, 289949, ~TakePartyItem~ => ~TakePartyItem("z0bractb")~
+  ~30gobkru~, 33, 249895, 284790 => ~EraseJournalEntry(284782) EraseJournalEntry(284783) EraseJournalEntry(284784) EraseJournalEntry(284786) EraseJournalEntry(284787) AddJournalEntry(284790,QUEST)~
+  ~53imphra~, 6, 292722, 284994 => ~AddJournalEntry(284994,QUEST)~
+  ~53imphra~, 18, 292722, 284994 => ~AddJournalEntry(284994,QUEST)~
+  ~53malavo~, 38, 292877, 285002 => ~EraseJournalEntry(284999) EraseJournalEntry(285000) EraseJournalEntry(285001) AddJournalEntry(285002,QUEST_DONE)~
+  ~63glabs1~, 11, 265819, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 11, 266187, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 11, 295448, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 11, 295449, 285151 => ~AddXP2DA("IW2EX14E") DisplayStringNoNameDlg(LastTalkedToBy,295450) AddJournalEntry(285151,QUEST)~
+  ~63glabs1~, 15, 265819, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 15, 266187, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 15, 295448, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 15, 295449, 285151 => ~AddXP2DA("IW2EX14E") DisplayStringNoNameDlg(LastTalkedToBy,295450) AddJournalEntry(285151,QUEST)~
+  ~63glabs1~, 17, 265819, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 17, 266187, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 17, 295448, 285150 => ~AddJournalEntry(285150,QUEST)~
+  ~63glabs1~, 17, 295449, 285151 => ~AddXP2DA("IW2EX14E") DisplayStringNoNameDlg(LastTalkedToBy,295450) AddJournalEntry(285151,QUEST)~
+  ~63vese~, 13, 229789, 285215 => ~AddJournalEntry(285215,QUEST)~
+  ~63vese~, 25, 229789, 285215 => ~AddJournalEntry(285215,QUEST)~
+  ~63vese~, 26, 229789, 285215 => ~AddJournalEntry(285215,QUEST)~
+  ~63vese~, 24, 296172, ~SH_Know_Vese~ => ~SetGlobal("SH_Know_Vese","GLOBAL",1)~
+  ~63vese~, 46, 296176, 285189 => ~AddXP2DA("IW2EX14E") DisplayStringNoNameDlg(LastTalkedToBy,296177) AddJournalEntry(285189,QUEST)~
+  ~63vese~, 48, 296273, 285220 => ~EraseJournalEntry(285215) EraseJournalEntry(285216) EraseJournalEntry(285217) EraseJournalEntry(285218) EraseJournalEntry(285219) AddJournalEntry(285220,QUEST_DONE)~
+  ~64orrick~, 2, 296452, 284540 => ~AddJournalEntry(284540,QUEST)~
+  ~64orrick~, 6, 296452, 284540 => ~AddJournalEntry(284540,QUEST)~
+  ~64orrick~, 52, 296452, 284540 => ~AddJournalEntry(284540,QUEST)~
+  ~64orrick~, 58, 296452, 284540 => ~AddJournalEntry(284540,QUEST)~
+  ~64orrick~, 16, 296480, 284542 => ~AddJournalEntry(284542,QUEST)~
+  ~64orrick~, 18, 296480, 284542 => ~AddJournalEntry(284542,QUEST)~
+  ~bdsafana~, 67, ~-1~, 259700 => ~AddJournalEntry(259700,INFO)~
+  ~bdsafana~, 69, ~-1~, 259700 => ~AddJournalEntry(259700,INFO)~
+  ~bdsafana~, 71, ~-1~, 259700 => ~AddJournalEntry(259700,INFO)~
+  ~ddavin~, 21, 278022, 274152 => ~EraseJournalEntry(274151) EraseJournalEntry(274153) EraseJournalEntry(274154) EraseJournalEntry(274155) EraseJournalEntry(274156) AddJournalEntry(274152,QUEST_DONE)~
+END
+// mesma fala e mesmo texto em varias respostas: so a que tem isto na condicao ou na acao
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_so_se BEGIN
+  ~20newemm~, 4, 289414, 284752 => ~SR_Emma_Revenge","GLOBAL",2~
+  ~20newemm~, 4, 289414, 284753 => ~SR_Emma_Revenge","GLOBAL",3~
+  ~30gobkru~, 23, 289949, 284790 => ~!Global~
+  ~63vylu~, 2, ~-1~, 285210 => ~SH_Vylu_Potion~
+  ~bdsafana~, 67, ~-1~, 259700 => ~JoinParty~
+  ~bdsafana~, 69, ~-1~, 259700 => ~JoinParty~
+  ~bdsafana~, 71, ~-1~, 259700 => ~JoinParty~
+END
+
+<<<<<<<< .../uv_anota.d
+%uv_d%
+>>>>>>>>
+OUTER_SPRINT uv_d ~~
+ACTION_PHP_EACH uv_anota AS uv_q => uv_acao BEGIN
+  OUTER_SPRINT uv_dlg ~%uv_q_0%~
+  OUTER_SPRINT uv_sinal ~%uv_q_3%~
+  OUTER_SET uv_achou = 0
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_dlg%.dlg~ BEGIN
+    COPY_EXISTING ~%uv_dlg%.dlg~ ~override~
+      READ_LONG 8 uv_n READ_LONG 0xc uv_o READ_LONG 0x14 uv_ot READ_LONG 0x20 uv_oc READ_LONG 0x28 uv_oa
+      PATCH_IF uv_q_1 < uv_n BEGIN
+        READ_LONG (uv_o + 16 * uv_q_1 + 4) uv_pri
+        READ_LONG (uv_o + 16 * uv_q_1 + 8) uv_qt
+        FOR (uv_k = 0; uv_k < uv_qt; ++uv_k) BEGIN
+          SET uv_t = uv_ot + 32 * (uv_pri + uv_k)
+          READ_LONG uv_t uv_f
+          READ_LONG (uv_t + 4) uv_texto
+          PATCH_IF ((uv_f BAND 1) && uv_texto = uv_q_2) || uv_q_2 = 0 - 1 - uv_k BEGIN
+            SPRINT uv_tem ~~ SPRINT uv_se ~~
+            PATCH_IF uv_f BAND 4 BEGIN
+              READ_LONG (uv_t + 16) uv_a
+              READ_LONG (uv_oa + 8 * uv_a) uv_p
+              READ_LONG (uv_oa + 8 * uv_a + 4) uv_l
+              READ_ASCII uv_p uv_tem (uv_l)
+            END
+            PATCH_IF uv_f BAND 2 BEGIN
+              READ_LONG (uv_t + 12) uv_a
+              READ_LONG (uv_oc + 8 * uv_a) uv_p
+              READ_LONG (uv_oc + 8 * uv_a + 4) uv_l
+              READ_ASCII uv_p uv_se (uv_l)
+            END
+            SET uv_esta = 1
+            PATCH_IF VARIABLE_IS_SET $uv_so_se(~%uv_q_0%~ ~%uv_q_1%~ ~%uv_q_2%~ ~%uv_q_3%~) BEGIN
+              SPRINT uv_quem $uv_so_se(~%uv_q_0%~ ~%uv_q_1%~ ~%uv_q_2%~ ~%uv_q_3%~)
+              SET uv_esta = !(~%uv_se% %uv_tem%~ STRING_CONTAINS_REGEXP ~%uv_quem%~)
+            END
+            PATCH_IF uv_esta BEGIN SET uv_achou = 1 END
+            // droald: a mesma resposta existe para quem ja sabe do acampamento, e essa nao anota em lugar nenhum da conversa
+            PATCH_IF uv_esta && (~%uv_tem%~ STRING_CONTAINS_REGEXP ~%uv_sinal%~) && (uv_q_2 != 282252 || !(~%uv_tem%~ STRING_CONTAINS_REGEXP ~RevealAreaOnMap~)) BEGIN  // 1 = nao tem
+              SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION %uv_dlg% BEGIN %uv_q_1% END BEGIN %uv_k% END ~%uv_acao%~
+~~~~~
+            END
+          END
+        END
+      END
+    BUT_ONLY
+    ACTION_IF !uv_achou BEGIN FAIL ~%uv_dlg%.dlg, fala %uv_q_1%: falta a resposta %uv_q_2%~ END
+  END
+END
+
+// DNYM: "Onde voce quer chegar?" volta a aparecer com a missao da voz ja andada, e a punha de novo no comeco (o conserto descrito no PR 38 do IWD1_EET). A mesma resposta fica em dois ramos, so o de zero marca
+ACTION_IF FILE_EXISTS_IN_GAME ~dnym.dlg~ BEGIN
+  COPY_EXISTING ~dnym.dlg~ ~override~
+    READ_LONG 0xc uv_o READ_LONG 0x14 uv_ot READ_LONG 8 uv_n
+    PATCH_FOR_EACH uv_e IN 6 23 BEGIN
+      SET uv_achou = 0
+      PATCH_IF uv_e < uv_n BEGIN
+        READ_LONG (uv_o + 16 * uv_e + 4) uv_pri
+        READ_LONG (uv_o + 16 * uv_e + 8) uv_qt
+        FOR (uv_k = 0; uv_k < uv_qt; ++uv_k) BEGIN
+          SET uv_t = uv_ot + 32 * (uv_pri + uv_k)
+          READ_LONG uv_t uv_f
+          READ_LONG (uv_t + 4) uv_texto
+          PATCH_IF (uv_f BAND 1) && uv_texto = 281459 BEGIN
+            SET uv_achou += 1
+            READ_LONG (uv_t + 28) uv_vai
+            SET uv_qual = uv_k
+          END
+        END
+      END
+      PATCH_IF uv_achou = 0 BEGIN PATCH_FAIL ~dnym.dlg, fala %uv_e%: falta a resposta 281459~ END
+      PATCH_IF uv_achou = 1 BEGIN  // duas = ja dividida
+        SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_TRIGGER dnym %uv_e% ~Global("Voice_Quest","GLOBAL",0)~ DO %uv_qual%
+EXTEND_BOTTOM dnym %uv_e% IF ~!Global("Voice_Quest","GLOBAL",0)~ THEN REPLY #281459 GOTO %uv_vai% END
+~~~~~
+      END
+    END
+  BUT_ONLY
+END
+
+// o que nao cabe na lista: resposta que vira duas, condicao que falta, destino errado. O sinal diz que ja foi feito
+DEFINE_PATCH_FUNCTION uv_na_fala INT_VAR e = 0 RET junto texto qt BEGIN
+  SPRINT junto ~~ SET texto = 0 - 1 SET qt = 0
+  READ_LONG 8 n READ_LONG 0xc o READ_LONG 0x14 ot READ_LONG 0x20 oc READ_LONG 0x28 oa
+  PATCH_IF e >= n BEGIN PATCH_FAIL ~%SOURCE_FILE%: falta a fala %e%~ END
+  READ_LONG (o + 16 * e + 4) pri READ_LONG (o + 16 * e + 8) qt
+  FOR (k = 0; k < qt; ++k) BEGIN
+    SET t = ot + 32 * (pri + k)
+    READ_LONG t f
+    PATCH_IF k = 0 && (f BAND 1) BEGIN READ_LONG (t + 4) texto END
+    PATCH_IF f BAND 2 BEGIN READ_LONG (t + 12) x READ_LONG (oc + 8 * x) p READ_LONG (oc + 8 * x + 4) l READ_ASCII p s (l) SPRINT junto ~%junto% %s%~ END
+    PATCH_IF f BAND 4 BEGIN READ_LONG (t + 16) x READ_LONG (oa + 8 * x) p READ_LONG (oa + 8 * x + 4) l READ_ASCII p s (l) SPRINT junto ~%junto% %s%~ END
+  END
+END
+OUTER_SPRINT uv_zam ~AddXP2DA("IW2EX14A") DisplayStringNoNameDlg(LastTalkedToBy,295949) AddJournalEntry(285167,QUEST)~
+ACTION_IF FILE_EXISTS_IN_GAME ~63newzam.dlg~ BEGIN
+  COPY_EXISTING - ~63newzam.dlg~ ~override~
+    // Zaem: parar de roubar comida vale a experiencia e a nota tambem para quem pediu com educacao, e uma vez so nos dois caminhos
+    LPF uv_na_fala INT_VAR e = 10 RET uv_junto = junto uv_x = texto END
+    PATCH_IF (~%uv_junto%~ STRING_CONTAINS_REGEXP ~285167~) BEGIN
+      SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_TRIGGER 63newzam 10 ~!Global("SH_No_Food_Steal","GLOBAL",4)~ DO 0
+ADD_TRANS_ACTION 63newzam BEGIN 10 END BEGIN 0 END ~%uv_zam%~
+EXTEND_BOTTOM 63newzam 10 IF ~Global("SH_No_Food_Steal","GLOBAL",4)~ THEN REPLY #%uv_x% GOTO 12 END
+~~~~~
+    END
+    LPF uv_na_fala INT_VAR e = 11 RET uv_junto = junto uv_x = texto END
+    PATCH_IF (~%uv_junto%~ STRING_CONTAINS_REGEXP ~[^t]Global("SH_No_Food_Steal","GLOBAL",4)~) BEGIN
+      SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_TRIGGER 63newzam 11 ~!Global("SH_No_Food_Steal","GLOBAL",4)~ DO 0
+EXTEND_BOTTOM 63newzam 11 IF ~Global("SH_No_Food_Steal","GLOBAL",4)~ THEN REPLY #%uv_x% GOTO 12 END
+~~~~~
+    END
+    // "Muito bem, farei isso" ouvia a resposta ao insulto que ninguem fez, e a missao nao ia ao diario
+    LPF uv_na_fala INT_VAR e = 37 RET uv_x = texto END
+    PATCH_IF uv_x = 289371 BEGIN
+      SPRINT uv_d ~~~~~%uv_d%
+ALTER_TRANS 63newzam BEGIN 37 END BEGIN 0 1 END BEGIN EPILOGUE ~GOTO 16~ END
+~~~~~
+    END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdsafana.dlg~ BEGIN
+  COPY_EXISTING - ~bdsafana.dlg~ ~override~
+    LPF uv_na_fala INT_VAR e = 127 RET uv_junto = junto END
+    PATCH_IF (~%uv_junto%~ STRING_CONTAINS_REGEXP ~259634~) BEGIN  // como a 73, a 74 e a 75
+      SPRINT uv_d ~~~~~%uv_d%
+EXTEND_BOTTOM bdsafana 127 IF ~Global("bd_safana_join","global",0)~ THEN DO ~SetGlobal("bd_safana_join","global",1) AddJournalEntry(259634,INFO) JoinParty()~ EXIT END
+~~~~~
+    END
+END
+// do IWD Fixpack, conferidos na nossa versao (docs/BUGS-CONHECIDOS.md): presente do clerigo sem fim; perguntar do Marketh sem ter ouvido falar dele
+ACTION_IF FILE_EXISTS_IN_GAME ~dkutowng.dlg~ BEGIN
+  COPY_EXISTING - ~dkutowng.dlg~ ~override~
+    LPF uv_na_fala INT_VAR e = 40 RET uv_junto = junto END
+    PATCH_IF (~%uv_junto%~ STRING_CONTAINS_REGEXP ~Priest_Gem~) BEGIN
+      SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_TRIGGER dkutowng 40 ~Global("Priest_Gem","GLOBAL",0)~ DO 0
+~~~~~
+    END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dflozem.dlg~ BEGIN
+  COPY_EXISTING - ~dflozem.dlg~ ~override~
+    LPF uv_na_fala INT_VAR e = 2 RET uv_junto = junto END
+    PATCH_IF (~%uv_junto%~ STRING_CONTAINS_REGEXP ~Know_Marketh~) BEGIN
+      SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_TRIGGER dflozem 2 ~Global("Know_Marketh","GLOBAL",1)~ DO 0
+~~~~~
+    END
+END
+// a espada de Myrloch: a fala toma as duas espadas do grupo e dava a melhorada a quem falou por ultimo, que e o proprio Telanis
+ACTION_IF FILE_EXISTS_IN_GAME ~cddaen.dlg~ BEGIN
+  COPY_EXISTING - ~cddaen.dlg~ ~override~
+    LPF uv_na_fala INT_VAR e = 9 RET uv_junto = junto END
+    PATCH_IF !(~%uv_junto%~ STRING_CONTAINS_REGEXP ~"cdmyr",LastTalkedToBy~) BEGIN
+      SPRINT uv_d ~~~~~%uv_d%
+REPLACE_ACTION_TEXT cddaen ~GiveItemCreate("cdmyr",LastTalkedToBy~ ~GiveItemCreate("cdmyr",Player1~
+REPLACE_ACTION_TEXT cddaen ~GiveItemCreate("cddaen2",LastTalkedToBy~ ~GiveItemCreate("cddaen2",Player1~
+~~~~~
+    END
+END
+// a besta de Bren Muller: o espirito transformava o item em si mesmo, e ela esta com o grupo; a melhorada nunca chegava
+ACTION_IF FILE_EXISTS_IN_GAME ~dplanar.dlg~ BEGIN
+  COPY_EXISTING - ~dplanar.dlg~ ~override~
+    PATCH_IF INDEX_BUFFER(~TransformItem("lxbowbm"~) >= 0 BEGIN
+      SPRINT uv_d ~~~~~%uv_d%
+REPLACE_ACTION_TEXT dplanar ~TransformItem("lxbowbm","cdxbowbm")~ ~TakePartyItem("lxbowbm") DestroyItem("lxbowbm") GiveItemCreate("cdxbowbm",Player1,0,0,0)~
+~~~~~
+    END
+END
+// Roga Thulc: com o sacerdote Eradru morto a missao da Vylu acaba, e nenhum texto do jogo a fechava no diario
+ACTION_IF FILE_EXISTS_IN_GAME ~63roga.dlg~ && FILE_EXISTS_IN_GAME ~bgee.lua~ BEGIN
+  OUTER_SET uv_x = 0
+  COPY_EXISTING - ~63roga.dlg~ ~override~
+    LPF uv_na_fala INT_VAR e = 39 RET uv_junto = junto END
+    PATCH_IF (~%uv_junto%~ STRING_CONTAINS_REGEXP ~QUEST_DONE~) BEGIN SET uv_x = 1 END
+  ACTION_IF uv_x BEGIN
+    OUTER_SET uv_x = RESOLVE_STR_REF(~Problemas com o Vylu Prehv
+
+Informamos a Roga Thulc de que o sacerdote do posto de saúde morreu. Sem ele, não temos como ajudar Vylu Prehv.~)
+    OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 63roga BEGIN 39 END BEGIN 0 END ~EraseJournalEntry(285203) EraseJournalEntry(285204) EraseJournalEntry(285205) EraseJournalEntry(285206) EraseJournalEntry(285207) EraseJournalEntry(285208) EraseJournalEntry(285209) EraseJournalEntry(285210) EraseJournalEntry(285211) AddJournalEntry(%uv_x%,QUEST_DONE)~
+~~~~~
+    COPY_EXISTING ~bgee.lua~ ~override~
+      REPLACE_TEXTUALLY ~\([ %TAB%]*createEntry[ %TAB%]*([ %TAB%]*\)285214, -1, 285213, {}, nil )~ ~\1285214, -1, 285213, {}, nil )%WNL%\1285214, -1, %uv_x%, {}, nil )~
+    BUT_ONLY
+  END
+END
+
+ACTION_IF ~~~~~%uv_d%~~~~~ STRING_COMPARE ~~ BEGIN
+  COMPILE EVALUATE_BUFFER ~.../uv_anota.d~
+END

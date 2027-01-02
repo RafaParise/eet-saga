@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auditar_progressao as a  # noqa: E402
 import comparar_personagem as c  # noqa: E402
+from classes_do_livro import LE_OUTRA  # noqa: E402
 import medir_recrutaveis as m  # noqa: E402
 import provar_cancoes as can  # noqa: E402
 import provar_pericias as pp  # noqa: E402
@@ -25,8 +26,11 @@ import provar_progressao as g  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 import saves_rapidos as sr  # noqa: E402
 
+SEM_NOME = 4294967296
 MORTO, PEDRA = 0xF40, 0x80  # estados de morte; petrificada (Branwen) se cura no jogo e sobe
-SUBRACA = dict.fromkeys(("SR_VCBA", "SR_HAER"), "regra do mod Subrace, que da bonus em troca; sai com o P84")  # efeito 104
+SUBRACA = {**dict.fromkeys(("SR_VCBA", "SR_HAER"), "regra do mod Subrace, que da bonus em troca; sai com o P84"),  # efeito 104
+           "UVHUMANO": "o bonus do humano, do racas_livro.tph",
+           "": "sub-raca ja na ficha: a Aerie paga os 85% do avariel (racas_elfos.tph, P304)"}
 LADRAO_PURO = ("UVLAGO", "UVLAAT", "UVLBAC", "UVLBAT")  # reforco dos componentes 670 e 1280: a multiclasse e a dupla nao recebem, de proposito (docs/CLASSES.md)
 HAER, LONGA = "BDHAERPR", 90  # o roteiro do Haer'Dalis, igual no BG2 comprado, da a ele a 2a estrela em espada longa ao passar de 1.200.000 de XP
 BG2 = 89000  # XP com que se chega ao BG2
@@ -38,7 +42,7 @@ Caso = collections.namedtuple("Caso", "nome arq partes largada kit")  # partes n
 
 def kit_da(x, f):
     """linha do KITLIST da ficha, ou None. As duas metades do numero vem trocadas."""
-    n = struct.unpack_from("<H", f, 0x246)[0] | struct.unpack_from("<H", f, 0x244)[0] << 16
+    n = numero_do_kit(f)
     if n in (0, 0x4000):
         return None
     return next((k for i, k in x.kits() if (a.num(k["KITIDS"]) or 0) & 0xFFFFFFFF == n or n == 0x4000 + i), None)
@@ -173,13 +177,40 @@ def poderes(x, q, de, ate):
     ga, ap = collections.Counter(), collections.Counter()
     for p, i, n in zip(q.partes, de, ate):
         k = do_kit(q, p)
-        nome = k["ABILITIES"] if k and k["ABILITIES"] != "*" else f"CLAB{g.PADRAO[p]}01" if p in g.PADRAO else None
+        nome = LE_OUTRA.get(k["ROWNAME"], k["ABILITIES"]) if k and k["ABILITIES"] != "*" else f"CLAB{g.PADRAO[p]}01" if p in g.PADRAO else None
         tb = x.tab(nome) if nome else None
         for _, linha in tb.lin if tb else ():
             for cel in linha[i:n]:
                 if t := re.fullmatch(r"(GA|AP)_(\S+)", cel, re.I):
                     (ga if t[1].upper() == "GA" else ap)[t[2].upper()] += 1
     return ga, ap
+
+
+def numero_do_kit(f):
+    """as duas metades vem trocadas na ficha"""
+    return struct.unpack_from("<H", f, 0x246)[0] | struct.unpack_from("<H", f, 0x244)[0] << 16
+
+
+def para_todos(x):
+    """a linha "nivel > n" da SPLPROT: com n = 0 vale para todos, e e por ela que o 2970 chama o poder. None = o jogo nao a tem"""
+    t = x.tab("SPLPROT")
+    return next((i for i, (n, _) in enumerate(t.lin if t else ()) if re.fullmatch(r"\d+_UVNIVEL>n", n, re.I)), None)
+
+
+def corrente(x, s, f, certo=True, fundo=0):
+    """[(magia, certo)] da celula AP_ e das que ela roda por dentro (326). Linha 105 da SPLPROT = classe, 109 = kit: quem nao e fica fora.
+    Outra condicao (inimigo escolhido, nivel) a ficha nao resolve aqui: certo=False, pode ter e nao e obrigada a ter."""
+    out = [(s, certo)]
+    b = x.k.pega(s, a.SPL) if x.tem(s, a.SPL) else b""
+    for i in range(struct.unpack_from("<I", b, 0x6A)[0] if b else 0, len(b) - 47, 48):
+        rec = b[i + 20:i + 28].split(b"\0")[0].decode("latin1").upper()
+        p1, p2 = struct.unpack_from("<II", b, i + 4)
+        if struct.unpack_from("<H", b, i)[0] != 326 or not rec or rec == s or fundo > 6:
+            continue
+        if p2 in (105, 109) and p1 != (f[0x273] if p2 == 105 else numero_do_kit(f)):
+            continue
+        out += corrente(x, rec, f, certo and (p2 in (0, 105, 109) or p1 == 0 and p2 == para_todos(x)), fundo + 1)
+    return out
 
 
 def vida(x, q, de, ate):
@@ -203,6 +234,8 @@ def pericias(x, q, f0, f, de, ate):
     if HAER in {rec for _, _, rec in c.ler_cre(f)["efeitos"]} and a1.get(LONGA, (0, 0))[0] == 2:
         a1[LONGA] = (1, a1[LONGA][1])  # a estrela do roteiro nao e ponto gasto: confere-se o resto como se ela nao estivesse
     nomes, w = {a.num(v[0]): (n, v) for n, v in x.tab("WEAPPROF").lin}, x.tab("WEAPPROF")
+    # linha sem nome na WEAPPROF nao e pericia, e marca de magia: a 131 (EXTRA17) e a da Acao Livre, que o Yoshimo ganha da classe (UVBH03A)
+    a0, a1 = ({p: z for p, z in y.items() if p not in nomes or a.num(nomes[p][1][1]) != SEM_NOME} for y in (a0, a1))
     vale = [p for p, _ in valendo(q, ate)]
     linha = next((n for n in g.MULTI.values() if len(q.partes) > 1 and not q.largada and n.split("_") == q.partes), ativas(q)[0])
     # na multiclasse o ponto vem pelo nivel da classe que tem aquele ritmo (guerreiro 3, ladrao e clerigo 4), nao pelo maior: Yeslick, guerreiro 2 -> 3 e clerigo 3
@@ -277,8 +310,20 @@ def conferir(x, q, f0, f, altos=frozenset()):
     if any(z not in (y, max(0, y + w - v)) for z, y, w, v in zip(a1, s1, a0, s0)):  # o bonus do anao, do gnomo e do halfling nao passa de zero
         out.append(f"salvaguardas {a1}, as tabelas dao {s1} (entrou com {a0}, davam {s0})")
     ga, ap = poderes(x, q, de, tem)
+    # a celula AP_ de hoje e embrulho: o efeito, a vida e o uso de poder (171) vem das magias de dentro (02/01/2027: 9 de 10 grupos vermelhos a toa na zero)
+    dentro, talvez = collections.Counter(), set()
+    for s, k in ap.items():
+        for r, certo in corrente(x, s, f):
+            dentro[r] += k
+            talvez |= set() if certo else {r}
+    usos, podem = collections.Counter(), set()
+    for s, k in dentro.items():
+        for op, rec in g.efeitos_do_poder(x, s):
+            if op == 171:
+                usos[rec] += k
+                podem |= {rec} if s in talvez else set()
     if hp := vida(x, q, de, tem):
-        extra = sum(g.vida_do_poder(x, s) * k for s, k in ap.items() if x.tem(s, a.SPL))
+        extra = sum(g.vida_do_poder(x, s) * k for s, k in dentro.items() if x.tem(s, a.SPL))
         ganho = d["vida max"] - p["vida max"] - extra
         if not hp[0] <= ganho <= hp[1]:
             out.append(f"vida +{ganho}, o dado cheio da {hp[0]}" + (f" a {hp[1]}" if hp[0] != hp[1] else ""))
@@ -291,7 +336,9 @@ def conferir(x, q, f0, f, altos=frozenset()):
         out.append(f"esqueceu {dict(some)}")
     if some := itens(f0) - itens(f):
         out.append(f"perdeu item {dict(some)}")
-    troca = {s for s in ap if (321, s) in g.efeitos_do_poder(x, s)}
+    troca = {s for s in dentro if (321, s) in g.efeitos_do_poder(x, s)}
+    fica = {k[2] for k in d["efeitos"]}
+    troca |= {rec for s in troca & fica for op, rec in g.efeitos_do_poder(x, s) if op == 321}  # o degrau novo tirou o irmao, e esta na ficha
     if some := collections.Counter({k: z for k, z in (p["efeitos"] - d["efeitos"]).items() if k[2] not in troca and k[0] != 233 and max(tem) < g.SAI.get(k[2], 999)}):
         out.append(f"perdeu efeito {dict(some)}")
     for s, k in ga.items():
@@ -300,14 +347,17 @@ def conferir(x, q, f0, f, altos=frozenset()):
                 out.append(f"magia {s} fora do livro")
         elif d["memo"][s] - p["memo"][s] != k:
             out.append(f"poder {s}: +{d['memo'][s] - p['memo'][s]} uso(s), a tabela da +{k}")
-    for s, k in ap.items():
+    for s, k in usos.items():
+        if s not in podem and tipo_da(x, s) not in (1, 2) and d["memo"][s] - p["memo"][s] != k + ga[s]:
+            out.append(f"poder {s}: +{d['memo'][s] - p['memo'][s]} uso(s), as celulas AP_ dao +{k + ga[s]}")
+    for s, k in dentro.items():
         por = g.efeitos_que_ficam(x, s, max(tem))
         if s in LADRAO_PURO and n > 1:
             k = 0
         origem = lambda y: sum(z for (_, _, rec), z in y["efeitos"].items() if rec == s)  # noqa: E731
-        if por and s not in troca and s not in g.SAI and origem(d) - origem(p) != por * k:
+        if por and s not in troca and s not in talvez and s not in g.SAI and origem(d) - origem(p) != por * k:
             out.append(f"efeito {s}: +{origem(d) - origem(p)}, a tabela da +{por * k}")
-    novo = [s for s in d["sabe"] - p["sabe"] if tipo_da(x, s) not in (1, 2) and s not in ga and s not in altos]
+    novo = [s for s in d["sabe"] - p["sabe"] if tipo_da(x, s) not in (1, 2) and s not in ga and s not in usos and s not in altos]
     if novo:
         out.append(f"poder que nenhuma tabela da: {sorted(novo)}")
     return out

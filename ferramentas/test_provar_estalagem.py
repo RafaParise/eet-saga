@@ -1,3 +1,5 @@
+import struct
+
 import provar_estalagem as p
 
 
@@ -13,3 +15,12 @@ def test_conferir_quer_a_pessoa_viva_no_andar_certo():
     for z in (("faldorn", "bg1600", 646, 2882, 9), ("faldorn", "bg2302", 700, 690, 0), ("faldorn", "bg2302", 1200, 690, 9)):
         assert not p.conferir(t, [z])[0][0]
     assert not p.conferir(t, [])[0][0]
+
+
+def test_carisma_neutro_muda_um_byte_so_e_so_no_protagonista():
+    g = bytearray(3000)
+    struct.pack_into("<I", g, 0x20, 200)  # a equipe
+    struct.pack_into("<I", g, 200 + 4, 700)  # a ficha do protagonista
+    g[700 + 0x23E] = 7
+    novo = p.com_carisma(bytes(g))
+    assert novo[700 + 0x23E] == 12 and [i for i in range(3000) if novo[i] != g[i]] == [700 + 0x23E]

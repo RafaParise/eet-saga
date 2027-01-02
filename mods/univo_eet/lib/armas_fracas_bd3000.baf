@@ -1,0 +1,120 @@
+IF
+  Global("UVP309_211","GLOBAL",0)
+  Global("UVNORTE1","GLOBAL",1)
+  GlobalLT("UVJ211","GLOBAL",98)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_211","GLOBAL",1)
+    AddStoreItem("bdwaizah","uvj211",1,1)
+    Continue()
+END
+
+IF
+  Global("UVP309_211","GLOBAL",1)
+  GlobalLT("UVJ211","GLOBAL",12)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ211","GLOBAL",12)
+    Continue()
+END
+
+IF
+  Global("UVP309_211","GLOBAL",1)
+  GlobalGT("UVJ211","GLOBAL",97)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_211","GLOBAL",2)
+    RemoveStoreItem("bdwaizah","uvj211",1)
+    Continue()
+END
+
+IF
+  Global("UVP309_209","GLOBAL",0)
+  Global("UVNORTE1","GLOBAL",1)
+  GlobalLT("UVJ209","GLOBAL",98)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_209","GLOBAL",1)
+    AddStoreItem("bdwaizah","uvj209",1,1)
+    Continue()
+END
+
+IF
+  Global("UVP309_209","GLOBAL",1)
+  GlobalLT("UVJ209","GLOBAL",12)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ209","GLOBAL",12)
+    Continue()
+END
+
+IF
+  Global("UVP309_209","GLOBAL",1)
+  GlobalGT("UVJ209","GLOBAL",97)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_209","GLOBAL",2)
+    RemoveStoreItem("bdwaizah","uvj209",1)
+    Continue()
+END
+
+IF
+  Global("UVP309_303","GLOBAL",0)
+  Global("UVNORTE1","GLOBAL",1)
+  GlobalLT("UVJ303","GLOBAL",98)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_303","GLOBAL",1)
+    AddStoreItem("bdwaizah","uvj303",1,1)
+    Continue()
+END
+
+IF
+  Global("UVP309_303","GLOBAL",1)
+  GlobalLT("UVJ303","GLOBAL",12)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ303","GLOBAL",12)
+    Continue()
+END
+
+IF
+  Global("UVP309_303","GLOBAL",1)
+  GlobalGT("UVJ303","GLOBAL",97)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_303","GLOBAL",2)
+    RemoveStoreItem("bdwaizah","uvj303",1)
+    Continue()
+END
+
+IF
+  Global("UVP309_302","GLOBAL",0)
+  Global("UVNORTE1","GLOBAL",1)
+  GlobalLT("UVJ302","GLOBAL",98)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_302","GLOBAL",1)
+    AddStoreItem("bdwaizah","uvj302",1,1)
+    Continue()
+END
+
+IF
+  Global("UVP309_302","GLOBAL",1)
+  GlobalLT("UVJ302","GLOBAL",12)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ302","GLOBAL",12)
+    Continue()
+END
+
+IF
+  Global("UVP309_302","GLOBAL",1)
+  GlobalGT("UVJ302","GLOBAL",97)
+THEN
+  RESPONSE #100
+    SetGlobal("UVP309_302","GLOBAL",2)
+    RemoveStoreItem("bdwaizah","uvj302",1)
+    Continue()
+END
+

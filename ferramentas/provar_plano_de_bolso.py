@@ -31,6 +31,9 @@ ESPERA = {101: ("sem a variavel", 0, False), 102: ("com a variavel", 1, False), 
           111: ("carregado", 1, False), 112: ("usado depois da carga", None, True), 113: ("fora do Plano", 1, False),
           121: ("carregado no Plano", None, True), 122: ("saiu do Plano", 1, False), 123: ("usado de novo", None, True), 124: ("19 s depois, no Plano", None, True),
           131: ("carregado com a variavel em 0", None, False)}
+# dentro do Plano o jogo recusa gravar quando quer (o Cespenar fala na hora): em 02/01/2027 faltou a 104, com a foto ja la dentro, e noutra rodada a 124 com a 123 gravada. Fora do Plano nunca recusou:
+# se o poder nao levasse, a gravacao sairia e diria a area errada. Por isso uma cobre a outra
+OUTRA = {104: 112, 123: 124, 124: 123}
 CASOS = {"dar": (101, 104), "recarga": (111, 113), "no-plano": (121, 124), "sem-dono": (131, 131)}
 
 
@@ -78,8 +81,8 @@ def julgar(vistos):
     linhas, ruim, falta = [], 0, 0
     for n, (quando, quer, no_plano) in ESPERA.items():
         v = vistos.get(n)
-        if v is None and n == 123 and vistos.get(124):
-            linhas.append(f"{n} {quando}: o jogo recusou gravar na chegada; a gravacao seguinte saiu")
+        if v is None and (outra := OUTRA.get(n)) and vistos.get(outra):
+            linhas.append(f"{n} {quando}: o jogo recusou gravar no Plano; vale a {outra}, da mesma visita ou do mesmo uso")
             continue
         if v is None:
             falta += 1
@@ -120,7 +123,8 @@ def main(argv=None):
         for c, de in (("dar", None), ("recarga", 103), ("no-plano", 104), ("sem-dono", 103)):
             if c not in o.so:
                 continue
-            base = o.base if de is None else i.pe.do_bloco(o.destino / "dar" / "s", de)
+            shutil.rmtree(o.destino / c / "s", ignore_errors=True)  # save de uma tentativa anterior nao e resultado desta (02/01/2027: o caso que nem comecou mostrou 121 a 123)
+            base = o.base if de is None else i.pe.do_bloco(o.destino / "dar" / "s", de) or (i.pe.do_bloco(o.destino / "recarga" / "s", OUTRA[de]) if de in OUTRA else None)
             if base is None:
                 print(f"{c}: sem o save {de} para comecar")
                 continue

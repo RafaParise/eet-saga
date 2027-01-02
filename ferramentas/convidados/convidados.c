@@ -79,6 +79,9 @@ static uintptr_t base;
 #define ESCOLHA_N(m) EM(int, (m) + 0xa40)
 /* CGameSave: o que a pessoa pode clicar. -1 = jogo normal; cena, cena leve, conversa, morte e a tela "quem sai?" tem valor proprio (SetInputMode) */
 #define MODO(j) EM(int, (j) + 0x7978)
+#define MIRA(j) EM(short, (j) + 0x4030) /* o que o proximo clique escolhe: 1 = um lugar, 2 = uma criatura */
+#define AREA_ATIVA(j) EM(char *, (j) + 0x6598 + 8 * EM(unsigned char, (j) + 0x6590))
+#define SOB_MOUSE(area) EM(int, (area) + 0x244) /* -1 = nada */
 struct no { struct no *prox, *ant; intptr_t dado; };
 #define MARCADOS(j) EM(struct no *, (j) + 0x66c0)
 #define FAMILIARES(j) EM(struct no *, (j) + 0x6730)
@@ -236,6 +239,21 @@ static int l_tela(lua_State *L) {
     return 1;
 }
 
+/* com magia, pocao ou item na mira, o clique no retrato nao olha a vaga: age em quem esta sob o mouse, e isso o motor so escreve em elemento do tipo portrait.
+ * A figura do convidado nao e um, e o clique virava selecao (partida de 01/01/2027: o pergaminho levantava um dos seis e nao a convidada). Dura so o clique */
+static char *na_mira;
+static int sob_antes;
+static void marca_mira(char *j, char *s, int id) {
+    char *a = AREA_ATIVA(j);
+    if (na_mira || (MIRA(j) != 1 && MIRA(j) != 2) || !a || AREA(s) != a) return;
+    na_mira = a, sob_antes = SOB_MOUSE(a), SOB_MOUSE(a) = id;
+}
+
+static void tira_mira(char *j) {
+    if (na_mira && j && AREA_ATIVA(j) == na_mira) SOB_MOUSE(na_mira) = sob_antes;
+    na_mira = 0;
+}
+
 static uintptr_t das_quatro(char *tela);
 static int l_divida(lua_State *L);
 static int loja(char *tela);
@@ -243,7 +261,12 @@ static int l_vaga(lua_State *L) {
     char *t = ATIVA;
     int v = -1;
     if (t && (das_quatro(t) || loja(t))) v = poe(id_de(L), -1, SELECIONADO(t));
-    else if (t && t == MUNDO) v = poe(id_de(L), -1, -1);
+    else if (t && t == MUNDO && JOGO) {
+        char *j = JOGO;
+        int id = id_de(L);
+        v = poe(id, -1, MIRA(j) && MARCADOS(j) ? vaga_de((int)MARCADOS(j)->dado) : -1); /* quem lanca a magia nao cede a vaga no meio dela */
+        if (v >= 0) marca_mira(j, sprite(id), id);
+    }
     pushnum(L, v);
     return 1;
 }
@@ -251,6 +274,7 @@ static int l_vaga(lua_State *L) {
 static int l_devolve(lua_State *L) {
     (void)L;
     char *t = ATIVA;
+    tira_mira(JOGO);
     if (t && (das_quatro(t) || loja(t))) { /* fica so quem a tela mostra; o resto sai com ela */
         for (int k = nemp; k--;)
             if (vaga_de(emp[k].dentro) != SELECIONADO(t)) solta(k, t);

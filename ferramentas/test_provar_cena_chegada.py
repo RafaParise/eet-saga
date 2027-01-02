@@ -196,3 +196,11 @@ def test_perder_a_cena_marca_a_chegada_so_sem_o_conserto(tmp_path):
 def test_conta_so_o_que_o_guia_escreveu_dentro_da_janela():
     u = "UVLUGAR,m_nValue=129\n"
     assert c.na_janela(u + "UVJANELA,m_nValue=1\n" + u * 2 + "UVJANELA,m_nValue=2\n" + u + "UVJANELA,m_nValue=1\nUVJANELA,m_nValue=2\n") == [2, 0]
+
+
+def test_recarrega_pelo_nome_que_o_save_tem_dentro_da_partida():
+    """02/01/2027: a base `vale` entra na partida como 000000007-Prova; pedir LoadGame('vale') nao recarrega nada, e a bateria deu "sem prova" na 2a vez"""
+    nome = c.p.nome_na_partida("/x/vale")
+    assert nome == "000000007-Prova" and c.p.nome_na_partida("/x/000000012-Chegada") == "000000012-Chegada"
+    fonte = Path(c.__file__).read_text(encoding="utf-8")
+    assert "fases(o.vezes, p.nome_na_partida(o.base)" in fonte

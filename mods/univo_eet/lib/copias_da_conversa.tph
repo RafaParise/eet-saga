@@ -1,0 +1,86 @@
+// copias_da_conversa.tph (2960) - P82, 02/01/2027: o companheiro que entra na conversa REPETE as respostas do dono dela. O 1480 e o 2960 consertaram so a do dono, e com o companheiro no grupo valia a velha:
+// com o Xan, o premio da Denaini se perdia; com Anomen, Rasaad, Ajantis ou Cernd, Baldemar perguntava por uma marca que ninguem poe; com Cernd, Kivan ou Imoen, o paladino ficava sem a resposta do Ghereg.
+// A partir de cada fala consertada, segue quem entra (e quem entra depois dele) e poe na resposta de MESMO texto a condicao, a acao e o destino do dono. Fala e texto nao mudam. Duas vezes da no mesmo.
+// Instalar depois de tudo o que mexe nestas falas. Confere: copias_da_conversa.py JOGO
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_dono BEGIN
+  ~10brogan~, 7 => 1  // Khalid, Keldorn e Shar-Teel: a pericia (UVP07) valia so na fala do dono
+  ~dbaldemr~, 1 => 1
+  ~dbaldemr~, 3 => 1
+  ~dbaldemr~, 8 => 1
+  ~ddavin~,   7 => 1
+  ~ddenaini~, 12 => 1
+  ~dhjollde~, 53 => 1
+  ~dnorl~,    3 => 1
+  ~dogre~,    1 => 1
+  ~dogre~,    2 => 1
+END
+
+<<<<<<<< .../uv_copias.d
+%uv_d%
+>>>>>>>>
+OUTER_SPRINT uv_d ~~
+OUTER_SET uv_volta = 0
+ACTION_PHP_EACH uv_dono AS uv_q => uv_nada BEGIN
+  OUTER_SET uv_volta += 1  // separa as listas de uma fala das da outra
+  OUTER_SPRINT $uv_fila(~%uv_volta%~ ~0~) ~%uv_q_0%~
+  OUTER_SET $uv_fala(~%uv_volta%~ ~0~) = uv_q_1
+  OUTER_SET uv_fim = 1
+  OUTER_FOR (uv_i = 0; uv_i < uv_fim; ++uv_i) BEGIN
+    OUTER_SPRINT uv_dlg $uv_fila(~%uv_volta%~ ~%uv_i%~)
+    OUTER_SET uv_e = $uv_fala(~%uv_volta%~ ~%uv_i%~)
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_dlg%.dlg~ BEGIN
+      COPY_EXISTING - ~%uv_dlg%.dlg~ ~override~
+        READ_LONG 8 uv_n READ_LONG 0xc uv_o READ_LONG 0x14 uv_ot READ_LONG 0x20 uv_oc READ_LONG 0x28 uv_oa
+        PATCH_IF uv_e < uv_n BEGIN
+          READ_LONG (uv_o + 16 * uv_e + 4) uv_pri
+          READ_LONG (uv_o + 16 * uv_e + 8) uv_qt
+          FOR (uv_k = 0; uv_k < uv_qt; ++uv_k) BEGIN
+            SET uv_t = uv_ot + 32 * (uv_pri + uv_k)
+            READ_LONG uv_t uv_f
+            READ_LONG (uv_t + 4) uv_texto
+            READ_ASCII (uv_t + 20) uv_vai (8) NULL
+            TO_LOWER uv_vai
+            READ_LONG (uv_t + 28) uv_para
+            PATCH_IF !(uv_f BAND 1) BEGIN
+              // sem texto e para outra conversa: um companheiro entra
+              PATCH_IF !(uv_f BAND 8) && (~%uv_vai%~ STRING_COMPARE_CASE ~%uv_q_0%~) && !VARIABLE_IS_SET $uv_visto(~%uv_volta%~ ~%uv_vai%~ ~%uv_para%~) BEGIN
+                SET $uv_visto(~%uv_volta%~ ~%uv_vai%~ ~%uv_para%~) = 1
+                SPRINT $uv_fila(~%uv_volta%~ ~%uv_fim%~) ~%uv_vai%~
+                SET $uv_fala(~%uv_volta%~ ~%uv_fim%~) = uv_para
+                SET uv_fim += 1
+              END
+            END ELSE BEGIN
+              SPRINT uv_c ~~ SPRINT uv_a ~~
+              PATCH_IF uv_f BAND 2 BEGIN
+                READ_LONG (uv_t + 12) uv_x READ_LONG (uv_oc + 8 * uv_x) uv_p READ_LONG (uv_oc + 8 * uv_x + 4) uv_l
+                READ_ASCII uv_p uv_c (uv_l)
+              END
+              PATCH_IF uv_f BAND 4 BEGIN
+                READ_LONG (uv_t + 16) uv_x READ_LONG (uv_oa + 8 * uv_x) uv_p READ_LONG (uv_oa + 8 * uv_x + 4) uv_l
+                READ_ASCII uv_p uv_a (uv_l)
+              END
+              PATCH_IF uv_f BAND 8 BEGIN SPRINT uv_s ~EXIT~ END ELSE BEGIN SPRINT uv_s ~EXTERN %uv_vai% %uv_para%~ END
+              PATCH_IF uv_i = 0 BEGIN
+                PATCH_IF VARIABLE_IS_SET $uv_dc(~%uv_volta%~ ~%uv_texto%~) BEGIN SET $uv_dupla(~%uv_volta%~ ~%uv_texto%~) = 1 END  // o dono a tem duas vezes: nao da para saber qual copiar, fica como esta
+                SPRINT $uv_dc(~%uv_volta%~ ~%uv_texto%~) ~%uv_c%~
+                SPRINT $uv_da(~%uv_volta%~ ~%uv_texto%~) ~%uv_a%~
+                SPRINT $uv_ds(~%uv_volta%~ ~%uv_texto%~) ~%uv_s%~
+              END ELSE PATCH_IF VARIABLE_IS_SET $uv_dc(~%uv_volta%~ ~%uv_texto%~) && !VARIABLE_IS_SET $uv_dupla(~%uv_volta%~ ~%uv_texto%~) BEGIN
+                SPRINT uv_nc $uv_dc(~%uv_volta%~ ~%uv_texto%~)
+                SPRINT uv_na $uv_da(~%uv_volta%~ ~%uv_texto%~)
+                SPRINT uv_ns $uv_ds(~%uv_volta%~ ~%uv_texto%~)
+                PATCH_IF (~%uv_c%~ STRING_COMPARE ~%uv_nc%~) || (~%uv_a%~ STRING_COMPARE ~%uv_na%~) || (~%uv_s%~ STRING_COMPARE ~%uv_ns%~) BEGIN
+                  SPRINT uv_d ~~~~~%uv_d%
+ALTER_TRANS %uv_dlg% BEGIN %uv_e% END BEGIN %uv_k% END BEGIN TRIGGER ~%uv_nc%~ ACTION ~%uv_na%~ EPILOGUE ~%uv_ns%~ END
+~~~~~
+                END
+              END
+            END
+          END
+        END
+    END
+  END
+END
+ACTION_IF ~~~~~%uv_d%~~~~~ STRING_COMPARE ~~ BEGIN
+  COMPILE EVALUATE_BUFFER ~.../uv_copias.d~
+END

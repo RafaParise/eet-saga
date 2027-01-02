@@ -106,7 +106,7 @@ def comparar(antes, depois, nomes=NOMES, ler_item=None):
             x["efeitos"] = type(x["efeitos"])({k: v for k, v in x["efeitos"].items() if k[0] != 187})
         if ler_item and so_vaga_de_item(a, d, ler_item):
             d["memo"] = a["memo"]
-        dif = c.diferencas(a, d) + [f"{k}: {a[k]} -> {d[k]}" for k in ("xp", "feitos", "bio") if a[k] != d[k]]
+        dif = c.diferencas(c.sem_terreno(a), c.sem_terreno(d)) + [f"{k}: {a[k]} -> {d[k]}" for k in ("xp", "feitos", "bio") if a[k] != d[k]]
         falta = [i for i in a["itens"] if a["itens"].count(i) > d["itens"].count(i)]
         sobra = [i for i in d["itens"] if d["itens"].count(i) > a["itens"].count(i)]
         if falta or sobra:

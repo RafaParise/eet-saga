@@ -108,7 +108,9 @@ Listas oficiais: SRD (https://srd.dndtools.org/srd/races/racesCore.html e racesU
 | Ilivarra (mãe do Rafael) | drow | lista drow |
 | Ielenia e Thamior (pais), Silaqui (anciã), Vadania (acólita); vilarejo Meliamne | elfos selvagens | lista élfica; Meliamne é "Oakenheel", nome de família |
 | Murithi Ankhalab (maga da seita) | humana mulana | lista mulana |
-| Vorzhakar | diabo | INVENTADO |
+| o diabo preso, da hoste de Malkizid, o Rei Marcado | diabo | Malkizid é da FR Wiki e do Champions of Ruin (2005); o preso é criação nossa: nenhuma fonte dá nome a um servo dele nessa época |
+| tribo Skortchclaw | orcs da Espinha do Mundo | https://forgottenrealms.fandom.com/wiki/Skortchclaw (1370 e 1372 DR; antes disso não há fonte) |
+| mosteiro do Punho Hin (Hin Fist) | ordem de monges halflings de Luiren | Forgotten Realms Campaign Setting (2001) p. 25 e Shining South (2004) p. 32, pela FR Wiki; nenhum mosteiro tem nome publicado |
 | Hilde | svirfneblin | nome dele, antes o segundo da Valkyrja |
 | Thulwar (pai), Beliss (vizinha), Durthmeck (rei) | svirfneblin | lista svirfneblin |
 | Dorthis e Thangardt Coalhewer (pais), Weltha (mãe adotiva), Murgol (colega) | duergar | lista duergar |
@@ -120,7 +122,7 @@ Listas oficiais: SRD (https://srd.dndtools.org/srd/races/racesCore.html e racesU
 | Gunnhild Hornraven (mãe) | humana illuskana | nome dele, com sobrenome da lista |
 | Eberk Ungart (ferreiro) | anão do escudo de Mirabar | lista anã; https://forgottenrealms.fandom.com/wiki/Mirabar |
 Sem nome, de propósito: o pai do Rafael (é o segredo da história original).
-Inventados, sem fonte: tribo Crânio de Gelo, Mosteiro da Fonte Quieta, Vorzhakar.
+Inventado, sem fonte: só o diabo preso debaixo de Meliamne, que por isso não tem nome (P412, 01/01/2027: os três nomes inventados saíram).
 
 ## Falta (P360 a P368 e P371 só ficam prontos com isto)
 1. CONFERIDO (30/12): o clero de Eilistraee (linha da tabela). O nome Jondalar, posto na revisão, SAIU do texto do Rafael: o dele dizia só "seu mestre", e no prólogo do jogo o Jondalar (mago de nível 3) dá a primeira aula de luta como "um estranho favor" a Gorion (https://baldursgate.fandom.com/wiki/Jondalar).

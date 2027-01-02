@@ -27,6 +27,9 @@ MORTES = ("poquelin-desintegrar", "poquelin-pedra", "poquelin-morte", "poquelin-
 PROVAS = {
     # regras de combate e de magia
     "a-vista": ("P319", "a_vista", EQ),
+    "uso-na-volta": ("P51 P319", "uso_na_volta", []),  # o 2970
+    "espada": ("P82", "espada_myrloch", []),  # o 2960
+    "besta": ("P82", "besta_muller", []),  # o 2960
     "biblioteca": ("P322", "biblioteca", EQ),
     "poderes-novos": ("P341 P200", "poderes_novos", []),
     "recrutas-livro": ("P319 P322", "recrutas_do_livro", EQ),
@@ -98,7 +101,7 @@ PROVAS = {
     "mesmo-corpo": ("P377", "mesmo_corpo", []),
     "musica": ("P175", "musica", []),
     # a saga e a equipe
-    "poderes-passagens": ("P370 P378", "poderes_passagens", SAGA),
+    "poderes-passagens": ("P370 P378", "poderes_passagens", [*BASE, "--equipe", "{SEIS}"]),
     "bhaal-passagens": ("P223", "bhaal_passagens", SAGA),
     "matador-trono": ("P223", "matador_trono", []),
     "volta-do-matador": ("P175", "volta_do_matador", []),
@@ -139,8 +142,8 @@ PROVAS = {
 ESTUDO = "estudo do motor ou da ideia: a regra que saiu dele tem prova propria"
 MINIATURA = "instala um remendo num jogo em miniatura, na hora de escrever; na copia pronta quem confere e o conferidor do componente"
 FORA = {  # prova que nao entra em bateria, e por que
-    **dict.fromkeys(["contra_raca", "convidado", "dois_convidados", "encontros", "letras", "sorteios", "talentos", "brilho"], ESTUDO),
-    **dict.fromkeys(["elmos_iguais", "icones_certos", "kits_iwd2", "remendo_tinta", "talentos_menu", "univo_eet"], MINIATURA),
+    **dict.fromkeys(["contra_raca", "convidado", "dois_convidados", "encontros", "letras", "sorteios", "talentos", "brilho", "barreira_gravada"], ESTUDO),
+    **dict.fromkeys(["elmos_iguais", "icones_certos", "kits_iwd2", "remendo_tinta", "talentos_menu", "univo_eet", "2960"], MINIATURA),
     **dict.fromkeys(["companheiros", "masmorra", "fichas", "visual"], "so tira foto, sem veredito: a passagem, os corpos e o arsenal conferem por programa"),
     "arsenal": "o monte de hoje (2660) tem o monte-jogo do provar_final.sh",
     "dele": "abre a versao modificada dele, nao a EET",
@@ -151,10 +154,19 @@ FORA = {  # prova que nao entra em bateria, e por que
     "titulos": "o componente dos titulos esta desligado ate o Rafael ler a lista (P385 a P388)",
 }
 
+def save_dos_seis(saida):
+    """o save da poderes-dos-seis DESTA bateria em que os seis acabaram de receber os poderes, ou None (02/01/2027: com a equipe comum a poderes-passagens nao tinha o que medir)"""
+    return max((x.parent for x in (saida / "poderes-dos-seis/poderes/s0").glob("000000001-*/*") if x.name.lower() == "baldur.gam"), key=lambda x: x.stat().st_mtime, default=None)
+
+
 def comando(nome, copia, saida):
     _, prova, args = PROVAS[nome]
     if prova == "saga_racas":  # roteiro de quatro programas, sem pasta de destino
         return [str(f.VAGA), "bash", str(AQUI / "provar_saga_racas.sh"), str(copia), *args]
+    if "{SEIS}" in args:
+        if not (seis := save_dos_seis(Path(saida))):
+            return ["bash", "-c", "echo 'SEM PROVA: rode antes a poderes-dos-seis nesta copia, o save dela e a equipe desta'; exit 2"]
+        args = [str(seis) if x == "{SEIS}" else x for x in args]
     return [str(f.VAGA), "python3", str(AQUI / f"provar_{prova}.py"), str(copia), str(saida / nome), *(x.replace("{C}", str(copia)) for x in args)]
 
 

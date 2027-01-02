@@ -1,5 +1,6 @@
 """testes do provas_das_regras.py: nenhuma prova orfa, e toda chamada usa so opcao que a prova conhece"""
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -36,6 +37,17 @@ class T(unittest.TestCase):
                 # --base e --equipe sem valor proprio tambem: a racas-livro quebrou na copia do save, sem --base (01/01/2027)
                 for x in re.findall(r'add_argument\("(--[\w-]+)"[^\n]*required=True', t) + re.findall(r'add_argument\("(--base|--equipe)"(?![^\n]*default)', t):
                     self.assertIn(x, args, n)
+
+    def test_passagens_usam_o_save_dos_seis(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = r.comando("poderes-passagens", Path("COPIA"), Path(d))
+            self.assertEqual(subprocess.run(c, capture_output=True).returncode, 2)  # sem o save: sem prova, nunca vermelha nem equipe comum
+            save = Path(d, "poderes-dos-seis/poderes/s0/000000001-(Prova) x")
+            save.mkdir(parents=True)
+            (save / "BALDUR.gam").write_bytes(b"")
+            c = r.comando("poderes-passagens", Path("COPIA"), Path(d))
+            self.assertEqual(c[c.index("--equipe") + 1], str(save))
+            self.assertNotIn("{SEIS}", " ".join(c))
 
     def test_sem_motivo_repetido(self):
         self.assertFalse({p for _, p, _ in r.PROVAS.values()} & set(r.FORA))

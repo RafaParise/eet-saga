@@ -27,7 +27,7 @@ Ficaram fora da comparação, por não serem item comum: `bow01` (proibido a bar
 | Elowen | **Carapaça do Velho Paciente** | sem bônus | o mesmo que a base |  |  | `beetshld`, ícone de `beetshld` |
 | Elowen | **Elmo do Ramo Verde** | capacete | protege de golpe crítico, como o capacete comum |  |  | `elfhelm`, ícone de `helm02`, figura H2 |
 | Elowen | **Botas de Meliamne** | peça | Resistência a frio: +5% | Botas Costuradas Élficas, item comum do próprio jogo (elfboot); traje de frio: +5 contra o clima (SRD 3.5, https://www.d20srd.org/srd/equipment/goodsAndServices.htm) | o mesmo número da melhor bota comum do jogo | `bdmisc35`, ícone de `elfboot` |
-| Elowen | **Faixas da Enfermaria** | peça | Resistência a veneno: +5% | Antitoxina, item não mágico: +5 no salvamento contra veneno por 1 hora (SRD 3.5, https://www.d20srd.org/srd/equipment/goodsAndServices.htm) | +5 em 20 seriam 25%, por uma hora; aqui 5%, sempre | `brac05`, ícone de `elfglov` |
+| Elowen | **Faixas da Enfermaria** | peça | Resistência a veneno: +5% | Antitoxina, item não mágico: +5 no salvamento contra veneno por 1 hora (SRD 3.5, https://www.d20srd.org/srd/equipment/goodsAndServices.htm) | +5 em 20 seriam 25%, por uma hora; aqui 5%, sempre | `brac05`, ícone de `sash` |
 | Elowen | **Folha que Nunca Secou** | bônus | Salvamento contra Morte: +1 | Pedra da Boa Sorte: +1 em todos os salvamentos, perícias e atributos (SRD 3.5, https://www.d20srd.org/srd/magicItems/wondrousItems.htm) | o mesmo +1, num só dos cinco salvamentos | `bdamul12`, ícone desenhado aqui |
 | Elowen | **A Carta de Ilivarra** | lembrança | nada: lê-se |  |  | `bdscrl03`, ícone de `bdure2a` |
 | Elowen | **Cachimbo de Meliamne** | lembrança | nada: lê-se |  |  | `misc02`, ícone de `misc9m` |
@@ -45,7 +45,7 @@ Ficaram fora da comparação, por não serem item comum: `bow01` (proibido a bar
 | Astrid | **Botas de Galeria** | peça | Resistência a frio: +5% | Botas Costuradas Élficas, item comum do próprio jogo (elfboot); traje de frio: +5 contra o clima (SRD 3.5, https://www.d20srd.org/srd/equipment/goodsAndServices.htm) | o mesmo número da melhor bota comum do jogo | `bdmisc35`, ícone de `bdmisc35` |
 | Astrid | **Braçais das Rinhas** | peça | Resistência a esmagamento: +5% | Adamante, material não mágico: redução de 1/- na armadura leve (SRD 3.5, https://www.d20srd.org/srd/specialMaterials.htm) | 1 ponto são 5%, a conta do Couro Rústico (docs/ITENS-EM-EQUILIBRIO.md); só contra um dos tipos de golpe | `brac05`, ícone de `brac05` |
 | Astrid | **Manopla de Helm** | bônus | Expulsar mortos-vivos como se tivesse 1 nível a mais | Filactério de Expulsar Mortos-Vivos: 4 níveis a mais (SRD 3.5, https://www.d20srd.org/srd/magicItems/wondrousItems.htm); o Escudo dos Egons, do próprio jogo, dá 1 | o número do Escudo dos Egons (bdshld03): 1 dos 4 níveis do livro | `bdamul12`, ícone de `symhelm` |
-| Kaira | **Cajado da Fonte Quieta** | arma | +1 no ataque, da obra-prima | Arma obra-prima: +1 no ataque, sem ser mágica (SRD 3.5, https://www.d20srd.org/srd/equipment/weapons.htm) | o número da base, que já é a obra-prima do jogo | `z0staf95`, ícone de `z0staf95` |
+| Kaira | **Cajado do Punho Hin** | arma | +1 no ataque, da obra-prima | Arma obra-prima: +1 no ataque, sem ser mágica (SRD 3.5, https://www.d20srd.org/srd/equipment/weapons.htm) | o número da base, que já é a obra-prima do jogo | `z0staf95`, ícone de `z0staf95` |
 | Kaira | **Funda dos Seixos** | arma | +1 no ataque, da obra-prima | Arma obra-prima: +1 no ataque, sem ser mágica (SRD 3.5, https://www.d20srd.org/srd/equipment/weapons.htm) | o número da base, que já é a obra-prima do jogo | `z0slng95`, ícone de `z0slng95` |
 | Kaira | **Tiara de Solveig** | capacete | não protege de golpe crítico, como o diadema comum |  |  | `band01`, ícone de `band02`, figura JB |
 | Kaira | **Botas de Muitos Meses** | peça | Resistência a frio: +5% | Botas Costuradas Élficas, item comum do próprio jogo (elfboot); traje de frio: +5 contra o clima (SRD 3.5, https://www.d20srd.org/srd/equipment/goodsAndServices.htm) | o mesmo número da melhor bota comum do jogo | `bdmisc35`, ícone de `bdmisc35` |
@@ -183,7 +183,7 @@ Ficaram fora da comparação, por não serem item comum: `bow01` (proibido a bar
 
 > Uma manopla de aço com um olho aberto na palma, do tamanho de um pingente, num colar. Surgiu enorme e luminosa na galeria condenada em que Astrid se perdera aos sete anos, invisível, e a enxergou. Fechou-se na mão dela e ali ficou.
 
-**Cajado da Fonte Quieta** (Kaira)
+**Cajado do Punho Hin** (Kaira)
 
 > Madeira simples, sem enfeite nem runa. No mosteiro, de manhã carregava-se água com ele, e à tarde treinava-se com ele. Kaira nunca soube dizer qual das duas era a aula.
 
@@ -322,7 +322,7 @@ Ficaram fora da comparação, por não serem item comum: `bow01` (proibido a bar
 |---|---|---|---|
 | pedra lisa de rio | item | Pedra de Rio | uma pedra lisa de rio, a lembrança; guardou a pedra de rio |
 | tiara de prata de Solveig | item | Tiara de Solveig | a sua tiara de prata |
-| cajado de madeira | item | Cajado da Fonte Quieta | armas simples, que não a prendessem: um cajado de madeira |
+| cajado de madeira | item | Cajado do Punho Hin | armas simples, que não a prendessem: um cajado de madeira |
 | funda | item | Funda dos Seixos | uma funda com |
 | balas de pedra | monte | `bull01` | pequenas balas de pedra |
 | robe | fora | armadura fica fora do monte, por ordem do Rafael (fala 645035d6) | O robe escondia |

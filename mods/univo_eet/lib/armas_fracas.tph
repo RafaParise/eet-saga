@@ -1,0 +1,20 @@
+// armas_fracas.tph - P309 (Rafael, 01/01/2027, resposta 2): armas para maça, clava, bastarda, curta e katana nas lojas do jogo em que essas perícias ficam para trás. Lista: docs/ARMAS-PROPOSTA-P309.md
+// Nada novo e nada original muda: cada arma já existe na saga. Uma de cada, pelo preço dela. Confere: armas_fracas.py JOGO
+// Aqui vão as de tipo comum (o nome é o do encanto, e pode haver mais de uma no mundo). As que são uma só no mundo mudam de lugar por roteiro, com a trava do 1970 (armas_fracas_*.baf).
+ACTION_FOR_EACH uv_l IN ~taerum zzl6ma z0club82 zzg6ct zzj6bs ubswd2b~ ~ulgoth blun21 z0mace89 z0club81 z0club98 z0swdb98 sw1h42 sw1h74~
+  ~bdwaizah blun33 z0mace89 blun31 z0club81 z0club98 sw1h75~ ~kusmith usswd4b~ ~53heggr usswd4b~ ~60sheemi z0mace96~ BEGIN
+  OUTER_PATCH_SAVE uv_s ~%uv_l%~ BEGIN REPLACE_TEXTUALLY EVALUATE_REGEXP ~ .*~ ~~ END
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH uv_i IN zzl6ma z0club82 zzg6ct zzj6bs ubswd2b blun21 z0mace89 z0club81 z0club98 z0swdb98 sw1h42 sw1h74 blun33 blun31 sw1h75 usswd4b z0mace96 BEGIN
+      PATCH_IF (~%uv_l% ~ STRING_CONTAINS_REGEXP ~ %uv_i% ~) = 0 BEGIN
+        PATCH_IF NOT FILE_EXISTS_IN_GAME ~%uv_i%.itm~ BEGIN PATCH_FAIL ~armas_fracas.tph: falta %uv_i%~ END
+        ADD_STORE_ITEM ~%uv_i%~ LAST #1 #0 #0 ~IDENTIFIED~ #1
+      END
+    END
+  BUT_ONLY
+END
+// uma só no mundo: depois da volta do primeiro Icewind Dale, e no segundo só se a equipe não a tem nem a teve
+ACTION_FOR_EACH uv_a IN bg1001 bd3000 iw5000 BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_a%.bcs~ BEGIN FAIL ~armas_fracas.tph: falta o roteiro %uv_a%~ END
+  ACTION_IF NOT FILE_CONTAINS_EVALUATED (~%uv_a%.bcs~ ~UVP309~) BEGIN EXTEND_TOP ~%uv_a%.bcs~ ~univo_eet/lib/armas_fracas_%uv_a%.baf~ END
+END

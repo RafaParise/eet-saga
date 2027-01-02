@@ -72,7 +72,7 @@ def comparar(k):
         ruim.append("nao voltou a equipe")
     elif not ruim:
         a, d = (next(x for dentro, _, x in k[q] if dentro) for q in ("antes", "voltou"))
-        ruim += c.diferencas(a, d)
+        ruim += c.diferencas(c.sem_terreno(a), c.sem_terreno(d))
     return ruim
 
 

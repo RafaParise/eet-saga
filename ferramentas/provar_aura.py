@@ -41,7 +41,8 @@ def medir(save):
         a, t = struct.unpack_from("<II", g, o + 352 * i + 4)
         f = g[a:a + t]
         fichas[f[0x280:0x2A0].split(b"\0")[0].decode("latin1") if i else "protagonista"] = f
-    return {k: efeitos(f, 278) for k, f in fichas.items()}, bool(efeitos(fichas.get(PALADINO, bytes(0x2D4)), 20))
+    # so o negativo: o guerreiro do molde tem +2 da classe (UVFI02B), que nao e da aura (02/01/2027)
+    return {k: [z for z in efeitos(f, 278) if z < 0] for k, f in fichas.items()}, bool(efeitos(fichas.get(PALADINO, bytes(0x2D4)), 20))
 
 
 def julgar(perto, longe):

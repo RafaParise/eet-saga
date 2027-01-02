@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import linhas_fixas  # noqa: E402
 import poderes_do_livro as pl  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+from usos_uma_vez import sem_guarda  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 PURAS = {"CLERIC": ("clabpr01", 3), "THIEF": ("clabth01", 4), "FIGHTER": ("clabfi01", 2), "RANGER": ("clabrn01", 12), "DRUID": ("clabdr01", 11), "MAGE": ("clabma01", 1),
@@ -950,6 +951,7 @@ class DepoisDoEnxuga:
 
 def conferir(l, jogo=None):
     """a lista do que nao esta como a ficha manda. jogo = a pasta, para saber que nomes o 2750 juntou"""
+    l = sem_guarda(l)  # o 2970 poe uma marca entre a tabela e o poder; quem a confere e o usos_uma_vez.py
     antes = como_era(l, jogo) if jogo else l
     m, t, f, ruim = montar(antes), tabelas(l), fichas(), []
     contas = [m] if antes is l else [m, montar(l)]  # o que um componente posterior muda no molde E no que saiu dele so bate com a conta de hoje

@@ -62,7 +62,7 @@ def parte5(texto=None):
 
 def queda(texto=None):
     t = (LIB / "virtude.tph").read_text("utf-8") if texto is None else texto
-    m = re.findall(r"\{'Queda do Paladino e do Patrulheiro'[^\r\n]*'Queda do Titulo', 1\},", t)
+    m = re.findall(r"\{'Queda do Paladino e do Mateiro'[^\r\n]*'Queda do Titulo', 1\},", t)
     if len(m) != 1 or "~" in m[0] or "%" in m[0]:
         raise Fora("virtude.tph: a linha da queda do titulo mudou de forma")
     return m[0]

@@ -131,3 +131,51 @@ def test_reforco_do_monge_so_pode_sumir_do_nivel_12_em_diante(l, x, todos, monke
         monkeypatch.setattr(n, "pericias", lambda *_: [])
         f = bytes(l.ler(q.arq, "cre"))
         assert any("perdeu efeito" in e for e in n.conferir(x, q, f, f)) is acusa, nivel
+
+
+def magia(*efs):
+    """SPL so com efeitos (opcode, p1, p2, recurso)"""
+    b = bytearray(0x72)
+    struct.pack_into("<I", b, 0x6A, 0x72)
+    for op, p1, p2, rec in efs:
+        e = bytearray(48)
+        struct.pack_into("<H", e, 0, op)
+        struct.pack_into("<II", e, 4, p1, p2)
+        e[20:28] = rec.encode().ljust(8, b"\0")
+        b += e
+    return bytes(b)
+
+
+class Falso:
+    """o jogo com so estas magias"""
+    def __init__(self, **m):
+        self.m, self.k = m, self
+
+    def tab(self, _):
+        return type("Tabela", (), {"lin": [("0_NONE", []), ("1_UVNIVEL>n", [])]})
+
+    def tem(self, s, _):
+        return s in self.m
+
+    def pega(self, s, _):
+        return self.m[s]
+
+
+def test_corrente_segue_so_a_classe_e_o_kit_da_pessoa():
+    jogo = Falso(CEL=magia((326, 2, 105, "GUE"), (326, 4, 105, "LAD"), (326, 0x80000000, 109, "DESV"), (326, 7, 122, "ESCOLHA"), (321, 0, 0, "GUE")),
+                 GUE=magia((326, 0, 0, "FUNDO")), FUNDO=magia((171, 0, 0, "PODER")), LAD=magia(), DESV=magia(), ESCOLHA=magia())
+    f = bytearray(0x300)
+    f[0x273] = 2
+    assert n.corrente(jogo, "CEL", f) == [("CEL", True), ("GUE", True), ("FUNDO", True), ("ESCOLHA", False)]
+    f[0x273] = 1
+    struct.pack_into("<HH", f, 0x244, 0x8000, 0)
+    assert n.corrente(jogo, "CEL", f) == [("CEL", True), ("DESV", True), ("ESCOLHA", False)]
+    jogo.m["GUE"] = magia((326, 0, 0, "CEL"))  # roda em circulo: para
+    f[0x273] = 2
+    assert len(n.corrente(jogo, "CEL", f)) < 30
+
+
+def test_corrente_atravessa_a_guarda_do_2970():
+    jogo = Falso(UVUA001=magia((326, 0, 1, "UVUD001")), UVUD001=magia((326, 0, 1, "CEL"), (206, 0, 0, "UVUD001")), CEL=magia((171, 0, 0, "PODER")), DEPOIS=magia((326, 9, 1, "CEL")))
+    assert n.corrente(jogo, "UVUA001", bytes(0x300)) == [("UVUA001", True), ("UVUD001", True), ("CEL", True)]
+    assert n.corrente(jogo, "DEPOIS", bytes(0x300))[-1] == ("CEL", False)  # so de um nivel em diante

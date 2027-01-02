@@ -21,6 +21,7 @@ import provar_classes as pc  # noqa: E402
 import provar_equipe as q  # noqa: E402
 import provar_progressao as g  # noqa: E402
 import provar_volta as v  # noqa: E402
+from enxuga import trocados  # noqa: E402
 from provar_aparencia import tintas  # noqa: E402
 from provar_reforma import eval_  # noqa: E402
 
@@ -108,10 +109,36 @@ def formas(copia):
         if n in visto or n in SORTEIO or ressuscita(x, n):
             continue
         visto.add(n)
-        if cs := corpos(x, n):
+        if com := com_escolha(x, n):
+            out.update(com)
+        elif cs := corpos(x, n):
             out[n] = [hex(c) for c in sorted(cs)]
         fila += escolhas(x, n)
     return sorted(out.items())
+
+
+def com_escolha(x, n):
+    """[(magia+escolha, [corpos])] da forma que so entra em quem ja fez uma escolha para sempre (326 com SPLSTATE=n, linha 110 da SPLPROT): uma por escolha, com a
+    magia da lista que poe a marca (328). A Forma do totem sem totem nao faz nada, e a prova a dava por quebrada (02/01/2027)"""
+    def efeitos(s):
+        if not x.tem(s, a.SPL):
+            return []
+        b = x.k.pega(s, a.SPL)
+        return [(struct.unpack_from("<H", b, z)[0], *struct.unpack_from("<II", b, z + 4), b[z + 0x14:z + 0x1C].split(b"\0")[0].decode("latin1").upper()) for z in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48)]
+    pede = [(p1, rec) for op, p1, p2, rec in efeitos(n) if op == 326 and p2 == 110 and rec and corpos(x, rec)]
+    if not pede:
+        return []
+    poe = {p2: w for m in sorted(x.do_jogador()) for w in escolhas(x, m) for op, _, p2, _ in efeitos(w) if op == 328}
+    return [(f"{n}+{poe[marca]}", [hex(c) for c in sorted(corpos(x, rec))]) for marca, rec in pede if marca in poe]
+
+
+def traduz(copia):
+    """as listas daqui pelo nome que o 2750 deixou nesta copia: SPWM183 (o esquilo) virou SPWI415, e a prova cobrava a volta do que e permanente"""
+    nomes = {n.upper(): q.upper() for n, q in trocados(copia).items()}
+    SEM_MARCA.update(nomes[n] for n in list(SEM_MARCA) if n in nomes)
+    for n in list(FICA):
+        if n in nomes:
+            FICA[nomes[n]] = FICA.get(nomes[n], set()) | FICA[n]
 
 
 def volta(s):
@@ -142,7 +169,8 @@ def fases(grupo, formas=False, onde=None, fim=0):
                                         + [(300, eval_(f"MoveViewPoint([{x + 84}.{y}],INSTANT)"))] if onde else []) + cada(lambda s: f"Polymorph({CORPO})")
     for letra, cor in TINTAS.items():
         out += cada(lambda s: f'ApplySpellRES("UVK{letra}{cor:02X}",Myself)')  # noqa: B023
-    return (out + [(1500, "uvLog('pronta')"), (3300, eval_("SaveGame(1)"))] + cada(lambda s: f'ApplySpellRES("{s}",Myself)')
+    out += [(150, eval_(f'ActionOverride("{v.MARCA}{i}",ApplySpellRES("{s.partition("+")[2]}",Myself))')) for i, (s, _) in enumerate(grupo) if "+" in s]  # a escolha vem antes da foto do antes
+    return (out + [(1500, "uvLog('pronta')"), (3300, eval_("SaveGame(1)"))] + cada(lambda s: f'ApplySpellRES("{s.partition("+")[0]}",Myself)')
             + [(2500, "uvLog('surto')"), (3500, eval_("SaveGame(1)"))]
             + (cada(lambda s: f'ApplySpellRES("{volta(s)}",Myself)') + [(150, eval_(f'ActionOverride("{v.MARCA}{i}",ApplySpellRES("SPWI302",Myself))')) for _ in range(4) for i, (s, _) in enumerate(grupo) if volta(s) == "SPWI302"]  # o Dissipar tem chance por nivel: cinco vezes
                + [(4000, "uvLog('voltou')")] if formas and not fim else [(2500, eval_(f"AdvanceTime({fim or 9000})"))]) + [(2500, "uvLog('passou')"), (3500, eval_("SaveGame(1)"))]
@@ -218,8 +246,7 @@ def main(argv=None):
                 {f"s{n}": f"log:UVREF.pronta foto:antes log:UVREF.surto espera:{4.8 if prazo else 2.5} foto:durante log:UVREF.acabou foto:depois saves:save,4" for n in quais}, base=bases)
     ruim = falta = 0
     x = auditar_feiticos.Feiticos(o.copia)
-    from enxuga import trocados
-    SEM_MARCA.update(q.upper() for n, q in trocados(o.copia).items() if n.upper() in SEM_MARCA)  # o 2750 juntou a copia: vale o nome que ficou (01/01/2027)
+    traduz(o.copia)
     notas = {}
     for n in quais:
         saves = q.lidos(o.destino / f"s{n}")[1:]
@@ -245,7 +272,7 @@ def main(argv=None):
                 falta = 1
             pegou = [k for k in r[0] if r[0][k] != r[1][k]]
             # sem garra na mao (Transformacao Drow), a forma e o proprio efeito externo dela na ficha
-            if o.formas and not forma_da_mao(x, r[1]["itens"]) & set(ns) and not r[1]["efeitos"][(177, s)]:
+            if o.formas and not forma_da_mao(x, r[1]["itens"]) & set(ns) and not r[1]["efeitos"][(177, s.partition("+")[0])]:
                 print(f"SEM PROVA: {s} nao pos a forma: itens {r[1]['itens']}, esperado corpo {ns}")
                 falta = 1
             if not pegou and s not in SEM_MARCA:
@@ -254,7 +281,7 @@ def main(argv=None):
             if r[3]["tintas"] != r[0]["tintas"]:
                 print(f"{s} (linha {'/'.join(ns)}): nem a janela devolve as cores: {r[3]['tintas']}")
                 ruim += 1
-            achou = conferir(s, r[0], r[2], o.todas_as_diferencas)
+            achou = conferir(s, r[0], r[2], o.todas_as_diferencas or o.formas)  # em --formas ja se desfez: nada tem licenca para ficar
             fim = f"depois de {prazo} s" if prazo else f"depois de {volta(s)}" if o.formas else "depois de um dia"
             notas[s] = f"durante mudou: {', '.join(pegou) or 'nada na ficha'}; " + (f"{fim}: " + "; ".join(achou) if achou else f"{fim}, tudo de volta")
             if r[3]["tintas"] == r[0]["tintas"] and r[2]["tintas"] != r[0]["tintas"]:

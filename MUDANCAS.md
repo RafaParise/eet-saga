@@ -4,10 +4,43 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- Vigor do orc em aberto
+- Falas guardadas
+- Por_por_cima.sh leva também o arquivo que so outra lib chama (o 2930 parou por falta do roteiro); com teste
+- P412, P19, P426: leva_na_copia.sh e textos_tardios.py, o que so mudou de texto chega a uma copia ja montada
+- Merge branch 'leva-fim-jogo'
+- Aura e recrutaveis-nivel eram a prova; queda da leva 21 fechada
+- P82: a prova da besta entra na bateria; a da barreira gravada fica como estudo
+- Merge branch 'trab-tel-racas-jogo' into leva-fim-jogo
+- Merge branch 'trab-tel-passagens' into leva-fim-jogo
+- P82, P51: a besta de Bren Muller no 2960; aura e recrutaveis-nivel leem as celulas de hoje; conferidores novos no provar_final
+- P303, P176, P50: guerra, plano-de-bolso e chegada-iwd da zero eram a prova, não o jogo; barreira de tempo 1 provada em partida (sem defeito)
+- Provas subida-racas: os poderes de raça cobrados pelo nível da ficha (usos no 9 e no 17, ogro mago do 2 ao 5); as três em 0 nos saves da zero; com teste
+- Bateria das regras: a poderes-passagens leva o save da poderes-dos-seis da mesma bateria; sem ele, sem prova; com teste
+- P82: controle da besta jogado na leva 21, sem o 2960: saida 1, a besta não melhora
+- P82: provar_besta_muller.py, a besta melhorada chega ao grupo? sem o 2960 tem de sair 1 (escrita, não jogada)
+- P82: a prova da espada jogada no controle (leva 21, sem o 2960): saida 1, cdmyr e cddaen2 com o Telanis
 - P429: fichas de importar com olhos acesos e biografia
+- Junta trab-tel-gemeas: motivos das respostas lidas do Icewind Dale 2 e do Dragonspear
+- Sem o conserto tem de sair 1 (escrita, não jogada)
+- Prova estalagem: Carisma do protagonista fixo em 12 no save que recruta; a criação sorteou 7 e três recusaram pela reação, como no original; com teste
 - P32 reaberto: o uso de poder que dobra na volta; bebida era da prova
+- P51 e P319: provar_uso_na_volta.py, recrutar, sair e voltar duas vezes com recarga e subida de nível; a prova da bebida tira a raiz comum da mesa antes de por a modificada
+- Prova desenhos: a magia que o enxuga juntou com uma igual sai da conta (31 na zero); a que sumiu sem componente para a prova; com teste
+- Prova racas-jogo: aplica também os traços que o 2870 separou da raça (vida, CA, visão, poder), com teste
+- Merge commit 'dd40a77' into leva-fim-jogo
+- P51 e P319: componente 2970, sair da equipe e voltar (ou ser recrutado) não soma mais uso de poder da classe nem vida de clérigo; conferidor, teste no WeiDU e jogo_virtual.py para os conferidores
+- Prova poderes-racas: aplica também os traços que o 2870 separou da raça (o 1o uso do poder e o vigor do orc), com teste
+- Prova espera: a camuflagem que depende do lugar sai da conta; sobra so o uso de poder que dobra na volta
+- Provas lote e semkit: camuflagem que depende do lugar não e diferença; a XP da lista desconta os 110% do humano; com teste
+- Provas surtos, formas e progressao: degrau que tira o anterior, vida por dentro de outro poder, forma que pede escolha, licença pelo nome de hoje; 277 falsas da zero em 0 nos mesmos saves, com teste
 - P427: conta certa das falas com texto oficial
 - Vermelhas novas das baterias por ler
+- P426 e P427: vozes_desperados, os seis protagonistas do Desperados como vozes de jogador com legenda em português; montador, conferidor e teste no WeiDU
+- RESPOSTAS-GEMEAS: Dragonspear varrido pelas respostas sem condição, nenhum defeito
+- RESPOSTAS-GEMEAS: as três linhas a conferir fechadas (Valin pode, Zaem com condição, Safana com resposta nova); Zaem 37 leva a fala errada
+- P82: motivo das 16 respostas que faltavam (50suoma e 61nheero)
+- Ler_roteiro da main no ramo: o antigo mudava a data do weidu.conf da copia lida
 - Ler_roteiro copia também o weidu.conf (a data dele mudou na zero e invalidaria a bateria), com teste
 - Copia conferida
 
@@ -15,15 +48,23 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 - Furia-longe: a espera acabava antes do fim e virava 'o jogo caiu'; agora so com o processo morto, com teste. Falhas de diálogo do Icewind Dale registradas
 - P82: prova da bebida do Nheero (roteiro preso a recipiente); consertos públicos do Icewind Dale lidos
+- P412: saem os três nomes inventados das biografias (Skortchclaw, um mosteiro do Punho Hin, um diabo da hoste de Malkizid); cajado e título da Kaira acompanham
 - Provar_risco: o que so vem de vítima morta fica fora pela estrutura da magia, não por um nome (UVW628); com teste
 - P423: a versão 2 so acrescenta; conferidor de save entre versões com teste
+- Provar_final conta a leitura armas-fracas
+- Junta trab-tel-mateiro na leva; fechar_zero cobra o 2930
+- Junta armas-fracas (2930) na leva, antes do 2940
+- Junta convidado-mira na leva
 - P174: Oito Cajados lido na zero, rendicao com prova própria
 - Kuldahar sai de 'a provar' (1690, jogado)
 - Toda prova cala o vigia de Candlekeep (era ele a vermelha tipo-dano); provas novas da Fúria longe e do gatilho do familiar (P82)
 - Componente 2950: o Trono de Ferro volta a ter seis acolitos (decisão do Rafael), com conferidor e teste; acolito no masculino nos textos
 - Provar_subraca e provar_surtos leem o nome de hoje; o aviso cobre também as partidas antigas
 - Invocados e sugestao-racas leem o nome que o enxuga deixou; nomes_trocados_nas_provas.py avisa antes da bateria
+- Mateiro no lugar de patrulheiro no que o mod escreve na tela (próxima leva, NÃO na zero)
 - Componente 2940: quem entra ja no nível recebe os poderes do próprio kit (20 de 3571 entregas estavam trocadas); entregas_certas.py na bateria; provas do P422 ao P425
+- Test_convidados: equipe cheia, quem lança a magia não cede a vaga (jogo de mentira em memória)
+- Convidados: magia, poção ou item mirado no retrato do convidado vale nele (antes o clique so o selecionava)
 - Auditoria única: as oito leituras vermelhas em 0 na zero (pastas do provar_final, racas somadas com os traços, nomes das animações, motivos da matriz e do Subrace)
 - Quem da um poder conta o nome dele: o monge recrutado recebia o Salto nas sombras no lugar do Passo abundante; recrutas-livro le os nomes de hoje
 - So_acrescimo compara o texto sem cor e contra a foto da mesma montagem; dois_sentidos.py e 82 textos do IWD2 corrigidos na fonte
@@ -49,8 +90,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Quatro leituras de raça e item vermelhas depois do 2870, causa por apurar
 - Leituras da zero: motivo escrito para dois nomes que o 2870 juntou (presos e habilidades em 0)
 - Iwd2_ui conferir: aceita a caixa dos retratos que o P373 ajusta em salvar e carregar, pela mesma conta
+- P309: a prateleira de origem no Icewind Dale também não pede trava
 - Nada do jogo some
+- P309: a conferência dos únicos dispensa só a prateleira do 2930
 - P411: componente 2910, vencido o Icewind Dale 2 o Oswald leva a equipe entre Targos, o acampamento e Kuldahar
+- P309: componente 2930, as armas aprovadas pelo Rafael à venda no jogo em que a perícia ficava para trás
 - Passada_por_cima.sh: os que faltam na zero, com textos, retratos, grafia e leituras; a marca exige 2870 a 2920
 - Merge branch 'main' into junta-final
 - 2920: teste nas duas ordens com o 2900, que põe blocos no alto dos três roteiros
@@ -843,7 +887,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Especialização e Ataque Poderoso: o botão usa SPCL907B e SPCL906B, que existem (falta entrar no jogo)
 - 2230 (P316): 555 poderes com nome, texto e icone; 2250: barreira muda pela lista do jogo; Golpe Estonteante guarda o .eff
 - P182: lista das azuis fechada, 339 atos; atos_morais aceita veredito fora da busca por palavra
-- P182: 863 respostas azuis lidas; atos que pesam de 213 para 336, com as gêmeas de mesmo texto e a chantagem de três arquivos contada uma vez
+- P182: 863 respostas azuis lidas; atos que pesam de 213 para 336, com as gemeas de mesmo texto e a chantagem de três arquivos contada uma vez
 - Prova da conta de virtude: 8 de 8 em partida, com o furto
 - Conferidores de poderes e faixas: o 318 e o 324 são a mesma barreira (2250)
 - 2250 e 2190: feitico sem nome barra com o 318, não com o 324 (a queda da aura: o motor procurava a arma de quem não e criatura); 2240 e 2250 na ordem e na bateria

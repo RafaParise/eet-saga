@@ -62,7 +62,7 @@ def test_interface(pronto):
     _, antes, um, _ = pronto
     a, d = antes["ui.menu"].decode("latin1"), um["ui.menu"].decode("latin1")
     assert d.count("uvCorDaFala(") == 1 and d.count("'Cores da Fala'") == 1
-    volta = re.sub(r"\n\t\{'(?:Cores nas Respostas|Alinhamento Pelos Atos|Queda do Paladino e do Patrulheiro)'[^\n]*", "", d).replace("uvCorDaFala(worldPlayerDialogChoices[row].text, row == worldPlayerDialogSelection)", "worldPlayerDialogChoices[row].text")
+    volta = re.sub(r"\n\t\{'(?:Cores nas Respostas|Alinhamento Pelos Atos|Queda do Paladino e do (?:Patrulheiro|Mateiro))'[^\n]*", "", d).replace("uvCorDaFala(worldPlayerDialogChoices[row].text, row == worldPlayerDialogSelection)", "worldPlayerDialogChoices[row].text")
     assert volta == a
     lua = shutil.which("lua") or shutil.which("luajit") or shutil.which("lua5.4")
     if not lua:

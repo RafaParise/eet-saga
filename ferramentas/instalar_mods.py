@@ -149,6 +149,8 @@ PASSOS = [
     ("univo-920", None, "univo_eet", "univo_eet/univo_eet.tp2", [920, 930, 940]),
     # P10: 12 vozes de jogador do IWD2 e as falas a mais das 30 do IWD1 (vozes_iwd2.py --aplicar monta); exige o vozes-iwd
     ("vozes-iwd2", None, "vozes_iwd2", "vozes_iwd2/vozes_iwd2.tp2", [0]),
+    # P426: os seis protagonistas do Desperados (vozes_desperados.py --aplicar monta)
+    ("vozes-desperados", None, "vozes_desperados", "vozes_desperados/vozes_desperados.tp2", [0]),
     # fim da BASE: o montar_do_zero.sh para aqui; do 975 em diante quem manda e o ORDEM do instalar_na_prova.sh
     ("univo-950", None, "univo_eet", "univo_eet/univo_eet.tp2", [950, 960, 970]),
     # P96: magias de dominio dos clerigos do IWD2. Sempre o ultimo: poe a protecao da copia em tudo o que protege da original
@@ -177,7 +179,7 @@ PASSOS = [
 NOSSOS = AQUI.parent / "mods"
 _DELE = Path.home() / "Jogos/EET/_instaladores"
 PASTAS = {"rupert": _DELE / "rupert", "msfm": _DELE / "msfm", "hammers": _DELE / "hammers",
-          "vozes-iwd": _DELE / "vozes-iwd", "vozes-iwd2": _DELE / "vozes-iwd2",
+          "vozes-iwd": _DELE / "vozes-iwd", "vozes-iwd2": _DELE / "vozes-iwd2", "vozes-desperados": _DELE / "vozes-desperados",
           "itens-iwd": _DELE / "itens-iwd", "continuidade": NOSSOS, "continuidade-5": NOSSOS,
           "univo-dupla-2": NOSSOS, "univo-dupla-3": NOSSOS, "univo-920": NOSSOS, "univo-950": NOSSOS,
           "univo-subracas": Path.home() / "Projetos/univo-core/entregas-eet",

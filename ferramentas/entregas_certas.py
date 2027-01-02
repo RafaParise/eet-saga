@@ -80,6 +80,7 @@ def main(argv=None):
     import classes_do_livro as cl
     from enxuga import trocados
     from lojas_itens import Leitor
+    from usos_uma_vez import sem_guarda
     a = argv if argv is not None else sys.argv[1:]
     montar = len(a) == 3 and a[0] == "montar"
     if len(a) != 1 and not montar:
@@ -87,6 +88,7 @@ def main(argv=None):
         return 2
     jogo = Path(a[1 if montar else 0]).resolve()
     l, troca = Leitor(jogo), trocados(jogo)
+    l = l if montar else sem_guarda(l)  # o 2970 poe uma marca antes do poder
     le = lambda n: l.ler(n, "spl") or b""  # noqa: E731
     if not le(RAIZ_DA_CADEIA):
         print("este jogo nao tem o pacote de quem entra ja no nivel")

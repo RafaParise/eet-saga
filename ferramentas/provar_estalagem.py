@@ -6,8 +6,10 @@ Antes: bash ferramentas/prova_criacao_iwd2.sh COPIA p25 estalagem   (~2 min, com
 Uso: python3 ferramentas/provar_estalagem.py COPIA [PASTA_DAS_FOTOS]     saida 0 = os 10 no andar certo, na lista de quem se recruta; 1 = falta alguem; 2 = sem save
 """
 import re
+import shutil
 import struct
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -51,6 +53,15 @@ RESPOSTAS = ("destruir qualquer mal", "procuramos destruir", "seguiremos aonde q
 QUATRO = (("BG2301", ("KIVAN", "CORAN")), ("BG2302", ("FALDORN",)), ("BG2303", ("ELDOTH",)))
 
 
+def com_carisma(g, valor=12):
+    """o .gam com o Carisma do protagonista em `valor`. A criacao sorteia os atributos: em 02/01/2027 saiu 7, a reacao caiu a 6 e Kivan, Coran e Faldorn
+    recusaram, como no jogo original. Com 12 a reacao e 10, neutra, e os quatro tem a conversa que recruta"""
+    g = bytearray(g)
+    o = struct.unpack_from("<I", g, 0x20)[0]
+    g[struct.unpack_from("<I", g, o + 4)[0] + 0x23E] = valor
+    return bytes(g)
+
+
 def recrutar(copia, pasta):
     import prova_rapida as p  # noqa: PLC0415  so aqui: as outras funcoes nao precisam do jogo
     import provar_convite as cv  # noqa: PLC0415
@@ -65,8 +76,11 @@ def recrutar(copia, pasta):
             fs += [(1500, r.eval_(f'ActionOverride("{q}",JumpToObject(Player1))')), (9000, r.eval_(f'ActionOverride("{q}",StartDialogNoSet(Player1))')), (800, olha + f"uvLog('falou {q}.')")]
             passos += f"log:UVREF.falou.{q}[.] foto:{q} "
     fs = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")] + fs + [(4000, r.eval_("SaveGame(1)")), (500, "uvLog('fim')")]
-    linhas = p.rodar(copia, pasta / "recruta", {"quatro": fs}, {"quatro": passos + "log:UVREF.fim saves:s0,0"}, base=base, ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"},
-                     extra=re.sub(r"\buvD\b", "uvDito", cv.FALA))["quatro"]
+    with tempfile.TemporaryDirectory() as t:
+        save = Path(shutil.copytree(base, Path(t) / base.name))
+        (save / "BALDUR.gam").write_bytes(com_carisma((save / "BALDUR.gam").read_bytes()))
+        linhas = p.rodar(copia, pasta / "recruta", {"quatro": fs}, {"quatro": passos + "log:UVREF.fim saves:s0,0"}, base=save, ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"},
+                         extra=re.sub(r"\buvD\b", "uvDito", cv.FALA))["quatro"]
     print(*(x for x in linhas if x.startswith(("responde", "ERRO", "nao"))), sep="\n")
     gams = [x for x in (pasta / "recruta/quatro").glob("s0/**/BALDUR.gam")]
     if not gams:

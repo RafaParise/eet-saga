@@ -16,6 +16,7 @@ import desenhos_do_iwd as g  # noqa: E402
 import lugar_aberto as la  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_resistencias as q  # noqa: E402
+from enxuga import sairam  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 E = p.r.eval_
@@ -36,6 +37,14 @@ def so_desenho(d):
     cab[0x18:0x1C] = bytes(4)
     struct.pack_into("<I", cab, 0x34, 9)
     return g.escrever(cab, [bytes(h)], [], [[bytes(x) for x in e]])
+
+
+def valendo(l, velhos, saiu):
+    """velhos sem as magias que o 2750 e o 2870 juntaram com uma igual (02/01/2027: 31 na zero, e a prova caia ao abrir a primeira); a que sumiu sem eles para a prova"""
+    fora = {n for n in velhos if not l.ler(n, "spl")}
+    if perdidas := sorted(fora - saiu):
+        sys.exit(f"magia do 2340 que sumiu do jogo sem componente que a tire: {' '.join(perdidas)}")
+    return {n: d for n, d in velhos.items() if n not in fora}
 
 
 def escolher(l, velhos):
@@ -67,6 +76,7 @@ def main():
     velhos = {x.stem.lower(): x.read_bytes() for x in guarda.iterdir() if x.suffix.lower() == ".spl"} if guarda.is_dir() else {}
     if not velhos:
         sys.exit("a copia nao tem o 2340 (ou o WeiDU nao guardou as magias)")
+    velhos = valendo(l, velhos, {n.lower() for n in sairam(copia)})
     lista = escolher(l, velhos)
     print(len(lista), "magias para", len(velhos), "trocadas")
     if "--parte" in sys.argv:

@@ -21,3 +21,10 @@ def test_controle_que_anda_sozinho_reprova():
 def test_sem_fim_ou_sem_chegar_nao_e_prova():
     assert b.julgar(BOM[:-1], b.PASSOS)[0] == 2
     assert b.julgar(["chegou 0", "fim"], [])[0] == 2
+
+
+def test_a_raiz_comum_sai_da_mesa_antes_de_a_outra_entrar():
+    """o roteiro da mesa so anda de 5 para 6 sem a z6genmr dentro, e ela nasce la"""
+    acoes = b.PASSOS[0][1]
+    tira = next(i for i, x in enumerate(acoes) if 'DestroyItem("z6genmr")' in x)
+    assert tira < next(i for i, x in enumerate(acoes) if 'CreateItem("z6genmm"' in x)

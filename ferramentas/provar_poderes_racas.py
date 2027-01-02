@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import classes_do_livro as cl  # noqa: E402
+import enxuga_pacotes as ep  # noqa: E402
 import gerar_racas as gr  # noqa: E402
 import lugar_aberto as la  # noqa: E402
 import poderes_racas as pr  # noqa: E402
@@ -208,9 +209,11 @@ def montar_equipe(base, equipe):
     gam.write_bytes(v.montar(gam.read_bytes(), fichas))
 
 
-def fases_equipe():
+def fases_equipe(tracos=None):
+    """tracos = ep.partes(copia): desde o 2870 a magia da raca e so a casca, e cada traco (o 1o uso do poder, o vigor do orc) se aplica a parte (02/01/2027)"""
     quem = {n: f"{v.MARCA}{i}" for i, (n, _) in enumerate(EQUIPE)}
-    da = [(200, E(f'ActionOverride("{quem[n]}",ApplySpellRES("UVR{gr.RACAS[n][0]}",Myself))')) for n, _ in EQUIPE]
+    da = [(200, E(f'ActionOverride("{quem[n]}",{acao})')) for n, _ in EQUIPE
+          for acao in ep.com_tracos([f'ApplySpellRES("UVR{gr.RACAS[n][0]}",Myself)'], tracos or {})]
     return [(800, "uvLog('comeca')"), *da, (9000, SALVA), (2500, E(f'ActionOverride("{quem["hobgoblin"]}",ReallyForceSpellRES("UVRPHOB",Myself))')), (2500, SALVA),
             (2500, E(f'ActionOverride(Player1,ApplySpellRES("uvqdan","{quem["orc"]}"))')), (9000, SALVA), (2500, E("RestParty()")), (14000, "uvLog('meio')"), (3000, SALVA), *fim()]
 
@@ -305,7 +308,7 @@ def main(argv=None):
             else:
                 gam = v.gam_de(bases[c])
                 gam.write_bytes(q.mm.forte(gam.read_bytes()))
-        fases = {"dano": fases_dano, "corpo": fases_corpo, "equipe": fases_equipe}
+        fases = {"dano": fases_dano, "corpo": fases_corpo, "equipe": lambda: fases_equipe(ep.partes(a.copia))}
         r = p.rodar(a.copia, a.destino, {c: fases[c]() for c in casos}, dict.fromkeys(casos, "log:UVREF.meio log:UVREF.salvo[.] saves:s0,0 foto:fim log:UVREF.fim"), base=bases, postos={a.copia / "override" / n: b for n, b in arq.items()})
         print(*(f"{c}: {x}" for c in casos for x in r[c] if x.startswith(("ERRO", "nao veio"))), sep="\n")
     linhas = [x for c in casos for x in julga[c](a.destino / c)]

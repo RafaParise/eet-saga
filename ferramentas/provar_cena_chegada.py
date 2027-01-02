@@ -206,7 +206,7 @@ def main(argv=None):
             for arq in antes:
                 if novos:
                     p.troca(arq, novos[arq.stem.lower()])
-            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name, not o.sem_zerar)}, {nome: passos(o.vezes, o.escape, o.varre, o.inicio)}, base=o.base, ganchos=GANCHOS, extra=LUA + (MEDE if o.so else ""), juntos=1, prazo=150 + 110 * o.vezes)
+            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, p.nome_na_partida(o.base), not o.sem_zerar)}, {nome: passos(o.vezes, o.escape, o.varre, o.inicio)}, base=o.base, ganchos=GANCHOS, extra=LUA + (MEDE if o.so else ""), juntos=1, prazo=150 + 110 * o.vezes)
         finally:
             for arq, b in antes.items():
                 p.troca(arq, b)

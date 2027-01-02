@@ -2127,6 +2127,14 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/por_cima/lista.tph~ @3
 INCLUDE ~univo_eet/lib/por_cima.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P309 (Rafael, 01/01/2027, resposta 2): armas a venda para as pericias que ficam para tras em cada jogo. Depois do 1970 (usa a trava dele) e do 2920. Confere: armas_fracas.py JOGO
+BEGIN @1752 DESIGNATED 2930 LABEL ~univo_eet-armas-fracas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvj746.itm~ AND FILE_EXISTS_IN_GAME ~uvnortc.bcs~ @3
+
+INCLUDE ~univo_eet/lib/armas_fracas.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P319, P322 e P389 (01/01/2027): o 2750 tinha juntado tres elos da entrega a quem entra ja no nivel, e o monge e o conjurador recebiam o poder de outro kit. Na montagem nova nao ha o que por. Confere: entregas_certas.py JOGO
 BEGIN @1754 DESIGNATED 2940 LABEL ~univo_eet-entregas-certas~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
@@ -2141,6 +2149,23 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bg0615.bcs~ @3
 
 INCLUDE ~univo_eet/lib/seis_acolitos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P82 (02/01/2027): em 91 respostas dos dois Icewind Dale, do Dragonspear e de Encontrocomercial um caminho da conversa esquecia a anotacao ou a marca que o outro poe; mais dezesseis falas com condicao, dono ou destino errado. Confere: provar_2960.py JOGO DESTINO (antes), respostas_gemeas.py JOGO (depois)
+BEGIN @1756 DESIGNATED 2960 LABEL ~univo_eet-anotacao-esquecida~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~djoril.dlg~ @3
+
+INCLUDE ~univo_eet/lib/anotacao_esquecida.tph~
+INCLUDE ~univo_eet/lib/copias_da_conversa.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P51 e P319 (02/01/2027): quem saia da equipe e voltava ganhava de novo cada uso de poder da tabela da classe, e o clerigo a vida por nivel. Depois de todos os que mexem em tabela e no pacote uvlv. Confere: usos_uma_vez.py JOGO
+BEGIN @1757 DESIGNATED 2970 LABEL ~univo_eet-usos-uma-vez~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvlv00.spl~ @3
+
+INCLUDE ~univo_eet/lib/usos_uma_vez.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista

@@ -108,7 +108,7 @@ ACTION_PHP_EACH uv_pericia AS uv_a => uv_b BEGIN
   ACTION_GET_STRREF uv_a uv_velho
   ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~<DOTS1>~) = 0 AND (~%uv_velho%~ STRING_CONTAINS_REGEXP ~um ataque e meio~) != 0 BEGIN    // 0 = achou
     OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
-      REPLACE_TEXTUALLY ~<DOTS1>~ ~Com o arco, guerreiros, paladinos e patrulheiros, também em multiclasse, partem de um ataque e meio por rodada (as outras classes, de dois) e somam os ataques do treino. Com 2 pontos ou mais são 2 ataques por rodada, 2 e meio no nível 7 e 3 no nível 13.
+      REPLACE_TEXTUALLY ~<DOTS1>~ ~Com o arco, guerreiros, paladinos e mateiros, também em multiclasse, partem de um ataque e meio por rodada (as outras classes, de dois) e somam os ataques do treino. Com 2 pontos ou mais são 2 ataques por rodada, 2 e meio no nível 7 e 3 no nível 13.
 
 <DOTS1>~
     END

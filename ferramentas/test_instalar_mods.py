@@ -128,7 +128,7 @@ class Testes(unittest.TestCase):
         self.assertFalse({110, 171, 190} & set(M.CDTWEAKS))  # icones: valem os classicos do Nostalgia 50
         self.assertEqual(next(p[4] for p in M.PASSOS if p[0] == "iwd-menu"), [100])  # nada de XP e criatura de campanha avulsa
         n = M.NOMES.index
-        self.assertEqual(M.NOMES[-30:], ["eet-end", "univo-espera", "itens-iwd", "continuidade", "univo-fichas", "univo-pericias", "univo-classes", "univo-classe-dupla", "continuidade-5", "univo-dupla-2", "mapa", "univo-dupla-3", "party-banter", "banterpack", "a7-banter", "univo-920", "vozes-iwd2", "univo-950", "univo-magias-iwd2", "univo-ocultos", "univo-dominios", "univo-textos", "univo-alto-nivel", "univo-golpes", "univo-estalagem", "univo-figuras", "univo-dificuldade", "univo-gigantes", "univo-tintas", "univo-saga"])
+        self.assertEqual(M.NOMES[-31:], ["eet-end", "univo-espera", "itens-iwd", "continuidade", "univo-fichas", "univo-pericias", "univo-classes", "univo-classe-dupla", "continuidade-5", "univo-dupla-2", "mapa", "univo-dupla-3", "party-banter", "banterpack", "a7-banter", "univo-920", "vozes-iwd2", "vozes-desperados", "univo-950", "univo-magias-iwd2", "univo-ocultos", "univo-dominios", "univo-textos", "univo-alto-nivel", "univo-golpes", "univo-estalagem", "univo-figuras", "univo-dificuldade", "univo-gigantes", "univo-tintas", "univo-saga"])
         self.assertGreater(n("continuidade"), n("iwd-fim"))  # esvazia as listas que o iwd_eet_end cria
         for antes, depois in (("ub", "almateria"), ("almateria", "bggo"), ("hammers", "cdtweaks"), ("iwdification", "scs"),
                               ("cdtweaks", "scs"), ("univo-subracas", "univo-eet"), ("msfm", "univo-eet"),

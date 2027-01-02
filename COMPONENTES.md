@@ -141,7 +141,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1700 | O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe |
 | 1710 | O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn |
 | 1720 | Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe |
-| 1730 | Tabelas do Livro do Jogador: classe de armadura, furtividade do patrulheiro e magias da Sabedoria |
+| 1730 | Tabelas do Livro do Jogador: classe de armadura, furtividade do mateiro e magias da Sabedoria |
 | 1740 | O machado de duas mãos comum passa a ser um só |
 | 1750 | O que a equipe ganha em Icewind Dale volta com ela |
 | 1760 | Um diário de cada jogo da saga para colecionar |
@@ -262,6 +262,9 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2890 | Figura certa em poderes que apareciam sem imagem, o título de classe do Montaron completo e a Vigilância da Astrid contra o sono certo |
 | 2900 | Levantar os Mortos e Ressurreição voltam a funcionar na equipe dentro do Icewind Dale |
 | 2910 | O Oswald leva a equipe entre Targos, o acampamento e Kuldahar depois de vencido o Icewind Dale 2 |
-| 2920 | O item do Norte comprado some das outras lojas, a queda do paladino e do patrulheiro segue a regra do livro, e o diário da saga abre também na interface clássica |
+| 2920 | O item do Norte comprado some das outras lojas, a queda do paladino e do mateiro segue a regra do livro, e o diário da saga abre também na interface clássica |
+| 2930 | Armas à venda para maça, clava, espada bastarda, espada curta e katana, nos jogos em que elas ficavam para trás |
 | 2940 | Quem entra na equipe já no nível recebe os poderes do próprio kit: o monge, o Passo abundante; o da Lua Negra, o Manto de sombra; o conjurador, a Transposição |
 | 2950 | O Trono de Ferro volta a ter os seis acólitos de Sarevok do jogo original, e não oito |
+| 2960 | Conversas: todo caminho que leva à mesma notícia anota o diário e marca a missão |
+| 2970 | Equipe: quem sai e volta não ganha de novo os usos dos poderes da classe |

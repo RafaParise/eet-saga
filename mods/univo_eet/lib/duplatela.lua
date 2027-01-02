@@ -1,7 +1,7 @@
 -- univo_eet 640: o manual e o resumo da classe dupla (lib/duplatela.tpa explica). uvDD = os dados desta instalacao, em m_uvdupd.lua
 uvDupla = nil
 local MAGO, GUERREIRO, CLERIGO, LADRAO, DRUIDA, PATRULHEIRO = 1, 2, 3, 4, 11, 12
-local PRO = { [MAGO] = 'mago', [GUERREIRO] = 'lutador', [CLERIGO] = 'clérigo', [LADRAO] = 'ladrão', [DRUIDA] = 'druida', [PATRULHEIRO] = 'patrulheiro' }
+local PRO = { [MAGO] = 'mago', [GUERREIRO] = 'lutador', [CLERIGO] = 'clérigo', [LADRAO] = 'ladrão', [DRUIDA] = 'druida', [PATRULHEIRO] = 'mateiro' }
 local DORME = {
   [MAGO] = 'as magias arcanas (o livro fica guardado)', [GUERREIRO] = 'os ataques e o acerto de lutador',
   [CLERIGO] = 'as magias divinas e expulsar mortos-vivos', [LADRAO] = 'as habilidades de ladrão, o ataque pelas costas e as armadilhas',

@@ -391,3 +391,22 @@ def test_o_destino_de_quem_anda_e_o_centro_de_uma_casa_livre_da_multidao():
         assert q[0] % 16 == 8 and q[1] % 12 == 6
         assert min(e.pl.dist(q, z) for z in multidao) >= 60 and e.pl.dist(q, eu) >= 60
     assert min(e.pl.dist(a, b) for a in ps for b in ps if a != b) >= 100
+
+
+def test_flecha_acida_que_chegou_depois_da_recarga_marca_um_dano_por_rodada():
+    """guerra da zero, 02/01/2027: a SPWI211 acertou UVT3 entre a recarga e o save; cada dano dela (12, modo 7) espera a sua hora, e so o ultimo vence com o icone"""
+    icone, danos = (142, 0, 102, 0x1000, 36952, "SPWI211"), [(12, 0, 65536, 7, h, "SPWI211") for h in (36772, 36862, 36952)]
+    assert not e.outra_ficha(ficha(), ficha(icone, *danos), luta=True)
+    assert e.outra_ficha(ficha(), ficha(icone, *danos))                                          # sem luta, de onde veio?
+    assert e.outra_ficha(ficha(), ficha(*danos), luta=True)                                      # dano marcado sem o feitico dele
+    assert e.outra_ficha(ficha(icone, *danos), ficha(icone, *danos, danos[0]), luta=True)        # ja estava la: a recarga dobrou
+    assert e.outra_ficha(ficha(), ficha(icone, (45, 0, 0, 7, 36772, "SPWI211")), luta=True)      # so o dano
+
+
+def test_barreira_de_tempo_1_entra_e_sai_da_ficha_sem_ser_defeito():
+    """guerra da zero, 02/01/2027: a UVCL11M deixou o 318 dela no EU; provar_barreira_gravada.py mostrou que o motor refaz a pergunta a cada magia"""
+    for op in (318, 324):
+        b = (op, 5, 242, 1, 0, "UVCL11M")
+        assert not e.outra_ficha(ficha(), ficha(b), luta=True) and not e.outra_ficha(ficha(b), ficha(), luta=True)
+        assert e.outra_ficha(ficha(), ficha(b))                                                  # fora da luta ninguem lancou nada
+    assert e.outra_ficha(ficha(), ficha((206, 0, 0, 1, 0, "UVCL11M")), luta=True)                # a imunidade sem pergunta e outra coisa

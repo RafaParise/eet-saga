@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import classes_do_livro as cl  # noqa: E402
+import enxuga_pacotes as ep  # noqa: E402
 import gerar_racas as gr  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_classes as pc  # noqa: E402
@@ -29,9 +30,11 @@ USA = {"ogro mago": "UVOINV", "pixie": "UVPINV", **{n: x[0] + "S" for n, x in gr
 VIDA = 40
 
 
-def fases(gente):
+def fases(gente, tracos=None):
+    """tracos = ep.partes(copia): desde o 2870 a magia da raca e so a casca, e cada traco (vida, CA, visao, poder) se aplica a parte (02/01/2027)"""
     cada = lambda acao: [(200, eval_(f'ActionOverride("{v.MARCA}{i}",{acao(*x)})')) for i, x in enumerate(gente)]  # noqa: E731
-    da = [z for z, (n, _) in zip(cada(lambda n, _: f'ApplySpellRES("UVR{gr.RACAS.get(n, ("ORC",))[0]}",Myself)'), gente) if n != "humano"]
+    da = [(200, eval_(f'ActionOverride("{v.MARCA}{i}",{acao})')) for i, (n, _) in enumerate(gente) if n != "humano"
+          for acao in ep.com_tracos([f'ApplySpellRES("UVR{gr.RACAS[n][0]}",Myself)'], tracos or {})]
     usa = [z for z, (n, k) in zip(cada(lambda n, _: f'SpellRES("{USA.get(n)}",Myself)'), gente) if n in USA and (n != "ogro mago" or k > 1)]
     return ([(800, "uvLog('comeca')")] + da + [(200, eval_("DayNight(NOON)")), (9000, "uvLog('dia')"), (3500, eval_("SaveGame(1)"))] + usa + [(9000, "uvLog('usou')")]
             + [(200, eval_("DayNight(MIDNIGHT)")), (15000, "uvLog('noite')"), (3500, eval_("SaveGame(1)")), (500, "uvLog('acabou')")])
@@ -93,7 +96,7 @@ def main(argv=None):
     casos = {c: CASOS[c] for c in a.so}
     if not a.so_comparar:
         reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
-        bases = {}
+        bases, tracos = {}, ep.partes(a.copia)
         for caso, gente in casos.items():
             fichas = []
             for _, nivel in gente:
@@ -108,7 +111,7 @@ def main(argv=None):
             gam = v.gam_de(pasta)
             gam.write_bytes(v.montar(gam.read_bytes(), fichas))
             bases[caso] = pasta
-        for caso, linhas in p.rodar(a.copia, a.destino, {c: fases(x) for c, x in casos.items()}, dict.fromkeys(casos, "log:UVREF.usou foto:dia log:UVREF.acabou foto:noite saves:save,2"), base=bases).items():
+        for caso, linhas in p.rodar(a.copia, a.destino, {c: fases(x, tracos) for c, x in casos.items()}, dict.fromkeys(casos, "log:UVREF.usou foto:dia log:UVREF.acabou foto:noite saves:save,2"), base=bases).items():
             erros = [f"{caso}: {x}" for x in linhas if x.startswith("ERRO")]
             ruins += len(erros)
             print(*erros, sep="\n")

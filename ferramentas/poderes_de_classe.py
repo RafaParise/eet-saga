@@ -289,7 +289,8 @@ def levantar(pasta, so=None):
     sys.path.insert(0, str(g.EET / "ferramentas"))
     from kits_saga import ORIGINAIS
     from lojas_itens import Leitor
-    saga = Jogo(Leitor(pasta))
+    from usos_uma_vez import sem_guarda
+    saga = Jogo(sem_guarda(Leitor(pasta)))  # o 2970 poe uma marca entre a tabela e o poder
     jogos = {}
     for j, p in ORIGINAIS.items():
         if j != "IWD2":

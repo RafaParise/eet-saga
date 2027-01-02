@@ -4,7 +4,7 @@
 Relato publico (IWD2_EET, PR 33, 27/09/2026, nao testado em jogo pelo autor; entrada-duet/FONTES-MODS-VERSAO-DE-HOJE.md): o roteiro 61PBREWT, preso ao recipiente RootTable, "so rodaria com a armadilha".
 Duvida nossa: os recipientes dos jogos comprados com os mesmos campos (altar do AR3001, altares do ID9801) dependem do roteiro correr sozinho.
   controle   missao em 5 e a mesa sem a raiz modificada: a missao fica em 5
-  mesa       poe a raiz modificada (5 > 6), da o sinal da alavanca, a bebida fraca se forma (6 > 7), troca a raiz pela comum (7 > 8)
+  mesa       tira a raiz comum e poe a modificada (5 > 6), da o sinal da alavanca, a bebida fraca se forma (6 > 7), troca a raiz pela comum (7 > 8)
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_bebida_histachii.py COPIA DESTINO --base SAVE [--so-comparar]     (~1 min cada caso)
 Saida 0 = a missao anda sozinha; 1 = parou; 2 = sem prova.
 """
@@ -19,7 +19,8 @@ import provar_magias_novas as pn  # noqa: E402
 
 E, AREA, MISSAO = pn.E, "IW6102", "61NheeroMissionQuest"
 VAI = f"if not uvC then uvC = C or CLUAConsole:new() end uvC:MoveToArea('{AREA}')"
-PASSOS = [("raiz", ['ActionOverride("RootTable",CreateItem("z6genmm",1,0,0))'], 6),
+# a mesa nasce com a raiz comum (z6genmr), e o 1o bloco do 61PBREWT pede que ela NAO esteja la: por a modificada sem tirar a comum nunca anda (02/01/2027: a 1 da zero foi so isso)
+PASSOS = [("raiz", ['ActionOverride("RootTable",DestroyItem("z6genmr"))', 'ActionOverride("RootTable",CreateItem("z6genmm",1,0,0))'], 6),
           ("bebida", ['OpenDoor("AR6102_Lever2")', f'SetGlobal("BrewTime","{AREA}",1)'], 7),
           ("troca", ['ActionOverride("RootTable",DestroyItem("z6genmm"))', 'ActionOverride("RootTable",CreateItem("z6genmr",1,0,0))'], 8)]
 

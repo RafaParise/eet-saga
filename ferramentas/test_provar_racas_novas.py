@@ -52,3 +52,11 @@ def test_raca_sem_o_poder_novo_reprova():
         x = ficha(nome)
         x["prontas"], x["efeitos"] = x["prontas"][1:], [e for e in x["efeitos"] if e[0] != 208]
         assert [e.split(":")[0] for e in p.conferir(nome, 1, x, ficha(nome, noite=True))] == [falta]
+
+
+def test_cada_traco_separado_da_raca_se_aplica_em_quem_e_dela():
+    gente = [("orc", 1), ("humano", 1), ("pixie", 1)]
+    puras = [x for _, x in p.fases(gente) if "ApplySpellRES" in x]
+    todas = [x for _, x in p.fases(gente, {"uvrorc": ["uvtrc035", "uvtrc089"], "uvrpix": ["uvtrc004"]}) if "ApplySpellRES" in x]
+    assert len(puras) == 2 and len(todas) == 5 and [x for x in todas if x in puras] == puras
+    assert all(f"{p.v.MARCA}0" in x for x in todas[:3]) and "UVTRC035" in todas[1] and f"{p.v.MARCA}2" in todas[4] and "UVTRC004" in todas[4]

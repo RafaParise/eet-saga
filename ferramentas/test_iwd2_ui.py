@@ -16,7 +16,7 @@ def test_a_opcao_das_cores_nao_conta_como_menu_mudado():
     menu = "ui2Todas = {\n\t{'Outra', -500},\n}"
     assert u.sem_as_cores(menu.replace("{\n", "{" + linha + "\n", 1)) == menu
     assert u.sem_as_cores(menu.replace("Outra", "Mudada")) != menu
-    atos = re.findall(r"\n\t\{'(?:Alinhamento Pelos Atos|Queda do Paladino e do Patrulheiro)'[^\n]*\},", (Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/virtude.tph").read_text(encoding="utf-8"))
+    atos = re.findall(r"\n\t\{'(?:Alinhamento Pelos Atos|Queda do Paladino e do (?:Patrulheiro|Mateiro))'[^\n]*\},", (Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/virtude.tph").read_text(encoding="utf-8"))
     assert len(atos) == 2 and u.sem_as_cores(menu.replace("{\n", "{" + "".join(atos) + "\n", 1)) == menu
     linha += "".join(atos)
     todas = re.findall(r", (-5\d\d), 0, 0, 0,", (u.FONTE / "menus/OPTIONS_GAMEPLAY.menu").read_text(encoding="utf-8") + linha)

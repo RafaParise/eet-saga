@@ -30,7 +30,7 @@ REPOS = {
     "banterpack": "Pocket-Plane-Group/Banter_Pack", "a7-banteraccelerator": "Argent77/A7-BanterAccelerator",
     "dw_lanthorn": None, "iwd_eet_integration": "subtledoctor/IWD_EET_Integration", "ppe": "smeagolheart/Portraits-Portraits-Everywhere", "subrace": None,
 }
-NOSSOS = {"univo_eet", "univo_continuidade", "univo_aparencia", "iwd2_ui", "itens_iwd", "vozes_iwd", "vozes_iwd2", "univo_item", "univo_subracas"}
+NOSSOS = {"univo_eet", "univo_continuidade", "univo_aparencia", "iwd2_ui", "itens_iwd", "vozes_iwd", "vozes_iwd2", "vozes_desperados", "univo_item", "univo_subracas"}
 
 
 def gh(caminho):

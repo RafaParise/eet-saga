@@ -101,7 +101,7 @@ def esperado(x, caso, parada):
             tb = x.tab(tab)
             linha = tb.d.get(str(n), [])
             out.setdefault("magias", {})[tipo] = [max(q) for q in zip(*(y + [0] * (9 - len(y)) for y in ([(a.num(z) or 0) + (mais if a.num(z) else 0) for z in linha], out.get("magias", {}).get(tipo, []))))]
-    ga, ap = collections.Counter(), {}
+    ga, ap, celulas = collections.Counter(), {}, []
     for c, n in zip(partes, nv):
         # o feiticeiro puro nao tem tabela: a CLABSO01 e do discipulo de dragao
         tb = x.tab(kit["ABILITIES"]) if kit and kit["ABILITIES"] != "*" else x.tab(f"CLAB{PADRAO[c]}01") if c in PADRAO else None
@@ -113,8 +113,20 @@ def esperado(x, caso, parada):
                         ga[m[2].upper()] += 1
                     else:
                         ap[m[2].upper()] = ap.get(m[2].upper(), 0) + 1
-    out["ga"], out["ap"] = ga, ap
+                        celulas.append((i, m[2].upper()))
+    out["ga"], out["ap"], out["valem"] = ga, ap, os_que_valem(x, [s for _, s in sorted(celulas, key=lambda z: z[0])])
     return out
+
+
+def os_que_valem(x, postos):
+    """{poder: quantas vezes segue na ficha}, na ordem dos niveis: o degrau novo tira os irmaos e a si mesmo (321) antes de entrar (02/01/2027: 266 falsas na zero)"""
+    fica = collections.Counter()
+    for s in postos:
+        for op, rec in efeitos_do_poder(x, s):
+            if op == 321:
+                fica[rec] = 0
+        fica[s] += 1
+    return fica
 
 
 def vida(x, caso, nv):
@@ -164,14 +176,20 @@ def itens_do_poder(x, ap):
     return set(por.values())
 
 
-def vida_do_poder(x, spl):
-    b = x.k.pega(spl, a.SPL)
-    oe = struct.unpack_from("<I", b, 0x6A)[0]
-    return sum(struct.unpack_from("<i", b, q + 4)[0] for q in range(oe, len(b) - 47, 48)
-               if struct.unpack_from("<H", b, q)[0] == 18 and b[q + 0xC] in (1, 9) and struct.unpack_from("<I", b, q + 8)[0] in (0, 3))
+def vida_do_poder(x, spl, classe=None):
+    """vida que o poder soma, tambem a que entra por dentro dele se a pessoa e da classe (326 com a linha 105 da SPLPROT, CLASS=n: o +1 por nivel do clerigo)"""
+    b, soma = x.k.pega(spl, a.SPL), 0
+    for q in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48):
+        op, p1, p2 = struct.unpack_from("<H", b, q)[0], *struct.unpack_from("<iI", b, q + 4)
+        rec = b[q + 0x14:q + 0x1C].split(b"\0")[0].decode("latin1").upper()
+        if op == 18 and b[q + 0xC] in (1, 9) and p2 in (0, 3):
+            soma += p1
+        elif op == 326 and p2 == 105 and p1 == classe and rec != spl and x.tem(rec, a.SPL):
+            soma += vida_do_poder(x, rec, classe)
+    return soma
 
 
-HORA = {17, 141, 143, 139, 147, 148, 146, 171, 172, 174, 187, 188, 215, 256, 321, 326, 330, 337, 50, 51, 52, 61, 122, 123, 112, 68, 111, 170, 309, 265, 342, 318, 324, 18, 23, 93, 161, 240}  # 18 soma na vida; 23, 93, 161 e 240 agem e somem
+HORA = {17, 141, 143, 139, 147, 148, 146, 171, 172, 174, 187, 188, 215, 256, 321, 326, 330, 337, 50, 51, 52, 61, 122, 123, 112, 68, 111, 170, 309, 265, 342, 318, 324, 18, 23, 93, 161, 163, 240}  # 18 soma na vida; 23, 93, 161, 163 e 240 agem e somem (163: nenhum gravado nas 72 fichas da zero)
 
 
 def conferir(x, caso, parada, f):
@@ -186,7 +204,7 @@ def conferir(x, caso, parada, f):
         out.append(f"salvaguardas {tuple(f[0x54:0x59])}, as tabelas dao {e['salva']}")
     hp = vida(x, caso, tem)
     if hp is not None:
-        hp += sum(vida_do_poder(x, s) * q for s, q in e["ap"].items() if x.tem(s, a.SPL))
+        hp += sum(vida_do_poder(x, s, f[0x273]) * q for s, q in e["ap"].items() if x.tem(s, a.SPL))
     if hp is not None and c["vida max"] - 8 != hp:
         out.append(f"vida {c['vida max'] - 8}, o dado cheio da {hp}")
     if hp is None and not 0 < c["vida max"] - 8:
@@ -216,8 +234,7 @@ def conferir(x, caso, parada, f):
             por = q = 0
         if caso[0] == "CAVALIER" and s == "CDIPLIF":
             por -= 1  # uma das imunidades ele ja tem pelo kit
-        if (321, s) in efeitos_do_poder(x, s):  # tira o proprio antes de por de novo: so o ultimo fica
-            q = min(q, 1)
+        q = min(q, e["valem"][s])
         if (por or s in SAI) and origem[s] != por * q:
             out.append(f"efeito {s}: {origem[s]} gravado(s), {q} vez(es) x {por} = {por * q}")
     return out
