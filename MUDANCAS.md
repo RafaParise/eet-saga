@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Bateria correndo
+- Fechar_zero.sh: aceita a hora antes do FIM, como a passada_por_cima.sh escreve
 - Pedidos: fala das 21h37 ligada ao P422 e ao P424
 - Merge commit 'fb4e6c8'
 - Classes-livro: os .eff sem dono que o 2870 tira não são falta; os que ele trocou continuam cobrados

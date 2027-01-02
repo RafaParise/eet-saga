@@ -14,7 +14,7 @@ parou() { echo "$(date +%T) PAROU: $*"; exit 1; }
 POR_CIMA="2850 2860 2865 2870 2880 2890 2900 2910 2920"
 falta() { for n in $POR_CIMA; do grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$n " "$C/WeiDU.log" || echo "$n"; done; }
 echo "$(date +%T) espera a montagem"
-until grep -qE '^FIM saida|PAROU|montagem saida [1-9]' "$T" 2>/dev/null; do sleep "$P"; done
+until grep -qE '^([0-9:]{8} )?FIM saida|PAROU|montagem saida [1-9]' "$T" 2>/dev/null; do sleep "$P"; done
 grep -qE 'PAROU|(FIM|montagem) saida [1-9]' "$T" && { echo "a montagem parou"; exit 3; }
 echo "$(date +%T) espera na main: $POR_CIMA"
 for n in $POR_CIMA; do until grep -q "DESIGNATED $n " "$M/univo_eet.tp2"; do sleep "$P"; done; done

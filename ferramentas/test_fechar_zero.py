@@ -72,6 +72,15 @@ def test_montagem_parada_sai_3_sem_tocar_na_copia(tmp_path):
         assert (r.returncode, marca, ch) == (3, False, []), x
 
 
+def test_o_fim_com_a_hora_na_frente_tambem_vale(tmp_path):
+    """01/01/2027: a passada_por_cima.sh escreve "21:53:37 FIM saida 0", e o fechamento esperava para sempre"""
+    r, marca, *_ = roda(tmp_path, montagem="21:53:37 FIM saida 0")
+    assert (r.returncode, marca) == (0, True), r.stdout + r.stderr
+    (tmp_path / "x").mkdir()
+    r, marca, ch, _ = roda(tmp_path / "x", montagem="21:53:37 FIM saida 1")
+    assert (r.returncode, marca, ch) == (3, False, [])
+
+
 def test_cada_reprova_segura_a_marca(tmp_path):
     for i, k in enumerate((dict(menu=1), dict(textos=1), dict(grafia=2), dict(velho=True), dict(apar="b"))):
         r, marca, _, _ = roda(tmp_path / str(i), **k)
