@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- E31f965 a revisar
 - Suite inteira em 0; falta um dos doze do mundo
 - P344 com a escolha do Rafael
 - A suite inteira volta a coletar
