@@ -34,7 +34,7 @@ def fases(furia, destino, carrega):
     return out + [(25000, f"uvLog('espera {i}')") for i in range(3)] + [(4000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 
-PASSOS = "log:UVREF.salvo saves:s0 log:UVREF.fim saves:s1,0"
+PASSOS = "log:UVREF.salvo saves:s0 " + "log:UVREF.fim " * 5 + "saves:s1,0"  # cada espera vale 40 s, e daqui ao fim sao ~90 (01/01/2027: com uma so, a prova desistia e dizia "o jogo caiu" com ele de pe)
 
 
 def acesas(save):
@@ -58,14 +58,14 @@ def furia_na(f):
     return sum(f[o + passo * i + campo:o + passo * i + campo + 7].upper() == b"SPCL321" for i in range(n))
 
 
-def julgar(linhas, furia, ficha):
-    """(saida, texto) de um caso"""
+def julgar(linhas, furia, ficha, morreu):
+    """(saida, texto) de um caso; morreu = o foto_jogo.py viu o processo do jogo acabar"""
     if "comeca" not in linhas or "salvo" not in linhas:
         return 2, "SEM PROVA: a partida nao chegou ao save"
     if furia and not (ficha and len(ficha) == len(QUEM) and all(ficha.values())):
         return 2, f"SEM PROVA: a Furia nao estava na ficha dos dois depois da viagem: {ficha}"
     if "fim" not in linhas:
-        return 1, f"O JOGO CAIU; ultima linha: {linhas[-1]}"
+        return (1, f"O JOGO CAIU; ultima linha: {linhas[-1]}") if morreu else (2, f"SEM PROVA: o jogo seguia de pe quando a prova desistiu de esperar; ultima linha: {linhas[-1]}")
     return 0, "o jogo seguiu"
 
 
@@ -88,10 +88,11 @@ def main(argv=None):
     pior = 0
     for n, (furia, destino, _c) in casos.items():
         log = a.destino / n / "jogo.log"
-        linhas = [x.split("UVREF ", 1)[1].strip() for x in log.read_text(errors="replace").splitlines() if "UVREF " in x] if log.is_file() else []
+        texto_log = log.read_text(errors="replace") if log.is_file() else ""
+        linhas = [x.split("UVREF ", 1)[1].strip() for x in texto_log.splitlines() if "UVREF " in x]
         linhas = [x for x in linhas if not x.startswith("fase ")]
         ss = list((a.destino / n / "s0").glob("000000001-*")) if (a.destino / n / "s0").is_dir() else []
-        s, texto = julgar(linhas, furia, acesas(ss[0]) if ss else {})
+        s, texto = julgar(linhas, furia, acesas(ss[0]) if ss else {}, "(o jogo morreu)" in texto_log)
         print(f"{n:9} {texto}")
         pior = 1 if 1 in (s, pior) else max(s, pior)
     return pior

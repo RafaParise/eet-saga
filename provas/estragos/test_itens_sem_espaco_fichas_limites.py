@@ -24,15 +24,5 @@ class TestFichas(unittest.TestCase):
             k = _K(None, raiz)
             self.assertEqual(m.fichas(k), ["MISC83"])
 
-    def test_menos_um_caractere_no_nome_do_arquivo(self):
-        with tempfile.TemporaryDirectory() as d:
-            raiz = Path(d)
-            ov = raiz / "override"
-            ov.mkdir()
-            (ov / "MISC83.CRE").write_text("")
-            k = _K(None, raiz)
-            self.assertEqual(m.fichas(k), ["MISC83"])
-
-
 if __name__ == "__main__":
     unittest.main()

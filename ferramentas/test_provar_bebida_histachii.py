@@ -1,0 +1,23 @@
+"""python3 -m pytest -q test_provar_bebida_histachii.py"""
+import provar_bebida_histachii as b
+
+BOM = ["comeca", "chegou 5", "raiz 6", "bebida 7", "troca 8", "depois 8", "fim"]
+
+
+def test_missao_que_anda_passa():
+    assert b.julgar(BOM, b.PASSOS)[0] == 0
+    assert b.julgar(["chegou 5", "depois 5", "fim"], [])[0] == 0
+
+
+def test_parada_diz_onde():
+    s, t = b.julgar(["chegou 5", "raiz 5", "bebida 5", "troca 5", "depois 5", "fim"], b.PASSOS)
+    assert s == 1 and "'raiz'" in t
+
+
+def test_controle_que_anda_sozinho_reprova():
+    assert b.julgar(["chegou 5", "depois 6", "fim"], [])[0] == 1
+
+
+def test_sem_fim_ou_sem_chegar_nao_e_prova():
+    assert b.julgar(BOM[:-1], b.PASSOS)[0] == 2
+    assert b.julgar(["chegou 0", "fim"], [])[0] == 2

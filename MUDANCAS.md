@@ -2,8 +2,15 @@
 
 Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
 
+## 02/01/2027
+
+- Ler_roteiro copia também o weidu.conf (a data dele mudou na zero e invalidaria a bateria), com teste
+- Copia conferida
+
 ## 01/01/2027
 
+- Furia-longe: a espera acabava antes do fim e virava 'o jogo caiu'; agora so com o processo morto, com teste. Falhas de diálogo do Icewind Dale registradas
+- P82: prova da bebida do Nheero (roteiro preso a recipiente); consertos públicos do Icewind Dale lidos
 - Provar_risco: o que so vem de vítima morta fica fora pela estrutura da magia, não por um nome (UVW628); com teste
 - P423: a versão 2 so acrescenta; conferidor de save entre versões com teste
 - P174: Oito Cajados lido na zero, rendicao com prova própria

@@ -2,7 +2,7 @@
 import ler_roteiro as m
 
 WEIDU = '''#!/bin/bash
-printf MAIS >> lang/pt_BR/dialogf.tlk; printf MAIS >> dialogf.tlk
+printf MAIS >> lang/pt_BR/dialogf.tlk; printf MAIS >> dialogf.tlk; echo lang_dir = pt_BR > weidu.conf
 while [ $# -gt 1 ]; do [ "$1" = --out ] && D=$2; shift; done
 n=$1; [ -e override/$n ] || { echo "nao ha $n"; exit 1; }
 case $n in *.dlg) echo ok > "$D/${n%.*}.d";; *) echo ok > "$D/${n%.*}.baf";; esac
@@ -13,7 +13,7 @@ def jogo(t):
     j = t / "jogo"
     for d in ("override", "lang/pt_BR", "lang/en_US"):
         (j / d).mkdir(parents=True)
-    for f in ("dialogf.tlk", "chitin.key", "lang/pt_BR/dialog.tlk", "lang/pt_BR/dialogf.tlk", "lang/pt_BR/setup.tra", "override/A.bcs", "override/B.dlg"):
+    for f in ("weidu.conf", "dialogf.tlk", "chitin.key", "lang/pt_BR/dialog.tlk", "lang/pt_BR/dialogf.tlk", "lang/pt_BR/setup.tra", "override/A.bcs", "override/B.dlg"):
         (j / f).write_text(f)
     w = t / "weidu"
     w.write_text(WEIDU)
@@ -24,7 +24,7 @@ def jogo(t):
 def test_grava_na_copia_e_nunca_no_jogo(tmp_path):
     j, w = jogo(tmp_path)
     assert m.ler(j, tmp_path / "sai", ["A.bcs", "B.dlg"], w) == ([], [])
-    assert (j / "lang/pt_BR/dialogf.tlk").read_text() == "lang/pt_BR/dialogf.tlk" and (j / "dialogf.tlk").read_text() == "dialogf.tlk"
+    assert (j / "lang/pt_BR/dialogf.tlk").read_text() == "lang/pt_BR/dialogf.tlk" and (j / "dialogf.tlk").read_text() == "dialogf.tlk" and (j / "weidu.conf").read_text() == "weidu.conf"
     assert sorted(x.name for x in (tmp_path / "sai").iterdir()) == ["A.baf", "B.d"]
 
 
@@ -46,4 +46,4 @@ def test_acusa_o_que_nao_saiu_e_o_resto_velho_nao_engana(tmp_path):
 def test_jogo_que_mudou_e_dito(tmp_path, monkeypatch):
     j, w = jogo(tmp_path)
     monkeypatch.setattr(m, "copia", lambda de, para: para.symlink_to(de.resolve()))  # o erro de 01/01, de proposito
-    assert len(m.ler(j, tmp_path / "sai", ["A.bcs"], w)[1]) == 2
+    assert len(m.ler(j, tmp_path / "sai", ["A.bcs"], w)[1]) == 3

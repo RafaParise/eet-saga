@@ -52,6 +52,7 @@ PROVAS = {
     "resistencias": ("P163", "resistencias", []),
     "furia-longe": ("P82", "furia_longe", BASE),
     "gatilho-do-familiar": ("P82", "gatilho_do_familiar", BASE),
+    "bebida-histachii": ("P82", "bebida_histachii", BASE),
     "rendicao": ("P82 P174", "rendicao", BASE),
     "risco": ("P138", "risco", SAGA),
     "terremoto": ("P162", "terremoto", []),

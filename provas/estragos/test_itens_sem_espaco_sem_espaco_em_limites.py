@@ -33,11 +33,5 @@ class TestSemEspacoEmMutantes(unittest.TestCase):
         d = monta(tamanho=784, esp=708, its=784, n=1, espacos={0: -1})
         self.assertEqual(m.sem_espaco_em(d), {0})
 
-    def test_linha57_77_em_lugar_de_76_reprova_limite_exato(self):
-        # linha 57: 76 virou 77; com esp + 76 == len(d) a certa processa, a estragada retorna set()
-        d = monta(tamanho=784, esp=708, its=784, n=1, espacos={0: -1})
-        self.assertEqual(m.sem_espaco_em(d), {0})
-
-
 if __name__ == "__main__":
     unittest.main()

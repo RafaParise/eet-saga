@@ -18,7 +18,8 @@ SAI = {".bcs": ".baf", ".bs": ".baf", ".dlg": ".d"}
 
 
 def e_texto(p):
-    return p.suffix.lower() == ".tlk"
+    """o que o WeiDU regrava mesmo so lendo: os textos e o weidu.conf (01/01/2027: a data dele mudou na _prova-zero, e a impressao digital da bateria com ela)"""
+    return p.suffix.lower() == ".tlk" or p.name.lower() == "weidu.conf"
 
 
 def copia(de, para):
@@ -26,7 +27,7 @@ def copia(de, para):
 
 
 def vista(jogo, onde):
-    """onde/ com o jogo em atalhos, menos os .tlk, que sao copias"""
+    """onde/ com o jogo em atalhos, menos o que o WeiDU regrava, que e copia"""
     def espelha(de, para, fora=()):
         para.mkdir(parents=True, exist_ok=True)
         for x in de.iterdir():
@@ -42,11 +43,11 @@ def vista(jogo, onde):
 
 
 def marcas(jogo):
-    return {p: (p.stat().st_size, p.stat().st_mtime_ns) for d in (jogo, jogo / "lang" / LINGUA) for p in d.iterdir() if e_texto(p)}
+    return {p: (p.stat().st_size, p.stat().st_mtime_ns) for d in (jogo, jogo / "lang" / LINGUA) for p in d.iterdir() if p.is_file() and p.suffix.lower() != ".log"}
 
 
 def ler(jogo, destino, nomes, weidu="weidu"):
-    """(nomes que nao sairam, .tlk do jogo que mudaram)"""
+    """(nomes que nao sairam, arquivos do jogo que mudaram)"""
     jogo, destino = Path(jogo).resolve(), Path(destino).resolve()
     destino.mkdir(parents=True, exist_ok=True)
     antes, falta = marcas(jogo), []
