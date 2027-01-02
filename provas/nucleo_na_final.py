@@ -40,6 +40,8 @@ PROVAS = {
     "talentos-gravados": ("P90", 3, False, "provar_escolha.py", []),
     "talentos-janela": ("P90", 5, False, "provar_janela_talentos.py", []),
     **{f"regras-{m}": ("P276", 7, False, "regras_na_final.py", ["--medida", m]) for m in ("combate", "vida", "sorte")},
+    "almas": ("P138", 4, False, "provar_sequencia.py", ["--casos", "almas,almas-norte"]),
+    "denaini-adormecidos": ("P82", 7, False, "provar_adormecidos.py", []),
     "vale-1": ("P23 P281", 7, False, "provar_ida_ao_vale.py", ["--desarmados", "--rico"]),
     "vale-2": ("P23 P281", 7, False, "provar_ida_ao_vale.py", ["--desarmados", "--segunda", "--rico"]),
     "cais-fim": ("P59", 3, True, "provar_fim_no_cais.py", []),  # depois da cais: parte do save dela
