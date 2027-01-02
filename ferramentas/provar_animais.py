@@ -18,7 +18,7 @@ from lojas_itens import Leitor  # noqa: E402
 
 TETO = 5  # invocados ao mesmo tempo
 E, VEZES = i.E, 4
-MAGIAS = {"sppr402": ("anisum01", {2, 3}), "sppr501": ("anisum02", {1, 2, 3}), "sppr602": ("anisum03", {2, 3}), "sppr604": ("anisum04", {1, 2})}  # {magia: (tabela do sorteio, o que o texto promete)}
+MAGIAS = {"sppr402": ("anisum01", {1, 2}), "sppr501": ("anisum02", {1, 2, 3}), "sppr602": ("anisum03", {2, 3}), "sppr604": ("anisum04", {1, 2})}  # {magia: (tabela do sorteio, o que o texto promete)}
 
 
 def bichos(tabela):

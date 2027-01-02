@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- Por_nas_gemeas.sh: mesmos componentes nas duas cópias gemeas, com teste
+- Junta trab-tel-cinco: provas da Imoen no epilogo e das chegadas ao Siege, e cinco vermelhas da zero que eram da régua
+- P82: componente 3000 (bebida de Histachii) no instalador; porta do Saablic provada em partida; P415: Guarda Fênix visto
 - P303: os 7 da recarga morreram em combate; ninguém perdido
 - P303: provar_guerra reprova quem o save guardava vivo e a recarga perdeu sem morte contada pelo motor (87 viraram 80: 7 corpos, 7 mortes contadas, ninguém perdido); com teste
 - P303: guerra provada na copia; falta explicar 87 para 80 ao recarregar
@@ -12,7 +15,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P430: perguntas ao Rafael num Word com fotos
 - P82: 3010 também cala a Nalia em AR1302 (Daleson ouvido antes de ela entrar na equipe); com teste
 - P82: provar_saida_da_mao, a porta do Saablic em partida com 0, 1 e 2 mortes, antes e depois do conserto; com teste
+- P82: caso saiu no provar_imoen_epilogo (ela sai da equipe antes da cena do BG1), para separar sair de ser apagada; negada a 3a causa, o IMOEN_ vazio para igual; com teste
 - P82: componente 3010, morte de um jogo não responde por outro (Saablic Tan fechava a saida para a Mão Decepada; Neb, Gorg, Guard3) e o Dorn que mandava falar sem fala; dois conferentes, com teste
+- P82: provar_chegadas_siege espera cada area pela frase dela (as cinco casavam com a primeira visita e o prazo acabava no meio) e grava antes da cena da BD7100; com teste do prazo
+- P82: provar_imoen_epilogo --troca PASTA (arquivos so nesta prova); sai o cena_imoen_siege.tph: em partida a Imoen sumiu igual com ele, a causa não e o IMOEN_ se apagar depois do capítulo 7; com teste
+- P82: provar_chegadas_siege.py, os sete que ja foram da equipe chegam ao Siege ou somem na pausa antes da troca de roteiro? com teste
+- P82: cena_imoen_siege.tph, a Imoen que ja foi da equipe não se apaga no epilogo do Siege (a marca estava nela; a pausa antes da troca de roteiro deixava o antigo rodar); prova com --com-conserto; com testes
+- Merge branch 'main' into trab-tel-cinco
 - P415: no Guarda Fênix, que ja brilha inteiro, o olho fica todo da cor pura (o meio claro sumia no rosto); com teste
 - P82: alavanca_histachii.tph, o sinal do alquimista comeca a obra (fechava a porta e pedia a porta fechada na mesma volta); prova com --com-conserto; com testes
 - Provar_volta_no_caminho: o rosto vale em qualquer tamanho (a janela da final mostra o médio, a ficha guarda o pequeno); com teste
@@ -23,12 +32,14 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P344 com a escolha do Rafael
 - Provar_bebida_histachii: o passo acaba quando a missão anda; quem para ainda espera o prazo inteiro. provar_volta_no_caminho: diz os rostos da janela quando não acha a pessoa (calada, seguia 24 min com o mundo parado)
 - A suite inteira volta a coletar
+- Provar_imoen_epilogo --caminho: herói com o anel MINHP1 e chamada no epilogo (o dragão da BD7210 o matou e a parada parecia da Imoen), BD5200 no lugar dela e áreas a escolher; com teste
 - Merge branch 'trab-tel-seis'
 - As 44 provas que mexem em arquivo do jogo devolvem também a data (devolve.py); teste proíbe write_bytes dentro de finally
 - Provar_bebida_histachii: o herói não morre (MINHP1, como na dos gatilhos) e relógio parado vira sem prova, não defeito do mod; com testes
 - Os dois testes vermelhos da main: entregas_certas le por baixo da marca do 2970; test_propostas não herda modulo de mesmo nome de outro teste
 - P415: provar_olhos confere QUEM esta na foto (a Elowen passou por Caelar) e usa o historico do console na ordem inversa; foto_jogo recusa comando fora das dez linhas
 - Provar_bebida_histachii: a equipe ao lado do alquimista e da mesa, como o jogador; longe dela o roteiro dele não corria; com teste
+- Provar_imoen_epilogo --caminho: so BD4600 e BD7210, as áreas do Siege sem cena, saida forcada nem inimigo (a BD3000 puxava a equipe de volta); com teste
 - Provar_bebida_histachii: o espiao mora no roteiro da alavanca, que corre sozinho, e diz se o alquimista esta em cena; com testes
 - Provar_olhos: quem nasce entra na equipe em outro comando, segundos depois
 - Provar_bebida_histachii: os três casos em duas partidas por vez e prazo maior que as fases
@@ -40,6 +51,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P344: quatro dos cinco desenhos vistos em jogo; Redemoinho sem prova
 - Merge branch 'olhos-p415' into anota-p82
 - Provar_olhos: responde a despedida de quem sai da equipe (calar o dplayer2 não a evitava)
+- Provar_imoen_epilogo --caminho: BD5200 no lugar da BD6100, que e a cena final do Siege e encerrava a história antes do epilogo; com teste
 - Olhos_dos_seis conferir: retrato emprestado do Mandal e do P99, versão 2
 - Provar_olhos: o dplayer2 fica mudo na prova (a despedida da Boddil tapava a mochila), devolve com a data, e mochila que não abriu e sem prova
 - P82: motivos do Mendas, a página vem na fala seguinte
@@ -58,6 +70,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Merge branch 'main' into olhos-p415
 - Test_provar_uso_na_volta: o morto do cenário aparece ja na entrada (o commit anterior saiu com este teste vermelho)
 - Provar_uso_na_volta: os clérigos saiam da Branwen de pedra e jogavam mortos; o Kivan ganha nome próprio (o do mundo ja esta no save); morto na equipe vira sem prova, com teste
+- Provar_imoen_epilogo: em --caminho diz quantas IMOEN2 ha em cada save, onde, e quem levou a marca; fora e membro não são mais cortadas antes do save do epilogo; com teste
+- Provar_imoen_epilogo --caminho: do palácio ao epilogo sem recarregar, por áreas do Siege; parada ali reprova sem segunda chance; com teste
 - P32 e P429 ligados as provas
 - Merge branch 'trab-tel-sem-luth'
 - Provar_final.sh: a comparação com a gêmea inclui as linhas com acento em latin-1 (o grep omitia 25 das 471 do registro de verdade); com teste
@@ -70,6 +84,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Prova dos poderes dos seis: o golpe do gatilho bate uma vez so, e Bodil morta e ERRO, não falta de prova; com teste
 - Textos_tardios: patrulheira também vira mateira, com teste
 - Vigor do orc em aberto
+- Cinco vermelhas da zero eram da régua: texto de hoje da Invocação de Animal I, Aliados do 2290, vida com a Salamandra ao lado, cura antes das muralhas, pancadas da Névoa de Malavon, conjurador na soma dos casos, Imoen com a recarga sozinha; com teste
 - Prova poderes-racas: 9 s entre o golpe e a gravação, para o gatilho do vigor do orc (232) ter a rodada dele
 - Falas guardadas
 - Por_por_cima.sh leva também o arquivo que so outra lib chama (o 2930 parou por falta do roteiro); com teste

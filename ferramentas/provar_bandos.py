@@ -173,8 +173,17 @@ def julgar(lido, pts, gs, m, soma):
         ruim.append("nenhum bando nasceu: o jogo nao aceitou as colunas, ou nenhum ponto disparou")
     elif len({b for v in vistos.values() for b in v}) < 2:
         ruim.append("so um tipo de bando em todas as entradas")
-    ruim += [f"{CONJURA[c]} ({c}) nasceu {n} vezes e nunca lancou magia" for c, (n, q) in magia.items() if n and not q]
     return linhas, ruim, dict(magia)
+
+
+def sem_magia(casos):
+    """[conjurador que nasceu e nunca lancou] na SOMA dos casos: num caso so a amostra e pequena (02/01/2027: a xama kobold nasceu 2 vezes e nao lancou num caso, e lancou 7 de 7 nos outros)"""
+    soma = collections.defaultdict(lambda: [0, 0])
+    for magia in casos:
+        for c, (n, q) in magia.items():
+            soma[c][0] += n
+            soma[c][1] += q
+    return [f"{CONJURA[c]} ({c}) nasceu {n} vezes e nunca lancou magia" for c, (n, q) in sorted(soma.items()) if n and not q]
 
 
 def main(argv=None):
@@ -190,6 +199,7 @@ def main(argv=None):
     m, over = Montado(o.montado, o.copia), o.copia / "override"
     texto = m.ler("spawngrp", "2da").decode("latin1")
     gs, casos, saida = grupos(texto), {n: e.ler_caso(n) for n in o.casos.split(",")}, 0
+    magias = []
     entradas = [f"UVB{k}" for k in range(1, o.entradas + 1)]
     for area in o.areas.lower().split(","):
         d, destino = m.ler(area, "are"), o.destino / area
@@ -236,9 +246,13 @@ def main(argv=None):
             linhas, ruim, magia = julgar(lido, pts, gs, m, q * nv)
             print(*linhas, sep="\n")
             print("experiencia por entrada:", *(f"{a} {len(g)} criaturas {sum(x[4] for x in g)};" for a, g in sorted(lido.items())))
+            magias.append(magia)
             print("magia (nasceram, lancaram):", {CONJURA[c]: tuple(v) for c, v in magia.items()})
             print(*(["ERRADO:", *ruim] if ruim else ["certo"]), sep="\n  ")
             saida = max(saida, int(bool(ruim)))
+    if mudos := sem_magia(magias):
+        print("ERRADO, na soma dos casos:", *mudos, sep="\n  ")
+        saida = max(saida, 1)
     return saida
 
 

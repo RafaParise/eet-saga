@@ -2185,6 +2185,14 @@ INCLUDE ~univo_eet/lib/anotacao_esquecida.tph~
 INCLUDE ~univo_eet/lib/copias_da_conversa.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P82 (univo-core, 02/01/2027): a bebida de Histachii nunca ficava pronta e a missao do Nheero parava no 6. Depois do IWD2_EET. Prova: provar_bebida_histachii.py COPIA DESTINO (0 com e sem o espiao, 14h33)
+BEGIN @1761 DESIGNATED 3000 LABEL ~univo_eet-alavanca-histachii~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~61pwrlev.bcs~ @3
+
+INCLUDE ~univo_eet/lib/alavanca_histachii.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P82 (02/01/2027): a morte de um jogo que respondia por outro. Saablic Tan morto nos dois Icewind Dale deixava fechada para sempre a saida para a Mao Decepada; e o Dorn parava sem falar. Confere: mortos_de_outro_jogo.py JOGO e fala_que_nao_abre.py JOGO
 BEGIN @1762 DESIGNATED 3010 LABEL ~univo_eet-mortos-de-outro-jogo~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

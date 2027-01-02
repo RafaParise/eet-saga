@@ -19,7 +19,8 @@ def roda(monkeypatch, tmp_path, contas, magia="sppr402", partidas="1"):
 
 def test_saidas(monkeypatch, tmp_path):
     assert roda(monkeypatch, tmp_path, [2, 4, 7, 7]) == 0
-    assert roda(monkeypatch, tmp_path, [1, 3, 5, 5]) == 1  # a partida p1 de 01/01/2027: 1, 2 e o teto
+    assert roda(monkeypatch, tmp_path, [1, 3, 5, 5]) == 0  # a partida p1 de 01/01/2027: 1, 2 e o teto; o texto de hoje diz 1 ou 2
+    assert roda(monkeypatch, tmp_path, [3, 4, 5, 5]) == 1
     assert roda(monkeypatch, tmp_path, [2, None, 4, 5]) == 2
     assert roda(monkeypatch, tmp_path, [2, 2, 4, 5]) == 2
 

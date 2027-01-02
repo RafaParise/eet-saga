@@ -82,6 +82,19 @@ def reputacao(pasta):
     return {struct.unpack_from("<I", g, 8)[0]: struct.unpack_from("<I", g, 0x54)[0] for g in (v.gam_de(s).read_bytes() for s in pasta.glob("s*/000000001-*"))}
 
 
+def dados_do_dano(d):
+    """[(quantos, faces)] de cada efeito de dano (12) da ultima habilidade do feitico"""
+    o, n, f = struct.unpack_from("<IHI", d, 0x64)
+    q, i = struct.unpack_from("<HH", d, o + 40 * (n - 1) + 0x1E)
+    return [struct.unpack_from("<II", d, f + 48 * k + 0x1C) for k in range(i, i + q) if struct.unpack_from("<H", d, f + 48 * k)[0] == 12]
+
+
+def da_nevoa(perdeu, rodadas):
+    """3d8 por rodada dentro dela: de uma pancada minima ao maximo de todas. O relogio conta tambem a conjuracao, entao as pancadas sao menos que as rodadas
+    (02/01/2027: 25 em 3,7 rodadas, duas pancadas normais, reprovava por um minimo de 8 por rodada)"""
+    return 3 <= perdeu <= 24 * (rodadas + 1)
+
+
 def conferir(copia, destino, caso, itens):
     l, ss, out = gm.Leitor(copia), pn.lidos(destino / caso), []
     if len(ss) != len(itens) + 1:
@@ -114,7 +127,7 @@ def conferir(copia, destino, caso, itens):
                 perdeu = f"{perdeu}, nossos perderam {nossos}, reputacao {rep[ta]} > {rep[agora]}"
             else:
                 rodadas = (agora - ta) / 6  # o relogio do save e em segundos
-                ok = 6 <= perdeu <= 24 * (rodadas + 1) and perdeu > 8 * rodadas  # acima do MAXIMO que o 1d8 do iwd1_eet dava
+                ok = da_nevoa(perdeu, rodadas) and dados_do_dano(l.ler(spl, "spl")) == [(3, 8)]  # os dados se leem no feitico: o 1d8 do iwd1_eet reprova ali
                 perdeu = f"{perdeu} em {rodadas:.1f} rodadas"
             out.append((de, "ok" if ok else "ERRO", f"{spl}: inimigo perdeu {perdeu}; efeitos {ef}"))
         elif de == "spwi402":

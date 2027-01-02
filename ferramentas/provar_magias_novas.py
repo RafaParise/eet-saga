@@ -34,7 +34,7 @@ E = p.r.eval_
 NIVEL, VIDA = 20, 400
 LANCA, ALVO = f"{v.MARCA}0", f"{v.MARCA}1"
 LONGE, PERTO = "1230.720", "1110.630"
-DANO = ("spwi227", "spwi122", "sppr117", "sppr226", "sppr427", "sppr802", "spwi810")  # a Cura Completa em Massa depois do dano, medida pela vida; Esfolar por ultimo: sangra dez rodadas
+DANO = ("spwi227", "spwi122", "sppr117", "sppr226", "sppr802", "sppr427", "spwi810")  # a Cura Completa em Massa depois do dano e ANTES das muralhas, que seguem queimando o alvo (02/01/2027: 400 virou 357); Esfolar por ultimo: sangra dez rodadas
 A_PARTE = ("spwi323", "spwi228", "sppr801", "spwi524", "spwi718", "sppr901", "spwi911", "sppr719", "spwi719")  # precisam de inimigo ou de bicho: casos proprios
 INIMIGO = {"fere": ("spwi227", "sppr719", "spwi911"), "bane": ("spwi524", "spwi718"), "chama": ("spwi719", "sppr901"), "apanha": ("nada", "spwi323"), "revida": ("spwi228", "sppr801")}
 DEMORA = {"spwi719": 14000, "nada": 24000, "spwi323": 24000, "spwi228": 9000, "sppr801": 12000}  # ms de partida antes do save
@@ -209,6 +209,17 @@ def bichos(save):
     return out
 
 
+def vida_da_ficha(tem, quer):
+    """(atual, maxima) da criatura viva contra a ficha: a maxima e a dela; a atual pode estar abaixo, porque 45 nascem juntas e a Salamandra queima as vizinhas (02/01/2027)"""
+    return tem[1] == quer[1] and 0 < tem[0] <= quer[0]
+
+
+def pode_trazer(spl, m, l):
+    """[(criatura, quantas)]: o Aliado da Natureza VII a IX do 2290 traz o que o texto de hoje promete (regra no conferir_magias_que_valem.py); sem ele, e no resto, a tabela da magia"""
+    import conferir_magias_que_valem as cv
+    return list(cv.ALIADOS[spl][0]) if spl in cv.ALIADOS and not cv.aliados(l) else lista_de(m)
+
+
 def conferir(copia, destino, caso, itens):
     """[(rotulo, 'ok' | 'ERRO' | 'SEM PROVA' | 'OLHAR', texto)]"""
     l, d, out = gm.Leitor(copia), dados(), []
@@ -220,7 +231,7 @@ def conferir(copia, destino, caso, itens):
         for c, _ in itens:
             quer = struct.unpack_from("<HH", l.ler(c, "cre"), 0x24)
             tem = [struct.unpack_from("<HH", f, 0x24) for f in vivos[c]]
-            out.append((c, "SEM PROVA" if not tem else "ok" if tem[0] == quer else "ERRO", f"vida {tem}, ficha {quer}, lado {[f[0x270] for f in vivos[c]]}, nome interno {[v.c.txt(f[0x280:0x2A0]) for f in vivos[c]]}"))
+            out.append((c, "SEM PROVA" if not tem else "ok" if vida_da_ficha(tem[0], quer) else "ERRO", f"vida {tem}, ficha {quer}, lado {[f[0x270] for f in vivos[c]]}, nome interno {[v.c.txt(f[0x280:0x2A0]) for f in vivos[c]]}"))
         return out
     if len(ss) != len(itens) + 1:
         out.append((caso, "SEM PROVA", f"{len(ss)} saves de {len(itens) + 1}"))
@@ -233,7 +244,7 @@ def conferir(copia, destino, caso, itens):
         if caso in INIMIGO:
             out.append((spl, *luta(iwd, spl, i, antes, depois, ss[i][2], vivas, agora)))
         elif caso.startswith("convoca"):
-            tem, pode = collections.Counter(c for c, _ in vivas), lista_de(d[iwd])
+            tem, pode = collections.Counter(c for c, _ in vivas), pode_trazer(spl, d[iwd], l)
             out.append((spl, "ok" if len(tem) == 1 and next(iter(tem.items())) in pode else "ERRO", f"{d[iwd]['pt']}: veio {dict(tem)}, lado {sorted({f[0x270] for _, f in vivas})}"))
         elif caso.startswith("danos"):
             a, b = (struct.unpack_from("<H", x[ALVO], 0x24)[0] for x in (antes, depois))

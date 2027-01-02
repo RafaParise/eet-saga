@@ -34,7 +34,13 @@ def test_certo_e_os_defeitos():
     assert julga([(0, 0, 0, False), (0, 0, 1, True)], 2)[1] == []  # verba 10: dois
     assert "a conta para no 2o" in julga([(0, 0, 0, False), (0, 0, 1, True), (0, 0, 2, True)], 2)[1][0]
     assert "mais de um bando" in julga([(0, 0, 0, False), (0, 1, 0, False)], 2)[1][0]
-    assert "nunca lancou" in julga([(0, 0, 0, False), (0, 0, 1, False)], 2)[1][0]
+
+
+def test_conjurador_mudo_se_julga_na_soma_dos_casos():
+    _, ruim, magia = julga([(0, 0, 0, False), (0, 0, 1, False)], 2)
+    c = next(iter(magia))
+    assert ruim == [] and "nunca lancou" in t.sem_magia([magia])[0]  # calado em tudo: reprova
+    assert t.sem_magia([magia, {c: [5, 5]}]) == [] and t.sem_magia([]) == []
 
 
 def test_quem_faltou_se_anota_sem_reprovar():
