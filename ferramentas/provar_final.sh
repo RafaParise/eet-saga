@@ -242,6 +242,8 @@ copiar)
   a=$(digital "$JOGO"); b=$(digital "$COPIA")
   [ "$a" = "$b" ] || { echo "a copia saiu diferente do jogo"; exit 1; }
   echo "$a" > "$COPIA.digital"; echo "copia identica: $COPIA $a" ;;
+digital)
+  [ -d "${2:-}" ] || exit 2; digital "$2" ;;  # a impressao digital de uma pasta de jogo
 vale)
   shift; [ $# -gt 0 ] || exit 2
   agora=$(digital "$JOGO")

@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 01/01/2027
 
+- Sete leituras vermelhas da auditoria triadas
+- Jogo_depois_das_regras.sh: as 68 partidas antigas correm sozinhas depois da bateria das regras; modo digital no provar_final.sh
+- Auditoria para ler
 - Bateria correndo
 - Fechar_zero.sh: aceita a hora antes do FIM, como a passada_por_cima.sh escreve
 - Pedidos: fala das 21h37 ligada ao P422 e ao P424
