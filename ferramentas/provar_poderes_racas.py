@@ -210,12 +210,13 @@ def montar_equipe(base, equipe):
 
 
 def fases_equipe(tracos=None):
-    """tracos = ep.partes(copia): desde o 2870 a magia da raca e so a casca, e cada traco (o 1o uso do poder, o vigor do orc) se aplica a parte (02/01/2027)"""
+    """tracos = ep.partes(copia): desde o 2870 a magia da raca e so a casca, e cada traco (o 1o uso do poder, o vigor do orc) se aplica a parte (02/01/2027).
+    Depois do golpe no orc, 9 s: quem tira o vigor gasto e um 232, que o motor confere uma vez por rodada; com 2,5 s o save pegava antes"""
     quem = {n: f"{v.MARCA}{i}" for i, (n, _) in enumerate(EQUIPE)}
     da = [(200, E(f'ActionOverride("{quem[n]}",{acao})')) for n, _ in EQUIPE
           for acao in ep.com_tracos([f'ApplySpellRES("UVR{gr.RACAS[n][0]}",Myself)'], tracos or {})]
     return [(800, "uvLog('comeca')"), *da, (9000, SALVA), (2500, E(f'ActionOverride("{quem["hobgoblin"]}",ReallyForceSpellRES("UVRPHOB",Myself))')), (2500, SALVA),
-            (2500, E(f'ActionOverride(Player1,ApplySpellRES("uvqdan","{quem["orc"]}"))')), (9000, SALVA), (2500, E("RestParty()")), (14000, "uvLog('meio')"), (3000, SALVA), *fim()]
+            (9000, E(f'ActionOverride(Player1,ApplySpellRES("uvqdan","{quem["orc"]}"))')), (9000, SALVA), (2500, E("RestParty()")), (14000, "uvLog('meio')"), (3000, SALVA), *fim()]
 
 
 def ler_equipe(pasta):
@@ -309,7 +310,7 @@ def main(argv=None):
                 gam = v.gam_de(bases[c])
                 gam.write_bytes(q.mm.forte(gam.read_bytes()))
         fases = {"dano": fases_dano, "corpo": fases_corpo, "equipe": lambda: fases_equipe(ep.partes(a.copia))}
-        r = p.rodar(a.copia, a.destino, {c: fases[c]() for c in casos}, dict.fromkeys(casos, "log:UVREF.meio log:UVREF.salvo[.] saves:s0,0 foto:fim log:UVREF.fim"), base=bases, postos={a.copia / "override" / n: b for n, b in arq.items()})
+        r = p.rodar(a.copia, a.destino, {c: fases[c]() for c in casos}, dict.fromkeys(casos, "log:UVREF.meio log:UVREF.meio log:UVREF.salvo[.] saves:s0,0 foto:fim log:UVREF.fim"), base=bases, postos={a.copia / "override" / n: b for n, b in arq.items()})
         print(*(f"{c}: {x}" for c in casos for x in r[c] if x.startswith(("ERRO", "nao veio"))), sep="\n")
     linhas = [x for c in casos for x in julga[c](a.destino / c)]
     for certo, texto in linhas:

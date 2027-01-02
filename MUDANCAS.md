@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- Merge trab-tel-seis até 64cb6d6 (edição, poderes dos seis e das racas, desenhos)
+- Merge branch 'trab-tel-prendeu'
 - P32 e P429 ligados as provas
 - Merge branch 'trab-tel-sem-luth'
 - Provar_final.sh: a comparação com a gêmea inclui as linhas com acento em latin-1 (o grep omitia 25 das 471 do registro de verdade); com teste
@@ -11,10 +13,15 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Kits_saga: o kit pessoal do Montaron (UVMONT, 2730) fica fora da criação de propósito, com teste
 - Leituras da leva: fontes le por baixo do 2970, por-cima desconta as armas a venda do 2930, textos entram antes das leituras
 - Leituras da leva: kits-iwd2 le por baixo do 2970, armas irmas são a mesma arma, mateiro também na tela de opções, dois nomes de voz aceitos
+- Prova desenhos: o que fica no chão vai sozinho no fim e com uma repetição so (tapava 20 das 33 linhas); rotulo com acento; com teste
+- Prova dos poderes dos seis: o golpe do gatilho bate uma vez so, e Bodil morta e ERRO, não falta de prova; com teste
 - Textos_tardios: patrulheira também vira mateira, com teste
 - Vigor do orc em aberto
+- Prova poderes-racas: 9 s entre o golpe e a gravação, para o gatilho do vigor do orc (232) ter a rodada dele
 - Falas guardadas
 - Por_por_cima.sh leva também o arquivo que so outra lib chama (o 2930 parou por falta do roteiro); com teste
+- Três provas das rodadas: edição sem a barreira que a aura põe e tira (0 nos mesmos saves), golpe da Bodil que passa de um quarto da vida, prazo da equipe das racas; com teste
+- Prova edição: a mesma ficha joga também sem edição e a conta e entre as duas; troca do animal espiritual do totêmico não e dano da edição; com teste
 - Estados: o Eldoth da prova atira flecha comum; o veneno da AROW14 (40 s) caia na conta do roteiro novo e dava vermelha falsa 3 de 3
 - P412, P19, P426: leva_na_copia.sh e textos_tardios.py, o que so mudou de texto chega a uma copia ja montada
 - Merge branch 'leva-fim-jogo'
@@ -50,6 +57,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - RESPOSTAS-GEMEAS: as três linhas a conferir fechadas (Valin pode, Zaem com condição, Safana com resposta nova); Zaem 37 leva a fala errada
 - P82: motivo das 16 respostas que faltavam (50suoma e 61nheero)
 - Ler_roteiro da main no ramo: o antigo mudava a data do weidu.conf da copia lida
+- Folga_das_esperas: a conta da folga num modulo leve; rodado sozinho num ramo, o teste da morte subita lia os arquivos da main
+- Mina e morte-poquelin: 'prendeu' so com o prazo inteiro vencido e a ação feita; espera do fim em dobro (folga de 1,4 e 1,8 para mais de 2,5 vezes), com teste
 - Ler_roteiro copia também o weidu.conf (a data dele mudou na zero e invalidaria a bateria), com teste
 - Copia conferida
 

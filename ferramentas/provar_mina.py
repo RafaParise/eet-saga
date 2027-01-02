@@ -21,6 +21,15 @@ ce, t, E = pr.ce, pr.t, pr.E
 AREA, PONTO, ANOTACAO = "BG1800", (3247, 793), 215839
 
 
+# cada espera vale 40 s e as iguais seguidas se somam: com uma so, a folga ate o fim era de 1,8 vez, e maquina cheia virava "o jogo prendeu" (02/01/2027)
+PASSOS = "log:UVREF.viaja espera:8 foto:capitulo clique:500,657 espera:2 clique:500,657 log:UVREF.chegou log:UVREF.chegou espera:2 foto:chegou log:UVREF.fim log:UVREF.fim saves:fim,1 foto:fim"
+
+
+def prendeu(log):
+    """de pe, e sem a linha que se esperou o prazo inteiro. Sem esse aviso quem parou foi a prova (alguem a encerrou), nao o jogo"""
+    return "nao veio no log: UVREF" in log and "(o jogo morreu)" not in log
+
+
 def fases():
     vai = " ".join(E(f'ActionOverride(Player{i},LeaveAreaLUA("{AREA}","",[{PONTO[0] + 25 * i}.{PONTO[1]}],0))') for i in range(1, 7))
     # o tempo e o que se espera DEPOIS da linha. A tela do capitulo so fecha no "Pronto": sem o clique a prova culpou o jogo (27/12)
@@ -49,7 +58,7 @@ def julgar(log, area, variaveis, diario):
     if "(o jogo morreu)" in log:
         return 1, "o jogo CAIU"
     if not re.search(r"UVREF fim\b", log):
-        return 1, "o jogo prendeu antes do fim"
+        return (1, "o jogo prendeu antes do fim") if prendeu(log) and "UVREF viaja" in log else (2, "SEM PROVA: a partida parou antes do fim")
     if (area or "").upper() != AREA:
         return 2, f"SEM PROVA: a equipe esta em {area}, e nao em {AREA}"
     if variaveis.get("SPRITE_IS_DEADDAVAEORN") or not variaveis.get("FLOODED"):
@@ -77,8 +86,7 @@ def main(argv=None):
             shutil.copytree(t.BASE, a.base)
             gam = t.v.gam_de(a.base)
             gam.write_bytes(ce.mm.forte(gam.read_bytes()))
-            passos = t.v.ABRE + "log:UVREF.viaja espera:8 foto:capitulo clique:500,657 espera:2 clique:500,657 log:UVREF.chegou espera:2 foto:chegou log:UVREF.fim saves:fim,1 foto:fim"
-            t.p.jogar(a, lua(), passos.split(), 4)
+            t.p.jogar(a, lua(), (t.v.ABRE + PASSOS).split(), 4)
     fim = a.destino / "partida/fim"
     save = t.v.ultimo(fim) if fim.is_dir() else None
     registro = a.destino / "partida/jogo.log"

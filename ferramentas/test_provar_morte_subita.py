@@ -1,4 +1,5 @@
 """O conferente da morte subita e o leitor dos chefes separam defeito de falta de prova"""
+from folga_das_esperas import folgas
 import chefes_morte_subita as c
 import provar_morte_subita as m
 
@@ -16,6 +17,21 @@ def test_julgar():
     assert m.julgar("irenicus-desintegrar", cena % "SOA_COMPLETE", None, {})[0] == 0
     assert m.julgar("irenicus-desintegrar", cena % "DEFEATEDJON", None, {})[0] == 2
     assert m.julgar("isair-desintegrar", cena % "SOA_COMPLETE", None, {})[0] == 2
+
+
+def test_prendeu_so_com_a_magia_lancada_e_o_prazo_inteiro():
+    meio, passou = "UVREF antes 1\nUVREF magia 0\n", "nao veio no log: UVREF.lancadas\n"
+    assert m.julgar("poquelin-morte", meio + passou, None, {})[0] == 1
+    assert m.julgar("poquelin-morte", meio, None, {})[0] == 2  # a prova foi encerrada, o prazo nao passou
+    assert m.julgar("poquelin-morte", "nao veio no log: UVREF.chegou\n", None, {})[0] == 2  # nem houve magia
+    assert m.julgar("irenicus-desintegrar", meio + passou, None, {})[0] == 2
+    assert m.julgar("poquelin-morte", meio + "nao veio no log: UVREF.fim (o jogo morreu)\n", None, {}) == (1, "o jogo CAIU")
+
+
+def test_a_espera_sobra_mesmo_com_a_maquina_cheia():
+    for caso in m.CASOS:
+        f = folgas(m.fases(caso), m.PASSOS)
+        assert list(f) == ["lancadas", "espera a cena", "fim"] and min(f.values()) > 2.5, (caso, f)
 
 
 OBJ = b'0 0 0 0 0 0 0 0 0 0 0 0 ""OB\n'

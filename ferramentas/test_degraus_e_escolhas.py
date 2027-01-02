@@ -103,3 +103,19 @@ def test_a_raca_leva_os_tracos_que_o_2870_separou():
     assert magia in junto({}) and "UVTRC071" not in junto({})
     com = junto({magia.lower(): ["uvtrc035", "uvtrc071"]})
     assert com.index(magia) < com.index("UVTRC035") < com.index("UVTRC071") and com.count("UVTRC071") == 1
+
+
+def test_a_equipe_das_racas_tem_prazo_para_o_meio():
+    """02/01/2027: com os tracos do 2870 o meio so sai aos 47 s, e um log: espera 40"""
+    import re
+    from pathlib import Path
+
+    import provar_poderes_racas as pr
+    tracos = {f"uvr{pr.gr.RACAS[n][0].lower()}": ["uvtrc001"] * 7 for n, _ in pr.EQUIPE}
+    gasta = 0
+    for ms, x in pr.fases_equipe(tracos):
+        gasta += ms
+        if "'meio'" in x:
+            break
+    vezes = len(re.findall(r"log:UVREF\.meio", Path(pr.__file__).read_text(encoding="utf-8")))
+    assert gasta / 1000 < 40 * vezes

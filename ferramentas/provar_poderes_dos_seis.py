@@ -27,8 +27,8 @@ E, mm = t.E, t.mm
 NOMES = "Rafael", "Elowen", "Valkyrja", "Astrid", "Kaira", "Bodil"
 R, L, V, A, K, B = range(6)
 MARCA = (91, 0, 0, 0, 300)  # nada muda; fica na ficha de quem recebeu: sem ela, "nao pegou" e "nem chegou" sao a mesma leitura
-TESTE = {"UVTSIL": [MARCA, (38, 0, 0, 0, 200)], "UVTCEG": [(74, 0, 0, 0, 200)], "UVTDRE": [MARCA, (216, 1, 0, 1, 0)], "UVTDAN": [(12, 500, 0, 1, 0)], "UVTFER": [(12, 330, 0, 1, 0)], "UVTQUB": [(12, 420, 0, 1, 0)], "UVTARR": [(12, 30, 0, 1, 0)], "UVTAZA": [(325, -40, 0, 0, 200)],
-         "UVTCON": [(232, 0, 3, 9, 0, "UVTDEP")], "UVTDEP": [MARCA, (12, 500, 0, 4, 2)]}  # AZA: falha em toda jogada. CON: quando a vida cai de um quarto (a mesma hora em que o motor olha a da Bodil), 2 s depois um golpe de 500
+TESTE = {"UVTSIL": [MARCA, (38, 0, 0, 0, 200)], "UVTCEG": [(74, 0, 0, 0, 200)], "UVTDRE": [MARCA, (216, 1, 0, 1, 0)], "UVTDAN": [(12, 500, 0, 1, 0)], "UVTFER": [(12, 330, 0, 1, 0)], "UVTQUB": [(12, 420, 0, 1, 0)], "UVTQUD": [(12, 460, 0, 1, 0)], "UVTARR": [(12, 30, 0, 1, 0)], "UVTAZA": [(325, -40, 0, 0, 200)],
+         "UVTCON": [(232, 0, 3, 9, 0, "UVTDEP")], "UVTDEP": [MARCA, (12, 500, 0, 4, 2), (206, -1, 0, 0, 300, "UVTDEP")]}  # AZA: falha em toda jogada. QUD: o da Bodil, que tira 345 pela resistencia dela; com 420 a que chegava inteira ficava em 104 de 415, um ponto acima de um quarto, e o gatilho nao disparava (02/01/2027). CON: quando a vida cai de um quarto (a mesma hora em que o motor olha a da Bodil), 2 s depois um golpe de 500, e um so (o 206 por ultimo): o gatilho volta a cada rodada, e o segundo golpe a matava 10 s depois, ja sem a protecao, ora antes ora depois do save (02/01/2027)
 MEDE = "function uvCaixa() for i, z in ipairs(combatLog) do uvLog('CAIXA ' .. (tostring(z):gsub('[\\r\\n]+', '; '))) end end\n"
 
 
@@ -106,7 +106,7 @@ def fases(caso):
                   *lanca("F", ("Player6", "Player5", "Myself", "Player2", '"uvpk"', '"uvpb"')), (300, "uvCaixa()"), *salva("feiticos"),
                   (200, sobre("UVTDAN", V)), (4500, E('ActionOverride("uvpb",Attack(Player6))')), (300, "uvCaixa()"), (9000, E('ActionOverride("uvpb",Attack(Player2))')), (300, "uvCaixa()"),
                   (800, sobre("UVTAZA", A, L)), (2500, " ".join(E(f'ActionOverride("uvpk",ApplySpellRES("{m}",{z}))') for m, z in (("SPPR105", "Player2"), ("SPPR105", "Myself"), ("SPWI116", "Player4"), ("SPWI116", "Myself")))), *salva("resiste"),
-                  (300, E('ActionOverride("uvpb",DestroySelf())')), (300, E('ActionOverride("uvpk",DestroySelf())')), (1500, sobre("UVTCON", B, L)), (10000, sobre("UVTQUB", B, L)), *salva("quase"), (500, "uvLog('fim')")]
+                  (300, E('ActionOverride("uvpb",DestroySelf())')), (300, E('ActionOverride("uvpk",DestroySelf())')), (1500, sobre("UVTCON", B, L)), (10000, sobre("UVTQUB", L) + " " + sobre("UVTQUD", B)), *salva("quase"), (500, "uvLog('fim')")]
 
 def ler(ficha):
     """{efeitos: [(op, p1, p2, recurso, fonte)], vida, inatos: {nome: (prontos, sabidos)}, spec, nivel}"""
@@ -184,9 +184,9 @@ def julgar(ss, caixa, nome, tabela):
     contra = [contra["Bodil"], contra["Elowen"]]
     yield (contra[0] == {5} and contra[1] == {0}) if contra[0] and contra[1] else None, f"Desafio: na conta do jogo, contra a Bodil {sorted(contra[0])}, depois contra a Elowen {sorted(contra[1])}"
     q, sem = qua["equipe"][B], qua["equipe"][L]
-    chegou = tem(qua, B, "UVTDEP", 91) or None
-    fica, cai = vida_na_tela(q, tabela), vida_na_tela(sem, tabela)
     morta = lambda x: bool(x["estado"] & 0x800)  # noqa: E731
+    chegou = tem(qua, B, "UVTDEP", 91) or morta(q) or None  # a morte apaga a marca: morta e ERRO, e nao falta de prova
+    fica, cai = vida_na_tela(q, tabela), vida_na_tela(sem, tabela)
     yield chegou and fica == 1 and not morta(q) and any(e[0] == 206 and e[3] == "UVS6V" for e in q["efs"]) and cai <= 0 and morta(sem), f"Levanta ou Morre: abaixo de um quarto, mais um golpe de 500: a Bodil fica com {fica} de vida, a Elowen com {cai} (morta: {morta(sem)}); e so amanha de novo"
 
 def main(argv=None):

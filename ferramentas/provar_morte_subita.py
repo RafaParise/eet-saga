@@ -28,6 +28,9 @@ CASOS = {"poquelin-desintegrar": (*POQ, "SPWI056"), "poquelin-pedra": (*POQ, "SP
          "isair-desintegrar": (*IRE, ALVO, "SPWI056"), "isair-prisao": (*IRE, ALVO, "SPWI910"), "madae-desintegrar": (*IRE, ALVO, "SPWI056")}
 FICHA = {"isair": "63isarn", "madae": "63madan"}
 VEZES = 8
+# o fim duas vezes: cada espera vale 40 s, e com uma so a folga era de 1,4 vez (02/01/2027)
+PASSOS = ("log:UVREF.chegou log:UVREF.chegou espera:3 foto:chegou espera:12 foto:magias tecla:Escape espera:4 tecla:Escape log:UVREF.lancadas foto:lancadas log:UVREF.espera.a.cena espera:9 foto:cena "
+          "log:UVREF.fim log:UVREF.fim saves:fim,1 foto:fim")
 
 
 def fases(caso):
@@ -72,7 +75,8 @@ def julgar(caso, log, area, variaveis):
     if caso.startswith("irenicus") and "m_sGlobalName=SOA_COMPLETE,m_nValue=1" in log:
         return 0, "ele caiu e a cena do fim do Baldur's Gate 2 veio"  # a cena toma a tela: a partida nao chega aos passos do fim (01/01/2027)
     if not re.search(r"UVREF fim\b", log):
-        return (1, "ele caiu e o jogo prendeu, sem interface e sem cena") if caso.startswith("poquelin") else (2, "SEM PROVA: a partida parou antes do fim")
+        # a magia saiu e o prazo inteiro passou sem a linha seguinte: preso. Antes da magia nao ha o que culpar
+        return (1, "ele caiu e o jogo prendeu, sem interface e sem cena") if caso.startswith("poquelin") and "UVREF magia " in log and mina.prendeu(log) else (2, "SEM PROVA: a partida parou antes do fim")
     if (m := re.search(r"UVREF depois (-?\d+)", log)) and m[1] == "1":
         return (2, "SEM PROVA: ele aguentou as oito magias") if caso.startswith("poquelin") else (0, "de pe depois das oito magias")
     if not caso.startswith("poquelin"):
@@ -96,12 +100,11 @@ def main(argv=None):
             shutil.copytree(t.BASE, a.base)
             gam = t.v.gam_de(a.base)
             gam.write_bytes(ce.mm.forte(gam.read_bytes()))
-            passos = t.v.ABRE + "log:UVREF.chegou espera:3 foto:chegou espera:12 foto:magias tecla:Escape espera:4 tecla:Escape log:UVREF.lancadas foto:lancadas log:UVREF.espera.a.cena espera:9 foto:cena log:UVREF.fim saves:fim,1 foto:fim"
             ficha, novo = FICHA.get(a.caso.split("-")[0]), a.copia / f"override/{ALVO}.cre"
             if ficha:
                 novo.write_bytes(com_nome(Leitor(a.copia).ler(ficha, "cre")))
             try:
-                t.p.jogar(a, lua(a.caso), passos.split(), 4)
+                t.p.jogar(a, lua(a.caso), (t.v.ABRE + PASSOS).split(), 4)
             finally:
                 novo.unlink(missing_ok=True)
     fim = a.destino / "partida/fim"
