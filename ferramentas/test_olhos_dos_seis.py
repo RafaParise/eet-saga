@@ -117,3 +117,12 @@ def test_mochila_que_nao_abriu_e_sem_prova(tmp_path):
     im.save(b)
     Image.new("RGB", (100, 100), (90, 90, 90)).save(c)
     assert v.igual(a, b) and not v.igual(a, c)
+
+
+def test_entrar_na_equipe_vem_depois_de_nascer():
+    import provar_olhos as v
+    p = v.passos()
+    for nasce, entra, q in ((3, 6, "uvolh00"), (4, 7, "uvolh01")):
+        assert "CreateCreature" in v.CONSOLE[nasce - 1] and q in v.CONSOLE[nasce - 1] and "JoinParty" not in v.CONSOLE[nasce - 1]
+        assert "JoinParty" in v.CONSOLE[entra - 1] and q in v.CONSOLE[entra - 1]
+        assert p.index(f"console:{nasce}") + 6 < p.index(f"console:{entra}")

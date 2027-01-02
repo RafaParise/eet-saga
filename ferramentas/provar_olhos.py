@@ -25,10 +25,12 @@ ROSTO = (590, 110, 710, 260)
 E = "C:Eval('{}')".format
 # copias mudas (sem roteiro, sem conversa, com nome proprio) das fichas do mundo, postas no jogo so durante a prova: o Sarevok de verdade puxa a conversa dele ao nascer e trava a cena (02/01/2027)
 MUDOS = {f"uvolh{k:02}": c for k, c in enumerate(["sarevok", "bdcaelar", *(x[4][0] for x in o.OUTROS.values())])}
-ENTRA = lambda q: " ".join(map(E, ("ActionOverride(Player6,LeaveParty())", f'ActionOverride(Player3,CreateCreatureObjectOffset("{q}",Player3,[0.45]))', f'ActionOverride("{q}",Wait(2))', f'ActionOverride("{q}",JoinParty())')))  # noqa: E731
+NASCE = lambda q: " ".join(map(E, ("ActionOverride(Player6,LeaveParty())", f'ActionOverride(Player3,CreateCreatureObjectOffset("{q}",Player3,[0.45]))')))  # noqa: E731
+# noutro comando, segundos depois: ordem dada a quem ainda nao nasceu se perde (02/01/2027, 13h05: a vaga abriu e ninguem entrou)
+ENTRA = lambda q: E(f'ActionOverride("{q}",JoinParty())')  # noqa: E731
 # um de cada linha de OUTROS, em tres fileiras. Num laco (o Lua do jogo e o 5.2): o console corta o comando perto dos 500 caracteres
 CENA = (f"for i=0,{len(o.OUTROS) - 1} do C:Eval('ActionOverride(Player3,CreateCreatureObjectOffset(\"'..string.format('uvolh%02d',i+2)..'\",Player3,['..(i%4*55-60)..'.'..(math.floor(i/4)*50+50)..']))') end")
-CONSOLE = [E("DayNight(0)") + " " + E("MoveViewObject(Player3,INSTANT)"), E("DayNight(12)"), ENTRA("uvolh00"), ENTRA("uvolh01"), CENA]
+CONSOLE = [E("DayNight(0)") + " " + E("MoveViewObject(Player3,INSTANT)"), E("DayNight(12)"), NASCE("uvolh00"), NASCE("uvolh01"), CENA, ENTRA("uvolh00"), ENTRA("uvolh01")]
 assert all(len(c) < 450 for c in CONSOLE)
 PESSOAS = [*o.SEIS.values(), o.TODOS["SAREVOK"], o.TODOS["CAELAR"]]  # na ordem das fotos rosto1 a rosto8
 
@@ -40,9 +42,9 @@ def passos():
     for k, (x, y) in enumerate(BARRA, 1):
         p += [f"clique:{x},{y}", "espera:0.8", f"foto:rosto{k}"]
     p += ["tecla:i", "espera:2"]
-    for k, n in ((7, 3), (8, 4)):
+    for k, n, m in ((7, 3, 6), (8, 4, 7)):
         # quem foi criado na tela se despede ao sair, e a conversa tapa a mochila: a resposta 2 e o adeus (02/01/2027; calar o dplayer2 nao a evita). Sem conversa, a tecla so escolhe o segundo da equipe
-        p += f"console:{n} espera:4 tecla:Escape espera:2 tecla:2 espera:2 tecla:2 espera:5 foto:entrou{k} tecla:i espera:2 clique:{BARRA[5][0]},{BARRA[5][1]} espera:0.8 foto:rosto{k} tecla:i espera:2".split()
+        p += f"console:{n} espera:4 tecla:Escape espera:2 tecla:2 espera:2 tecla:2 espera:2 console:{m} espera:2 tecla:Escape espera:3 foto:entrou{k} tecla:i espera:2 clique:{BARRA[5][0]},{BARRA[5][1]} espera:0.8 foto:rosto{k} tecla:i espera:2".split()
     p += "console:5 espera:1.5 tecla:Escape espera:1 tecla:space espera:1 foto:mundo-dia console:1 espera:1.5 tecla:Escape espera:2 foto:mundo-noite".split()
     return p
 

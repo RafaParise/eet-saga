@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- Provar_olhos: quem nasce entra na equipe em outro comando, segundos depois
 - P32: uso na volta provado em partida na copia; bebida sem veredito
 - P344: quatro dos cinco desenhos vistos em jogo; Redemoinho sem prova
 - Merge branch 'olhos-p415' into anota-p82
