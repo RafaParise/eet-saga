@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- P427: conta certa das falas com texto oficial
+- Vermelhas novas das baterias por ler
 - Ler_roteiro copia também o weidu.conf (a data dele mudou na zero e invalidaria a bateria), com teste
 - Copia conferida
 

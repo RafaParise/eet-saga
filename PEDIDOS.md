@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 148 |
 | Provado em cópia | 41 |
-| Em andamento | 135 |
+| Em andamento | 137 |
 | Na fila | 7 |
-| Aguarda decisão | 4 |
+| Aguarda decisão | 5 |
 | Guardado para a versão 2 | 85 |
 | Encerrado | 5 |
-| **Total** | **425** |
+| **Total** | **428** |
 
 ## ✅ Concluído (148)
 
@@ -212,7 +212,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P400 | Murchamento de Abi-Dalzim (idwi805): dano por nível, 1d8 por nível com metade se salvar, como no Icewind Dale original | Na EET final, a conferência contra o spwi812 comprado em 0, texto igual ao arquivo e dano visto em partida (Kieran ou Vaarglan) |
 | P419 | Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutável | Na versão final: programa mede a proporcao em que cada tela desenha o retrato (barra, inventário, ficha, conversa, quem sai da equipe, salvar e carregar, importar equipe) e da 0 deformado para os seis e para 100% dos recrutáveis; foto de cada tela olhada; nenhum rosto cortado; as artes originais dele byte a byte iguais |
 
-## 🔨 Em andamento (135)
+## 🔨 Em andamento (137)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -351,6 +351,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P418 | Astrid e os mortos-vivos: ela poderia controla-los? (leal e neutra, de um deus neutro, nascida da mãe morta) O que dizem as regras, livros, manuais e jogos | A resposta com fonte dada a ele; se ele aceitar a alternativa (Astrid afasta mortos-vivos como se tivesse um nível a mais), ela no jogo, com o texto lido por ele e vista em partida, dentro da lei do equilíbrio |
 | P420 | O jogo nunca contraria as regras, o contexto nem a história: deve servir de base para mestres, mesas de tabuleiro e livros | Na versão final: o LIVRO-DE-REGRAS.md lista 100% das conversoes e das regras nossas que não são do livro, cada uma com a fonte e o motivo; regras_mesa.py em 0; nenhum poder, item ou classe que o livro proiba a quem o tem; o que o motor impede fica escrito como limite, não como regra |
 | P423 | A versão 2 e expansao da 1: as duas funcionais, provadas e compativeis | A 2 instala por cima da 1, e um save feito na 1 abre e e jogado na 2, em partida |
+| P426 | Vozes dos protagonistas do Desperados: Wanted Dead or Alive (o dele, da Steam) como pacotes de voz a mais na criação do EET, com o nome 'AON: John Cooper' e assim por diante, JÁ na primeira versão | Na versão final: cada um dos protagonistas aparece na lista de vozes como 'AON: NOME', o conferidor lista 100% das falas (som, CHARSND e texto) com saída 0, a prova em partida ouve as falas, e o Rafael ouve |
+| P427 | Legendas em português traduzidas para todas as falas desses pacotes do Desperados | Programa lista 100% das falas instaladas dos pacotes AON com legenda em português, 0 sem legenda e 0 em inglês, texto oficial ou transcrito e revisado fala por fala |
 
 ## 📋 Na fila (7)
 
@@ -364,7 +366,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P424 | Regra de ouro: notebook e celular sempre com trabalho, em janelas que ele ve, onde escreve e delega, e eles conferem com o Claude do PC o que fazer e como fazer | Em partida real: ele escreve na janela do notebook e na do Termux, o pedido chega ao PC, a resposta aparece na mesma janela com o que fazer e como, e a entrega volta conferida; fila com trabalho de volume que não esvazia em minutos; regra gravada no CLAUDE.md do projeto e na memória |
 | P425 | Telemetria revisa com a pc-linux as frentes do notebook e do A12 e o disco do PC, junto das otimizacoes extremas dos aparelhos; a frente que mantem os aparelhos sempre trabalhando fica | A telemetria entrega o antes e depois medido (RAM, CPU, disco, bateria) com as frentes ligadas; a pc-linux confirma que nenhuma otimizacao desliga janelas, recados nem fila; disco do PC com folga acima do limite sem apagar nada sem levantamento; resultado dito a ele |
 
-## 💬 Aguarda decisão (4)
+## 💬 Aguarda decisão (5)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -372,6 +374,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
 | P414 | Canção do Rafael: no lugar da Canção de Ilivarra, uma de bardo, focada na batalha e ligada à patronesse dele, guerreira e musical drow / resposta 9 de 01/01/2027 | Canção com fonte (livro, manual ou jogo) e conta da conversão; texto lido por ele; vista em partida; dentro da lei do equilíbrio; os outros 17 poderes aprovados sem mudança nenhuma |
+| P428 | Depois de implementado, testado e de o Rafael testar: excluir o Desperados da Steam para liberar espaço | O Rafael disse que testou e aprovou; só então o jogo sai pela Steam e a pasta não existe mais (o mod não depende dela) |
 
 ## 💡 Guardado para a versão 2 (85)
 
