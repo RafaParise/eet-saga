@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- P82: 3010 também cala a Nalia em AR1302 (Daleson ouvido antes de ela entrar na equipe); com teste
+- P82: provar_saida_da_mao, a porta do Saablic em partida com 0, 1 e 2 mortes, antes e depois do conserto; com teste
+- P82: componente 3010, morte de um jogo não responde por outro (Saablic Tan fechava a saida para a Mão Decepada; Neb, Gorg, Guard3) e o Dorn que mandava falar sem fala; dois conferentes, com teste
 - P415: no Guarda Fênix, que ja brilha inteiro, o olho fica todo da cor pura (o meio claro sumia no rosto); com teste
 - P82: alavanca_histachii.tph, o sinal do alquimista comeca a obra (fechava a porta e pedia a porta fechada na mesma volta); prova com --com-conserto; com testes
 - Provar_volta_no_caminho: o rosto vale em qualquer tamanho (a janela da final mostra o médio, a ficha guarda o pequeno); com teste

@@ -270,3 +270,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2970 | Equipe: quem sai e volta não ganha de novo os usos dos poderes da classe |
 | 2980 | Olhos acesos: brilho mais forte nos seis, na Caelar e no Sarevok |
 | 2985 | Conversas de Baldur's Gate: todo caminho que leva à mesma notícia anota o diário |
+| 3010 | Quem morreu num jogo não responde por outro de mesmo nome: a saída para a Mão Decepada abre, e o Dorn e a Nalia não param no meio do caminho sem falar |

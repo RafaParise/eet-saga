@@ -568,6 +568,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2970: Equipe: quem sai e volta não ganha de novo os usos dos poderes da classe
 - Componente 2980: Olhos acesos: brilho mais forte nos seis, na Caelar e no Sarevok
 - Componente 2985: Conversas de Baldur's Gate: todo caminho que leva à mesma notícia anota o diário
+- Componente 3010: Quem morreu num jogo não responde por outro de mesmo nome: a saída para a Mão Decepada abre, e o Dorn e a Nalia não param no meio do caminho sem falar
 
 # Por dentro do projeto
 
@@ -582,9 +583,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 429 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 254 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 255 componentes, um a um |
 
-Em números: 1458 programas em Python e 4664 testes automáticos.
+Em números: 1461 programas em Python e 4676 testes automáticos.
 
 ## Como o trabalho é conferido
 

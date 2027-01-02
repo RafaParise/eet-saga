@@ -2185,6 +2185,14 @@ INCLUDE ~univo_eet/lib/anotacao_esquecida.tph~
 INCLUDE ~univo_eet/lib/copias_da_conversa.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P82 (02/01/2027): a morte de um jogo que respondia por outro. Saablic Tan morto nos dois Icewind Dale deixava fechada para sempre a saida para a Mao Decepada; e o Dorn parava sem falar. Confere: mortos_de_outro_jogo.py JOGO e fala_que_nao_abre.py JOGO
+BEGIN @1762 DESIGNATED 3010 LABEL ~univo_eet-mortos-de-outro-jogo~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~62pexit.bcs~ @3
+
+INCLUDE ~univo_eet/lib/mortos_de_outro_jogo.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

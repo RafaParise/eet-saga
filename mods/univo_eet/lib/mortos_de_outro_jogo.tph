@@ -1,0 +1,60 @@
+// mortos_de_outro_jogo.tph - P82 (02/01/2027): a morte de um jogo que responde por outro, e o Dorn que mandava falar sem fala
+// O motor guarda a morte pelo nome interno, para a saga inteira, e soma. Os autores ja esquecem quase todos os repetidos na passagem (k#telbgt e id0000); faltavam quatro.
+// O grave: Saablic Tan esta nos dois Icewind Dale, e a saida para a Mao Decepada (IW6201 para IW6300) pedia a conta dele IGUAL a 1. Morto nos dois jogos ela vai a 2, e a porta nunca abria.
+// Rodar duas vezes da no mesmo. Medida: mortos_de_outro_jogo.py e fala_que_nao_abre.py; teste: test_mortos_de_outro_jogo.py
+
+// 1. Ao passar para o BG2: o Neb de Portal de Baldur nao e o Neb das criancas de Athkatla, e o Guard3 do Punho Flamejante nao e o da Coroa de Cobre
+COPY_EXISTING ~k#telbgt.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    PATCH_IF INDEX_BUFFER (~SPRITE_IS_DEADNEB"~) < 0 BEGIN
+      COUNT_REGEXP_INSTANCES ~SetGlobal("SPRITE_IS_DEADSENDAI","GLOBAL",0)~ uv_n
+      PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~k#telbgt: %uv_n% vezes a morte da Sendai, esperava 1~ END
+      REPLACE_TEXTUALLY ~SetGlobal("SPRITE_IS_DEADSENDAI","GLOBAL",0)~ ~SetGlobal("SPRITE_IS_DEADSENDAI","GLOBAL",0) SetGlobal("SPRITE_IS_DEADNEB","GLOBAL",0) SetGlobal("SPRITE_IS_DEADGUARD3","GLOBAL",0)~
+    END
+  END
+BUT_ONLY
+
+// 2. Ao fim do primeiro Icewind Dale, ao lado do Malavon
+COPY_EXISTING ~id0000.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    PATCH_IF INDEX_BUFFER (~SPRITE_IS_DEADSaablic_Tan"~) < 0 BEGIN
+      COUNT_REGEXP_INSTANCES ~SetGlobal("SPRITE_IS_DEADMalavon","GLOBAL",0)~ uv_n
+      PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~id0000: %uv_n% vezes a morte do Malavon, esperava 1~ END
+      REPLACE_TEXTUALLY ~SetGlobal("SPRITE_IS_DEADMalavon","GLOBAL",0)~ ~SetGlobal("SPRITE_IS_DEADMalavon","GLOBAL",0) SetGlobal("SPRITE_IS_DEADSaablic_Tan","GLOBAL",0) SetGlobal("SPRITE_IS_DEADGorg","GLOBAL",0)~
+    END
+  END
+BUT_ONLY
+
+// 3. A porta aceita "1 ou mais": salva tambem a partida que ja chegou ao segundo jogo com a conta em 1
+COPY_EXISTING ~iw6201.bcs~  ~override~
+              ~62pexit.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~Global("SPRITE_IS_DEADSaablic_Tan","GLOBAL",1)~ ~GlobalGT("SPRITE_IS_DEADSaablic_Tan","GLOBAL",0)~
+    COUNT_REGEXP_INSTANCES ~GlobalGT("SPRITE_IS_DEADSaablic_Tan","GLOBAL",0)~ uv_n
+    PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~%SOURCE_RES%: %uv_n% portas do Saablic, esperava 1~ END
+  END
+BUT_ONLY
+
+// 4. Dorn: o roteiro pedia so a Kryll morta, a fala pede tambem KRYLLDEAD e DORNPLOT. Quem saia da area antes da marca ficava com ele parando e virando sem dizer nada (Beamdog 976296, sete relatos)
+COPY_EXISTING ~dorn_.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~Global("DORNPLOT","GLOBAL",2)[ %TAB%%WNL%%LNL%%MNL%]+GlobalLT("kryll_conv","GLOBAL",2)~ uv_tem  // a KRYLLDEAD sozinha nao serve de marca: outro bloco dele ja a cita
+    PATCH_IF uv_tem = 0 BEGIN
+      COUNT_REGEXP_INSTANCES ~GlobalLT("kryll_conv","GLOBAL",2)~ uv_n
+      PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~dorn_: %uv_n% blocos da conversa da Kryll, esperava 1~ END
+      REPLACE_TEXTUALLY ~GlobalLT("kryll_conv","GLOBAL",2)~ ~Global("KRYLLDEAD","GLOBAL",1) Global("DORNPLOT","GLOBAL",2) GlobalLT("kryll_conv","GLOBAL",2)~
+    END
+  END
+BUT_ONLY
+
+// 5. Nalia, no castelo dela (AR1302): a fala so abre antes de alguem ouvir o Daleson, e o roteiro nao perguntava. Quem o ouvia antes de ela entrar na equipe ficava com ela mandando falar sem parar
+COPY_EXISTING ~nalia.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~Global("TalkedDaleson","GLOBAL",0)[ %TAB%%WNL%%LNL%%MNL%]+Global("NaliaAR1302","LOCALS",0)~ uv_tem
+    PATCH_IF uv_tem = 0 BEGIN
+      COUNT_REGEXP_INSTANCES ~Global("NaliaAR1302","LOCALS",0)~ uv_n
+      PATCH_IF uv_n < 1 BEGIN PATCH_FAIL ~nalia: nenhum bloco do castelo, esperava 1 ou a copia do P302 junto~ END
+      REPLACE_TEXTUALLY ~Global("NaliaAR1302","LOCALS",0)~ ~Global("TalkedDaleson","GLOBAL",0) Global("NaliaAR1302","LOCALS",0)~
+    END
+  END
+BUT_ONLY
