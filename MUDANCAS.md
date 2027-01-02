@@ -4,11 +4,25 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 02/01/2027
 
+- P32: uso na volta provado em partida na copia; bebida sem veredito
+- P344: quatro dos cinco desenhos vistos em jogo; Redemoinho sem prova
+- Merge branch 'olhos-p415' into anota-p82
+- Provar_olhos: responde a despedida de quem sai da equipe (calar o dplayer2 não a evitava)
+- Olhos_dos_seis conferir: retrato emprestado do Mandal e do P99, versão 2
+- Provar_olhos: o dplayer2 fica mudo na prova (a despedida da Boddil tapava a mochila), devolve com a data, e mochila que não abriu e sem prova
+- P82: motivos do Mendas, a página vem na fala seguinte
+- P82: 26 respostas do BG e do IWD2 passam a anotar o diario (componente 2985, o 2960 por cima); as demais lidas com motivo; ler_fala.py
+- Merge branch 'main' into anota-p82
 - FALAS: aviso do A12 conectado
 - Fala do A12 conectado triada
+- P415: bdcccae também e a Caelar
+- Provar_olhos: Sarevok e Caelar na mochila, os outros do mundo no mapa, comando dentro do limite do console, e sem prova quando falta gente na equipe
+- P415: olhos acesos também nos 12 outros do mundo com o olho inteiro aceso no retrato (20 fichas, 6 tipos de corpo); conferir cobra toda ficha com esses retratos; prova fotografa Caelar e Sarevok
+- P415: corpo próprio de olhos acesos para a Caelar (0x61F0) e o Sarevok recrutável (0x61E0); componente 2980 por cima da montagem pronta
 - Merge trab-tel-seis até 64cb6d6 (edição, poderes dos seis e das racas, desenhos)
 - Merge branch 'trab-tel-prendeu'
 - Provar_bebida_histachii: cada passo lido cinco vezes em 30 s; o roteiro do recipiente demora mais que os 6 s da leitura única, com teste
+- Merge branch 'main' into olhos-p415
 - Test_provar_uso_na_volta: o morto do cenário aparece ja na entrada (o commit anterior saiu com este teste vermelho)
 - Provar_uso_na_volta: os clérigos saiam da Branwen de pedra e jogavam mortos; o Kivan ganha nome próprio (o do mundo ja esta no save); morto na equipe vira sem prova, com teste
 - P32 e P429 ligados as provas
@@ -16,6 +30,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Provar_final.sh: a comparação com a gêmea inclui as linhas com acento em latin-1 (o grep omitia 25 das 471 do registro de verdade); com teste
 - Provar_final.sh: com o mod do Luth no jogo, a conta longa vale pela gêmea sem ele (registro igual, impressão digital de agora, e a saida diz de onde veio); com teste
 - Kits_saga: o kit pessoal do Montaron (UVMONT, 2730) fica fora da criação de propósito, com teste
+- P415: meio do olho quase branco e a cor em cruz em volta, no corpo, na mochila e na biblioteca; conferir exige o halo
 - Leituras da leva: fontes le por baixo do 2970, por-cima desconta as armas a venda do 2930, textos entram antes das leituras
 - Leituras da leva: kits-iwd2 le por baixo do 2970, armas irmas são a mesma arma, mateiro também na tela de opções, dois nomes de voz aceitos
 - Prova desenhos: o que fica no chão vai sozinho no fim e com uma repetição so (tapava 20 das 33 linhas); rotulo com acento; com teste

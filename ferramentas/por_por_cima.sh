@@ -20,7 +20,7 @@ python3 "$E/grafia_override.py" "$C" --desfazer | tail -1
 for n in "$@"; do
   if [ "$n" = modelos ]; then python3 "$E/modelos_por_cima.py" instalar "$C" --aplicar || { echo "PAROU nos modelos"; exit 1; }; continue; fi
   # componente cuja lista nasce da copia, na hora: a mesma linha do instalar_na_prova.sh
-  g=$(grep -E "^ +$n\) rm -rf -- .* montar " "$F/instalar_na_prova.sh" | sed -E 's/^ *[0-9]+\) //; s/;;.*//'); [ -z "$g" ] || { AQUI=$F/..; eval "$g"; }
+  g=$(grep -E "^ +([0-9]+\|)*$n(\|[0-9]+)*\) (rm -rf -- .* montar |python3 .*olhos_dos_seis.py\" gerar )" "$F/instalar_na_prova.sh" | sed -E 's/^ *[0-9|]+\) //; s/;;.*//'); [ -z "$g" ] || { AQUI=$F/..; eval "$g"; }
   L=$A/weidu-$(basename "$C")-$n.log
   (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 --force-install "$n" </dev/null) > "$L" 2>&1; r=$?
   grep -E "ERROR|Fatal|WARN|PARSE|SUCCESS" "$L" | cut -c1-200 | head -5

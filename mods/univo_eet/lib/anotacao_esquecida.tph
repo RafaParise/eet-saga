@@ -98,6 +98,36 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_anota BEGIN
   ~bdsafana~, 69, ~-1~, 259700 => ~AddJournalEntry(259700,INFO)~
   ~bdsafana~, 71, ~-1~, 259700 => ~AddJournalEntry(259700,INFO)~
   ~ddavin~, 21, 278022, 274152 => ~EraseJournalEntry(274151) EraseJournalEntry(274153) EraseJournalEntry(274154) EraseJournalEntry(274155) EraseJournalEntry(274156) AddJournalEntry(274152,QUEST_DONE)~
+  // Baldur's Gate 1 e 2 e o que faltava do Gaspar (02/01/2027, 13h). O 2960 da zero ja estava instalado: o 2985 passa esta mesma lista outra vez, por cima
+  ~dgaspar~, 9, 278847, 274024 => ~EraseJournalEntry(274017) EraseJournalEntry(274022) EraseJournalEntry(274023) EraseJournalEntry(274025) AddJournalEntry(274024,QUEST_DONE)~
+  ~ohrcollu~, 19, 79548, 85059 => ~AddJournalEntry(85059,INFO)~  // sem Rasaad nem Viconia no grupo, o encontro com o Collus nao ia ao diario
+  ~ohrcollu~, 19, 79549, 85059 => ~AddJournalEntry(85059,INFO)~
+  ~ohrcollu~, 19, 79550, 85059 => ~AddJournalEntry(85059,INFO)~
+  ~menda1~, 14, ~-1~, 227259 => ~AddJournalEntry(227259,QUEST)~
+  ~hurgan~, 3, ~-1~, 227153 => ~AddJournalEntry(227153,QUEST)~
+  // Hexxat: na 111 ela entra SEM a capa, e a pagina 84955 (o pedido da capa) continua aberta: quem a fecha e a fala 306 do hexxatj, quando a capa e entregue
+  ~hexxat~, 111, ~-1~, 84964 => ~AddJournalEntry(84963,INFO) AddJournalEntry(84964,QUEST)~
+  ~hexxat~, 119, ~-1~, 84964 => ~EraseJournalEntry(84958) EraseJournalEntry(84955) AddJournalEntry(84963,INFO) AddJournalEntry(84964,QUEST)~
+  ~hexxat~, 122, ~-1~, 84964 => ~EraseJournalEntry(84958) EraseJournalEntry(84955) AddJournalEntry(84963,INFO) AddJournalEntry(84964,QUEST)~
+  ~trfued05~, 26, ~-1~, 10592 => ~EraseJournalEntry(6592) EraseJournalEntry(7021) EraseJournalEntry(7264) EraseJournalEntry(10119) AddJournalEntry(10592,QUEST_DONE)~
+  ~rngwlf01~, 18, ~-1~, 7169 => ~AddJournalEntry(7169,QUEST)~
+  ~janj~, 18, ~-1~, 34712 => ~AddJournalEntry(34712,QUEST)~
+  ~durlyle1~, 43, 222573, 226940 => ~AddJournalEntry(226940,QUEST)~
+  // Gaelan: quem pagava as 20.000 pecas de uma vez ficava sem a pagina da chave, e o pedido do dinheiro seguia aberto
+  ~gaelan~, 31, ~-1~, 47537 => ~EraseJournalEntry(34183) EraseJournalEntry(34187) AddJournalEntry(47537,QUEST_DONE)~
+  ~merchant~, 12, 26108, 34271 => ~AddJournalEntry(34271,QUEST)~
+  ~ohrbssm1~, 12, ~-1~, 85047 => ~AddJournalEntry(85047,INFO)~
+  // Tenya: com pescadores mortos, a conversa apagava todas as paginas da missao e nao punha a do fim
+  ~tenya~, 11, ~-2~, 227471 => ~AddJournalEntry(227471,QUEST_DONE)~
+  ~tenya~, 11, ~-3~, 227471 => ~AddJournalEntry(227471,QUEST_DONE)~
+  ~tolger~, 44, ~-1~, 8128 => ~AddJournalEntry(8128,QUEST)~
+  ~tolger~, 78, ~-1~, 8128 => ~AddJournalEntry(8128,QUEST)~
+  ~trrak01~, 8, ~-1~, 6585 => ~AddJournalEntry(6585,QUEST)~
+  ~ubedie~, 0, 271468, 271476 => ~AddJournalEntry(271476,QUEST_DONE)~
+  ~ubedie~, 0, 271469, 271476 => ~AddJournalEntry(271476,QUEST_DONE)~
+  ~ubedie~, 0, 271470, 271476 => ~AddJournalEntry(271476,QUEST_DONE)~
+  ~63newxav~, 32, 295902, 284576 => ~AddJournalEntry(284576,QUEST)~  // Icewind Dale 2: a mesma pergunta da guerra da 1, da 18 e da 37
+  ~udsvir04~, 15, 51610, 57851 => ~EraseJournalEntry(57854) AddJournalEntry(57851,QUEST)~  // o livro comprado na segunda visita: a irma e a fala 14
 END
 // mesma fala e mesmo texto em varias respostas: so a que tem isto na condicao ou na acao
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_so_se BEGIN

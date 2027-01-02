@@ -5,8 +5,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 147 |
-| Provado em cópia | 42 |
-| Em andamento | 138 |
+| Provado em cópia | 43 |
+| Em andamento | 137 |
 | Na fila | 7 |
 | Aguarda decisão | 5 |
 | Guardado para a versão 2 | 85 |
@@ -165,10 +165,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 | P421 | Todo documento que o Rafael precisa ver vai para a pasta Documentos dele | O programa para_ler.py põe o texto em ~/Documentos em Word, sem gravar por cima da resposta dele; a fala do Oswald esta la |
 
-## 🧪 Provado em cópia (42)
+## 🧪 Provado em cópia (43)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
+| P32 | Personagem criado não pode quebrar ao sair e voltar à equipe | Salvar, tirar, recarregar e recolocar: ficha igual pelo comparar_personagem.py, na versão final |
 | P100 | Tela de carregar sem o roxo e nenhuma tela de outra cor: tudo na mesma cor de pedra da interface do IWD2 | Na versão final: foto de cada tela da interface (carregar, gravar, opções, loja, criação, menu inicial, capítulo) com a pedra do IWD2, 0 tela com a arte azul/roxa da interface antiga |
 | P106 | O máximo de aparência do IWD2, até as animações do inventário e dos menus | Na versão final: docs com cada animação da interface do IWD2, feita ou com o motivo de não dar, e foto de cada feita |
 | P129 | Boneco do mapa, boneco do inventário e ícone do mesmo item literalmente iguais em forma e cor, também depois de pintado | Na versão final: programa compara forma e as cores das partes nos três lugares, 0 diferença sem motivo; folha com ícone, inventário e mapa lado a lado, originais e pintados, olhada |
@@ -212,12 +213,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P419 | Retratos amassados, esticados, mal cortados ou mal dimensionados: corrigir em TODAS as telas, os seis da equipe dele e todo recrutável | Na versão final: programa mede a proporcao em que cada tela desenha o retrato (barra, inventário, ficha, conversa, quem sai da equipe, salvar e carregar, importar equipe) e da 0 deformado para os seis e para 100% dos recrutáveis; foto de cada tela olhada; nenhum rosto cortado; as artes originais dele byte a byte iguais |
 | P429 | Personagens prontos da tela de importar (os seis dele) com o modelo e a aparência novos, de olhos brilhando, e com a biografia já configurada: nunca mais copiar e colar a biografia, nem na criação nem depois que a partida começa, em nenhum dos jogos (Icewind Dale inclusive) | Na versão final: olhos_dos_seis.py conferir e biografias_no_jogo.py em 0 nas seis fichas da pasta characters; provar_biografia_na_tela.py (equipe toda e --misto) em 0 no Baldur's Gate, no Black Pits e no Icewind Dale, lendo a biografia de cada um no save depois de começar; foto da tela de importar e dos seis no mapa com os olhos acesos |
 
-## 🔨 Em andamento (138)
+## 🔨 Em andamento (137)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P19 | Tudo em português do Brasil, inclusive interjeições e mods | 0 texto em inglês na versão final, fora o que estiver escrito aqui |
-| P32 | Personagem criado não pode quebrar ao sair e voltar à equipe | Salvar, tirar, recarregar e recolocar: ficha igual pelo comparar_personagem.py, na versão final |
 | P50 | Continuidade total da equipe entre todos os jogos (Black Pits, BG1, SoD, IWD1, IWD2, BG2, ToB) no MESMO save, sem exportar personagem: status, XP, abates, inimigo mais poderoso e itens | Na versão final, comparar_personagem.py antes e depois de CADA passagem entre jogos sem nenhuma diferença fora do que a história tira |
 | P51 | Nenhum item se perde entre jogos se não for parte da história, inclusive os inúteis e livros, e os itens do Icewind Dale 1 e 2 voltam com a equipe | Na versão final, inventário contado (bolsas inclusive) antes e depois de cada passagem, IWD incluido; o que sumir tem o trecho da história que explica |
 | P82 | Garantir que as missões e as passagens entre os jogos (com Black Pits > BG1) funcionem sem travar nem dar bug, do original e dos mods: ele grava gameplays e não pode recomeçar a saga | Na versão final nova: toda referência de missão, diálogo, roteiro e área conferida por programa sem falta; as passagens e campanhas do testar_tudo.sh em 0; lista do que NÃO foi possível testar entregue a ele; a versão atual guardada inteira para voltar |

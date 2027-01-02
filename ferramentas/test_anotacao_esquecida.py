@@ -16,7 +16,7 @@ LISTA = [(d, int(e), int(t), s, a) for d, e, t, s, a in LINHA.findall(TPH.read_t
 VELHA = 'AddXP2DA("ID1EX1E")'
 
 REAIS = {"63newzam", "bdsafana", "63vylu", "20newemm", "30gobkru"}  # por posicao ou por condicao: so com a conversa de verdade (provar_2960.py)
-SIMPLES = [x for x in LISTA if x[0] not in REAIS]
+SIMPLES = [x for x in LISTA if x[0] not in REAIS and x[2] >= 0]
 
 
 def dlg(falas):
@@ -41,8 +41,13 @@ def dlg(falas):
 
 
 def test_a_lista_tem_o_que_foi_lido():
-    assert len(LISTA) == 91 and {x[0] for x in LISTA} >= {"djoril", "dgaspar", "trhmer01"}
+    assert len(LISTA) == 117 and {x[0] for x in LISTA} >= {"djoril", "dgaspar", "trhmer01", "gaelan", "hexxat"}
     assert all(s.lower() in a.lower() for *_, s, a in LISTA)  # o sinal tem de estar na acao, senao ela entra duas vezes
+
+
+def test_a_capa_da_hexxat_segue_aberta_quando_ela_entra_sem_a_capa():
+    acao = {e: a for d, e, _, _, a in LISTA if d == "hexxat"}
+    assert "84955" not in acao[111] and "84955" in acao[119] and "84955" in acao[122]
 
 
 @pytest.mark.skipif(not shutil.which("weidu"), reason="sem weidu")

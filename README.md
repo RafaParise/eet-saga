@@ -15,8 +15,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 147 | 43,3% |
-| 🧪 Provado em cópia | 42 | 12,3% |
-| 🔨 Em andamento | 138 | 40,7% |
+| 🧪 Provado em cópia | 43 | 12,6% |
+| 🔨 Em andamento | 137 | 40,4% |
 | 📋 Na fila | 7 | 2,0% |
 | 💬 Aguarda decisão | 5 | 1,4% |
 
@@ -137,7 +137,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Fichas completas** | Há gente sem sexo ou sem tendência definidos | Campos preenchidos conforme a história e as fontes oficiais | 920 | P46 ✅ P64 ✅ |
 | **Um familiar por pessoa** | Só o protagonista tem | Cada um que lança Encontrar Familiar tem o seu, e o pergaminho está à venda | 770 1230 | P34 ✅ P172 🧪 |
 | **Mais conversa** | Companheiros calados no Vale e em trechos do BG2 | Mais falas entre eles, com mods da comunidade | Banter Pack e outros | P11 ✅ |
-| **Personagem criado não quebra** | Sair da equipe e voltar podia estragar a ficha | Sai e volta igual | continuidade | P32 🔨 |
+| **Personagem criado não quebra** | Sair da equipe e voltar podia estragar a ficha | Sai e volta igual | continuidade | P32 🧪 |
 | **A equipe da casa pronta** | Só os personagens prontos de fábrica | Seis personagens de nível 1, com cores, perícias e biografia, na tela de escolha | equipe | P38 ✅ P71 ✅ P97 ✅ |
 | **Dois convidados além dos seis** | A equipe para em seis | Em trabalho: um sétimo e um oitavo nas missões em que faz sentido, com retrato, inventário, ficha e controle completos, sem mandar ninguém embora | em trabalho | P227 🔨 P228 🔨 P231 🔨 |
 | **O familiar fica com o dono** | | Convidados e quem sai da equipe também lançam Encontrar Familiar, e mantêm o familiar e os benefícios dele | 1700 | P229 ✅ P236 ✅ |
@@ -566,6 +566,8 @@ Ainda sem lugar nas seções acima.
 - Componente 2950: O Trono de Ferro volta a ter os seis acólitos de Sarevok do jogo original, e não oito
 - Componente 2960: Conversas: todo caminho que leva à mesma notícia anota o diário e marca a missão
 - Componente 2970: Equipe: quem sai e volta não ganha de novo os usos dos poderes da classe
+- Componente 2980: Olhos acesos: brilho mais forte nos seis, na Caelar e no Sarevok
+- Componente 2985: Conversas de Baldur's Gate: todo caminho que leva à mesma notícia anota o diário
 
 # Por dentro do projeto
 
@@ -580,9 +582,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 429 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 252 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 254 componentes, um a um |
 
-Em números: 1453 programas em Python e 4623 testes automáticos.
+Em números: 1454 programas em Python e 4633 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -2168,6 +2168,23 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvlv00.spl~ @3
 INCLUDE ~univo_eet/lib/usos_uma_vez.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P415 (02/01/2027): o 2700 outra vez, por cima da montagem pronta: meio do olho quase branco com a cor em cruz em volta, e a Caelar e o Sarevok recrutavel com corpo proprio. Nao gasta nada se o 2700 ja veio assim. Confere: olhos_dos_seis.py conferir JOGO
+BEGIN @1758 DESIGNATED 2980 LABEL ~univo_eet-olhos-brilho~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/olhos/61f0.ini~ @3
+
+INCLUDE ~univo_eet/lib/olhos_dos_seis.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P82 (02/01/2027, 13h): o 2960 outra vez, por cima da montagem pronta, com as 25 respostas do Baldur's Gate e uma do Icewind Dale 2 lidas depois dele. Nao muda nada se o 2960 ja veio com elas. Confere: provar_2960.py JOGO DESTINO (antes), respostas_gemeas.py JOGO --todas (depois)
+BEGIN @1759 DESIGNATED 2985 LABEL ~univo_eet-anotacao-esquecida-bg~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~gaelan.dlg~ @3
+
+INCLUDE ~univo_eet/lib/anotacao_esquecida.tph~
+INCLUDE ~univo_eet/lib/copias_da_conversa.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

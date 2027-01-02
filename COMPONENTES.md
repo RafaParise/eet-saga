@@ -268,3 +268,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2950 | O Trono de Ferro volta a ter os seis acólitos de Sarevok do jogo original, e não oito |
 | 2960 | Conversas: todo caminho que leva à mesma notícia anota o diário e marca a missão |
 | 2970 | Equipe: quem sai e volta não ganha de novo os usos dos poderes da classe |
+| 2980 | Olhos acesos: brilho mais forte nos seis, na Caelar e no Sarevok |
+| 2985 | Conversas de Baldur's Gate: todo caminho que leva à mesma notícia anota o diário |

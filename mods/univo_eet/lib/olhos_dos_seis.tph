@@ -3,7 +3,7 @@
 // A janela de aparencia continua mostrando o modelo de antes e so troca o corpo se a pessoa mexer nele. Confere: olhos_dos_seis.py conferir JOGO
 COPY ~univo_eet/olhos~ ~override~
 
-DEFINE_ACTION_FUNCTION uv_od_corpo STR_VAR numero = ~~ ficha = ~~ molde = ~~ nome = ~~ BEGIN
+DEFINE_ACTION_FUNCTION uv_od_corpo STR_VAR numero = ~~ molde = ~~ nome = ~~ BEGIN
   APPEND ~animate.ids~ ~%numero% %nome%~ UNLESS ~^%numero%[^0-9A-Fa-f]~
   OUTER_SPRINT uv_od_som ~~
   ACTION_IF FILE_EXISTS_IN_GAME ~anisnd.ids~ BEGIN // o som do passo e da voz vai pelo numero do corpo
@@ -11,6 +11,10 @@ DEFINE_ACTION_FUNCTION uv_od_corpo STR_VAR numero = ~~ ficha = ~~ molde = ~~ nom
       REPLACE_EVALUATE CASE_INSENSITIVE ~^%molde%[ %TAB%]+\([A-Z0-9_]+\)~ BEGIN SPRINT uv_od_som ~%MATCH1%~ END ~%MATCH0%~
     ACTION_IF NOT ~%uv_od_som%~ STRING_EQUAL ~~ BEGIN APPEND ~anisnd.ids~ ~%numero% %uv_od_som% %nome%~ UNLESS ~^%numero%[^0-9A-Fa-f]~ END
   END
+END
+
+DEFINE_ACTION_FUNCTION uv_od_pessoa STR_VAR numero = ~~ ficha = ~~ molde = ~~ nome = ~~ BEGIN
+  LAF uv_od_corpo STR_VAR numero molde nome END
   ACTION_IF NOT FILE_EXISTS ~characters/%ficha%.chr~ BEGIN FAIL ~olhos_dos_seis: falta a ficha %ficha%~ END
   COPY ~characters/%ficha%.chr~ ~characters/%ficha%.chr~
     READ_LONG 0x28 uv_od_o
@@ -18,9 +22,59 @@ DEFINE_ACTION_FUNCTION uv_od_corpo STR_VAR numero = ~~ ficha = ~~ molde = ~~ nom
   BUT_ONLY
 END
 
-LAF uv_od_corpo STR_VAR numero = ~0x63E1~ ficha = ~OBBLADE~ molde = ~0x6301~ nome = ~UV_OLHOS_RAFAEL~ END
-LAF uv_od_corpo STR_VAR numero = ~0x60F1~ ficha = ~OCTOTEMI~ molde = ~0x6011~ nome = ~UV_OLHOS_ELOWEN~ END
-LAF uv_od_corpo STR_VAR numero = ~0x63F4~ ficha = ~ODSHADOW~ molde = ~0x6314~ nome = ~UV_OLHOS_VALKYRJA~ END
-LAF uv_od_corpo STR_VAR numero = ~0x60F2~ ficha = ~OEPRIEST~ molde = ~0x6012~ nome = ~UV_OLHOS_ASTRID~ END
-LAF uv_od_corpo STR_VAR numero = ~0x62F3~ ficha = ~OFSORCER~ molde = ~0x6213~ nome = ~UV_OLHOS_KAIRA~ END
-LAF uv_od_corpo STR_VAR numero = ~0x61F5~ ficha = ~OGBERSER~ molde = ~0x6115~ nome = ~UV_OLHOS_BODIL~ END
+// P415: as criaturas do jogo cujo retrato tem os olhos acesos
+DEFINE_ACTION_FUNCTION uv_od_criatura STR_VAR numero = ~~ ficha = ~~ BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%ficha%.cre~ BEGIN FAIL ~olhos_dos_seis: falta a criatura %ficha%~ END
+  COPY_EXISTING ~%ficha%.cre~ ~override~
+    WRITE_LONG 0x28 %numero%
+  BUT_ONLY
+END
+
+LAF uv_od_pessoa STR_VAR numero = ~0x63E1~ ficha = ~OBBLADE~ molde = ~0x6301~ nome = ~UV_OLHOS_RAFAEL~ END
+LAF uv_od_pessoa STR_VAR numero = ~0x60F1~ ficha = ~OCTOTEMI~ molde = ~0x6011~ nome = ~UV_OLHOS_ELOWEN~ END
+LAF uv_od_pessoa STR_VAR numero = ~0x63F4~ ficha = ~ODSHADOW~ molde = ~0x6314~ nome = ~UV_OLHOS_VALKYRJA~ END
+LAF uv_od_pessoa STR_VAR numero = ~0x60F2~ ficha = ~OEPRIEST~ molde = ~0x6012~ nome = ~UV_OLHOS_ASTRID~ END
+LAF uv_od_pessoa STR_VAR numero = ~0x62F3~ ficha = ~OFSORCER~ molde = ~0x6213~ nome = ~UV_OLHOS_KAIRA~ END
+LAF uv_od_pessoa STR_VAR numero = ~0x61F5~ ficha = ~OGBERSER~ molde = ~0x6115~ nome = ~UV_OLHOS_BODIL~ END
+
+LAF uv_od_corpo STR_VAR numero = ~0x61F0~ molde = ~0x6110~ nome = ~UV_OLHOS_CAELAR~ END
+LAF uv_od_criatura STR_VAR numero = ~0x61F0~ ficha = ~bdcaelar~ END
+LAF uv_od_criatura STR_VAR numero = ~0x61F0~ ficha = ~bdcaela2~ END
+LAF uv_od_criatura STR_VAR numero = ~0x61F0~ ficha = ~bdcaela3~ END
+LAF uv_od_criatura STR_VAR numero = ~0x61F0~ ficha = ~bdcccae~ END
+LAF uv_od_corpo STR_VAR numero = ~0x61E0~ molde = ~0x6100~ nome = ~UV_OLHOS_SAREVOK~ END
+LAF uv_od_criatura STR_VAR numero = ~0x61E0~ ficha = ~sarevok~ END
+LAF uv_od_criatura STR_VAR numero = ~0x61E0~ ficha = ~ohb2sarv~ END
+
+LAF uv_od_corpo STR_VAR numero = ~0x6280~ molde = ~0x6200~ nome = ~UV_OLHOS_ERRARD~ END
+LAF uv_od_criatura STR_VAR numero = ~0x6280~ ficha = ~sarmag01~ END
+LAF uv_od_corpo STR_VAR numero = ~0x62A0~ molde = ~0x6200~ nome = ~UV_OLHOS_MAGOS_DE_CAPUZ~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62A0~ ficha = ~amcst04~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62A0~ ficha = ~bdcruw44~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62A0~ ficha = ~bdguar58~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62A0~ ficha = ~elders~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62A0~ ficha = ~jamage2~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62A0~ ficha = ~rethug02~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62A0~ ficha = ~valmag02~ END
+LAF uv_od_corpo STR_VAR numero = ~0x63E0~ molde = ~0x6300~ nome = ~UV_OLHOS_APRENDIZ_DE_CAPUZ~ END
+LAF uv_od_criatura STR_VAR numero = ~0x63E0~ ficha = ~arntra03~ END
+LAF uv_od_corpo STR_VAR numero = ~0x62C0~ molde = ~0x6200~ nome = ~UV_OLHOS_VELLIN_DAHN~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62C0~ ficha = ~tanwiz1~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62C0~ ficha = ~ohngduke~ END
+LAF uv_od_corpo STR_VAR numero = ~0x6281~ molde = ~0x6201~ nome = ~UV_OLHOS_NARCILLICUS~ END
+LAF uv_od_criatura STR_VAR numero = ~0x6281~ ficha = ~narcil~ END
+LAF uv_od_corpo STR_VAR numero = ~0x62A1~ molde = ~0x6201~ nome = ~UV_OLHOS_RAEVILIN_STRATHI~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62A1~ ficha = ~udtrap02~ END
+LAF uv_od_corpo STR_VAR numero = ~0x62C1~ molde = ~0x6201~ nome = ~UV_OLHOS_TORTURADORES_DROW~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62C1~ ficha = ~dadrow2~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62C1~ ficha = ~dadrow9~ END
+LAF uv_od_corpo STR_VAR numero = ~0x6284~ molde = ~0x6204~ nome = ~UV_OLHOS_ELWOOD~ END
+LAF uv_od_criatura STR_VAR numero = ~0x6284~ ficha = ~bdcrus13~ END
+LAF uv_od_corpo STR_VAR numero = ~0x62F1~ molde = ~0x6211~ nome = ~UV_OLHOS_CYTHANDRIA~ END
+LAF uv_od_criatura STR_VAR numero = ~0x62F1~ ficha = ~cythan~ END
+LAF uv_od_corpo STR_VAR numero = ~0x60E0~ molde = ~0x6000~ nome = ~UV_OLHOS_GUARDA_FENIX~ END
+LAF uv_od_criatura STR_VAR numero = ~0x60E0~ ficha = ~pheogurd~ END
+LAF uv_od_corpo STR_VAR numero = ~0x61B0~ molde = ~0x6110~ nome = ~UV_OLHOS_XEI_WIN_TOH~ END
+LAF uv_od_criatura STR_VAR numero = ~0x61B0~ ficha = ~gorwom06~ END
+LAF uv_od_corpo STR_VAR numero = ~0x61A0~ molde = ~0x6100~ nome = ~UV_OLHOS_PIERGEIRON~ END
+LAF uv_od_criatura STR_VAR numero = ~0x61A0~ ficha = ~sahimp06~ END
